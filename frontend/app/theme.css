@@ -1861,10 +1861,23 @@ dd {
 .move-row:hover {
   color: var(--cyan);
 }
-.results-area {
-  scroll-margin-top: 0;
+.insights {
+  /* One 32px row, tab borders and padding, plus the surrounding toolbar. */
+  --tab-clearance: 66px;
+}
+.insights > .op-nav ~ .results-area {
+  scroll-margin-top: var(--tab-clearance);
 }
 @media (max-width: 880px) {
+  /* The page scrolls instead of the panel. Keep the sticky group below
+     the 58px app header and 51px navigation on tablet and phone. */
+  .insights > .op-nav {
+    top: 109px;
+    grid-column: 1 / -1;
+  }
+  .insights > .op-nav ~ .results-area {
+    scroll-margin-top: calc(109px + var(--tab-clearance));
+  }
   .viewport,
   .insights,
   .results-area {

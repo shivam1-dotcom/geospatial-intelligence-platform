@@ -50,3 +50,51 @@ test("scenario and reference are exported with the model and request", async ({ 
   ).toString();
   expect(content).toContain(data.id);
 });
+
+for (const [device, width, height] of [
+  ["desktop", 1600, 900],
+  ["tablet", 760, 920],
+  ["phone", 390, 844],
+] as const) {
+  test(`paired replay clears the sticky controls on ${device}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Simulator", exact: true }).click();
+    await page.getByRole("button", { name: "Fleet −20%" }).click();
+    await page.getByRole("button", { name: "Compare policies" }).click();
+    const results = page.locator(".results-area");
+    await expect(results.getByRole("heading", { name: /served/ })).toBeVisible();
+    // Wait for the application-initiated smooth scroll. Visibility alone cannot
+    // detect that the sticky navigation is painted on top of the heading.
+    await expect
+      .poll(
+        () =>
+          results.evaluate(async (el) => {
+            const tabs = document.querySelector(".insights .op-nav")!;
+            const group = tabs.getBoundingClientRect();
+            const panel = el.getBoundingClientRect();
+            const exportButton = el.querySelector("button")!;
+            const icon = exportButton.getBoundingClientRect();
+            const hit = document.elementFromPoint(
+              icon.left + icon.width / 2,
+              icon.top + icon.height / 2,
+            );
+            const title = el.querySelector("h2")!.getBoundingClientRect();
+            const bar = document.querySelector(".sidebar")!.getBoundingClientRect();
+            await new Promise<void>((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+            );
+            return (
+              Math.abs(el.getBoundingClientRect().top - panel.top) < 1 &&
+              group.top >= 0 &&
+              (innerWidth > 880 || group.top >= bar.bottom - 1) &&
+              panel.top >= group.bottom - 1 &&
+              title.bottom < innerHeight &&
+              exportButton.contains(hit)
+            );
+          }),
+        { timeout: 5000 },
+      )
+      .toBe(true);
+  });
+}
