@@ -580,6 +580,14 @@ def weather_command(refresh: bool = False) -> None:
     emit(download(Settings(), refresh))
 
 
+@data_app.command("register")
+def register_sources(bundle: Path = Path("data/sample/nyc"), verify_only: bool = False) -> None:
+    """Audit retained inputs and service receipts, then publish the dashboard source register."""
+    from geomind.ingestion.catalog import publish
+
+    emit(publish(Settings().home, bundle, verify_only))
+
+
 @data_app.command("validate")
 def validate_data(profile: str | None = None, kind: str = "yellow") -> None:
     """Recompute file hashes and inspect actual schema and zone archive."""
