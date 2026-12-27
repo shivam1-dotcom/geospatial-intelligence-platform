@@ -45,6 +45,7 @@ export function JourneyArcs({ arcs, raised, map }: { arcs: Arc[]; raised: boolea
             mark("webgl");
           },
           () => queueMicrotask(fallback),
+          map.software,
         );
       })
       .catch(fallback);

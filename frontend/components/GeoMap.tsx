@@ -104,8 +104,8 @@ export default function GeoMap({
   const [glFailed, setGlFailed] = useState(false);
   const keepCenter = useRef<Focus | null>(null);
   function toggle3d() {
-    keepCenter.current = renderer.current?.center() ?? null;
-    setGlRequested(!extrude);
+    if (!useGL) keepCenter.current = renderer.current?.center() ?? null;
+    setGlRequested(true);
     setExtrude(!extrude);
   }
   const [tool, setTool] = useState<Tool>("select");
@@ -149,12 +149,15 @@ export default function GeoMap({
       context?.getExtension("WEBGL_lose_context")?.loseContext();
       try {
         if (!supportsGL) throw new Error("WebGL2 unavailable");
-        const engine = await createGL(node, study, redraw);
+        const engine = await createGL(node, study, redraw, !!software);
         if (!active) {
           engine.remove();
           return;
         }
         renderer.current = engine;
+        // Keep one visible map until unmount. Releasing a busy WebGL context
+        // synchronously on every layer change can block the browser for seconds.
+        if (useGL) setGlRequested(true);
         if (keepCenter.current) engine.fly(keepCenter.current);
         setReady("gl");
       } catch {

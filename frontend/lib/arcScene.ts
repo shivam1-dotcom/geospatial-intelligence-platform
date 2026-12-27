@@ -45,12 +45,18 @@ function layers(arcs: Arc[]) {
 }
 
 /** Isolated overlay so switching to 2D removes deck's listeners, camera tilt and context. */
-export function install(map: Map, arcs: Arc[], painted: () => void, failed: () => void) {
+export function install(
+  map: Map,
+  arcs: Arc[],
+  painted: () => void,
+  failed: () => void,
+  software = false,
+) {
   let disposed = false,
     drawn = false;
   const overlay = new MapLibreOverlay({
     interleaved: false,
-    useDevicePixels: Math.min(devicePixelRatio, 1.5),
+    useDevicePixels: software ? false : Math.min(devicePixelRatio, 1.5),
     layers: layers(arcs),
     getTooltip: (info) => (info.object ? { text: (info.object as Arc).title } : null),
     onError: () => {
@@ -75,7 +81,7 @@ export function install(map: Map, arcs: Arc[], painted: () => void, failed: () =
     map.addControl(overlay);
     map.easeTo({
       pitch: 42,
-      duration: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 480,
+      duration: software || window.matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 480,
     });
   } catch (e) {
     dispose();

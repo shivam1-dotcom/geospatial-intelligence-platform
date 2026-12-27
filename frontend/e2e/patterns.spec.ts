@@ -78,27 +78,6 @@ test("airport corridor reconciles public zone counts, matrix CSV and JSON export
   expect(errors).toEqual([]);
 });
 
-test("3D layer draws and tears down, retaining the link selection", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(e.message));
-  await enter(page, "Flows");
-  await expect(page.locator(".arc-hit")).toHaveCount(24);
-  const toggle = page.getByLabel("3D arcs");
-  await toggle.check();
-  await expect(page.locator(".journeys")).toHaveAttribute("data-engine", "webgl", {
-    timeout: 60000,
-  });
-  await page.locator(".journey-list button").first().click();
-  await expect(page.locator(".journey-list [aria-pressed=true]")).toHaveCount(1);
-  await toggle.uncheck();
-  await expect(page.locator(".journeys")).toHaveAttribute("data-engine", "flat");
-  await expect(page.locator(".arc-hit")).toHaveCount(24);
-  await expect(page.locator(".journey-list [aria-pressed=true]")).toHaveCount(1);
-  await click(page, "Interval");
-  await expect(page.locator(".journeys")).toHaveCount(0);
-  expect(errors).toEqual([]);
-});
-
 test("mobile users can retry and keep exploring without WebGL", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.addInitScript(() => {

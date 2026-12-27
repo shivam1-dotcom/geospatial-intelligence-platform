@@ -16,6 +16,7 @@ export type MapLayer = {
 };
 export type Engine = {
   gl?: GLMap;
+  software?: boolean;
   draw: (state: MapLayer) => void;
   project: (point: Point) => Point;
   unproject: (point: Point) => Point;
@@ -66,7 +67,10 @@ export async function createGL(
   host: HTMLElement,
   study: Snapshot,
   update: () => void,
+  software = false,
 ): Promise<Engine> {
+  const duration = (ms: number) =>
+    software || window.matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : ms;
   const gl = await import("maplibre-gl");
   gl.setWorkerCount(1);
   gl.setWorkerUrl(new URL("/maplibre-gl-worker.mjs", window.location.origin).href);
@@ -164,6 +168,7 @@ export async function createGL(
       dragRotate: false,
       touchPitch: false,
       renderWorldCopies: false,
+      pixelRatio: software ? 1 : undefined,
       fadeDuration: 0,
     });
   } catch (error) {
@@ -189,7 +194,7 @@ export async function createGL(
     }
     if (last?.extrude !== s.extrude) {
       map.setLayoutProperty("build", "visibility", s.extrude ? "visible" : "none");
-      map.easeTo({ pitch: s.extrude ? 47 : 0, duration: 450 });
+      if (last || s.extrude) map.easeTo({ pitch: s.extrude ? 47 : 0, duration: duration(450) });
     }
     if (last?.opacity !== s.opacity || last?.extrude !== s.extrude)
       map.setPaintProperty("fill", "fill-opacity", s.extrude ? 0.28 : s.opacity);
@@ -223,6 +228,7 @@ export async function createGL(
   });
   return {
     gl: map,
+    software,
     draw,
     project(p) {
       const v = map.project(p);
@@ -233,13 +239,13 @@ export async function createGL(
       return [v.lng, v.lat];
     },
     zoom(step) {
-      map.zoomTo(map.getZoom() + step, { duration: 240 });
+      map.zoomTo(map.getZoom() + step, { duration: duration(240) });
     },
     center() {
       return { lon: map.getCenter().lng, lat: map.getCenter().lat, zoom: map.getZoom() };
     },
     fly(f) {
-      map.easeTo({ center: [f.lon, f.lat], zoom: f.zoom, duration: 580 });
+      map.easeTo({ center: [f.lon, f.lat], zoom: f.zoom, duration: duration(580) });
     },
     remove() {
       resize.disconnect();

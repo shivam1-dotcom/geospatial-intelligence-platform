@@ -549,8 +549,10 @@ export default function MobilityPanel({ study, selected, select, show, focus, ta
                   {pairs.links.length
                     ? fmt(pairs.links.length) +
                       " arcs show " +
+                      fmt(pairs.shown) +
+                      " trips, " +
                       pct(pairs.shown / (pairs.paired - pairs.same_zone), 1) +
-                      " of cross-zone trips by volume."
+                      " of cross-zone volume."
                     : "No cross-zone trips here."}
                 </p>
               </div>

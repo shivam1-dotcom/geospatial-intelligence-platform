@@ -179,3 +179,9 @@ The facility comparison suite and existing site checks passed 12 tests. The prod
 ### Container integration
 
 The [default local stack](reports/compose-smoke.json) ran with seven healthy services and three successful initialization tasks. [Restore verification](reports/compose-restore.json) used a separate database. The [monitoring profile](reports/monitoring-stack.json) was exercised separately with tracing enabled. All eight provisioned panel queries had at least one finite result in the last verification. The four Prometheus alerts also passed rule tests with fixture series. These checks do not provision infrastructure or deliver alerts outside the local cluster.
+
+### Journey flows
+
+Run `npm test -- e2e/patterns.spec.ts e2e/arcs.spec.ts` under `frontend/` against the production build. Set `GEOMIND_URL` to the origin and `GEOMIND_BROWSER=chrome` for system Chrome. The 3D check uses a separate headless SwiftShader browser. Set `GEOMIND_GPU_BROWSER=1` to repeat `e2e/arcs.spec.ts` on the native driver.
+
+All three passed after isolating the graphics test. The separate native run on Intel UHD via Direct3D 11 also completed the 3D assertions. With the original shared browser, one following phone test timed out at viewport setup before navigation. A driver teardown can outlast a passing assertion. The 3D test now requires the base canvas to survive while the deck.gl canvas is removed. The phone test disables WebGL2 and verifies retry from a 503 response and a selectable fallback. See the [tested corridor](docs/MOBILITY.md#airport-example).
