@@ -99,6 +99,41 @@ def prepare_imagery(output: Path = Path("reports/satellite-qa.json")) -> None:
     emit({k: report[k] for k in ("id", "shape", "reference", "thermal", "elapsed_seconds")})
 
 
+@satellite_app.command("train")
+def train_images(
+    model: str = "random_forest",
+    epochs: int = typer.Option(12, min=1, max=200),
+    device: str = "cpu",
+    model_dir: Path = Path("models/satellite"),
+    report_dir: Path = Path("reports/satellite"),
+) -> None:
+    """Fit random_forest, unet, deeplabv3plus, segformer or siamese on separated geographic cores."""
+    from geomind.satellite.split import describe
+    from geomind.io import write_json
+
+    cfg = Settings()
+    if model == "random_forest":
+        from geomind.satellite.forest import run
+
+        write_json(report_dir.parent / "image-split.json", describe(cfg.home))
+        fit = run(cfg.home, model_dir, report_dir)
+    elif model in ("unet", "deeplabv3plus", "segformer", "siamese"):
+        from geomind.satellite.train import run as fit_network
+
+        fit = fit_network(
+            cfg.home,
+            model_dir,
+            report_dir,
+            model,
+            epochs=epochs,
+            threads=cfg.threads,
+            device=device,
+        )
+    else:
+        raise typer.BadParameter("Choose a supported satellite model")
+    emit({k: fit[k] for k in ("name", "split", "sha256", "seconds")})
+
+
 @satellite_app.command("clip")
 def imagery_clip(
     raster: Path, area: Path, out: Path, band: list[str] | None = typer.Option(None)

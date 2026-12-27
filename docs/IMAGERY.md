@@ -42,3 +42,26 @@ The [annual reference](https://planetarycomputer.microsoft.com/api/stac/v1/colle
 For Landsat 8 use nearest native samples for both the thermal estimates and QA flags. Reject nonzero QA_PIXEL bits 0–5, saturation flags, fill, negative uncertainty and surface temperatures outside [−50,85] °C. Convert band 10 with DN × 0.00341802 + 149 − 273.15. Keep the water flag separately. Compare reported uncertainty thresholds, remembering that a lower uncertainty cutoff also changes the composition of the retained land. TIRS thermal sampling is 100 m even though USGS distributes these estimates on a 30 m grid.
 
 Contains modified Copernicus Sentinel data 2018, 2023. Annual reference derived from Impact Observatory, Microsoft and Esri, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Landsat imagery courtesy of the U.S. Geological Survey.
+
+## Training and spatial evaluation
+
+```sh
+geomind satellite train --model random_forest
+geomind satellite train --model unet
+geomind satellite train --model deeplabv3plus
+geomind satellite train --model segformer
+geomind satellite train --model siamese
+```
+
+All fits use the same [spatial split](../reports/image-split.json). The first fit also exports the split raster. Background label 0 is ignored in loss and evaluation. Standardize each of the ten bands using valid cells from the training cores on both dates. Replace missing values with that training mean. For the forest use normalized pixel features with a fixed training sample, then compare initial and class-balanced fits on all validation labels.
+
+The [architectures](../geomind/satellite/vision.py) are compact implementations of published designs. They have original weights fitted locally and make no claim of parity with the papers' experiments.
+
+- [U-Net](https://arxiv.org/abs/1505.04597) joins encoder and decoder features at matched resolutions through three upsampling levels.
+- [DeepLabV3+](https://arxiv.org/abs/1802.02611) uses a small separable convolution encoder, an image pooling path, three atrous rates matched to the 8 × 8 latent grid and a low-resolution skip path.
+- [SegFormer](https://arxiv.org/abs/2105.15203) uses four overlapping embedding stages, spatially reduced self-attention, depthwise feed-forward mixing and a pointwise multiscale decoder.
+- [Siamese differencing](https://arxiv.org/abs/1810.08462) shares the full U-Net encoder across dates and decodes the absolute feature differences. The binary task detects change in either direction. Estimating a transition's direction requires the two independent land maps.
+
+Train with fixed seed 42 and batches of eight 64 × 64 patches. Apply a common random quarter turn and reflection to all bands, dates and targets. Use inverse square-root class frequency in cross-entropy. For paired change add 0.3 times the soft foreground Dice loss. AdamW uses weight decay 0.001 and a cosine learning-rate schedule. Choose checkpoints using non-overlapping validation patches, with four epochs of patience and a ceiling of twelve. Re-evaluate the chosen weights on overlapping windows, blending probabilities with a separable Hann taper bounded below at 0.05 and a 32-cell step. Use the stitched validation results for model selection. In paired detection choose the positive-class F1 threshold on stitched validation only, then freeze it. No test tile contributes pixels to a validation prediction.
+
+Each fit publishes a [machine-readable report](../reports/satellite) and lossless numerical weights. The tests include date-exchange symmetry, alignment under rotations and reflections, ignored pixels, backpropagation in every branch, and serialization. These are compact CPU experiments. Small-scale objects, mixed cells and a single pair of dates impose limits on any use for planning.

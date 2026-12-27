@@ -43,3 +43,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - All 12 satellite tests passed together. The five grid cases cover normalized difference calculations, small denominators, a complete-spectrum mosaic, cloud expansion, missing native cells, voting, QA bit flags and a named-band polygon clip. The documented Central Park rectangle also produced a real 160 × 208 three-band EPSG:32618 raster.
 
 - Six spatial evaluation cases exercise paired date exclusion, 1.28 km separation, normalization guards, irregular overlapping windows, unavailable labels, threshold ties and tree serialization. For the fitted forest, 8,471 vectors matched the sklearn probabilities to a maximum difference of 1.67 × 10⁻¹⁵.
+
+- Five neural imagery tests passed on CPU. They independently checked all eight orientations and each of four networks for output geometry, missing-label gradients, finite parameter gradients, strict safetensors reloads and, for paired change, symmetry under swapping dates.

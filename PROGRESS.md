@@ -170,3 +170,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Ingested all 42 native raster windows (258,643,984 bytes) and rebuilt nine georeferenced analytical products. Resolved a dataset-writer annotation failure, ran the 12 tests and clipped a real three-band example. Recorded the uncertainty sensitivity decision and geographic split before fitting. [Imagery guide](docs/IMAGERY.md).
 
 - Checked [spatial support](reports/image-split.json), trained both forest weighting variants, exported bounded numerical arrays and verified the selected forest. Published its [held-out confusion and class metrics](reports/satellite/random_forest.json). Six additional tests passed. Began neural comparisons on the same geographic splits.
+
+- Implemented and gradient-tested U-Net, DeepLabV3+, SegFormer and the shared-weight Siamese network. Fitted [U-Net](reports/satellite/unet.json) and replayed its saved weights on held-out input. The initial post-classification change result had only 5.4% precision. A high land-cover score cannot establish reliable change detection.
