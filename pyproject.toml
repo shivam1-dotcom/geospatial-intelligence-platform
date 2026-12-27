@@ -18,6 +18,9 @@ dependencies = [
   "prometheus-client>=0.21,<1", "psutil>=6,<8", "threadpoolctl>=3.5,<4"
 ]
 
+[project.optional-dependencies]
+warehouse = ["psycopg[binary]>=3.2.5,<4", "sqlalchemy>=2.0.39,<2.2", "geoalchemy2>=0.17,<1", "alembic>=1.15,<2"]
+
 [project.scripts]
 geomind = "geomind.cli:app"
 
@@ -35,6 +38,7 @@ extend-exclude = ["data", "frontend", "runs"]
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "B", "UP", "RUF"]
 ignore = ["B008"]
+allowed-confusables = ["–","×"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

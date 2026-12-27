@@ -47,3 +47,5 @@ flowchart LR
 `data/bronze/<sha256>/<asset>` contains immutable source bytes. A sibling receipt records provenance. `data/manifests/<asset>.json` points at the validated version. `data/silver/zones.parquet` stores EPSG:32618 geometries, interior label points and square kilometres. `geomind data list` prints local receipts.
 
 The DuckDB working set defaults to two threads and a 512 MB engine limit. Monthly silver files isolate reprocessing. An hour lookup transforms valid New York times to UTC. Gold derives profiles from the complete citywide coverage probe, then applies the requested geography. A panel manifest tracks input and output hashes, configuration and row counts. The local command uses a single writer. Stop writers before replacing inputs used by an active training run.
+
+[PostGIS](database/README.md) is optional and loaded from verified files through a single transaction. Monthly UTC partitions on event facts allow partition pruning. DuckDB Spatial provides an independent geometry verification. The offline flow needs neither a database server nor network-installed extensions.

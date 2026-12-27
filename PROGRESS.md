@@ -17,3 +17,9 @@
 
 - Cleaned six real files, built 4,594,084 cells, reconciled 20,254,960 mapped pickups, and verified a no-op repeat. See [quality report](DATA_QUALITY_REPORT.md).
 - Tested non-existent and repeated wall times, idempotence, duplicate evidence, quarantine, missing coverage, unit conversion and panel joins. Nine tests passed, Ruff and mypy clean.
+
+## Phase 3 • Spatial warehouse
+
+- Added 2 transactional PostGIS migrations with advisory locks and drift checks, load and reconciliation commands, spatial indexes, query examples, ER diagram and backup guidance.
+- On PostgreSQL 17.12 / PostGIS 3.7, applied both migrations, verified an empty second migration and repeated the dev load (172,608 cells, 2,840,334 pickups). The Times Square point query returned zone 230. DuckDB Spatial independently checked 263 valid zones and 20,254,960 pickups on full.
+- Development query plan scanned the January partition by its ts/zone_id index. The first example execution measured 2.709 ms for a four-bin aggregate. This individual EXPLAIN execution is not a latency distribution.

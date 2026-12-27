@@ -134,5 +134,36 @@ def process_data(profile: str | None = None, force: bool = False) -> None:
     emit(process(settings(profile), force=force))
 
 
+db_app = typer.Typer(
+    help="Optional databases. PostGIS needs the warehouse extra and libpq settings.",
+    no_args_is_help=True,
+)
+app.add_typer(db_app, name="db")
+
+
+@db_app.command("migrate")
+def db_migrate() -> None:
+    """Apply pending PostGIS migrations. Refuse modified migration files."""
+    from geomind.lake.warehouse import migrate
+
+    emit({"applied": migrate()})
+
+
+@db_app.command("load")
+def db_load(profile: str | None = None, include_trips: bool = False) -> None:
+    """Bulk load verified panels, geography and flows. Optionally load silver trips."""
+    from geomind.lake.warehouse import load
+
+    emit(load(settings(profile), include_trips=include_trips))
+
+
+@db_app.command("spatial-check")
+def spatial_check_command(profile: str | None = None, install: bool = False) -> None:
+    """Validate panel totals and geometry with DuckDB Spatial. Use --install once."""
+    from geomind.lake.session import spatial_check
+
+    emit(spatial_check(settings(profile), install))
+
+
 if __name__ == "__main__":
     app()

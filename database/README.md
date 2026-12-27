@@ -1,0 +1,43 @@
+# Warehouse operations
+
+From the repository root run `uv sync --extra warehouse`. Provide standard libpq settings (PGHOST, PGPORT, PGUSER, PGPASSWORD, PGDATABASE) or set GEOMIND_DSN in your shell. Keep secrets out of Git. Use a separate database for development.
+
+1. `geomind db migrate` runs the ordered SQL in a transaction protected by an advisory lock. The database owner must be able to enable PostGIS. The migration ledger rejects modified applied files.
+2. After processing a profile, `geomind db load --profile dev` loads dimensions, a versioned panel, arrivals and OD facts. Add `--include-trips` to transfer per-trip observations. Set aside extra temporary disk and WAL space. Repeating skips published versions. A failed comparison with local counts rolls back the transaction.
+3. `psql -v ON_ERROR_STOP=1 -f database/queries/analysis.sql` exercises area, bounding box, point containment, KNN, population weighting, aggregation and an actual query plan. Population stays empty until you load a compatible vintage.
+4. `geomind db spatial-check --profile full --install` installs the signed DuckDB Spatial extension and independently validates geometry and totals. Omit --install on subsequent runs.
+
+Read access should use a separate role granted CONNECT, USAGE on geo and SELECT on approved views only. Set default_transaction_read_only, a statement timeout and a search path excluding writable schemas. The web application reads local analytical snapshots by default, with no database password. Use forward-only migrations. Back up before upgrades with `pg_dump -Fc --file=backup.dump` and rehearse `pg_restore --exit-on-error --no-owner -d geomind_restore backup.dump` into a **fresh** PostGIS-capable database. Validate row totals and extension versions before switching clients.
+
+## Entity relationships
+
+```mermaid
+erDiagram
+  dim_city ||--o{ dim_zone : contains
+  dim_city ||--o{ road_network : has
+  dim_zone ||--o{ fact_trips : origin
+  dim_zone |o--o{ fact_trips : destination
+  dataset ||--o{ fact_trips : identifies
+  dataset ||--o{ fact_zone_demand : identifies
+  dim_zone ||--o{ fact_zone_demand : records
+  dim_date ||--o{ fact_zone_demand : local_day
+  dim_time ||--o{ fact_zone_demand : local_clock
+  fact_zone_demand ||--|| fact_zone_arrivals : aligns
+  dim_zone ||--o{ origin_destination_matrix : connects
+  dim_model_version ||--o{ fact_demand_forecast : estimates
+  dim_zone ||--o{ fact_demand_forecast : target
+  dim_model_version ||--o{ fact_model_predictions : predicts
+  dim_model_version ||--o{ fact_simulation_results : informs
+  fact_simulation_results ||--o{ fact_vehicle_allocation : tests
+  road_network ||--o{ road_network_nodes : comprises
+  road_network_nodes ||--o{ dim_road_segment : joins
+  dim_road_segment ||--o{ fact_traffic : measured
+  dim_location ||--o{ fact_points_of_interest : locates
+  dim_poi_category ||--o{ fact_points_of_interest : labels
+  dim_location ||--o{ fact_accessibility : scores
+  dim_location ||--o{ fact_location_scores : ranks
+  dim_location ||--o{ fact_weather : sampled
+  census_tracts ||--o{ fact_population : estimates
+```
+
+Zone geometry is one common vintage in this schema. To change boundaries, create a new database or a migration that adds a vintage to zone keys before loading. The quarter dimension is wall time. The fact key includes a UTC instant so a repeated wall hour cannot collide.
