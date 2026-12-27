@@ -56,3 +56,21 @@ Run the API in a **separate** process without administrative credentials. Set `G
 The role receives SELECT on these two [owner-backed views](https://www.postgresql.org/docs/17/sql-createview.html). Inspect the effective privileges, including PUBLIC and any organization-wide grants, on each deployment. Use a trusted migration owner and prevent untrusted CREATE privileges in application and extension schemas. A read-only default can be changed by a session. The grants supply a second boundary. The server also sets transaction mode, a minimal search path, a statement timeout and a lock timeout. [Read-only transactions](https://www.postgresql.org/docs/17/sql-set-transaction.html) · [Session limits](https://www.postgresql.org/docs/17/runtime-config-client.html) · [Schema trust](https://www.postgresql.org/docs/17/ddl-schemas.html)
 
 To verify locally, provide the administrative and reader connection strings to an isolated test process, set `GEOMIND_VERIFY_WAREHOUSE=1`, and run `pytest -q tests/test_warehouse.py tests/test_analytics_reader.py`. The integration fixtures expect both the January development and the full six-month panels.
+
+## Serve the bundled release from PostGIS
+
+For a fresh database, run `geomind db migrate`, `geomind db seed`, then `geomind db create-reader` once as an administrator. The seed command accepts `--bundle data/sample/nyc`. The full warehouse loader remains a separate operation. Use a dedicated PostGIS database per geometry vintage.
+
+- Migration 004 adds a release ledger and daily rows. The loader verifies the published files, projects authoritative zone areas, checks anchors and polygons against any installed geography, and aggregates at local midnights. It preserves observation counts, including the 92 quarters on the March clock-change day.
+- The transaction compares every exposed row against the release in both directions. Repeating the same input rechecks the data. Modified inputs with an existing version ID fail. Snapshots leave the fact tables and their version ledger untouched.
+- When a full warehouse load publishes a dataset, the `geo.analytics_days` view returns its daily aggregates for that version and suppresses the compact copy. Refresh the materialized view in the same transaction as a full load. The restricted reader sees only the same two approved views in either case.
+
+```mermaid
+erDiagram
+  snapshot ||--o{ snapshot_days : publishes
+  dim_zone ||--o{ snapshot_days : locates
+  dim_date ||--o{ snapshot_days : covers
+  snapshot_days }o--o| analytics_days : fallback
+  daily_zone }o--o| analytics_days : preferred
+  dim_zone ||--|| analytics_zones : exposes
+```

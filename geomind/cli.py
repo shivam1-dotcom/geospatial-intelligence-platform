@@ -602,6 +602,14 @@ def db_create_reader() -> None:
     emit({"created": "geomind_reader", "views": ["geo.analytics_zones", "geo.analytics_days"]})
 
 
+@db_app.command("seed")
+def db_seed(bundle: Path = Path("data/sample/nyc")) -> None:
+    """Install the offline snapshot's daily totals and real geography without trip records."""
+    from geomind.lake.release import seed
+
+    emit(seed(bundle))
+
+
 @db_app.command("load")
 def db_load(profile: str | None = None, include_trips: bool = False) -> None:
     """Bulk load verified panels, geography and flows. Optionally load silver trips."""

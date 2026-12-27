@@ -123,3 +123,15 @@ Ran `python -m pytest -q tests/test_jobs_api.py tests/test_job_queue.py` with th
 - Simultaneous submissions and claims converged on one ID and one current lease for each queue implementation. Recovery, cancellation, timed retries, operator permission checks, restart, corruption and failure paths passed.
 - An initial comparison included elapsed solver time in the equality check. Wall-clock readings differed. The corrected test checks nonnegative timings separately and compares all remaining fields of the allocation, reference and five policies.
 - A second independent worker wrote a complete 96-issue, 263-zone forecast to object storage. Every frame matched the three 32-issue direct calls. The downloaded bytes matched the published digest and ETag, with no local artifact copy.
+
+### PostGIS migration and recovery
+
+The snapshot integration suite includes `tests/test_release_mart.py`, `tests/test_analytics_reader.py` and `tests/test_copilot_queries.py`. Use a scratch instance with the warehouse extra, `GEOMIND_VERIFY_WAREHOUSE=1`, the owner connection settings and a separate `GEOMIND_ANALYTICS_DSN` after migration and reader provisioning. The same role was granted access to the two approved views in each database on one local cluster.
+
+| PostgreSQL 17.12, PostGIS 3.7 | Checks | Time |
+|---|---:|---:|
+| Fresh compact database | 26 passed | 12.61 s |
+| Existing full warehouse plus `test_warehouse.py` | 27 passed | 14.50 s |
+| New database restored from the compact archive | 26 passed | 13.42 s |
+
+The recovery trial used a 1,728,098-byte custom `pg_dump` archive, an empty database from template0 and `pg_restore --exit-on-error --single-transaction --no-owner`. Before rerunning the seed checks, the reader views returned 263 zones, 47,866 zone-days, 20,254,960 recorded pickups and 4,594,084 of 4,594,084 expected observations. This tested database restore on one cluster. Cross-host disaster recovery and role restoration require separate rehearsals.
