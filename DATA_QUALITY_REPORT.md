@@ -66,3 +66,7 @@ Five GHCN station CSVs supplied 3,653 of 3,655 precipitation station-days in 202
 [OSM park extraction](reports/parks.json) · Inspected 6,717 closed park ways and 393 multipolygon relations in the state file. In the study vicinity, six incomplete ways and three unresolved relations were omitted. One nested relation was excluded statewide. The map stores 2,054 simplified areas. Coverage uses their full resolution. At 500 m the alternative population denominator changed the estimate by about 5,000 people.
 
 - The 30 m land mask covered all 2,324 inhabited or positive-area tracts with total area within 0.002% of the vector source. All 257 FloodNet locations matched within 21 m of a land centre. Elevation vintages overlapped with a maximum difference of 18.55 m. Moving the boundary ±0.001° changed the side of a 75-point screen for roughly 5,740–5,772 modeled residents. [Details](reports/terrain.json).
+
+## Independent July study input
+
+Applied the identical TLC partition checks to July 2024. Of 3,076,903 rows, retained 3,065,128, with 11,728 unmapped pickups and 47 outside July. A single possible duplicate was retained. There are 1,029 unusable end times, 24,358 invalid destinations, 98 invalid distances and 58,383 negative fares. These additional flags do not disqualify a recorded pickup.

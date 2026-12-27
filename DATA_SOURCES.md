@@ -95,3 +95,7 @@ Inspected actual hourly arrays, model codes, units and locations before implemen
 ## Independent event dates for anomaly case studies
 
 Inspected the June 9, 2024 [NY1 coverage of the parade on Fifth Avenue](https://ny1.com/nyc/all-boroughs/news/2024/06/09/new-yorkers-celebrate-at-annual-puerto-rican-day-parade) and NYC Office of Citywide Event Coordination and Management [June 30 closure notice](https://www.nyc.gov/assets/cecm/downloads/pdf/june-2024-pride-street-closures-info.pdf). Public pages contain event dates and street descriptions. No source text, geometry or photos are redistributed. The analysis uses date facts and GeoMind's own broad zone groupings. Route notices reflect planned restrictions and may differ from actual conditions.
+
+### Subsequent-month anomaly check
+
+The existing TLC downloader verified another official [Yellow Taxi file for July 2024](https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-07.parquet) on December 27, 2026. Same publisher and [terms](https://www.nyc.gov/home/terms-of-use.page) as above. Observed 3,076,903 rows, 52,299,432 bytes, LocationID int32 fields and naive microsecond meter timestamps. A separate receipt and audit accompany the follow-up. The original six-month benchmark and dashboard dates do not change.
