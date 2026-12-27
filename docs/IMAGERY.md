@@ -89,3 +89,9 @@ The analysis checks the input split and artifact hashes. It replays stitched hel
 Publish transforms each display cell centre back to the native study grid and selects its containing pixel. This creates an aligned 1,536 × 1,536 Web Mercator view. Discrete labels retain their categories. The quantitative PNGs use bounded bins and transparent missing values. The nearest-cell API reports those same bins. Use native-grid GeoTIFFs for statistics and area. The [independent check](../reports/atlas-check.json) queries projected map centres against source files for a class, an index, temperature and review flags.
 
 Use the local `/api/v1/satellite/context` catalog, fetch its exact `/layer/{name}` resources and inspect coordinates with `/api/v1/satellite/inspect?lon=-73.97&lat=40.78`. The browser can operate from the included [offline copy](../data/sample/imagery) alone.
+
+## Compare the dates
+
+![Aligned before and after comparison](screens/satellite.png)
+
+Open **Satellite** to swipe between both dates. Drag the central handle or use arrow keys, Home or End. Select **Indices** for [the same extent in NDVI](screens/indices.png). Click any covered location for the acquisition dates, reference labels, scores and index values. Open **Change** to compare the estimates on common support. Jump from a flagged review area to the original imagery. Export analysis downloads the view settings, sampled location, study identifiers, dates, evaluation and attributions.

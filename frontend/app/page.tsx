@@ -24,6 +24,7 @@ import {
   Route,
   TrafficCone,
   MapPinned,
+  Satellite,
   Search,
   Settings2,
   X,
@@ -52,6 +53,7 @@ import { FleetPanel } from "@/components/FleetPanel";
 import { RoutePanel } from "@/components/RoutePanel";
 import { TrafficPanel } from "@/components/TrafficPanel";
 import { SitePanel } from "@/components/SitePanel";
+import { SatellitePanel } from "@/components/SatellitePanel";
 import { saveObject, type Overlay } from "@/lib/overlay";
 import { defaults, flowLines, type Controls, type Plan } from "@/lib/fleet";
 
@@ -65,13 +67,14 @@ const pages: [View, typeof LayoutDashboard][] = [
   ["Simulator", PlayCircle],
   ["Routes", Route],
   ["Locations", MapPinned],
+  ["Satellite", Satellite],
   ["Models", FlaskConical],
   ["Reports", FileText],
   ["Data", Database],
   ["Settings", Settings2],
 ];
 const layerList: Metric[] = ["actual", "arrivals", "balance", "hotspots"];
-const studyViews: View[] = ["Routes", "Traffic", "Locations"];
+const studyViews: View[] = ["Routes", "Traffic", "Locations", "Satellite"];
 
 export default function App() {
   const [study, setStudy] = useState<Snapshot | null>(null);
@@ -551,6 +554,8 @@ function Workspace({ study }: { study: Snapshot }) {
               <TrafficPanel show={setOverlay} focus={setFocus} />
             ) : view === "Locations" ? (
               <SitePanel show={setOverlay} focus={setFocus} />
+            ) : view === "Satellite" ? (
+              <SatellitePanel show={setOverlay} focus={setFocus} />
             ) : view === "Routes" ? (
               <RoutePanel show={setOverlay} focus={setFocus} zones={zones} />
             ) : view === "Fleet" || view === "Simulator" ? (

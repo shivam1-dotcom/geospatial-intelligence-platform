@@ -33,6 +33,17 @@ export type Region = {
   title?: string;
   pick?: () => void;
 };
+export type RasterLayer = {
+  bounds: [number, number, number, number];
+  first: string;
+  second?: string;
+  firstLabel: string;
+  secondLabel?: string;
+  opacity: number;
+  split: number;
+  adjust: (fraction: number) => void;
+  discrete?: boolean;
+};
 export type Overlay = {
   heading: string;
   hint?: string;
@@ -41,6 +52,7 @@ export type Overlay = {
   routes?: Stroke[];
   dots?: Dot[];
   field?: Region[];
+  raster?: RasterLayer;
   regions?: Region[];
   onPick?: (point: Point) => void;
   osm?: boolean;

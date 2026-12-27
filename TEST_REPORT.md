@@ -47,3 +47,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Five neural imagery tests passed on CPU. They independently checked all eight orientations and each of four networks for output geometry, missing-label gradients, finite parameter gradients, strict safetensors reloads and, for paired change, symmetry under swapping dates.
 
 - Regional imagery · 30 tests passed covering catalog contracts, masks and ratios, spatial separation, five architectures, reload and symmetry, regional comparisons, raster encoding, nearest-cell inspection, hash verification and HTTP caching. The [independent coordinate audit](reports/atlas-check.json) found zero disagreements after correcting the display transform. Static checks passed for 105 Python service and library files.
+
+- Satellite browser workflow · Production build succeeded. The initial desktop run began before the API accepted connections. Both tests passed against the ready server. Both passed again with an injected first-image failure, retry, divider manipulation, date placement assertion, cell export, model and change review, mobile date switching and overflow checks.

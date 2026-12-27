@@ -46,5 +46,14 @@ try {
  await page.locator(".radar").evaluate(el=>el.scrollIntoView({block:"center"}));
  await save("compare");
  }
+ if(requested("satellite")){
+ await click("Satellite");
+ await page.getByRole("slider",{name:"Image divider"}).waitFor();
+ await save("satellite");
+ await click("Indices");
+ await page.locator(".image-ramp").waitFor();
+ await page.getByRole("slider",{name:"Image divider"}).waitFor();
+ await save("indices");
+ }
  await page.close();
 } finally {await browser.close();}

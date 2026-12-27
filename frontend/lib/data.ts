@@ -31,6 +31,7 @@ export type View =
   | "Routes"
   | "Traffic"
   | "Locations"
+  | "Satellite"
   | "Models"
   | "Reports"
   | "Data"

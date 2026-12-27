@@ -176,3 +176,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - All four segmenters completed. The [compact SegFormer](reports/satellite/segformer.json) had the best stitched validation score (0.8754). Preserved the CPU fits, including [DeepLabV3+](reports/satellite/deeplabv3plus.json), with reload checks. Continuing with paired change and regional inference.
 
 - Completed the Siamese fit, verified both selected weights by replaying held-out predictions, and exported [regional review areas](reports/imagery.json). The class difference baseline led on change F1. Net built direction remains unresolved. A coordinate audit caught approximate reprojection errors in the browser images. The replacement exact centre lookup passed [all four checks](reports/atlas-check.json). The 30-layer API runs without GDAL or Torch.
+
+- Completed [Satellite](docs/IMAGERY.md#compare-the-dates). Compared historical scenes with the keyboard and pointer, inspected maps and matched the exported cell to the service response. Moved a date badge clear of zoom controls after inspecting the desktop capture. Added a network retry and verified the error recovery in Chrome.
