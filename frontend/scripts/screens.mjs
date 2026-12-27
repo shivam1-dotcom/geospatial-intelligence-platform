@@ -43,6 +43,17 @@ try {
    await top();await save("people");
    await click("Zones");await click("Reset map");
  }
+ if(requested("services")){
+   await click("Mobility");await click("Services");
+   await page.getByTestId("service-totals").waitFor();
+   const top=()=>page.locator(".insights").evaluate(el=>el.scrollTo(0,0));
+   await top();await save("services");
+   await page.getByRole("button",{name:/Green Taxi/}).click();
+   await click("Pickup count");
+   await page.getByText("Green Taxi · pickups",{exact:true}).waitFor();
+   await top();await save("green");
+   await click("Interval");
+ }
  if(requested("patterns")||requested("arcs")){
    await click("Mobility");await click("Patterns");
    await page.getByLabel("Day type").selectOption("weekend");

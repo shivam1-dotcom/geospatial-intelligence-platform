@@ -4,7 +4,7 @@ import { fmt, type Geometry, type Zone } from "./data";
 import type { Overlay, Arc } from "./overlay";
 import type { Point } from "./map";
 
-export const mobilityTabs = ["Interval", "Patterns", "Flows"] as const;
+export const mobilityTabs = ["Interval", "Patterns", "Flows", "Services"] as const;
 export type MobilityTab = (typeof mobilityTabs)[number];
 export type Lens = "pickups" | "to_zone";
 export const periods = {

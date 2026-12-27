@@ -99,21 +99,32 @@ test("hexagons preserve place identities, clusters drill down and PNG uses the s
   await expect(totals).toContainText("104");
   await click(page, "Clusters");
   await expect(page.locator(".place-clusters button").first()).toBeAttached();
-  const bubbles=page.locator(".place-clusters button");
-  const points=await bubbles.evaluateAll(nodes=>nodes.map(node=>{
-    const {left,top,width,height}=node.getBoundingClientRect();
-    const x=left+width/2, y=top+height/2;
-    return {x,y,r:width/2,selectable:document.elementFromPoint(x,y)===node && node.getAttribute("title")?.endsWith("1 cell")};
-  }));
-  for (let i=0;i<points.length;i++){
-    const a=points[i];
-    for(const b of points.slice(0,i))expect(Math.hypot(a.x-b.x,a.y-b.y)).toBeGreaterThanOrEqual(a.r+b.r);
+  const bubbles = page.locator(".place-clusters button");
+  const points = await bubbles.evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const { left, top, width, height } = node.getBoundingClientRect();
+      const x = left + width / 2,
+        y = top + height / 2;
+      return {
+        x,
+        y,
+        r: width / 2,
+        selectable:
+          document.elementFromPoint(x, y) === node &&
+          node.getAttribute("title")?.endsWith("1 cell"),
+      };
+    }),
+  );
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i];
+    for (const b of points.slice(0, i))
+      expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(a.r + b.r);
   }
-  const single=points.findIndex(p=>p.selectable);
+  const single = points.findIndex((p) => p.selectable);
   expect(single).toBeGreaterThanOrEqual(0);
   await bubbles.nth(single).click();
   await expect(page.locator(".place-pages")).toBeVisible();
-  await click(page,"All cells");
+  await click(page, "All cells");
   await expect(page.locator(".cell-panel")).toHaveCount(0);
   await page.getByLabel("Name contains").fill("xyznotaplace6543221");
   await expect(page.getByText("No mapped elements match these filters.")).toBeVisible();

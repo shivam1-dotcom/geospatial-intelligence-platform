@@ -100,3 +100,13 @@ The API accepts an optional `month` (YYYY-MM), `days` (all, weekday or weekend),
 - [Service mix](http://127.0.0.1:8000/api/v1/mobility/services?days=weekend&period=evening&ids=132&ids=138) returns selected totals, exposure, a local hour profile, dates, boroughs and the monthly comparison. Zone values retain the rest of the city for map context. Filter to `selected=true` to reconcile that table with the totals. The month series retains the other months for comparison.
 - [Origin CSV](http://127.0.0.1:8000/api/v1/mobility/services.csv?days=weekend&period=evening&ids=132&ids=138) includes only selected pickup zones. Unknown or repeated zone IDs fail validation.
 - [Receipt](http://127.0.0.1:8000/api/v1/mobility/services/manifest) contains the full input digests, schema, exclusions and totals. These endpoints return 503 when no matching, verified archive is available.
+
+### Reading the comparison
+
+Choose **Mobility → Services**. Switch to another service by selecting its row, retaining the same calendar. The bar above the rows uses the selected combined total. The map divides each zone's service count by its own combined pickup count. A gray zone has no denominator. Each service has fixed percentage thresholds over time. Counts use the positive zones' minimum and empirical 25th, 50th, 75th and 95th percentiles, merging tied thresholds. Check the legend before comparing different filters.
+
+![High-volume for-hire share across the 263 pickup zones](screens/services.png)
+
+Choose **Green Taxi → Pickup count** to compare absolute volume. Select an origin on the map, narrow to an area, or use **Use NYC airports** for JFK and LaGuardia. The borough and ranking tables use selected origins. Switch to **Patterns** to check the corresponding Yellow total. Use **Download origins** to reconcile the summed counts or **Export analysis** to keep the profiles, zone context and thresholds.
+
+![Absolute Green Taxi pickups by origin](screens/green.png)
