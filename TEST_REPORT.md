@@ -215,3 +215,7 @@ The [staging receipt](reports/staging.json) includes successful isolated serving
 ### Parks
 
 The park integration tests read synthetic OSM and GeoParquet inputs and published checked GeoJSON and NPZ files in a disposable directory. Six park tests passed, including the expected 66% footprint in a tract containing an overlapping park, a lake, a private parcel and incomplete OSM relations. A mismatched projection, changed access archive and inconsistent population weights were rejected.
+
+### Hosted browser recovery
+
+[Ubuntu verification for `fcb3486`](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/runs/52158612617) completed successfully. The runner passed 790 Python tests in 103.05 seconds with 13 skipped and seven deselected, reported 3,197 of 3,375 backend lines executed (94.73%), then passed all 50 browser tests in two minutes. The new browser regression sends a 429 response for the first history refresh following an accepted job. It checks that the receipt remains visible, a read retries after the requested delay, and only one submission was issued.
