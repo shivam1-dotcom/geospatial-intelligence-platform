@@ -317,3 +317,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Locked the isolated Linux CUDA environment and [hardware comparison protocol](pipelines/gpu/PROTOCOL.md) before measurement. Keep complete outputs and absolute error checks even when a timing comparison is disqualified. The portable app continues to use the CPU environment.
 
 - Built a hash-checked [benchmark input path](pipelines/gpu/sources.py) and host/device memory sampler. Three input checks verified complete histories, the one-quarter reporting gap under label perturbation, normalized features, repeatable node samples and alignment of all 40 site points to the road graph. These are CPU-side preparation checks.
+
+- Added [isolated benchmark workers](pipelines/gpu/README.md) for six tasks with five repeated trials, transfer timing, adaptive size selection for closest-site kernels, process and device memory observations, equality gates and separate fallback status. Seven input and comparison tests passed. A preliminary Windows check exercised all six primary CPU paths. It flagged the optional Polars baseline as absent before installation.
