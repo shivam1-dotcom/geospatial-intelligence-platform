@@ -435,3 +435,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 
 - Staged the updated API and dashboard images and re-ran the isolated training and prediction checks. The active model release matched the retrained candidate. Seven services became healthy, three setup jobs exited successfully, and the standalone, default Compose and two authenticated jobs had an identical result digest.
 - The first authenticated stop exposed slow Python teardown in the API. Extended the shutdown window there too. Both effective Compose models passed the audit, which detected six deliberately omitted settings. A second fresh authenticated job passed and every [final exit code](reports/compose-auth.json) was zero. The rehearsals remained local. No image was pushed to a registry.
+
+- Retested the extracted review in Chrome. Changed local file links to match observed file handling and preserve the selected strategy. Verified playback and seeking, five strategy choices, both scenario IDs and the two paper links.
