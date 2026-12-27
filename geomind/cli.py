@@ -143,6 +143,18 @@ def process_traffic_command(output: Path = Path("reports/traffic-quality.json"))
     emit({k: v for k, v in result.items() if k not in {"partitions", "quality", "sources"}})
 
 
+@app.command("traffic-study")
+def traffic_study_command(
+    output: Path = Path("reports/traffic-study.json"),
+    models: Path = Path("models/traffic"),
+) -> None:
+    """Fit, calibrate and score next-quarter DOT sensor travel times. Requires research and deep."""
+    from geomind.traffic.study import run
+
+    result = run(Settings(), output, models)
+    emit({"id": result["id"], "output": output, "samples": result["samples"]})
+
+
 @data_app.command("weather")
 def weather_command(refresh: bool = False) -> None:
     """Acquire non-commercial historical IFS estimates from Open-Meteo for the NYC study."""

@@ -140,3 +140,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Six open-data and ingestion tests passed, covering shape, type and column errors, truncated downloads, duplicate cache paths, content decoding and independent totals.
 
 - Decoded the frozen road topology. Reconciled two escape serializations against the plain coordinate lists. Kept 76 links on May-only eligibility and 69,267 separate recorder observations. Ran five cleaning and geometry tests, lint and type checks. [Full audit](reports/traffic-quality.json).
+
+- Implemented a prespecified next-quarter sensor study. Use May after a one-week warm-up, June 1–14 to fit link-specific interval radii and June 15–30 to evaluate. Include persistence, weekday/weekend clock, pooled linear regression, random forest, XGBoost with and without proximal links, shared LSTM and GCN-LSTM. Four feature, calibration and saved-model tests passed, including future perturbation. Freeze the main XGBoost specification with endpoint neighbours before the final replay.
