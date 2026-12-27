@@ -358,6 +358,8 @@ def plan(chat: Chat, geo: Gazetteer, data: Timeline, proposal: Intent | None = N
             spatial="contains" if contains else "nearby",
             part=("weekday" if wd else "weekend") if wd != we else None,
             cold="cold" in text.split(),
+            spike=intent == Intent.EXPLAIN
+            and bool(re.search(r"\b(?:spikes?|surges?|jump|increase)\b", text)),
             theme="built"
             if re.search(r"\b(?:built|urban)\b", text)
             else "cover"

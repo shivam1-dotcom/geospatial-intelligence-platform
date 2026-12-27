@@ -111,6 +111,7 @@ class Context(Structured):
     breakdown: Literal["total", "zones", "boroughs", "weekparts", "days"] = "total"
     spatial: Literal["contains", "nearby"] = "nearby"
     cold: bool = False
+    spike: bool = False
     part: Literal["weekday", "weekend"] | None = None
     theme: Literal["vegetation", "built", "cover"] = "vegetation"
     metric: Literal["pickups", "forecast", "population"] = "pickups"
