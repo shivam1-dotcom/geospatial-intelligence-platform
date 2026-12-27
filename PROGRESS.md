@@ -291,3 +291,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 ## Phase 18 · Model lifecycle
 
 - Locked the optional MLflow and Evidently dependencies and [rollout protocol](benchmarks/lifecycle/PROTOCOL.md) before fitting either operational candidate. The published app benchmark remains separate.
+
+- Added content-addressed native LightGBM packages and independent readiness calculation. Five tests passed on small synthetic panels, including an underfit rejection, altered held-out labels, corrupt bytes, invalid intervals and changed readiness observations. These fixture results are separate from the two planned citywide fits.
