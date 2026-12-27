@@ -40,3 +40,8 @@
 - Built the Next.js production export and exercised desktop and phone layouts in Chrome with Playwright. Verified map selection, geographic search, layer changes, linked timeline, play/pause and CSV export.
 - A missing WebGL worker delayed initial render. Bundled the worker and separated ordinary canvas navigation from opt-in MapLibre extrusion, keeping replay available on resource-constrained hardware. Do not infer hardware 3D performance from the canvas result.
 - Verified a real PostGIS full import, 4,594,084 quarter-hours by zone, and 47,866 daily rows across 263 zones. The integration test passed separately on a temporary Windows PostgreSQL 17.12/PostGIS 3.7 instance. The full transfer took minutes, particularly arrivals foreign key validation. Silver trip rows stayed in Parquet.
+
+## Phases 6–7 • Causal forecasting
+
+- Added a 15-minute availability delay and strict target purging across four chronological segments. Unit tests mutate unknown future counts in all zones, check 5 horizon shapes, clock and mask semantics, zero counts and model round trips. Four passed with clean Ruff and mypy.
+- Ran the 58-zone January development profile. LightGBM won validation at all three core horizons against previous interval, day, week, zone-time average and a regularized Poisson GLM. Full evidence follows in EXPERIMENTS.md.

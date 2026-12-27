@@ -59,3 +59,7 @@ The API reads immutable replay bundles containing timestamped aggregate matrices
 ## Browser
 
 The static Next.js export runs behind FastAPI. The client loads local fonts, a compressed Census backdrop and simplified taxi zones. A Web Mercator canvas provides the two-dimensional map. MapLibre adds an optional WebGL mode. Time changes fetch one lightweight frame and a daily series. The app cancels stale requests. A single issue time and ordered zone identifiers drive the chart and CSV. Charts display realized historical outcomes for retrospective comparisons, including later intervals in the day. These outcomes never enter feature construction.
+
+## Forecast contract
+
+For 15-minute index t and horizon h bins, the target sums t through t+h−1. With the default delay, input counts end at t−2. Day and week lags match New York local time and check that the full lagged window is known. Ineligible lags are flagged. Features exclude trip ends and unavailable future weather. The average baseline pools each training zone by local slot and weekend. Fit and normalize only on training. Select on first-half validation MAE. Freeze conformal widths on a later calibration window before evaluating test. Predictions are nonnegative. A seeded uniform sample caps training memory. Test rows are never sampled.

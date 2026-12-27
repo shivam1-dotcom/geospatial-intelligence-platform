@@ -214,5 +214,69 @@ def serve(
     )
 
 
+features_app = typer.Typer(help="Audit the prediction design matrix.", no_args_is_help=True)
+app.add_typer(features_app, name="features")
+
+
+@features_app.command("generate")
+def generate_features(
+    profile: str | None = None,
+    horizon: int = 60,
+    limit: int = typer.Option(10000, min=100, max=500000),
+) -> None:
+    """Save a reproducible subset of training-only features as Parquet."""
+    from geomind.forecasting.features import Features
+    from geomind.lake.panel import Panel
+
+    cfg = settings(profile)
+    f = Features(Panel.read(cfg))
+    sample = f.examples(*f.rows("train", horizon, max_rows=limit), horizon)
+    path = cfg.home / "features" / cfg.profile / f"{horizon}.parquet"
+    path.parent.mkdir(exist_ok=True, parents=True)
+    sample.x.assign(issue_index=sample.t, target=sample.y).to_parquet(path, index=False)
+    emit({"path": path, "rows": len(sample.y), "columns": list(sample.x)})
+
+
+@app.command("train")
+def train_command(
+    profile: str | None = None,
+    horizon: int | None = None,
+    model: str = "lightgbm",
+    rounds: int = typer.Option(120, min=2, max=1000),
+    spatial: bool = True,
+    force: bool = False,
+) -> None:
+    """Compare causal baselines, Poisson regression and LightGBM. Default horizons 15/30/60."""
+    from geomind.config import HORIZONS
+    from geomind.forecasting.train import train
+
+    if model != "lightgbm":
+        raise typer.BadParameter("Choose lightgbm to run the reference comparison")
+    run = train(
+        settings(profile),
+        (horizon,) if horizon is not None else HORIZONS,
+        spatial=spatial,
+        rounds=rounds,
+        force=force,
+    )
+    emit(
+        {
+            "id": run["id"],
+            "duration_s": run["duration_s"],
+            "horizons": {
+                h: {"champion": m["champion"], "test": m["test"]} for h, m in run["metrics"].items()
+            },
+        }
+    )
+
+
+@app.command("evaluate")
+def evaluate(profile: str | None = None, run_id: str | None = None) -> None:
+    """Verify artifacts and print full metrics for a completed reference run."""
+    from geomind.forecasting.train import latest
+
+    emit(latest(settings(profile), run_id)[1])
+
+
 if __name__ == "__main__":
     app()
