@@ -161,3 +161,7 @@ The role, telemetry, job, backup and deployment test group passed 25 tests with 
 ### Image integrity
 
 Two container audit tests simulated changed bytes, missing files and missing installations. The first version used Python's installed file list and missed the specific missing-path warning. Reading RECORD directly detects missing files reliably. On the isolated WSL test host, two failed filesystem writes damaged a Werkzeug and a Databricks SDK module during the first tracking build. A separate export failed with an I/O error. The rebuilt image passed the installation check, MLflow CLI startup, export and a second independent scan of all 42,399 hashed files in 167 distributions. The initial API scan verified 15,722 files in 91 distributions. Package metadata verification complements the lock hashes. It is not a signature on an image.
+
+### Google Cloud templates
+
+Terraform 1.17.3 with the signed Google provider 8.12.0 passed validate and [six mock-provider tests](infra/gcp/tests/plans.tftest.hcl). Coverage includes the zero-service default, restricted foundation, full optional plan, public access rejection, digest pinning and an incomplete SQL credential configuration. These checks cannot establish live IAM, quotas, cost, API behavior or reachability.
