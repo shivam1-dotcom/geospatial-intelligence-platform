@@ -60,26 +60,31 @@ def columns(kind: Kind) -> dict[str, str]:
 
 def inspect_trips(path: Path, kind: Kind = "yellow") -> dict[str, Any]:
     with pq.ParquetFile(path) as file:
-        schema = file.schema_arrow
-        if file.metadata.num_rows == 0:
-            raise ValueError("No trip records")
-        for key, name in columns(kind).items():
-            if name not in schema.names:
-                raise ValueError(f"Missing {name}")
-            dtype = schema.field(name).type
-            if key in ("pickup", "dropoff"):
-                valid = pa.types.is_timestamp(dtype) and dtype.tz is None
-            elif key in ("origin", "destination"):
-                valid = pa.types.is_integer(dtype)
-            else:
-                valid = (
-                    pa.types.is_floating(dtype)
-                    or pa.types.is_integer(dtype)
-                    or pa.types.is_decimal(dtype)
-                )
-            if not valid:
-                raise ValueError(f"Unexpected {name} type {dtype}")
-        return {"rows": file.metadata.num_rows, "fields": {f.name: str(f.type) for f in schema}}
+        return inspect_metadata(file.metadata, kind)
+
+
+def inspect_metadata(metadata: pq.FileMetaData, kind: Kind) -> dict[str, Any]:
+    """Apply the same column contract to a registered file or a remote footer."""
+    schema = metadata.schema.to_arrow_schema()
+    if metadata.num_rows == 0:
+        raise ValueError("No trip records")
+    for key, name in columns(kind).items():
+        if name not in schema.names:
+            raise ValueError(f"Missing {name}")
+        dtype = schema.field(name).type
+        if key in ("pickup", "dropoff"):
+            valid = pa.types.is_timestamp(dtype) and dtype.tz is None
+        elif key in ("origin", "destination"):
+            valid = pa.types.is_integer(dtype)
+        else:
+            valid = (
+                pa.types.is_floating(dtype)
+                or pa.types.is_integer(dtype)
+                or pa.types.is_decimal(dtype)
+            )
+        if not valid:
+            raise ValueError(f"Unexpected {name} type {dtype}")
+    return {"rows": metadata.num_rows, "fields": {f.name: str(f.type) for f in schema}}
 
 
 def inspect_lookup(path: Path) -> dict[str, Any]:
