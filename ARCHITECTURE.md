@@ -1,0 +1,43 @@
+# GeoMind AI architecture
+
+## Decision and boundary
+
+A dispatcher replays a historical New York issue time, compares realized Yellow Taxi pickups with estimates for the following 15, 30 or 60 minutes, and tests how to allocate a finite number of available cars. Every result carries a source, time window and model or scenario identifier. A pickup represents a recorded transaction. Driver supply, unmet requests, trip assignment and counterfactual outcomes require explicit simulation assumptions.
+
+```mermaid
+flowchart LR
+  Sources[TLC and public sources] --> B[Immutable bronze + manifests]
+  B --> S[DuckDB validation by month]
+  S --> Q[Quarantine and quality ledgers]
+  S --> G[Silver trips + projected zones]
+  G --> W[Gold complete panel + OD + profiles]
+  G --> PG[(Optional PostGIS)]
+  W --> F[Causal features]
+  F --> M[Train / select / calibrate]
+  M --> R[Versioned run + model artifacts]
+  R --> A[FastAPI read service]
+  W --> A
+  A --> O[Constrained fleet flow]
+  O --> D[Event replay and scenarios]
+  D --> A
+  A --> U[Map and time controls]
+  A --> C[Grounded assistant and reports]
+```
+
+### Contracts
+
+1. Connectors stream to a temporary file, validate content and hash before publishing. An acquisition ledger binds source URL, retrieval time, schema, terms and checksum. Refreshes preserve previous bytes. No embedded access keys.
+2. Monthly partitions use a bounded DuckDB working set. Normalize vendor-specific columns, separate rejected records, retain duplicate evidence, and audit reconciliation. Preserve observed zero cells only inside known coverage. No interpolation across missing months.
+3. Use UTC instants for arithmetic and New York wall time for calendars. Reject impossible or ambiguous local times without offsets and mask affected coverage. Validate and dissolve source polygons by TLC identifier. Use projected metres for local calculations and WGS84 for browser features. No synthetic pickup points.
+4. Each issue predicts a forward sum. Feature windows end at the availability cutoff. Fit transformations, seasonal statistics and graph edges on the development prefix only. Use January–April for training, May for validation and interval calibration, and June once for testing. Exclude labels straddling a split. Never tune on June.
+5. Version the feature contract, split boundaries, training options, code, seeds, metrics and artifacts. Precompute the historical replay to bound web memory. A small offline sample supports a deterministic local launch. A separate full build downloads and trains.
+6. Optimize integral origin-to-destination car movements subject to conservation, reachability, coverage and scenario settings. Score policies on identical event streams. Mark modelled availability, travel and service outcomes in all views.
+7. The API validates requests and reads published snapshots. A dashboard uses stable zone IDs to link maps, charts and tables, and makes all comparisons at one issue time. A bounded, read-only tool layer keeps generated text out of the data plane.
+8. Start with a single local process and file artifacts. PostGIS is the shared spatial warehouse. Compose adds isolated backing services. Cloud, distributed, LLM and GPU paths require explicit configuration. No paid deployment is part of bootstrapping.
+
+## Validation gates
+
+- Reconcile input, accepted, excluded and quarantined rows. Verify geographic joins, DST, zero/missing, checksum integrity and idempotence.
+- Change future counts and check feature invariance. Compare baselines with boosted predictions on a chronologically withheld set. Report errors, sample sizes and interval coverage by group.
+- Verify units, travel eligibility, vehicle conservation, capacity and infeasibility. Compare counterfactuals without claiming operational savings.
+- Exercise API contracts, desktop and narrow-screen controls, map selection, report export and fresh-install commands. Measure performance under stated conditions. Publish skipped checks separately.

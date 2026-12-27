@@ -1,0 +1,12 @@
+# Source register
+
+The [NYC Taxi and Limousine Commission catalog](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) supplies monthly vendor records. These arrive with a publication delay. All dashboards over these files are historical. TLC does not guarantee completeness. Consult [NYC terms](https://www.nyc.gov/home/terms-of-use.page) and retain source attribution. Avoid inferring license terms from public availability.
+
+| Source | Preflight contract | Resolution |
+|---|---|---|
+| [Yellow Taxi](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) | January 2024 Parquet, 2,964,624 rows, tpep_pickup_datetime and tpep_dropoff_datetime are naive microsecond timestamps, PULocationID and DOLocationID int32, trip_distance and fare_amount double | Meter record, TLC zone |
+| Green Taxi | January 2024 Parquet, 56,551 rows, lpep timestamp prefix and same zone identifiers | Meter record, TLC zone |
+| [Zone lookup](https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv) | LocationID, Borough, Zone, service_zone. 264 and 265 are special codes | Zone |
+| [Boundary archive](https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip) | Shapefile with PRJ for NAD83 New York Long Island in US survey feet | Polygon |
+
+The default study covers January through June 2024. Validate actual downloads and schema variants on every run. Never assign a taxi-zone count to a precise lat/lon or H3 cell.
