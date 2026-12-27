@@ -206,6 +206,7 @@ class Analysis:
             Result.model_validate(
                 dict(
                     status="answered",
+                    primary=primary,
                     title=title,
                     message=message,
                     evidence=evidence,

@@ -195,6 +195,16 @@ def classify(text: str, business: Business | None, previous: Intent | None) -> I
     def has(pattern: str) -> bool:
         return bool(re.search(pattern, text))
 
+    if (
+        has(
+            r"^(?:please )?(?:define|what is|what are|what does|how do|how does|how is|how are|explain)\b"
+        )
+        and has(
+            r"\b(?:ndvi|gi star|topsis|ahp|confidence intervals?|prediction intervals?|forecast intervals?|calibration|shap|geodesic distance|read only|permutation test|data sources|what counts as)\b"
+        )
+        and not has(r"\b(?:for|in|at|show|zones?|between|from|changed?|values?|compare|june|may)\b")
+    ):
+        return Intent.HELP
     if has(
         r"\b(?:vegetation|urban growth|urban expansion|land cover|built up|built area|sentinel|satellite|ndvi|forest cover|land use change)\b"
     ):

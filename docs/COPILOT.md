@@ -65,3 +65,31 @@ Pickup anomaly requests read the [retrospective review catalog](ANOMALIES.md). T
 The [retriever](../geomind/copilot/retrieval.py) fits word unigrams and bigrams together with character n-grams of length 3–5. It weights the character block by 0.65, normalizes and learns a 64-dimensional latent semantic embedding using truncated SVD (seed 42). Rank by 65% sparse cosine and 35% latent cosine. Stable tie ordering applies at six decimals. Similarities are ranking scores. They have no interpretation as probabilities or model certainty. Resolve actual place membership independently against the gazetteer. This protects against selecting the wrong member of a repeated name.
 
 Default vector comparison uses NumPy. The optional `copilot` dependency enables [Qdrant local mode](https://github.com/qdrant/qdrant-client#local-mode). A process-local in-memory collection holds the same dense vectors. Retrieve point IDs and similarities only and combine them with the sparse scores. Neither store needs credentials or a network service. `pytest -q tests/test_copilot_retrieval.py` exercises method and place retrieval, altered content and dense-score parity on six development queries.
+
+### Optional language inference
+
+Model access defaults to off. A server operator must configure it, and each client question must opt in. The provider receives the current message, the previous **intent** when present, and ranked descriptions from a fixed vocabulary. The original text may include any coordinates the user typed. It receives no other chat history, selection from the map, analytical records, database settings, retrieved passages or service credentials beyond its own authentication header.
+
+The only acceptable returned object is one integer choice in the proposed list or zero to abstain. Reject duplicate JSON keys, extra properties, arbitrary functions, malformed content, multiple choices, large responses and redirects. The HTTP client bypasses proxy environment configuration. Timeout and validation failures preserve the deterministic path and report a fallback. [Implementation](../geomind/copilot/provider.py) · [Structured response protocol](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md).
+
+The model can resolve an otherwise unsupported phrasing only when the validated query independently supplies the necessary subject, place and numerical fields. A deterministic result takes precedence. The service reports when it overrules a proposal. A missing required field still produces a clarification. Model selection alone cannot authorize an operation. This deliberately constrains open-ended generation.
+
+#### Local reproduction
+
+Use [Qwen2.5 0.5B Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67) under Apache 2.0. The tested file is `qwen2.5-0.5b-instruct-q4_k_m.gguf`, 491,400,032 bytes, SHA-256 `74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db`. Weights are optional and excluded from this repository. The tested Windows CPU x64 release of [llama.cpp b13368](https://github.com/ggml-org/llama.cpp/releases/tag/b13368) has archive SHA-256 `6ddc1b22f4d41c191097cb1474e6ccc64d76f006c2b178cb04c61e64cddc103f`. Use the appropriate binary for your host. Keep the inference token outside the repository.
+
+```sh
+llama-server -m "$WEIGHTS" --host 127.0.0.1 --port 18094 --offline \
+  --alias geomind-local --api-key-file "$KEY_FILE" --no-webui --no-slots \
+  --threads 2 --threads-batch 3 --parallel 1 --ctx-size 1536 \
+  --batch-size 128 --ubatch-size 128 --cache-ram 0
+```
+
+In the application environment set `GEOMIND_LLM_MODE=local`, `GEOMIND_LLM_ENDPOINT=http://127.0.0.1:18094/v1`, `GEOMIND_LLM_MODEL=geomind-local`, `GEOMIND_LLM_TIMEOUT=35` and `GEOMIND_LLM_TOKEN` to the same key. The local mode accepts loopback URLs only. A deployment using another provider must use `compatible`, explicitly enable `GEOMIND_LLM_ALLOW_REMOTE=true`, use HTTPS and supply its own credentials. That remote mode is covered by transport tests only. No external inference service was called.
+
+```sh
+python -m scripts.check_language --cpu 'Intel Core i5-12450H' \
+  --runtime 'llama.cpp b13368, CPU 2 threads 3 batch threads' --weights "$WEIGHTS"
+```
+
+The [development history](../EXPERIMENTS.md#local-tool-planner-development) retains inaccurate proposals. The four trials reused the same cases. The best raw model proposal was still weaker than retrieving the highest-scoring label. This is why the built-in analyst remains primary.

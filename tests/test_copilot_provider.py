@@ -40,14 +40,19 @@ def test_payload_is_a_wire_enum_not_generated_sql():
         )
         body = json.loads(request.content)
         allowed = body["response_format"]["json_schema"]["schema"]
-        assert allowed["required"] == ["intent"] and not allowed["additionalProperties"]
+        assert allowed["required"] == ["choice"] and not allowed["additionalProperties"]
+        assert allowed["properties"]["choice"]["enum"] == [0, 1, 2]
         context = json.loads(body["messages"][-1]["content"])
         assert context == {
             "question": "And Brooklyn?",
             "previous": "forecast",
-            "suggested": ["forecast", "statistics"],
+            "choices": {
+                "1": "Estimate future taxi pickups or expected demand",
+                "2": "Count past taxi rides or pickups",
+                "0": "None of these",
+            },
         }
-        return httpx.Response(200, json=envelope('{"intent":"forecast"}'))
+        return httpx.Response(200, json=envelope('{"choice":1}'))
 
     m = model(handle)
     assert (
@@ -64,6 +69,11 @@ def test_payload_is_a_wire_enum_not_generated_sql():
         '{"intent":"forecast","sql":"anything"}',
         '{"intent":"sql"}',
         '{"intent":"map","intent":"fleet"}',
+        '{"choice":1,"choice":2}',
+        '{"choice":1,"sql":"anything"}',
+        '{"choice":"1"}',
+        '{"choice":true}',
+        '{"choice":-1}',
         "null",
         "[]",
         '{"intent":"x"}',
@@ -142,6 +152,8 @@ def test_server_off_remote_opt_in_and_rejection_before_io():
 
 
 def test_generated_label_must_also_be_on_the_shortlist():
-    p = model(lambda req: httpx.Response(200, json=envelope('{"intent":"fleet"}')))
+    p = model(lambda req: httpx.Response(200, json=envelope('{"choice":3}')))
     with pytest.raises(InferenceError):
         p.propose("Compare lifetime trips", [Intent.STATS, Intent.COMPARE])
+    p = model(lambda req: httpx.Response(200, json=envelope('{"choice":0}')))
+    assert p.propose("A piano?", [Intent.HELP]).intent == "unsupported"

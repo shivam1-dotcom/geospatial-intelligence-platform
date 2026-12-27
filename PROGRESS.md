@@ -256,3 +256,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Indexed 23 method notes plus 263 zone records with a fitted 64-dimensional latent semantic model. Seventeen checks passed. All six NumPy and Qdrant comparisons had identical top three results and score differences below 1e-5. An altered passage was excluded before fitting. [Retrieval details](docs/COPILOT.md#retrieval).
 
 - Started an authenticated llama.cpp process on loopback using verified Apache-2.0 Qwen weights, without a remote provider. Twenty-six provider contract checks passed. The initial raw model was unreliable at 7/16 on the development prompts. Logged all proposals separately from analytics.
+
+- Completed the grounded orchestrator. Fifteen example questions, including the ten in the brief, now execute through retrieval and analytical tools. The combined engine, provider and planner suite passed 131 checks. Four [local development trials](EXPERIMENTS.md#local-tool-planner-development) kept every incorrect proposal. The numbered variant scored 9/16. Deterministic mode takes precedence. No model-supplied SQL, data or raw answers.

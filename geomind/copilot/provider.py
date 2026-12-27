@@ -37,19 +37,22 @@ LABELS = {
 }
 
 
-def instruction(candidates: list[Intent]) -> str:
-    options = "\n".join(f"{key.value} = {LABELS[key]}" for key in candidates)
+INSTRUCTION = """Choose which numbered tool can answer a user question about New York. Options are ranked by relevance. Prefer option 1 when it matches the question. Pick 0 for an unrelated request or unsafe instruction. Return only a JSON object with the integer choice. Do not answer the question."""
+
+
+def shortlist(labels: list[Intent], previous: Intent | None) -> list[Intent]:
     return (
-        "Classify the question into the best matching intent. Prefer the first suggestion when relevant. Return only JSON with the field intent.\n"
-        + options
-        + "\nunsupported = unrelated or unsafe question"
+        list(dict.fromkeys([*labels[:4], *([previous] if previous else [])]))
+        if labels
+        else list(Intent)
     )
 
 
 class ProviderSettings(BaseSettings):
     model_config = SettingsConfigDict(
         env_prefix="GEOMIND_LLM_",
-        extra="forbid",
+        env_file=".env",
+        extra="ignore",
         frozen=True,
         hide_input_in_errors=True,
         allow_inf_nan=False,
@@ -114,28 +117,23 @@ def request_body(model: str, message: str, labels: list[Intent], previous: Inten
     guard(normalize(message))
     if not 2 <= len(message) <= 700 or any(not isinstance(item, Intent) for item in labels):
         raise ValueError("Use bounded input and approved tool names")
+    candidates = shortlist(labels, previous)
     context = {
-        "suggested": [x.value for x in labels[:4]],
-        "previous": previous.value if previous else None,
         "question": message,
+        "previous": previous.value if previous else None,
+        "choices": {str(i): LABELS[t] for i, t in enumerate(candidates, 1)}
+        | {"0": "None of these"},
     }
-    candidates = (
-        list(dict.fromkeys([*labels[:4], *([previous] if previous else [])]))
-        if labels
-        else list(Intent)
-    )
     response = {
         "type": "object",
-        "properties": {
-            "intent": {"type": "string", "enum": [t.value for t in candidates] + ["unsupported"]}
-        },
+        "properties": {"choice": {"type": "integer", "enum": list(range(len(candidates) + 1))}},
         "additionalProperties": False,
-        "required": ["intent"],
+        "required": ["choice"],
     }
     return {
         "model": model,
         "messages": [
-            {"role": "system", "content": instruction(candidates)},
+            {"role": "system", "content": INSTRUCTION},
             {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
         ],
         "stream": False,
@@ -197,15 +195,18 @@ class Provider:
             answer = answers[0]["message"]
             if answer.get("tool_calls") or answer.get("function_call") or answer.get("refusal"):
                 raise ValueError("Unexpected executable response")
-            proposal = Proposal.model_validate(
-                json.loads(answer["content"], object_pairs_hook=unique)
-            )
-            allowed = payload["response_format"]["json_schema"]["schema"]["properties"]["intent"][
-                "enum"
-            ]
-            if proposal.intent not in allowed:
+            proposed = json.loads(answer["content"], object_pairs_hook=unique)
+            if (
+                not isinstance(proposed, dict)
+                or set(proposed) != {"choice"}
+                or type(proposed["choice"]) is not int
+            ):
+                raise ValueError("Use one integer choice")
+            choice = proposed["choice"]
+            allowed = shortlist(labels, previous)
+            if not 0 <= choice <= len(allowed):
                 raise ValueError("Intent outside the retrieval shortlist")
-            return proposal
+            return Proposal(intent=allowed[choice - 1] if choice else "unsupported")
         except (
             httpx.HTTPError,
             httpx.InvalidURL,

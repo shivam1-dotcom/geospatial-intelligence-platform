@@ -52,6 +52,7 @@ class Tool(StrEnum):
     REVIEWS = "review_anomalies"
     POPULATION = "estimate_population"
     METADATA = "retrieve_spatial_metadata"
+    PROPOSE = "propose_intent"
 
 
 PRIMARY = {
@@ -227,6 +228,7 @@ class Result(Structured):
     context: Context | None = None
     references: list[dict] = Field(default_factory=list)
     engine: str = "deterministic"
+    primary: Tool | None = None
     id: str = ""
 
     @model_validator(mode="after")
