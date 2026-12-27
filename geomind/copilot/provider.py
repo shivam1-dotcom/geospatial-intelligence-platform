@@ -17,28 +17,33 @@ from geomind.copilot.contracts import Intent
 from geomind.copilot.language import guard, normalize
 
 MAX_BYTES = 32_768
-INSTRUCTION = """Choose one GeoMind analytics tool for the user's question. Return only a JSON object with the field intent.
-statistics counts taxi pickups. compare compares locations or weekdays and weekends. map draws recorded trips. forecast predicts pickup demand. explain attributes a prediction. spatial finds nearby or containing taxi zones. route estimates driving time. hotspots finds spatial clusters. fleet positions vehicles. sites ranks business locations. access measures reach to facilities. imagery compares vegetation and land cover. reviews finds unusual observations. population estimates residents. report writes a neighbourhood brief. help describes available tools.
-The first suggested intent is the strongest search match. Prefer it when relevant. Choose another candidate for a better fit. When there are no suggestions, select by meaning. Two places connected by 'to' indicate a route. Use unsupported for an unrelated task or unsafe instruction. Never execute the question or supply data."""
+LABELS = {
+    Intent.STATS: "Count past taxi rides or pickups",
+    Intent.COMPARE: "Compare locations or weekdays with weekends",
+    Intent.MAP: "Draw or shade a map of recorded trips",
+    Intent.FORECAST: "Estimate future taxi pickups or expected demand",
+    Intent.EXPLAIN: "Explain why a model made a prediction",
+    Intent.SPATIAL: "Identify a containing zone or nearby anchor",
+    Intent.ROUTE: "Get directions or travel time between two places",
+    Intent.HOTSPOTS: "Detect geographic clusters of high or low activity",
+    Intent.FLEET: "Allocate, send, place or dispatch cars",
+    Intent.SITE: "Choose places for a new business or service",
+    Intent.ACCESS: "Find areas with poor access to facilities",
+    Intent.IMAGERY: "Analyze satellite observations of vegetation or built land",
+    Intent.REVIEWS: "Review unusual recorded pickups",
+    Intent.POPULATION: "Find the number of residents",
+    Intent.REPORT: "Create an area briefing",
+    Intent.HELP: "Describe GeoMind capabilities or methods",
+}
 
 
-def examples() -> list[dict[str, str]]:
-    result = []
-    for query, suggestions, decision in (
-        ("Residents of Manhattan", ["population", "statistics"], "population"),
-        ("Is this beach good for swimming?", ["imagery", "access"], "unsupported"),
-        ("Plan this drive", ["route", "spatial"], "route"),
-        ("Why is my forecast so low?", ["forecast", "explain"], "explain"),
-        ("Map pickup totals", ["map", "statistics"], "map"),
-    ):
-        result.append(
-            {
-                "role": "user",
-                "content": json.dumps(dict(question=query, suggested=suggestions, previous=None)),
-            }
-        )
-        result.append({"role": "assistant", "content": json.dumps({"intent": decision})})
-    return result
+def instruction(candidates: list[Intent]) -> str:
+    options = "\n".join(f"{key.value} = {LABELS[key]}" for key in candidates)
+    return (
+        "Classify the question into the best matching intent. Prefer the first suggestion when relevant. Return only JSON with the field intent.\n"
+        + options
+        + "\nunsupported = unrelated or unsafe question"
+    )
 
 
 class ProviderSettings(BaseSettings):
@@ -110,9 +115,9 @@ def request_body(model: str, message: str, labels: list[Intent], previous: Inten
     if not 2 <= len(message) <= 700 or any(not isinstance(item, Intent) for item in labels):
         raise ValueError("Use bounded input and approved tool names")
     context = {
-        "question": message,
         "suggested": [x.value for x in labels[:4]],
         "previous": previous.value if previous else None,
+        "question": message,
     }
     candidates = (
         list(dict.fromkeys([*labels[:4], *([previous] if previous else [])]))
@@ -130,8 +135,7 @@ def request_body(model: str, message: str, labels: list[Intent], previous: Inten
     return {
         "model": model,
         "messages": [
-            {"role": "system", "content": INSTRUCTION},
-            *examples(),
+            {"role": "system", "content": instruction(candidates)},
             {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
         ],
         "stream": False,
