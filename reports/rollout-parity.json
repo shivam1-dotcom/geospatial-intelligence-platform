@@ -1,0 +1,33 @@
+{
+  "batch": {
+    "bytes": 8795512,
+    "issues": 2877,
+    "rows": 756651,
+    "sha256": "2f0b53adb8760aeb6524ae3493b0d62aac387596b546cc49ae8fe970df3503c6",
+    "unequal_rows": 0,
+    "verification_seconds": 0.2255643999997119,
+    "zones": 263
+  },
+  "catalog_sha256": "b07513048dc3faacacb99883a16eae4c4f9e75aa10346b011804885f15dd29fe",
+  "dataset": "f9a0cfd4c17ed85c",
+  "generation": 4,
+  "horizon": 60,
+  "id": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a",
+  "online": {
+    "issues": 97,
+    "p50_ms": 5.618200000753859,
+    "p95_ms": 8.901940000214381,
+    "rows": 25511,
+    "scope": "Single-threaded native inference with preloaded features, one issue at a time, no HTTP",
+    "unequal_rows": 0
+  },
+  "package_model_sha256": "af1f3896d4aaccbbbe340cc5ab6d9752af98807aa0469e42c9c59f9c0006bd03",
+  "reference_model_sha256": "946cc85421d649a4c0c334c5187561bb91c93c3429873f81b530a8682b47c5f5",
+  "reference_run": "4a655819fdc76909",
+  "same_text_after_normalizing_line_endings": true,
+  "verified_columns": [
+    "forecast",
+    "lower",
+    "upper"
+  ]
+}

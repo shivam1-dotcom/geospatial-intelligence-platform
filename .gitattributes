@@ -10,3 +10,4 @@
 *.ubj binary
 *.gz binary
 models/**/lightgbm.txt binary
+models/operations/**/model.txt binary

@@ -1,0 +1,123 @@
+{
+  "sha256": "b07513048dc3faacacb99883a16eae4c4f9e75aa10346b011804885f15dd29fe",
+  "state": {
+    "active": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a",
+    "aliases": [
+      {
+        "at_utc": "2026-12-27T14:05:06.807213+00:00",
+        "challenger": 2,
+        "champion": 1,
+        "generation": 1
+      },
+      {
+        "at_utc": "2026-12-27T14:05:16.075706+00:00",
+        "challenger": 1,
+        "champion": 2,
+        "generation": 2
+      },
+      {
+        "at_utc": "2026-12-27T14:05:21.573152+00:00",
+        "challenger": 2,
+        "champion": 1,
+        "generation": 3
+      },
+      {
+        "at_utc": "2026-12-27T14:05:30.771343+00:00",
+        "challenger": 1,
+        "champion": 2,
+        "generation": 4
+      }
+    ],
+    "generation": 4,
+    "history": [
+      {
+        "action": "promote",
+        "active": "5cc167f7da178a06fbcb6c6b4cc45b82733898ac3c7ded306576a7997d71411f",
+        "actor": "rehearsal",
+        "at_utc": "2026-12-27T14:05:05.886530+00:00",
+        "generation": 1,
+        "previous": null,
+        "reason": "Establish a validated rehearsal baseline",
+        "verification_seconds": 5.222265
+      },
+      {
+        "action": "promote",
+        "active": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a",
+        "actor": "rehearsal",
+        "at_utc": "2026-12-27T14:05:15.434510+00:00",
+        "generation": 2,
+        "previous": "5cc167f7da178a06fbcb6c6b4cc45b82733898ac3c7ded306576a7997d71411f",
+        "reason": "Promote the lowest validation MAE",
+        "verification_seconds": 8.257893
+      },
+      {
+        "action": "rollback",
+        "active": "5cc167f7da178a06fbcb6c6b4cc45b82733898ac3c7ded306576a7997d71411f",
+        "actor": "rehearsal",
+        "at_utc": "2026-12-27T14:05:21.011238+00:00",
+        "generation": 3,
+        "previous": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a",
+        "reason": "Exercise recovery to the last known validated model",
+        "verification_seconds": 4.670333
+      },
+      {
+        "action": "promote",
+        "active": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a",
+        "actor": "rehearsal",
+        "at_utc": "2026-12-27T14:05:30.214100+00:00",
+        "generation": 4,
+        "previous": "5cc167f7da178a06fbcb6c6b4cc45b82733898ac3c7ded306576a7997d71411f",
+        "reason": "Restore the validation winner after the exercise",
+        "verification_seconds": 8.365885
+      }
+    ],
+    "versions": [
+      {
+        "artifact_sha256": "5a3740da2882679260f2c1654d33277e0647e9749a6686d2b891099094656270",
+        "checked_points": 263,
+        "completed_utc": "2026-12-27T14:04:36.777932+00:00",
+        "elapsed_seconds": 9.998338,
+        "experiment_id": "1",
+        "fit_seconds": 5.326884,
+        "hardware": {
+          "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+          "logical_cpus": 12,
+          "os": "Windows",
+          "python": "3.13.4",
+          "ram_bytes": 8241954816
+        },
+        "id": "5cc167f7da178a06fbcb6c6b4cc45b82733898ac3c7ded306576a7997d71411f",
+        "logged_model_id": "m-e629c0095ec040e39955dfe65edfe16a",
+        "mlflow": "3.19.0",
+        "mlflow_native_sha256": "8c4874d569a2a7cd092370fcaed163aaa2a3632cb927d020abdf1dcded388ff5",
+        "name": "geomind-nyc-60m-2263f316ef5a200c",
+        "revision": "7ab4e93cfc22a7493a6ce2f97acecec7465a9fb1",
+        "run_id": "c4bd1450f0404aafb159e97252ff249c",
+        "version": 1
+      },
+      {
+        "artifact_sha256": "af1f3896d4aaccbbbe340cc5ab6d9752af98807aa0469e42c9c59f9c0006bd03",
+        "checked_points": 263,
+        "completed_utc": "2026-12-27T14:04:58.615296+00:00",
+        "elapsed_seconds": 15.828177,
+        "experiment_id": "1",
+        "fit_seconds": 8.250031,
+        "hardware": {
+          "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+          "logical_cpus": 12,
+          "os": "Windows",
+          "python": "3.13.4",
+          "ram_bytes": 8241954816
+        },
+        "id": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a",
+        "logged_model_id": "m-f2b6cedc8ced4fca8c6ba595a9512206",
+        "mlflow": "3.19.0",
+        "mlflow_native_sha256": "946cc85421d649a4c0c334c5187561bb91c93c3429873f81b530a8682b47c5f5",
+        "name": "geomind-nyc-60m-2263f316ef5a200c",
+        "revision": "7ab4e93cfc22a7493a6ce2f97acecec7465a9fb1",
+        "run_id": "d807e8d345d3405480d29ceb26992c9d",
+        "version": 2
+      }
+    ]
+  }
+}

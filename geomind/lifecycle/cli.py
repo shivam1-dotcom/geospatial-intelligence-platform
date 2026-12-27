@@ -107,3 +107,46 @@ def reconcile(home: Path = DEFAULT) -> None:
     from geomind.lifecycle.tracking import reconcile
 
     emit(reconcile(Ledger(home)))
+
+
+@app.command()
+def export(destination: Path, home: Path = DEFAULT) -> None:
+    """Export a portable read-only catalog without databases, keys or private URIs."""
+    from geomind.lifecycle.serving import export_catalog
+
+    state = export_catalog(home, destination)
+    emit(
+        {
+            "generation": state["generation"],
+            "active": state["active"],
+            "versions": len(state["versions"]),
+        }
+    )
+
+
+@app.command()
+def batch(
+    destination: Path,
+    home: Path = DEFAULT,
+    snapshot: Path = SOURCE,
+    threads: int = typer.Option(2, min=1, max=16),
+) -> None:
+    """Pin one generation and write every complete test prediction to Parquet."""
+    from geomind.lifecycle.commands import design
+    from geomind.lifecycle.serving import Predictor, catalog
+
+    emit(Predictor(home, design(snapshot), catalog(home)).batch(destination, threads))
+
+
+@app.command()
+def predict(
+    index: int,
+    zone: list[int] | None = typer.Option(None),
+    home: Path = DEFAULT,
+    snapshot: Path = SOURCE,
+) -> None:
+    """Score a historical issue from released features only, optionally for specified zones."""
+    from geomind.lifecycle.commands import design
+    from geomind.lifecycle.serving import Predictor, catalog
+
+    emit(Predictor(home, design(snapshot), catalog(home)).infer([index], zone))

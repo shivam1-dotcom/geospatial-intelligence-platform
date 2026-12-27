@@ -133,3 +133,7 @@ Faults were exercised separately. Both broker runs recovered 128 locally committ
 
 - The spatial stage, including cold SQL extension initialization, verified 263 anchors and all 69,665 OSM element assignments in 103.45 s. The physical plan used a broadcast index join. Both GEOS and Sedona left 3,184 unmatched. No ties or assignment differences. GEOS took 0.73 s for the in-memory pair table after source preparation, which is a narrower scope.
 - The subsequent Spark aggregation and full outer comparison took 27.14 s for 20,254,960 pickups. All 4,594,084 cells matched, including 3,283,660 zeros. These are comparative correctness checks from one local run. No multi-node or speedup claim.
+
+## Model release parity
+
+Two tracked LightGBM fits, 80 and 120 rounds, met the [readiness gates](models/operations/README.md). Both used 400,000 training examples on the same two-thread Windows host. The 120-round release had lower May selection MAE and remained active after the rollback rehearsal. All 756,651 batch rows matched the original forecast and both interval endpoints. In 97 equally spaced online calls spanning the holdout, each with 263 zones and one CPU thread, P50 was 5.62 ms and P95 was 8.90 ms. The features and native model were loaded before these measurements. These timings exclude HTTP, initialization and client drawing. [Measurements](reports/rollout-parity.json) and [run metadata](models/operations/catalog.json).

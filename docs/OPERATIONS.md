@@ -1,0 +1,53 @@
+# Model operations
+
+GeoMind serves a historical model locally. The original forecast laboratory is pinned to published experiments. An independent [model release](../models/operations/README.md) exercises training, approval, rollback and read-only serving using the same zone grid. No cloud account is needed.
+
+## Inspect or score offline
+
+Use the base locked environment and the repository root. The CLI reads native weights. It never loads a pickled model. Only use catalogs and model packages from a trusted build. File digests provide integrity checks, not publisher authentication.
+
+```bash
+geomind ops predict 14588 --zone 132 --zone 230 --home models/operations
+geomind ops batch runs/rehearsal/june.parquet --home models/operations
+python -m scripts.check_rollout
+```
+
+The last check is specific to the published 120-round rehearsal. All zone keys, issue times, observation cutoffs and target end times must agree. It checks the original [forecast experiment](../reports/forecast-run.json) against all rows in the new Parquet file. The [published results](../reports/rollout-parity.json) came from those commands. The batch command pins the model and generation for the entire file, writes time-aware row groups of at most one day and replaces the requested destination only upon success.
+
+## Rehearse a complete change
+
+Install the additional tracking runtime in the development environment.
+
+```bash
+uv sync --locked --extra mlops
+geomind ops rehearse --home runs/rehearsal
+geomind ops status --home runs/rehearsal
+geomind ops export runs/published --home runs/rehearsal
+```
+
+The rehearsal command uses its own local SQL database. It logs both training runs, registers each native [LightGBM model in MLflow](https://mlflow.org/docs/latest/api_reference/python_api/mlflow.lightgbm.html), independently checks each download and exercises four transitions. It resumes an interrupted rehearsal from the last committed generation. It refuses to target an external tracking server. Use a fresh home to repeat the fits from scratch. A repeat of an identical manual fit creates another MLflow run that refers back to the previously registered release.
+
+View the local tracking database while in the same checkout with `mlflow ui --backend-store-uri sqlite:///runs/rehearsal/mlflow.sqlite --host 127.0.0.1 --port 5000`. The catalog stores local artifact URIs. Keep the directory in place while using the UI. The portable export omits private storage locations.
+
+## Controlled retraining
+
+For a separate manual deployment, keep one dataset, feature contract and horizon per home. Specify a new precise snapshot and a new home when changing the training dates. The study needs at least three calibration dates. A new issue horizon requires its own namespace. The scripts read one deployment at a time. Use a private deployment volume and an access-controlled CLI account. The actor field is an audit label provided by that operator.
+
+```bash
+geomind ops train --home runs/hourly --minutes 60 --rounds 80
+geomind ops status --home runs/hourly
+# Set FIRST_ID from the 64-character package id printed above.
+geomind ops promote "$FIRST_ID" 0 analyst "Approved baseline" --home runs/hourly
+geomind ops train --home runs/hourly --minutes 60 --rounds 120
+# Set NEXT_ID from the candidate run after inspecting its card and gates.
+geomind ops promote "$NEXT_ID" 1 analyst "May review completed" --home runs/hourly
+geomind ops rollback "$FIRST_ID" 2 analyst "Recovery exercise" --home runs/hourly
+geomind ops reconcile --home runs/hourly
+```
+
+Pass the current generation to every activation. Re-read status after a conflict. The manual workflow accepts `GEOMIND_MLFLOW_URI` for an operator-configured tracking and registry server. Keep access tokens outside source control. No remote provider is necessary. [MLflow aliases](https://mlflow.org/docs/latest/ml/model-registry/workflow/) mirror Champion and Challenger. Serving resolves the local journal even during tracker downtime.
+
+1. Training logs the period, seed, code revision, feature contract, parameters, hardware, losses, timings and native artifacts. Recompute the selection and readiness metrics from each proposed release. See the [frozen rules](../benchmarks/lifecycle/PROTOCOL.md).
+2. Before each change, retrieve the exact MLflow version, verify the native and package digests and replay validation. Failed gates block both promotion and rollback. A rollback can restore only a previously active model. Normal changes also require non-increasing validation MAE.
+3. Append one local transaction if the expected generation still matches. The service pins the resulting generation per request. Alias updates happen after the commit. If that step fails, compare the history with the last alias receipt and run `geomind ops reconcile` on the same home. A retry refreshes aliases without another deployment.
+4. Archive the catalog, native packages, tracking database and artifacts together. Quiesce writers before copying SQLite state. Test the restored copy with a fresh read of status, artifact verification and an offline batch. Keep write permissions restricted to trusted operators. This single-host journal assumes local filesystem transaction semantics.
