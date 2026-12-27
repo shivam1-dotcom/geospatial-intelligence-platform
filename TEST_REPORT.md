@@ -101,3 +101,8 @@ The first 88-case run revealed two inaccurate SQL equality flags for augmented c
 - `pytest -q tests/test_stream*.py` with `GEOMIND_TEST_KAFKA=1` passed 24 tests with an isolated real broker, including recovery after an interrupted offset commit. The combined API/stream command `pytest -q tests/test_api.py tests/test_replay_api.py tests/test_stream*.py` passed 32 locally with one optional broker skip after shutdown.
 - Two [full-day parity trials](BENCHMARKS.md#historical-stream-ingestion) reconstructed all 25,248 zone-quarters and tested both transports. A separate 360x mixed publication acknowledged 1,214 events.
 - Production build and two Chrome tests in `frontend/e2e/replay.spec.ts` passed. Covered actual frame advancement over WebSockets, pause, speed choices, a model and horizon change, downloaded JSON with release cutoff, June totals, street coverage, historical GPS labelling and a 390 px viewport spanning the March clock change. The initial locator for a wrapped select timed out and was replaced with its accessible combobox role.
+
+### Cross-engine checks
+
+- Two `tests/test_spark_inputs.py` tests passed, including shared boundaries and unmatched OSM elements. Actual Spark results are in the [full reconciliation](reports/spark-reconciliation.json). Sedona matched all assignments and Spark matched 4,594,084 published pickup cells.
+- Both [dbt builds](reports/dbt-results.json) passed four models and 16 tests with two adapter threads. The distinct PostgreSQL login could not read `geo.fact_trips`, update the source view or create objects in `geo`. It owned only the reporting schema used by this exercise. The full dataset had 182 dates and 47,866 zone-day records. Day sizes ranged from 92 to 96 quarters, all covered.

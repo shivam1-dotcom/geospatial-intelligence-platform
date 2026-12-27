@@ -1,0 +1,11 @@
+name: geomind
+version: "1.0.0"
+config-version: 2
+profile: geomind
+model-paths: ["models"]
+test-paths: ["tests"]
+models:
+  geomind:
+    +materialized: view
+flags:
+  send_anonymous_usage_stats: false

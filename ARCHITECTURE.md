@@ -163,3 +163,7 @@ Keep the historical dashboard independent of a broker. A connection-local WebSoc
 ### Historical event delivery
 
 [Streaming](docs/STREAMING.md) separates pickup occurrence, assumed availability and delivery offset. The verified silver scanner reads only origin, UTC pickup time and local row ordinal. A second publisher turns archived releases into typed zonal totals, predictions, retrospective flags, traffic, weather, quality notices and simulated vehicle positions. The SQLite log and Kafka share a transactional SQLite sink. It stores unique source keys, window state, latest observations, quarantine digests and consumer offsets together. Kafka acknowledges only after the sink commits. Keep one durable sink per consumer group and a distinct reader per analytical job.
+
+### Optional batch checks
+
+[PostGIS reporting transformations](pipelines/dbt/README.md) read the aggregate views with a separate restricted login. Target rows are keyed by dataset, zone and New York civil date. They preserve observed support, null percentages for missing or zero baselines and the 92-quarter spring transition. [Spark and Sedona](pipelines/spark/README.md) cross-check trip aggregation and exact WKB spatial assignments independently, with a local two-thread launcher and no dependency on a live database.

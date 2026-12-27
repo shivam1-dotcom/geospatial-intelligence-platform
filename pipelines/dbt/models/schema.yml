@@ -1,0 +1,46 @@
+version: 2
+sources:
+  - name: geo
+    schema: geo
+    description: "Read-only analytical views from database migration 003."
+    tables:
+      - name: analytics_zones
+        columns:
+          - name: zone_id
+            data_tests: [unique, not_null]
+      - name: analytics_days
+        columns:
+          - name: dataset_id
+            data_tests: [not_null]
+models:
+  - name: zone_dimensions
+    description: "WGS84 zone anchors and spheroidal areas in square kilometres."
+    columns:
+      - name: zone_id
+        data_tests: [unique, not_null]
+      - name: area_km2
+        data_tests: [not_null]
+  - name: zone_days
+    description: "One row per dataset, taxi zone and New York civil date, with explicit observation support."
+    columns:
+      - name: zone_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('zone_dimensions')
+                field: zone_id
+      - name: complete
+        data_tests: [not_null]
+  - name: area_days
+    description: "Each borough and the full study area. Select one level to avoid double counting."
+    columns:
+      - name: level_name
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['borough','study']
+      - name: completeness
+        data_tests: [not_null]
+  - name: weekly_change
+    description: "Realized pickup differences versus seven local dates earlier on complete comparable days."

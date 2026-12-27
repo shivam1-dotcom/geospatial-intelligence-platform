@@ -1,0 +1,105 @@
+{
+  "code": "875e369d52bbfa0d5ebc0197c74cc6181d428a9edef8829ce97131b8d3f00e5e",
+  "datasets": [
+    {
+      "covered_bins": 172608,
+      "dataset_id": "e8ef000c47d144ca",
+      "days": 31,
+      "expected_bins": 172608,
+      "incomplete_days": 0,
+      "longest_day_bins": 96,
+      "pickups": 2840334,
+      "shortest_day_bins": 96,
+      "zone_days": 1798
+    },
+    {
+      "covered_bins": 4594084,
+      "dataset_id": "f9a0cfd4c17ed85c",
+      "days": 182,
+      "expected_bins": 4594084,
+      "incomplete_days": 0,
+      "longest_day_bins": 96,
+      "pickups": 20254960,
+      "shortest_day_bins": 92,
+      "zone_days": 47866
+    }
+  ],
+  "initial": {
+    "checks": 16,
+    "dbt": "1.12.8",
+    "elapsed_s": 4.154914379119873,
+    "finished": "2026-12-27T13:36:44.018016Z",
+    "models": 4,
+    "operation": "SELECT",
+    "passed": [
+      "test.geomind.accepted_values_area_days_level_name__borough__study.010709663e",
+      "test.geomind.area_rollup",
+      "test.geomind.calendar_support",
+      "test.geomind.no_bad_zones",
+      "test.geomind.no_unsafe_comparisons",
+      "test.geomind.not_null_area_days_completeness.7f372fb8f4",
+      "test.geomind.not_null_zone_days_complete.2269acabb5",
+      "test.geomind.not_null_zone_days_zone_id.998d508984",
+      "test.geomind.not_null_zone_dimensions_area_km2.ce038e5d42",
+      "test.geomind.not_null_zone_dimensions_zone_id.cce28dd03c",
+      "test.geomind.relationships_zone_days_zone_id__zone_id__ref_zone_dimensions_.193e01aa9e",
+      "test.geomind.source_not_null_geo_analytics_days_dataset_id.ca8b2c7519",
+      "test.geomind.source_not_null_geo_analytics_zones_zone_id.4edfc75a46",
+      "test.geomind.source_unique_geo_analytics_zones_zone_id.402887f205",
+      "test.geomind.unique_zone_dimensions_zone_id.94d0bd7828",
+      "test.geomind.zone_parity"
+    ],
+    "zone_days_changed": 49664
+  },
+  "project": {
+    "dbt_project.yml": "f1d4d5ff33c86322e72a79d3ac9d96a35f545831ac9cdbd46d98a5425255419f",
+    "models/area_days.sql": "d674e3fc7924ae0898f7da4871988c042c4c758dd90db269daeb9a1ce2cba892",
+    "models/schema.yml": "9281506914546b1f062e1d9cd7e6cd0c5018dca4112096eeac4e05e2b5d027eb",
+    "models/weekly_change.sql": "1fa78f8a8877a8ad0033868b3b7474b4ed2786f60487db37b2a1277a33a49f1d",
+    "models/zone_days.sql": "477799a9b9c06037b024aa6f09b3c82934dc85a42fb4bfea7d8f0d15257f87cb",
+    "models/zone_dimensions.sql": "1748d8f37dbfa6bbb81f08a6bbd08f09822dda3d42dbc4ef2ae6f928d7791529",
+    "permissions.sql": "4d3c60157c940d12b788f1247c01c69b7ace6061d4b13a21a5f0a2bb3f7de762",
+    "profiles.yml": "35b746501334006e6268ef5fded7d6b738f180f094115004cde1d83b5063e081",
+    "tests/area_rollup.sql": "62800bc26927afda6d669406c438cabe0e7ea72efc27e1b85d351bb23aacd5c0",
+    "tests/calendar_support.sql": "c4b705db5c6a03e5d29052b08729e1a92579d855e22f702f3d5cc320f0f16f9d",
+    "tests/no_bad_zones.sql": "1969bf47c21752c97dc9c3b30d406fd98cc021b5d27ecd69861556a0414a218b",
+    "tests/no_unsafe_comparisons.sql": "1e9ec0bb49ad76c945e028379e000c57ce7284856cc8895aaf343c08826b8aeb",
+    "tests/zone_parity.sql": "7d16a02d8dbd560589f7f1cfd6922bb17d63430d490cbeac5e20c4734daaaecd",
+    "uv.lock": "777d4333064c0dad3f111cca8761f543071210356c662ab53ac8cb80bea37ecc"
+  },
+  "repeat": {
+    "checks": 16,
+    "dbt": "1.12.8",
+    "elapsed_s": 3.404202461242676,
+    "finished": "2026-12-27T13:37:11.105649Z",
+    "models": 4,
+    "operation": "INSERT",
+    "passed": [
+      "test.geomind.accepted_values_area_days_level_name__borough__study.010709663e",
+      "test.geomind.area_rollup",
+      "test.geomind.calendar_support",
+      "test.geomind.no_bad_zones",
+      "test.geomind.no_unsafe_comparisons",
+      "test.geomind.not_null_area_days_completeness.7f372fb8f4",
+      "test.geomind.not_null_zone_days_complete.2269acabb5",
+      "test.geomind.not_null_zone_days_zone_id.998d508984",
+      "test.geomind.not_null_zone_dimensions_area_km2.ce038e5d42",
+      "test.geomind.not_null_zone_dimensions_zone_id.cce28dd03c",
+      "test.geomind.relationships_zone_days_zone_id__zone_id__ref_zone_dimensions_.193e01aa9e",
+      "test.geomind.source_not_null_geo_analytics_days_dataset_id.ca8b2c7519",
+      "test.geomind.source_not_null_geo_analytics_zones_zone_id.4edfc75a46",
+      "test.geomind.source_unique_geo_analytics_zones_zone_id.402887f205",
+      "test.geomind.unique_zone_dimensions_zone_id.94d0bd7828",
+      "test.geomind.zone_parity"
+    ],
+    "zone_days_changed": 0
+  },
+  "warehouse": {
+    "mart_create": true,
+    "postgis": "3.7.0",
+    "postgres": "17.12",
+    "raw_select": false,
+    "source_create": false,
+    "source_update": false
+  }
+}
