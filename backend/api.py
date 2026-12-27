@@ -84,7 +84,7 @@ def create_app(
 
     @api.get("/context", tags=["Replay"])
     def context() -> dict:
-        return data.meta
+        return data.meta | {"models": data.forecasts.info}
 
     @api.get("/datasets", tags=["Operations"])
     def datasets() -> dict:
@@ -140,7 +140,9 @@ def create_app(
 
     @api.get("/map/layers", tags=["Geography"])
     def layers() -> list[str]:
-        return ["actual", "arrivals", "balance", "hotspots"]
+        return ["actual", "arrivals", "balance", "hotspots"] + (
+            ["forecast", "error", "uncertainty"] if data.forecasts.info else []
+        )
 
     @api.post("/spatial/query", tags=["Geography"])
     def intersect(body: SpatialFilter) -> dict:
@@ -190,6 +192,21 @@ def create_app(
         model: str | None = None,
     ) -> dict:
         return data.trend(index, horizon, ids, model)
+
+    @api.get("/models", tags=["Forecast"])
+    @api.get("/experiments", tags=["Forecast"])
+    def models() -> dict:
+        return data.forecasts.info or {"horizons": {}}
+
+    @api.get("/forecast/demand", response_model=Frame, tags=["Forecast"])
+    @api.get("/forecast/uncertainty", response_model=Frame, tags=["Forecast"])
+    def forecast(index: int = Query(ge=0), horizon: int = 60, model: str | None = None) -> dict:
+        result = data.frame(index, horizon, model)
+        if result["model"] is None:
+            raise HTTPException(
+                404, "No held-out forecast for this issue. Use the published test period."
+            )
+        return result
 
     @api.get("/mobility/flows", tags=["Mobility"])
     def flows(origin: int | None = None, limit: int = Query(50, ge=1, le=500)) -> list[dict]:

@@ -45,3 +45,8 @@
 
 - Added a 15-minute availability delay and strict target purging across four chronological segments. Unit tests mutate unknown future counts in all zones, check 5 horizon shapes, clock and mask semantics, zero counts and model round trips. Four passed with clean Ruff and mypy.
 - Ran the 58-zone January development profile. LightGBM won validation at all three core horizons against previous interval, day, week, zone-time average and a regularized Poisson GLM. Full evidence follows in EXPERIMENTS.md.
+
+## Phase 8 • Forecast service
+
+- Completed full run 4a655819fdc76909 in 136.391 seconds on CPU. All 18 combinations of six estimators and three horizons are included. Added an online booster command, immutable prediction arrays, model metrics, per-zone bounds, calibrated interval coverage and a test of online/offline agreement.
+- Seven replay and API checks passed. The [model card](MODEL_CARD.md) describes a significant airport coverage gap at 60 minutes and sparse-zone limitations.

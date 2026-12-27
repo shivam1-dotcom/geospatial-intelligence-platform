@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.forecasts import Forecasts
 from geomind.config import NY
 from geomind.io import checksum, read_json
 
@@ -53,6 +54,7 @@ class Snapshot:
             values.flags.writeable = False
         self.flows = read_json(path / "flows.json")
         self.training_flows = read_json(path / "train_flows.json")
+        self.forecasts = Forecasts(path, self.meta)
 
     def verify(self, meta: dict) -> None:
         for name, digest in meta["files"].items():
@@ -84,6 +86,12 @@ class Snapshot:
         n = self.check(index, horizon)
         values = self.actual(index, horizon)
         prior = self.actual(index - n, horizon) if index >= n else np.full_like(values, np.nan)
+        name = self.forecasts.resolve(index, horizon, model)
+        forecast, lower, upper = (
+            (numbers(arr) for arr in self.forecasts.at(index, horizon, name))
+            if name
+            else (None, None, None)
+        )
         return {
             "index": index,
             "issue": self.stamp(index),
@@ -92,10 +100,10 @@ class Snapshot:
             "actual": numbers(values),
             "previous": numbers(prior),
             "arrivals": numbers(self.arrivals[index : index + n].sum(axis=0)),
-            "model": None,
-            "forecast": None,
-            "lower": None,
-            "upper": None,
+            "model": name,
+            "forecast": forecast,
+            "lower": lower,
+            "upper": upper,
         }
 
     def trend(
@@ -111,10 +119,16 @@ class Snapshot:
         length = int((stop - start).total_seconds() / 900)
         keys = self.keys(ids)
         series = self.pickups[a : a + length + n - 1, :][:, keys].sum(axis=1)
+        name = self.forecasts.resolve(index, horizon, model)
+        comparison = None
+        if name:
+            start_idx = a - self.forecasts.start
+            preds = self.forecasts.matrix(horizon, name)[start_idx : start_idx + length, :][:, keys]
+            comparison = numbers(preds.astype(float).sum(axis=1))
         return {
             "start": a,
             "length": length,
             "times": [self.stamp(i) for i in range(a, a + length)],
             "actual": numbers(sums(series, n)[:length]),
-            "forecast": None,
+            "forecast": comparison,
         }

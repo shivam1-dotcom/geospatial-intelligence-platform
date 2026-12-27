@@ -278,5 +278,39 @@ def evaluate(profile: str | None = None, run_id: str | None = None) -> None:
     emit(latest(settings(profile), run_id)[1])
 
 
+@app.command("export-run")
+def export_command(
+    output: Path = Path("data/replay"),
+    profile: str | None = None,
+    run_id: str | None = None,
+    evidence: Path | None = None,
+) -> None:
+    """Attach held-out forecasts to a compatible published snapshot."""
+    from geomind.export_run import export_run
+
+    emit(export_run(settings(profile), output, run_id, evidence))
+
+
+@app.command("forecast")
+def forecast_command(
+    index: int | None = typer.Option(None, min=0),
+    horizon: int = 60,
+    profile: str | None = None,
+    city: str = "nyc",
+    run_id: str | None = None,
+) -> None:
+    """Score an issue online with the saved LightGBM booster and causal features."""
+    from geomind.export_run import predict_issue
+
+    if city != "nyc":
+        raise typer.BadParameter("NYC is the available study")
+    cfg = settings(profile)
+    if index is None:
+        from geomind.lake.clock import bins
+
+        index = len(bins(cfg.study.start, cfg.study.test)) + 72
+    emit(predict_issue(cfg, index, horizon, run_id))
+
+
 if __name__ == "__main__":
     app()

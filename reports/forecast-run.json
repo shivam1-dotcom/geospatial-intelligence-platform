@@ -1,0 +1,4896 @@
+{
+  "artifacts": {
+    "15/lightgbm.txt": "90da16512f1789fd09e1e1f3d6db9d8c3362af61182ac1ea1754ffe90cd25c03",
+    "15/metrics.json": "082332aac56de032ec93ab56bdf3c38481e3b496330d24e6c42b6b9d7ed9c514",
+    "15/poisson.json": "e483b6cb3104edc6e249da2578de71e40d85d7f6ad6850e89bcb11ca85a3ee6e",
+    "15/predictions.npz": "6fe4c333299ad4d12cd8fca458c21efa37c2831d48b8075d164e36723d84e1d0",
+    "15/selection.json": "3599a71813b25bb6f586907c343667e611ade3b499142208ff065dc412a31cfa",
+    "30/lightgbm.txt": "e4a4754adab402effbf859b307d0911b71fe22cb37fd3770196c01119aa2dd0b",
+    "30/metrics.json": "9ef0aad55ff144eba9486178406016987544b782063af9114bea6d1185b6ea30",
+    "30/poisson.json": "3c74783af137b9aad94214db1bf1b421cb30a11ec00aa4c66fc8f9419296aec5",
+    "30/predictions.npz": "976085097cafd42081a8a592a917c1332a3eff18a2f3f447c8c968ff3ceca2f1",
+    "30/selection.json": "a6236cb337df046a6de124966df9efdddf58fec8a939bb6b672a9e359eec667f",
+    "60/lightgbm.txt": "946cc85421d649a4c0c334c5187561bb91c93c3429873f81b530a8682b47c5f5",
+    "60/metrics.json": "8d4e591026d652280c876ec55cafa7a09dc759380ab3b7035a2ee867aeee191a",
+    "60/poisson.json": "1ba021bed285bdf1b7971eb5c91934d68564db5c77d410ff4f75515043ab40d1",
+    "60/predictions.npz": "83741b84e72c3280e35ff600179d0c4061802bbe2f7880b2d9a682aa1b6a3359",
+    "60/selection.json": "6788187c5e4c0543b4e64ab471eed95bffa2ac4992b88776d2ce244524a3f40c"
+  },
+  "config": {
+    "code_digest": "a5a5c09ca07a8175",
+    "dataset": "f9a0cfd4c17ed85c",
+    "features": "causal-v1",
+    "horizons": [
+      15,
+      30,
+      60
+    ],
+    "requirements": {
+      "lightgbm": "4.7.0",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "rounds": 120,
+    "spatial": true,
+    "study": {
+      "availability_lag_bins": 1,
+      "calibration": "2024-05-17",
+      "end": "2024-07-01",
+      "max_train_rows": 400000,
+      "seed": 42,
+      "start": "2024-01-01",
+      "test": "2024-06-01",
+      "validation": "2024-05-01",
+      "zone_ids": []
+    },
+    "threads": 2
+  },
+  "created": "2026-12-27T06:39:14.864456+00:00",
+  "duration_s": 136.391,
+  "edges": [
+    0.5,
+    2.0,
+    5.0,
+    12.0,
+    30.0,
+    80.0,
+    160.0
+  ],
+  "host": {
+    "cores": 12,
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python": "3.13.4",
+    "ram_bytes": 8241954816,
+    "system": "Windows"
+  },
+  "id": "4a655819fdc76909",
+  "metrics": {
+    "15": {
+      "bounds": {
+        "calibration": [
+          13148,
+          14587
+        ],
+        "test": [
+          14588,
+          17468
+        ],
+        "train": [
+          673,
+          11611
+        ],
+        "validation": [
+          11612,
+          13147
+        ]
+      },
+      "calibration": {
+        "average": {
+          "level": 0.9,
+          "sizes": [
+            278119,
+            32732,
+            13866,
+            14944,
+            19156,
+            17651,
+            1977,
+            12
+          ],
+          "widths": [
+            0.5632183849811554,
+            2.0919540524482727,
+            4.149425506591797,
+            7.229885101318359,
+            13.011494636535645,
+            25.126434326171875,
+            49.666664123535156,
+            3.2647058963775635
+          ]
+        },
+        "day": {
+          "level": 0.9,
+          "sizes": [
+            262297,
+            36021,
+            23609,
+            16611,
+            19735,
+            17302,
+            2824,
+            58
+          ],
+          "widths": [
+            1.0,
+            1.0,
+            4.0,
+            9.0,
+            16.0,
+            28.0,
+            54.0,
+            172.0
+          ]
+        },
+        "lightgbm": {
+          "level": 0.9,
+          "sizes": [
+            269654,
+            38127,
+            14980,
+            15419,
+            19685,
+            18110,
+            2431,
+            51
+          ],
+          "widths": [
+            0.4729776680469513,
+            1.696108102798462,
+            3.3195481300354004,
+            5.565195083618164,
+            9.674833297729492,
+            17.677967071533203,
+            31.96251678466797,
+            36.34417724609375
+          ]
+        },
+        "poisson": {
+          "level": 0.9,
+          "sizes": [
+            268094,
+            44882,
+            14030,
+            14188,
+            17364,
+            16975,
+            2818,
+            106
+          ],
+          "widths": [
+            0.49424752593040466,
+            1.9350486993789673,
+            4.5229949951171875,
+            7.095052719116211,
+            10.9022216796875,
+            19.997638702392578,
+            38.96635437011719,
+            64.73719787597656
+          ]
+        },
+        "previous": {
+          "level": 0.9,
+          "sizes": [
+            262247,
+            36155,
+            23625,
+            16688,
+            19854,
+            17185,
+            2660,
+            43
+          ],
+          "widths": [
+            1.0,
+            1.0,
+            4.0,
+            7.0,
+            13.0,
+            21.0,
+            39.0,
+            107.0
+          ]
+        },
+        "week": {
+          "level": 0.9,
+          "sizes": [
+            261585,
+            35373,
+            23333,
+            15891,
+            19444,
+            19265,
+            3483,
+            83
+          ],
+          "widths": [
+            1.0,
+            1.0,
+            3.0,
+            7.0,
+            13.0,
+            26.0,
+            51.0,
+            105.0
+          ]
+        }
+      },
+      "champion": "lightgbm",
+      "features": [
+        "zone",
+        "x_km",
+        "y_km",
+        "area_km2",
+        "airport_km",
+        "month",
+        "weekday",
+        "slot",
+        "weekend",
+        "holiday",
+        "peak",
+        "sin_clock",
+        "cos_clock",
+        "sin_week",
+        "cos_week",
+        "lag15",
+        "last30",
+        "last60",
+        "mean60",
+        "std60",
+        "min60",
+        "max60",
+        "ema",
+        "momentum",
+        "day",
+        "week",
+        "neighbor_lag",
+        "neighbor_trend"
+      ],
+      "gain": {
+        "airport_km": 0.000277,
+        "area_km2": 0.000181,
+        "cos_clock": 0.000769,
+        "cos_week": 1.6e-05,
+        "day": 0.004699,
+        "ema": 0.056679,
+        "holiday": 2e-06,
+        "lag15": 0.011255,
+        "last30": 0.779064,
+        "last60": 0.105782,
+        "max60": 0.000479,
+        "mean60": 0.016387,
+        "min60": 0.00023,
+        "momentum": 2.3e-05,
+        "month": 2e-06,
+        "neighbor_lag": 0.000873,
+        "neighbor_trend": 0.000654,
+        "peak": 0.0,
+        "sin_clock": 0.000842,
+        "sin_week": 6.3e-05,
+        "slot": 0.000789,
+        "std60": 0.000129,
+        "week": 0.019894,
+        "weekday": 0.000242,
+        "weekend": 5e-06,
+        "x_km": 0.00031,
+        "y_km": 0.000238,
+        "zone": 0.000119
+      },
+      "horizon": 15,
+      "parameters": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 1.0,
+        "deterministic": true,
+        "feature_fraction": 0.9,
+        "force_col_wise": true,
+        "importance_type": "split",
+        "learning_rate": 0.085,
+        "max_depth": -1,
+        "min_child_samples": 65,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 120,
+        "n_jobs": 2,
+        "num_leaves": 48,
+        "objective": "poisson",
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "verbosity": -1
+      },
+      "reference": {
+        "airport_km": {
+          "mean": 11.328394889831543,
+          "std": 6.9103617668151855
+        },
+        "area_km2": {
+          "mean": 3.013362407684326,
+          "std": 2.9334304332733154
+        },
+        "cos_clock": {
+          "mean": -0.0007415649597533047,
+          "std": 0.7074829339981079
+        },
+        "cos_week": {
+          "mean": 0.01370915025472641,
+          "std": 0.7098180651664734
+        },
+        "day": {
+          "mean": 4.301330089569092,
+          "std": 13.562625885009766
+        },
+        "ema": {
+          "mean": 4.315125465393066,
+          "std": 13.11363410949707
+        },
+        "holiday": {
+          "mean": 0.01747249998152256,
+          "std": 0.13102386891841888
+        },
+        "lag15": {
+          "mean": 4.3186798095703125,
+          "std": 13.582592010498047
+        },
+        "last30": {
+          "mean": 8.631654739379883,
+          "std": 26.894975662231445
+        },
+        "last60": {
+          "mean": 17.261510848999023,
+          "std": 53.36260223388672
+        },
+        "max60": {
+          "mean": 5.578072547912598,
+          "std": 15.96971607208252
+        },
+        "mean60": {
+          "mean": 4.315377712249756,
+          "std": 13.34065055847168
+        },
+        "min60": {
+          "mean": 3.2200675010681152,
+          "std": 11.055025100708008
+        },
+        "momentum": {
+          "mean": 0.005704999901354313,
+          "std": 3.6517059803009033
+        },
+        "month": {
+          "mean": 2.5859549045562744,
+          "std": 1.0904653072357178
+        },
+        "neighbor_lag": {
+          "mean": 4.703985691070557,
+          "std": 11.662083625793457
+        },
+        "neighbor_trend": {
+          "mean": -0.005006501451134682,
+          "std": 2.9117844104766846
+        },
+        "peak": {
+          "mean": 0.29080748558044434,
+          "std": 0.4541354477405548
+        },
+        "sin_clock": {
+          "mean": -0.00029461533995345235,
+          "std": 0.7067317366600037
+        },
+        "sin_week": {
+          "mean": 0.006299071479588747,
+          "std": 0.7042252421379089
+        },
+        "slot": {
+          "mean": 47.548240661621094,
+          "std": 27.705150604248047
+        },
+        "std60": {
+          "mean": 0.93092280626297,
+          "std": 2.3194358348846436
+        },
+        "week": {
+          "mean": 4.262825012207031,
+          "std": 13.463428497314453
+        },
+        "weekday": {
+          "mean": 2.9544949531555176,
+          "std": 2.009986162185669
+        },
+        "weekend": {
+          "mean": 0.280302494764328,
+          "std": 0.4491475522518158
+        },
+        "x_km": {
+          "mean": 590.24462890625,
+          "std": 8.044076919555664
+        },
+        "y_km": {
+          "mean": 4508.880859375,
+          "std": 9.497540473937988
+        },
+        "zone": {
+          "mean": 131.8742218017578,
+          "std": 75.91043853759766
+        }
+      },
+      "rounds": 120,
+      "scale": 1.4097424745559692,
+      "seconds": 45.311,
+      "seed": 42,
+      "slices": {
+        "average": {
+          "airports": {
+            "bias": -4.0564985,
+            "coverage": 0.8299769,
+            "lower_pinball": 1.0314645,
+            "mae": 8.7849565,
+            "mase": 6.2316038,
+            "mean_width": 29.3073864,
+            "n": 8640,
+            "poisson_deviance": 5.6579772,
+            "rmse": 15.4629973,
+            "upper_pinball": 1.9703969,
+            "wape": 0.2729552
+          },
+          "borough_Bronx": {
+            "bias": -0.018572,
+            "coverage": 0.9246447,
+            "lower_pinball": 0.0044977,
+            "mae": 0.1365929,
+            "mase": 0.0968921,
+            "mean_width": 0.6443532,
+            "n": 123840,
+            "poisson_deviance": 0.4944188,
+            "rmse": 0.3186469,
+            "upper_pinball": 0.060483,
+            "wape": 1.5184614
+          },
+          "borough_Brooklyn": {
+            "bias": -0.1215422,
+            "coverage": 0.8610087,
+            "lower_pinball": 0.016232,
+            "mae": 0.3366763,
+            "mase": 0.2388211,
+            "mean_width": 0.9467229,
+            "n": 175680,
+            "poisson_deviance": 0.880683,
+            "rmse": 0.7262916,
+            "upper_pinball": 0.1166837,
+            "wape": 1.0369622
+          },
+          "borough_EWR": {
+            "bias": -0.0388306,
+            "coverage": 0.8746528,
+            "lower_pinball": 0.0083507,
+            "mae": 0.2375839,
+            "mase": 0.16853,
+            "mean_width": 0.7179422,
+            "n": 2880,
+            "poisson_deviance": 0.7581542,
+            "rmse": 0.4588473,
+            "upper_pinball": 0.0898101,
+            "wape": 1.4225396
+          },
+          "borough_Manhattan": {
+            "bias": -1.1600215,
+            "coverage": 0.9083082,
+            "lower_pinball": 0.5457274,
+            "mae": 4.1090222,
+            "mase": 2.9147325,
+            "mean_width": 18.2865735,
+            "n": 198720,
+            "poisson_deviance": 2.2499715,
+            "rmse": 7.6946641,
+            "upper_pinball": 0.7133494,
+            "wape": 0.2610523
+          },
+          "borough_Queens": {
+            "bias": -0.219989,
+            "coverage": 0.9000755,
+            "lower_pinball": 0.0575607,
+            "mae": 0.6372923,
+            "mase": 0.4520629,
+            "mean_width": 2.2013354,
+            "n": 198720,
+            "poisson_deviance": 0.8974074,
+            "rmse": 3.2880705,
+            "upper_pinball": 0.1704407,
+            "wape": 0.3850329
+          },
+          "borough_Staten Island": {
+            "bias": -0.001201,
+            "coverage": 0.9974826,
+            "lower_pinball": 0.0001354,
+            "mae": 0.0041895,
+            "mase": 0.0029718,
+            "mean_width": 0.5647257,
+            "n": 57600,
+            "poisson_deviance": 0.0613104,
+            "rmse": 0.0563184,
+            "upper_pinball": 0.0293783,
+            "wape": 1.5469014
+          },
+          "lower_volume_half": {
+            "bias": -0.0153549,
+            "coverage": 0.950599,
+            "lower_pinball": 0.0027623,
+            "mae": 0.0853299,
+            "mase": 0.0605287,
+            "mean_width": 0.6042435,
+            "n": 377280,
+            "poisson_deviance": 0.3986167,
+            "rmse": 0.2502683,
+            "upper_pinball": 0.0497241,
+            "wape": 1.5445604
+          },
+          "observed_zero": {
+            "bias": 0.122804,
+            "coverage": 0.9996524,
+            "lower_pinball": 0.0002068,
+            "mae": 0.122804,
+            "mase": 0.087111,
+            "mean_width": 0.7723646,
+            "n": 526420,
+            "poisson_deviance": 0.2456087,
+            "rmse": 0.3252987,
+            "upper_pinball": 0.0386291,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": -0.3948711,
+            "coverage": 0.9046876,
+            "lower_pinball": 0.1516039,
+            "mae": 1.2855208,
+            "mase": 0.9118834,
+            "mean_width": 5.2385247,
+            "n": 536520,
+            "poisson_deviance": 1.1399019,
+            "rmse": 4.2802918,
+            "upper_pinball": 0.2725828,
+            "wape": 0.3067602
+          },
+          "peak": {
+            "bias": -0.3902451,
+            "coverage": 0.9040512,
+            "lower_pinball": 0.1900568,
+            "mae": 1.4958741,
+            "mase": 1.0610974,
+            "mean_width": 6.9776248,
+            "n": 220920,
+            "poisson_deviance": 1.0661287,
+            "rmse": 4.3553949,
+            "upper_pinball": 0.2685167,
+            "wape": 0.2587309
+          },
+          "upper_volume_half": {
+            "bias": -0.768824,
+            "coverage": 0.8587542,
+            "lower_pinball": 0.3216639,
+            "mae": 2.5988606,
+            "mase": 1.8435002,
+            "mean_width": 10.84833,
+            "n": 380160,
+            "poisson_deviance": 1.8326999,
+            "rmse": 6.0677623,
+            "upper_pinball": 0.4913902,
+            "wape": 0.2818954
+          },
+          "weekday": {
+            "bias": -0.5026261,
+            "coverage": 0.9109593,
+            "lower_pinball": 0.160667,
+            "mae": 1.3118173,
+            "mase": 0.9305368,
+            "mean_width": 5.731218,
+            "n": 504960,
+            "poisson_deviance": 1.01748,
+            "rmse": 4.2784438,
+            "upper_pinball": 0.264847,
+            "wape": 0.2747327
+          },
+          "weekend": {
+            "bias": -0.1753135,
+            "coverage": 0.8915875,
+            "lower_pinball": 0.167124,
+            "mae": 1.416987,
+            "mase": 1.0051389,
+            "mean_width": 5.7748507,
+            "n": 252480,
+            "poisson_deviance": 1.320194,
+            "rmse": 4.3497157,
+            "upper_pinball": 0.2844965,
+            "wape": 0.3210051
+          }
+        },
+        "day": {
+          "airports": {
+            "bias": 0.0143519,
+            "coverage": 0.8586806,
+            "lower_pinball": 1.3101447,
+            "mae": 11.1613426,
+            "mase": 7.9172918,
+            "mean_width": 36.0899306,
+            "n": 8640,
+            "poisson_deviance": 12.9242071,
+            "rmse": 19.3818715,
+            "upper_pinball": 2.5570833,
+            "wape": 0.3467913
+          },
+          "borough_Bronx": {
+            "bias": 0.0009448,
+            "coverage": 0.9928214,
+            "lower_pinball": 0.0044977,
+            "mae": 0.1539486,
+            "mase": 0.1092034,
+            "mean_width": 1.1193879,
+            "n": 123840,
+            "poisson_deviance": 2.0763203,
+            "rmse": 0.4436696,
+            "upper_pinball": 0.0599261,
+            "wape": 1.7114004
+          },
+          "borough_Brooklyn": {
+            "bias": -0.0025956,
+            "coverage": 0.9622211,
+            "lower_pinball": 0.0164467,
+            "mae": 0.4304759,
+            "mase": 0.3053578,
+            "mean_width": 1.5460326,
+            "n": 175680,
+            "poisson_deviance": 5.0283762,
+            "rmse": 0.9964418,
+            "upper_pinball": 0.1248691,
+            "wape": 1.3258648
+          },
+          "borough_EWR": {
+            "bias": 0.0003472,
+            "coverage": 0.9791667,
+            "lower_pinball": 0.0083507,
+            "mae": 0.284375,
+            "mase": 0.2017212,
+            "mean_width": 1.2420139,
+            "n": 2880,
+            "poisson_deviance": 3.8016328,
+            "rmse": 0.6430721,
+            "upper_pinball": 0.0801389,
+            "wape": 1.7027027
+          },
+          "borough_Manhattan": {
+            "bias": 0.1284269,
+            "coverage": 0.8860709,
+            "lower_pinball": 0.7044394,
+            "mae": 5.7284873,
+            "mase": 4.0634991,
+            "mean_width": 22.2482589,
+            "n": 198720,
+            "poisson_deviance": 7.3795822,
+            "rmse": 11.1749489,
+            "upper_pinball": 1.1948244,
+            "wape": 0.3639393
+          },
+          "borough_Queens": {
+            "bias": 0.0020632,
+            "coverage": 0.9707377,
+            "lower_pinball": 0.0697524,
+            "mae": 0.7909118,
+            "mase": 0.5610328,
+            "mean_width": 2.9692583,
+            "n": 198720,
+            "poisson_deviance": 3.9009638,
+            "rmse": 4.1310714,
+            "upper_pinball": 0.2054919,
+            "wape": 0.4778453
+          },
+          "borough_Staten Island": {
+            "bias": -1.74e-05,
+            "coverage": 0.9998438,
+            "lower_pinball": 0.0001354,
+            "mae": 0.0053299,
+            "mase": 0.0037807,
+            "mean_width": 1.0031597,
+            "n": 57600,
+            "poisson_deviance": 0.0744077,
+            "rmse": 0.0789471,
+            "upper_pinball": 0.0502135,
+            "wape": 1.9679487
+          },
+          "lower_volume_half": {
+            "bias": 0.0004453,
+            "coverage": 0.9959924,
+            "lower_pinball": 0.0027623,
+            "mae": 0.0990087,
+            "mase": 0.0702318,
+            "mean_width": 1.0699799,
+            "n": 377280,
+            "poisson_deviance": 1.3568221,
+            "rmse": 0.3484639,
+            "upper_pinball": 0.0553725,
+            "wape": 1.7921604
+          },
+          "observed_zero": {
+            "bias": 0.1814388,
+            "coverage": 0.9994225,
+            "lower_pinball": 0.0044557,
+            "mae": 0.1814388,
+            "mase": 0.1287035,
+            "mean_width": 1.2912275,
+            "n": 526420,
+            "poisson_deviance": 0.3628793,
+            "rmse": 1.0057989,
+            "upper_pinball": 0.0647959,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": 0.0160087,
+            "coverage": 0.9510307,
+            "lower_pinball": 0.2051725,
+            "mae": 1.7467066,
+            "mase": 1.2390253,
+            "mean_width": 6.6528033,
+            "n": 536520,
+            "poisson_deviance": 4.5486604,
+            "rmse": 6.1401229,
+            "upper_pinball": 0.4034648,
+            "wape": 0.4168116
+          },
+          "peak": {
+            "bias": 0.0769645,
+            "coverage": 0.9557442,
+            "lower_pinball": 0.2138623,
+            "mae": 2.0559886,
+            "mase": 1.4584143,
+            "mean_width": 8.6612982,
+            "n": 220920,
+            "poisson_deviance": 4.3317674,
+            "rmse": 6.0850976,
+            "upper_pinball": 0.4267846,
+            "wape": 0.3556101
+          },
+          "upper_volume_half": {
+            "bias": 0.0668771,
+            "coverage": 0.9091488,
+            "lower_pinball": 0.4110991,
+            "mae": 3.561653,
+            "mase": 2.5264565,
+            "mean_width": 13.3605166,
+            "n": 380160,
+            "poisson_deviance": 7.5902764,
+            "rmse": 8.6374288,
+            "upper_pinball": 0.7624717,
+            "wape": 0.3863284
+          },
+          "weekday": {
+            "bias": -0.1285013,
+            "coverage": 0.9549707,
+            "lower_pinball": 0.2093244,
+            "mae": 1.7504357,
+            "mase": 1.2416705,
+            "mean_width": 7.1342562,
+            "n": 504960,
+            "poisson_deviance": 4.1914329,
+            "rmse": 5.8973683,
+            "upper_pinball": 0.3839458,
+            "wape": 0.3665922
+          },
+          "weekend": {
+            "bias": 0.358365,
+            "coverage": 0.947275,
+            "lower_pinball": 0.2044722,
+            "mae": 2.0098701,
+            "mase": 1.4257002,
+            "mean_width": 7.4473305,
+            "n": 252480,
+            "poisson_deviance": 5.0733339,
+            "rmse": 6.5541447,
+            "upper_pinball": 0.4629078,
+            "wape": 0.4553173
+          }
+        },
+        "lightgbm": {
+          "airports": {
+            "bias": -0.9444146,
+            "coverage": 0.7710648,
+            "lower_pinball": 1.0820555,
+            "mae": 7.9002269,
+            "mase": 5.6040213,
+            "mean_width": 21.8691667,
+            "n": 8640,
+            "poisson_deviance": 3.9261218,
+            "rmse": 13.4309159,
+            "upper_pinball": 1.6587252,
+            "wape": 0.245466
+          },
+          "borough_Bronx": {
+            "bias": 0.0286377,
+            "coverage": 0.9233123,
+            "lower_pinball": 0.0045198,
+            "mae": 0.1765536,
+            "mase": 0.1252382,
+            "mean_width": 0.6043192,
+            "n": 123840,
+            "poisson_deviance": 0.4074291,
+            "rmse": 0.3195412,
+            "upper_pinball": 0.0617168,
+            "wape": 1.9626925
+          },
+          "borough_Brooklyn": {
+            "bias": -0.001151,
+            "coverage": 0.8718295,
+            "lower_pinball": 0.0163206,
+            "mae": 0.3717319,
+            "mase": 0.2636878,
+            "mean_width": 1.0326387,
+            "n": 175680,
+            "poisson_deviance": 0.7059127,
+            "rmse": 0.6619961,
+            "upper_pinball": 0.103124,
+            "wape": 1.1449334
+          },
+          "borough_EWR": {
+            "bias": 0.0063551,
+            "coverage": 0.8680556,
+            "lower_pinball": 0.0083901,
+            "mae": 0.2789944,
+            "mase": 0.1979045,
+            "mean_width": 0.6785387,
+            "n": 2880,
+            "poisson_deviance": 0.6484845,
+            "rmse": 0.4655786,
+            "upper_pinball": 0.0963519,
+            "wape": 1.670486
+          },
+          "borough_Manhattan": {
+            "bias": -0.0848857,
+            "coverage": 0.8947413,
+            "lower_pinball": 0.407333,
+            "mae": 3.4196747,
+            "mase": 2.4257442,
+            "mean_width": 14.0692764,
+            "n": 198720,
+            "poisson_deviance": 1.5623421,
+            "rmse": 6.1879269,
+            "upper_pinball": 0.5714958,
+            "wape": 0.217257
+          },
+          "borough_Queens": {
+            "bias": -0.0180649,
+            "coverage": 0.889996,
+            "lower_pinball": 0.060018,
+            "mae": 0.6386048,
+            "mase": 0.4529939,
+            "mean_width": 1.8221345,
+            "n": 198720,
+            "poisson_deviance": 0.7334497,
+            "rmse": 2.8735981,
+            "upper_pinball": 0.1573621,
+            "wape": 0.3858259
+          },
+          "borough_Staten Island": {
+            "bias": 0.0342395,
+            "coverage": 0.9974826,
+            "lower_pinball": 0.0001354,
+            "mae": 0.0393853,
+            "mase": 0.027938,
+            "mean_width": 0.5099255,
+            "n": 57600,
+            "poisson_deviance": 0.0856006,
+            "rmse": 0.0669341,
+            "upper_pinball": 0.0267431,
+            "wape": 14.5422752
+          },
+          "lower_volume_half": {
+            "bias": 0.0389271,
+            "coverage": 0.9505407,
+            "lower_pinball": 0.0027682,
+            "mae": 0.1332126,
+            "mase": 0.0944943,
+            "mean_width": 0.5706733,
+            "n": 377280,
+            "poisson_deviance": 0.3103946,
+            "rmse": 0.2525389,
+            "upper_pinball": 0.0491846,
+            "wape": 2.4112869
+          },
+          "observed_zero": {
+            "bias": 0.1839875,
+            "coverage": 0.9904563,
+            "lower_pinball": 0.0014722,
+            "mae": 0.1839875,
+            "mase": 0.1305114,
+            "mean_width": 0.7486276,
+            "n": 526420,
+            "poisson_deviance": 0.367975,
+            "rmse": 0.3731768,
+            "upper_pinball": 0.0375089,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": -0.0236621,
+            "coverage": 0.903491,
+            "lower_pinball": 0.1183025,
+            "mae": 1.1107374,
+            "mase": 0.7879009,
+            "mean_width": 4.2107087,
+            "n": 536520,
+            "poisson_deviance": 0.8246286,
+            "rmse": 3.4035605,
+            "upper_pinball": 0.2186457,
+            "wape": 0.2650521
+          },
+          "peak": {
+            "bias": -0.0109919,
+            "coverage": 0.8934592,
+            "lower_pinball": 0.1487382,
+            "mae": 1.3614468,
+            "mase": 0.9657415,
+            "mean_width": 5.3702267,
+            "n": 220920,
+            "poisson_deviance": 0.8829395,
+            "rmse": 3.7612579,
+            "upper_pinball": 0.2494504,
+            "wape": 0.23548
+          },
+          "upper_volume_half": {
+            "bias": -0.0784143,
+            "coverage": 0.850968,
+            "lower_pinball": 0.2506485,
+            "mae": 2.2265498,
+            "mase": 1.5794018,
+            "mean_width": 8.4969916,
+            "n": 380160,
+            "poisson_deviance": 1.3688528,
+            "rmse": 4.9504264,
+            "upper_pinball": 0.4047244,
+            "wape": 0.2415113
+          },
+          "weekday": {
+            "bias": -0.0183723,
+            "coverage": 0.9031983,
+            "lower_pinball": 0.127253,
+            "mae": 1.1670317,
+            "mase": 0.8278332,
+            "mean_width": 4.548496,
+            "n": 504960,
+            "poisson_deviance": 0.816419,
+            "rmse": 3.5203931,
+            "upper_pinball": 0.2231186,
+            "wape": 0.2444104
+          },
+          "weekend": {
+            "bias": -0.0231555,
+            "coverage": 0.8952986,
+            "lower_pinball": 0.1270327,
+            "mae": 1.2175195,
+            "mase": 0.8636467,
+            "mean_width": 4.5497125,
+            "n": 252480,
+            "poisson_deviance": 0.89207,
+            "rmse": 3.494112,
+            "upper_pinball": 0.236654,
+            "wape": 0.2758177
+          }
+        },
+        "poisson": {
+          "airports": {
+            "bias": -1.4035353,
+            "coverage": 0.7734954,
+            "lower_pinball": 1.1594474,
+            "mae": 8.9433556,
+            "mase": 6.3439641,
+            "mean_width": 24.5497404,
+            "n": 8640,
+            "poisson_deviance": 4.8613503,
+            "rmse": 14.8705796,
+            "upper_pinball": 1.7971498,
+            "wape": 0.2778768
+          },
+          "borough_Bronx": {
+            "bias": 0.1571011,
+            "coverage": 0.9283511,
+            "lower_pinball": 0.0045008,
+            "mae": 0.2871225,
+            "mase": 0.2036702,
+            "mean_width": 0.7884741,
+            "n": 123840,
+            "poisson_deviance": 0.566721,
+            "rmse": 0.3605517,
+            "upper_pinball": 0.0599134,
+            "wape": 3.1918537
+          },
+          "borough_Brooklyn": {
+            "bias": 0.0195363,
+            "coverage": 0.8657275,
+            "lower_pinball": 0.0162191,
+            "mae": 0.4275661,
+            "mase": 0.3032938,
+            "mean_width": 1.0787688,
+            "n": 175680,
+            "poisson_deviance": 0.8004854,
+            "rmse": 0.6993182,
+            "upper_pinball": 0.1078805,
+            "wape": 1.3169027
+          },
+          "borough_EWR": {
+            "bias": 0.0330819,
+            "coverage": 0.8673611,
+            "lower_pinball": 0.0083512,
+            "mae": 0.3058784,
+            "mase": 0.2169747,
+            "mean_width": 0.7048486,
+            "n": 2880,
+            "poisson_deviance": 0.6797239,
+            "rmse": 0.4692448,
+            "upper_pinball": 0.0966347,
+            "wape": 1.8314551
+          },
+          "borough_Manhattan": {
+            "bias": -0.2642867,
+            "coverage": 0.8843347,
+            "lower_pinball": 0.4444277,
+            "mae": 3.8562595,
+            "mase": 2.7354354,
+            "mean_width": 15.7034189,
+            "n": 198720,
+            "poisson_deviance": 1.9979805,
+            "rmse": 6.965976,
+            "upper_pinball": 0.6569565,
+            "wape": 0.2449939
+          },
+          "borough_Queens": {
+            "bias": 0.0538698,
+            "coverage": 0.9010266,
+            "lower_pinball": 0.0631278,
+            "mae": 0.7748921,
+            "mase": 0.5496693,
+            "mean_width": 2.1398626,
+            "n": 198720,
+            "poisson_deviance": 0.9107876,
+            "rmse": 3.1726306,
+            "upper_pinball": 0.1618119,
+            "wape": 0.4681666
+          },
+          "borough_Staten Island": {
+            "bias": 0.1391276,
+            "coverage": 0.9974826,
+            "lower_pinball": 0.0001354,
+            "mae": 0.1437901,
+            "mase": 0.1019974,
+            "mean_width": 0.6360835,
+            "n": 57600,
+            "poisson_deviance": 0.2892621,
+            "rmse": 0.1509961,
+            "upper_pinball": 0.0327558,
+            "wape": 53.0917396
+          },
+          "lower_volume_half": {
+            "bias": 0.1633719,
+            "coverage": 0.9522026,
+            "lower_pinball": 0.0027639,
+            "mae": 0.2462296,
+            "mase": 0.1746628,
+            "mean_width": 0.7328033,
+            "n": 377280,
+            "poisson_deviance": 0.4911319,
+            "rmse": 0.3030256,
+            "upper_pinball": 0.0504223,
+            "wape": 4.4570118
+          },
+          "observed_zero": {
+            "bias": 0.277111,
+            "coverage": 0.9976217,
+            "lower_pinball": 0.0002481,
+            "mae": 0.277111,
+            "mase": 0.1965685,
+            "mean_width": 0.891177,
+            "n": 526420,
+            "poisson_deviance": 0.5542219,
+            "rmse": 0.3810652,
+            "upper_pinball": 0.0445719,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": -0.0231953,
+            "coverage": 0.9026728,
+            "lower_pinball": 0.1270294,
+            "mae": 1.2847678,
+            "mase": 0.9113493,
+            "mean_width": 4.7232556,
+            "n": 536520,
+            "poisson_deviance": 1.0450707,
+            "rmse": 3.7583897,
+            "upper_pinball": 0.2419889,
+            "wape": 0.3065805
+          },
+          "peak": {
+            "bias": 0.0073658,
+            "coverage": 0.8939707,
+            "lower_pinball": 0.163617,
+            "mae": 1.5880595,
+            "mase": 1.1264891,
+            "mean_width": 6.0543496,
+            "n": 220920,
+            "poisson_deviance": 1.1169663,
+            "rmse": 4.3437934,
+            "upper_pinball": 0.2779782,
+            "wape": 0.2746756
+          },
+          "upper_volume_half": {
+            "bias": -0.1905893,
+            "coverage": 0.8484612,
+            "lower_pinball": 0.2716153,
+            "mae": 2.4916884,
+            "mase": 1.7674777,
+            "mean_width": 9.4570075,
+            "n": 380160,
+            "poisson_deviance": 1.6365932,
+            "rmse": 5.5505985,
+            "upper_pinball": 0.4530184,
+            "wape": 0.2702706
+          },
+          "weekday": {
+            "bias": 0.0061239,
+            "coverage": 0.9011466,
+            "lower_pinball": 0.1380538,
+            "mae": 1.3805565,
+            "mase": 0.979297,
+            "mean_width": 5.1221492,
+            "n": 504960,
+            "poisson_deviance": 1.0630635,
+            "rmse": 4.0321204,
+            "upper_pinball": 0.2549423,
+            "wape": 0.2891287
+          },
+          "weekend": {
+            "bias": -0.0550928,
+            "coverage": 0.8981107,
+            "lower_pinball": 0.1369947,
+            "mae": 1.3585707,
+            "mase": 0.9637013,
+            "mean_width": 5.0901757,
+            "n": 252480,
+            "poisson_deviance": 1.0719936,
+            "rmse": 3.7430812,
+            "upper_pinball": 0.2475728,
+            "wape": 0.3077715
+          }
+        },
+        "previous": {
+          "airports": {
+            "bias": -0.0168981,
+            "coverage": 0.8175926,
+            "lower_pinball": 1.2980903,
+            "mae": 9.5798611,
+            "mase": 6.7954689,
+            "mean_width": 27.0449074,
+            "n": 8640,
+            "poisson_deviance": 8.6377657,
+            "rmse": 16.1629649,
+            "upper_pinball": 1.9523032,
+            "wape": 0.2976535
+          },
+          "borough_Bronx": {
+            "bias": 1.61e-05,
+            "coverage": 0.992781,
+            "lower_pinball": 0.004505,
+            "mae": 0.1509367,
+            "mase": 0.1070669,
+            "mean_width": 1.1178618,
+            "n": 123840,
+            "poisson_deviance": 2.0524938,
+            "rmse": 0.4382031,
+            "upper_pinball": 0.0598991,
+            "wape": 1.6779174
+          },
+          "borough_Brooklyn": {
+            "bias": 0.0004155,
+            "coverage": 0.9683459,
+            "lower_pinball": 0.0162645,
+            "mae": 0.3877903,
+            "mase": 0.2750788,
+            "mean_width": 1.5365608,
+            "n": 175680,
+            "poisson_deviance": 4.3353722,
+            "rmse": 0.8547554,
+            "upper_pinball": 0.106135,
+            "wape": 1.1943933
+          },
+          "borough_EWR": {
+            "bias": -0.0,
+            "coverage": 0.9788194,
+            "lower_pinball": 0.0083507,
+            "mae": 0.275,
+            "mase": 0.1950711,
+            "mean_width": 1.2430556,
+            "n": 2880,
+            "poisson_deviance": 3.7776092,
+            "rmse": 0.6395528,
+            "upper_pinball": 0.0808854,
+            "wape": 1.6465696
+          },
+          "borough_Manhattan": {
+            "bias": 0.0106985,
+            "coverage": 0.9019122,
+            "lower_pinball": 0.5098266,
+            "mae": 4.3120874,
+            "mase": 3.0587766,
+            "mean_width": 17.5071155,
+            "n": 198720,
+            "poisson_deviance": 4.9283377,
+            "rmse": 7.6855771,
+            "upper_pinball": 0.7776266,
+            "wape": 0.2739533
+          },
+          "borough_Queens": {
+            "bias": -0.0005938,
+            "coverage": 0.9695753,
+            "lower_pinball": 0.0696009,
+            "mae": 0.7132448,
+            "mase": 0.5059398,
+            "mean_width": 2.5480072,
+            "n": 198720,
+            "poisson_deviance": 3.5581122,
+            "rmse": 3.4743829,
+            "upper_pinball": 0.176333,
+            "wape": 0.4309212
+          },
+          "borough_Staten Island": {
+            "bias": 1.74e-05,
+            "coverage": 0.9998438,
+            "lower_pinball": 0.0001354,
+            "mae": 0.0052951,
+            "mase": 0.0037561,
+            "mean_width": 1.0031944,
+            "n": 57600,
+            "poisson_deviance": 0.0735177,
+            "rmse": 0.0787268,
+            "upper_pinball": 0.0502153,
+            "wape": 1.9551282
+          },
+          "lower_volume_half": {
+            "bias": 1.59e-05,
+            "coverage": 0.9961567,
+            "lower_pinball": 0.0027647,
+            "mae": 0.0968617,
+            "mase": 0.0687088,
+            "mean_width": 1.0694497,
+            "n": 377280,
+            "poisson_deviance": 1.3269768,
+            "rmse": 0.3429667,
+            "upper_pinball": 0.0550653,
+            "wape": 1.7532985
+          },
+          "observed_zero": {
+            "bias": 0.148695,
+            "coverage": 0.9997644,
+            "lower_pinball": 0.000628,
+            "mae": 0.148695,
+            "mase": 0.1054767,
+            "mean_width": 1.2298013,
+            "n": 526420,
+            "poisson_deviance": 0.2973917,
+            "rmse": 0.5492015,
+            "upper_pinball": 0.0615231,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": 0.0756207,
+            "coverage": 0.9593342,
+            "lower_pinball": 0.1472898,
+            "mae": 1.3544099,
+            "mase": 0.9607499,
+            "mean_width": 5.524562,
+            "n": 536520,
+            "poisson_deviance": 3.49667,
+            "rmse": 4.2412566,
+            "upper_pinball": 0.2745322,
+            "wape": 0.323199
+          },
+          "peak": {
+            "bias": -0.1742169,
+            "coverage": 0.9536257,
+            "lower_pinball": 0.1791013,
+            "mae": 1.629015,
+            "mase": 1.1555409,
+            "mean_width": 6.7493165,
+            "n": 220920,
+            "poisson_deviance": 3.8082885,
+            "rmse": 4.582633,
+            "upper_pinball": 0.3235013,
+            "wape": 0.2817594
+          },
+          "upper_volume_half": {
+            "bias": 0.0054661,
+            "coverage": 0.9194734,
+            "lower_pinball": 0.3092064,
+            "mae": 2.7620107,
+            "mase": 1.9592307,
+            "mean_width": 10.6576573,
+            "n": 380160,
+            "poisson_deviance": 5.831015,
+            "rmse": 6.1216016,
+            "upper_pinball": 0.5207935,
+            "wape": 0.2995921
+          },
+          "weekday": {
+            "bias": -0.0169736,
+            "coverage": 0.9590047,
+            "lower_pinball": 0.155322,
+            "mae": 1.4134526,
+            "mase": 1.0026317,
+            "mean_width": 5.8699956,
+            "n": 504960,
+            "poisson_deviance": 3.5158207,
+            "rmse": 4.3424954,
+            "upper_pinball": 0.2836467,
+            "wape": 0.2960181
+          },
+          "weekend": {
+            "bias": 0.0422014,
+            "coverage": 0.9549984,
+            "lower_pinball": 0.1590603,
+            "mae": 1.4766041,
+            "mase": 1.0474282,
+            "mean_width": 5.9053549,
+            "n": 252480,
+            "poisson_deviance": 3.7310348,
+            "rmse": 4.3457997,
+            "upper_pinball": 0.299151,
+            "wape": 0.3345108
+          }
+        },
+        "week": {
+          "airports": {
+            "bias": -0.5693287,
+            "coverage": 0.8444444,
+            "lower_pinball": 1.2065046,
+            "mae": 10.1332176,
+            "mase": 7.187992,
+            "mean_width": 32.9077546,
+            "n": 8640,
+            "poisson_deviance": 11.7238947,
+            "rmse": 17.560896,
+            "upper_pinball": 2.3337905,
+            "wape": 0.3148467
+          },
+          "borough_Bronx": {
+            "bias": 0.0034803,
+            "coverage": 0.992353,
+            "lower_pinball": 0.0046257,
+            "mae": 0.1552891,
+            "mase": 0.1101542,
+            "mean_width": 1.1124031,
+            "n": 123840,
+            "poisson_deviance": 2.07187,
+            "rmse": 0.4466083,
+            "upper_pinball": 0.060103,
+            "wape": 1.7263016
+          },
+          "borough_Brooklyn": {
+            "bias": -0.003865,
+            "coverage": 0.9635758,
+            "lower_pinball": 0.01772,
+            "mae": 0.4038878,
+            "mase": 0.2864975,
+            "mean_width": 1.4662341,
+            "n": 175680,
+            "poisson_deviance": 4.6271489,
+            "rmse": 0.9059074,
+            "upper_pinball": 0.1116482,
+            "wape": 1.2439734
+          },
+          "borough_EWR": {
+            "bias": 0.0038194,
+            "coverage": 0.9774306,
+            "lower_pinball": 0.0090104,
+            "mae": 0.2809028,
+            "mase": 0.1992582,
+            "mean_width": 1.2194444,
+            "n": 2880,
+            "poisson_deviance": 3.7222217,
+            "rmse": 0.6403666,
+            "upper_pinball": 0.0797396,
+            "wape": 1.6819127
+          },
+          "borough_Manhattan": {
+            "bias": -0.4558676,
+            "coverage": 0.8813456,
+            "lower_pinball": 0.5480948,
+            "mae": 4.739372,
+            "mase": 3.3618707,
+            "mean_width": 19.1422705,
+            "n": 198720,
+            "poisson_deviance": 5.763742,
+            "rmse": 8.8307979,
+            "upper_pinball": 1.0285236,
+            "wape": 0.3010993
+          },
+          "borough_Queens": {
+            "bias": -0.0195602,
+            "coverage": 0.9679952,
+            "lower_pinball": 0.0666833,
+            "mae": 0.7504378,
+            "mase": 0.5323226,
+            "mean_width": 2.7709893,
+            "n": 198720,
+            "poisson_deviance": 3.8166532,
+            "rmse": 3.7635016,
+            "upper_pinball": 0.1956182,
+            "wape": 0.4533921
+          },
+          "borough_Staten Island": {
+            "bias": 0.000191,
+            "coverage": 0.9998438,
+            "lower_pinball": 0.0001354,
+            "mae": 0.0055382,
+            "mase": 0.0039285,
+            "mean_width": 1.0032118,
+            "n": 57600,
+            "poisson_deviance": 0.0748244,
+            "rmse": 0.0802557,
+            "upper_pinball": 0.0502161,
+            "wape": 2.0448718
+          },
+          "lower_volume_half": {
+            "bias": 0.0018024,
+            "coverage": 0.9959977,
+            "lower_pinball": 0.0028067,
+            "mae": 0.0992525,
+            "mase": 0.0704047,
+            "mean_width": 1.0665129,
+            "n": 377280,
+            "poisson_deviance": 1.3403147,
+            "rmse": 0.3483041,
+            "upper_pinball": 0.0551495,
+            "wape": 1.7965744
+          },
+          "observed_zero": {
+            "bias": 0.1575985,
+            "coverage": 0.9976806,
+            "lower_pinball": 0.0029289,
+            "mae": 0.1575985,
+            "mase": 0.1117924,
+            "mean_width": 1.2172258,
+            "n": 526420,
+            "poisson_deviance": 0.3151988,
+            "rmse": 0.6013817,
+            "upper_pinball": 0.0610154,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": -0.1150954,
+            "coverage": 0.9509338,
+            "lower_pinball": 0.1541317,
+            "mae": 1.4586837,
+            "mase": 1.0347165,
+            "mean_width": 5.857092,
+            "n": 536520,
+            "poisson_deviance": 3.8852023,
+            "rmse": 4.7716172,
+            "upper_pinball": 0.3435354,
+            "wape": 0.3480816
+          },
+          "peak": {
+            "bias": -0.1491581,
+            "coverage": 0.9500543,
+            "lower_pinball": 0.1955169,
+            "mae": 1.8089625,
+            "mase": 1.2831865,
+            "mean_width": 7.5538702,
+            "n": 220920,
+            "poisson_deviance": 4.091233,
+            "rmse": 5.3257979,
+            "upper_pinball": 0.4034377,
+            "wape": 0.3128837
+          },
+          "upper_volume_half": {
+            "bias": -0.2509023,
+            "coverage": 0.9057002,
+            "lower_pinball": 0.3283603,
+            "mae": 3.0113715,
+            "mase": 2.1361146,
+            "mean_width": 11.5974169,
+            "n": 380160,
+            "poisson_deviance": 6.5305398,
+            "rmse": 6.9638801,
+            "upper_pinball": 0.6645472,
+            "wape": 0.32664
+          },
+          "weekday": {
+            "bias": -0.1374346,
+            "coverage": 0.9531408,
+            "lower_pinball": 0.1670475,
+            "mae": 1.53246,
+            "mase": 1.0870496,
+            "mean_width": 6.3830145,
+            "n": 504960,
+            "poisson_deviance": 3.8524871,
+            "rmse": 4.9703491,
+            "upper_pinball": 0.3571789,
+            "wape": 0.3209418
+          },
+          "weekend": {
+            "bias": -0.1002218,
+            "coverage": 0.9457502,
+            "lower_pinball": 0.1645122,
+            "mae": 1.6176252,
+            "mase": 1.1474615,
+            "mean_width": 6.2899279,
+            "n": 252480,
+            "poisson_deviance": 4.1309096,
+            "rmse": 4.8777628,
+            "upper_pinball": 0.3686629,
+            "wape": 0.3664578
+          }
+        }
+      },
+      "test": {
+        "average": {
+          "bias": -0.3935219,
+          "coverage": 0.904502,
+          "lower_pinball": 0.1628193,
+          "mae": 1.3468738,
+          "mase": 0.9554042,
+          "mean_width": 5.7457622,
+          "n": 757440,
+          "poisson_deviance": 1.1183847,
+          "rmse": 4.3023323,
+          "upper_pinball": 0.2713968,
+          "wape": 0.2893601
+        },
+        "day": {
+          "bias": 0.0337875,
+          "coverage": 0.9524055,
+          "lower_pinball": 0.207707,
+          "mae": 1.8369138,
+          "mase": 1.3030137,
+          "mean_width": 7.2386143,
+          "n": 757440,
+          "poisson_deviance": 4.4853999,
+          "rmse": 6.1241249,
+          "upper_pinball": 0.4102664,
+          "wape": 0.3946395
+        },
+        "lightgbm": {
+          "bias": -0.0199667,
+          "coverage": 0.9005651,
+          "lower_pinball": 0.1271796,
+          "mae": 1.183861,
+          "mase": 0.8397711,
+          "mean_width": 4.5489015,
+          "n": 757440,
+          "poisson_deviance": 0.841636,
+          "rmse": 3.5116546,
+          "upper_pinball": 0.2276304,
+          "wape": 0.2543387
+        },
+        "poisson": {
+          "bias": -0.0142817,
+          "coverage": 0.9001347,
+          "lower_pinball": 0.1377007,
+          "mae": 1.3732279,
+          "mase": 0.9740984,
+          "mean_width": 5.1114913,
+          "n": 757440,
+          "poisson_deviance": 1.0660402,
+          "rmse": 3.9381318,
+          "upper_pinball": 0.2524858,
+          "wape": 0.295022
+        },
+        "previous": {
+          "bias": 0.0027514,
+          "coverage": 0.9576693,
+          "lower_pinball": 0.1565681,
+          "mae": 1.4345031,
+          "mase": 1.0175639,
+          "mean_width": 5.8817821,
+          "n": 757440,
+          "poisson_deviance": 3.5875587,
+          "rmse": 4.3435971,
+          "upper_pinball": 0.2888148,
+          "wape": 0.3081862
+        },
+        "week": {
+          "bias": -0.1250304,
+          "coverage": 0.9506773,
+          "lower_pinball": 0.1662024,
+          "mae": 1.5608484,
+          "mase": 1.1071869,
+          "mean_width": 6.3519856,
+          "n": 757440,
+          "poisson_deviance": 3.9452946,
+          "rmse": 4.9396798,
+          "upper_pinball": 0.3610069,
+          "wape": 0.33533
+        }
+      },
+      "training_examples": 400000,
+      "validation": {
+        "average": {
+          "bias": -0.7453791,
+          "mae": 1.4216387,
+          "mase": 1.0084386,
+          "n": 403705,
+          "poisson_deviance": 1.0832975,
+          "rmse": 4.7335577,
+          "wape": 0.2837664
+        },
+        "day": {
+          "bias": -0.0782106,
+          "mae": 1.7795024,
+          "mase": 1.262289,
+          "n": 403705,
+          "poisson_deviance": 4.2629692,
+          "rmse": 6.0565604,
+          "wape": 0.3551978
+        },
+        "lightgbm": {
+          "bias": -0.0667472,
+          "mae": 1.1866554,
+          "mase": 0.8417533,
+          "n": 403705,
+          "poisson_deviance": 0.8128739,
+          "rmse": 3.6095226,
+          "wape": 0.2368625
+        },
+        "poisson": {
+          "bias": 0.0056944,
+          "mae": 1.3970829,
+          "mase": 0.9910199,
+          "n": 403705,
+          "poisson_deviance": 1.0521399,
+          "rmse": 4.0823529,
+          "wape": 0.2788649
+        },
+        "previous": {
+          "bias": -0.0045925,
+          "mae": 1.4875367,
+          "mase": 1.0551833,
+          "n": 403705,
+          "poisson_deviance": 3.5329582,
+          "rmse": 4.6618201,
+          "wape": 0.29692
+        },
+        "week": {
+          "bias": -0.3377268,
+          "mae": 1.4363855,
+          "mase": 1.0188992,
+          "n": 403705,
+          "poisson_deviance": 3.7194181,
+          "rmse": 4.4849346,
+          "wape": 0.2867099
+        }
+      }
+    },
+    "30": {
+      "bounds": {
+        "calibration": [
+          13148,
+          14586
+        ],
+        "test": [
+          14588,
+          17467
+        ],
+        "train": [
+          673,
+          11610
+        ],
+        "validation": [
+          11612,
+          13146
+        ]
+      },
+      "calibration": {
+        "average": {
+          "level": 0.9,
+          "sizes": [
+            248878,
+            47695,
+            17347,
+            13712,
+            15701,
+            22028,
+            10827,
+            2006
+          ],
+          "widths": [
+            0.7352941036224365,
+            2.147058844566345,
+            4.275861978530884,
+            8.0,
+            14.448275566101074,
+            28.563217163085938,
+            52.60919189453125,
+            97.22988891601562
+          ]
+        },
+        "day": {
+          "level": 0.9,
+          "sizes": [
+            233433,
+            44490,
+            31034,
+            16900,
+            16946,
+            21823,
+            10780,
+            2788
+          ],
+          "widths": [
+            1.0,
+            1.0,
+            4.0,
+            9.0,
+            19.0,
+            33.0,
+            56.0,
+            101.0
+          ]
+        },
+        "lightgbm": {
+          "level": 0.9,
+          "sizes": [
+            232149,
+            59298,
+            19541,
+            14261,
+            16766,
+            22467,
+            11115,
+            2597
+          ],
+          "widths": [
+            0.6208773255348206,
+            1.6641902923583984,
+            3.4787936210632324,
+            5.993504524230957,
+            10.270357131958008,
+            18.975929260253906,
+            34.233055114746094,
+            53.20501708984375
+          ]
+        },
+        "poisson": {
+          "level": 0.9,
+          "sizes": [
+            212861,
+            84882,
+            17600,
+            13067,
+            15197,
+            20127,
+            11545,
+            2915
+          ],
+          "widths": [
+            0.5598686337471008,
+            1.6027116775512695,
+            4.432985544204712,
+            7.595233917236328,
+            12.145011901855469,
+            21.11260223388672,
+            38.635337829589844,
+            70.50621032714844
+          ]
+        },
+        "previous": {
+          "level": 0.9,
+          "sizes": [
+            262076,
+            0,
+            48544,
+            14645,
+            17633,
+            21933,
+            10662,
+            2701
+          ],
+          "widths": [
+            1.0,
+            7.0,
+            4.0,
+            9.0,
+            16.0,
+            28.0,
+            46.0,
+            77.0
+          ]
+        },
+        "week": {
+          "level": 0.9,
+          "sizes": [
+            233338,
+            43574,
+            30615,
+            16479,
+            16266,
+            22051,
+            12399,
+            3472
+          ],
+          "widths": [
+            1.0,
+            1.0,
+            3.0,
+            7.0,
+            13.0,
+            28.0,
+            52.0,
+            98.0
+          ]
+        }
+      },
+      "champion": "lightgbm",
+      "features": [
+        "zone",
+        "x_km",
+        "y_km",
+        "area_km2",
+        "airport_km",
+        "month",
+        "weekday",
+        "slot",
+        "weekend",
+        "holiday",
+        "peak",
+        "sin_clock",
+        "cos_clock",
+        "sin_week",
+        "cos_week",
+        "lag15",
+        "last30",
+        "last60",
+        "mean60",
+        "std60",
+        "min60",
+        "max60",
+        "ema",
+        "momentum",
+        "day",
+        "week",
+        "neighbor_lag",
+        "neighbor_trend"
+      ],
+      "gain": {
+        "airport_km": 0.000212,
+        "area_km2": 7.3e-05,
+        "cos_clock": 0.000592,
+        "cos_week": 4.9e-05,
+        "day": 0.006124,
+        "ema": 0.061397,
+        "holiday": 1.6e-05,
+        "lag15": 0.003893,
+        "last30": 0.096741,
+        "last60": 0.035745,
+        "max60": 0.000677,
+        "mean60": 0.001096,
+        "min60": 0.000179,
+        "momentum": 3e-06,
+        "month": 3.2e-05,
+        "neighbor_lag": 0.000559,
+        "neighbor_trend": 0.000549,
+        "peak": 2e-06,
+        "sin_clock": 0.00067,
+        "sin_week": 9.6e-05,
+        "slot": 0.000732,
+        "std60": 6.8e-05,
+        "week": 0.789685,
+        "weekday": 0.000277,
+        "weekend": 2e-06,
+        "x_km": 0.000256,
+        "y_km": 0.000214,
+        "zone": 6e-05
+      },
+      "horizon": 30,
+      "parameters": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 1.0,
+        "deterministic": true,
+        "feature_fraction": 0.9,
+        "force_col_wise": true,
+        "importance_type": "split",
+        "learning_rate": 0.085,
+        "max_depth": -1,
+        "min_child_samples": 65,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 120,
+        "n_jobs": 2,
+        "num_leaves": 48,
+        "objective": "poisson",
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "verbosity": -1
+      },
+      "reference": {
+        "airport_km": {
+          "mean": 11.325456619262695,
+          "std": 6.91861629486084
+        },
+        "area_km2": {
+          "mean": 3.0131900310516357,
+          "std": 2.935274362564087
+        },
+        "cos_clock": {
+          "mean": -0.0010119862854480743,
+          "std": 0.7073657512664795
+        },
+        "cos_week": {
+          "mean": 0.01408003456890583,
+          "std": 0.7097705006599426
+        },
+        "day": {
+          "mean": 8.572944641113281,
+          "std": 26.87721061706543
+        },
+        "ema": {
+          "mean": 4.29116678237915,
+          "std": 13.089937210083008
+        },
+        "holiday": {
+          "mean": 0.017504999414086342,
+          "std": 0.1311435103416443
+        },
+        "lag15": {
+          "mean": 4.289100170135498,
+          "std": 13.551143646240234
+        },
+        "last30": {
+          "mean": 8.588339805603027,
+          "std": 26.896297454833984
+        },
+        "last60": {
+          "mean": 17.171119689941406,
+          "std": 53.34016036987305
+        },
+        "max60": {
+          "mean": 5.549324989318848,
+          "std": 15.958171844482422
+        },
+        "mean60": {
+          "mean": 4.292779922485352,
+          "std": 13.335040092468262
+        },
+        "min60": {
+          "mean": 3.203622579574585,
+          "std": 11.049529075622559
+        },
+        "momentum": {
+          "mean": -0.01013999991118908,
+          "std": 3.6804544925689697
+        },
+        "month": {
+          "mean": 2.5872750282287598,
+          "std": 1.0906379222869873
+        },
+        "neighbor_lag": {
+          "mean": 4.670321464538574,
+          "std": 11.589024543762207
+        },
+        "neighbor_trend": {
+          "mean": 0.001621997682377696,
+          "std": 2.892573595046997
+        },
+        "peak": {
+          "mean": 0.29144251346588135,
+          "std": 0.45442742109298706
+        },
+        "sin_clock": {
+          "mean": -0.0002616169804241508,
+          "std": 0.706848680973053
+        },
+        "sin_week": {
+          "mean": 0.006663932465016842,
+          "std": 0.7042624950408936
+        },
+        "slot": {
+          "mean": 47.549808502197266,
+          "std": 27.69855499267578
+        },
+        "std60": {
+          "mean": 0.9261683821678162,
+          "std": 2.315371036529541
+        },
+        "week": {
+          "mean": 8.474760055541992,
+          "std": 26.58875846862793
+        },
+        "weekday": {
+          "mean": 2.953232526779175,
+          "std": 2.010129451751709
+        },
+        "weekend": {
+          "mean": 0.28030750155448914,
+          "std": 0.4491499662399292
+        },
+        "x_km": {
+          "mean": 590.2506103515625,
+          "std": 8.050247192382812
+        },
+        "y_km": {
+          "mean": 4508.8740234375,
+          "std": 9.504659652709961
+        },
+        "zone": {
+          "mean": 132.1454620361328,
+          "std": 75.91281127929688
+        }
+      },
+      "rounds": 120,
+      "scale": 2.328707456588745,
+      "seconds": 47.039,
+      "seed": 42,
+      "slices": {
+        "average": {
+          "airports": {
+            "bias": -8.1016871,
+            "coverage": 0.8417275,
+            "lower_pinball": 1.9217618,
+            "mae": 15.8572402,
+            "mase": 6.8094599,
+            "mean_width": 56.161338,
+            "n": 8637,
+            "poisson_deviance": 9.4216571,
+            "rmse": 28.1696335,
+            "upper_pinball": 3.4088956,
+            "wape": 0.2463929
+          },
+          "borough_Bronx": {
+            "bias": -0.0371661,
+            "coverage": 0.9089316,
+            "lower_pinball": 0.0089974,
+            "mae": 0.2381291,
+            "mase": 0.1022581,
+            "mean_width": 0.9508115,
+            "n": 123797,
+            "poisson_deviance": 0.6671905,
+            "rmse": 0.4640341,
+            "upper_pinball": 0.0734094,
+            "wape": 1.3233233
+          },
+          "borough_Brooklyn": {
+            "bias": -0.2431331,
+            "coverage": 0.8643028,
+            "lower_pinball": 0.0323917,
+            "mae": 0.5607393,
+            "mase": 0.2407942,
+            "mean_width": 1.5508218,
+            "n": 175619,
+            "poisson_deviance": 1.1854941,
+            "rmse": 1.1963502,
+            "upper_pinball": 0.1616079,
+            "wape": 0.8637606
+          },
+          "borough_EWR": {
+            "bias": -0.0777189,
+            "coverage": 0.8864189,
+            "lower_pinball": 0.0167072,
+            "mae": 0.385436,
+            "mase": 0.165515,
+            "mean_width": 1.2761315,
+            "n": 2879,
+            "poisson_deviance": 0.9359806,
+            "rmse": 0.6413905,
+            "upper_pinball": 0.1014376,
+            "wape": 1.1535035
+          },
+          "borough_Manhattan": {
+            "bias": -2.3277709,
+            "coverage": 0.9166881,
+            "lower_pinball": 1.0185175,
+            "mae": 7.2882363,
+            "mase": 3.1297346,
+            "mean_width": 33.4550781,
+            "n": 198651,
+            "poisson_deviance": 3.4689305,
+            "rmse": 14.0264475,
+            "upper_pinball": 1.2544479,
+            "wape": 0.2315076
+          },
+          "borough_Queens": {
+            "bias": -0.4395039,
+            "coverage": 0.9024269,
+            "lower_pinball": 0.1088324,
+            "mae": 1.1080633,
+            "mase": 0.4758276,
+            "mean_width": 3.9831856,
+            "n": 198651,
+            "poisson_deviance": 1.2711985,
+            "rmse": 5.960645,
+            "upper_pinball": 0.2583867,
+            "wape": 0.3347795
+          },
+          "borough_Staten Island": {
+            "bias": -0.0024043,
+            "coverage": 0.9949809,
+            "lower_pinball": 0.0002709,
+            "mae": 0.0083212,
+            "mase": 0.0035733,
+            "mean_width": 0.7383084,
+            "n": 57580,
+            "poisson_deviance": 0.1050322,
+            "rmse": 0.0795911,
+            "upper_pinball": 0.0383167,
+            "wape": 1.5356931
+          },
+          "lower_volume_half": {
+            "bias": -0.0307322,
+            "coverage": 0.9257535,
+            "lower_pinball": 0.0055258,
+            "mae": 0.1551457,
+            "mase": 0.0666231,
+            "mean_width": 0.8324054,
+            "n": 377149,
+            "poisson_deviance": 0.540516,
+            "rmse": 0.3662846,
+            "upper_pinball": 0.0620429,
+            "wape": 1.4038303
+          },
+          "observed_zero": {
+            "bias": 0.1688743,
+            "coverage": 0.9996918,
+            "lower_pinball": 0.0001847,
+            "mae": 0.1688743,
+            "mase": 0.0725185,
+            "mean_width": 1.0343937,
+            "n": 470461,
+            "poisson_deviance": 0.3377491,
+            "rmse": 0.3959176,
+            "upper_pinball": 0.0517294,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": -0.7949338,
+            "coverage": 0.9035257,
+            "lower_pinball": 0.2860714,
+            "mae": 2.2729789,
+            "mase": 0.9760689,
+            "mean_width": 9.4919586,
+            "n": 536257,
+            "poisson_deviance": 1.694386,
+            "rmse": 7.8421363,
+            "upper_pinball": 0.457159,
+            "wape": 0.2720595
+          },
+          "peak": {
+            "bias": -0.7744665,
+            "coverage": 0.9098361,
+            "lower_pinball": 0.3503872,
+            "mae": 2.6189456,
+            "mase": 1.1246349,
+            "mean_width": 12.5985264,
+            "n": 220920,
+            "poisson_deviance": 1.5052458,
+            "rmse": 7.8000684,
+            "upper_pinball": 0.4315544,
+            "wape": 0.2252462
+          },
+          "upper_volume_half": {
+            "bias": -1.5414478,
+            "coverage": 0.8851348,
+            "lower_pinball": 0.6018801,
+            "mae": 4.5758871,
+            "mase": 1.9649901,
+            "mean_width": 19.8918364,
+            "n": 380028,
+            "poisson_deviance": 2.7295626,
+            "rmse": 11.0461133,
+            "upper_pinball": 0.8343972,
+            "wape": 0.248167
+          },
+          "weekday": {
+            "bias": -1.0053384,
+            "coverage": 0.9151081,
+            "lower_pinball": 0.3007881,
+            "mae": 2.3045907,
+            "mase": 0.9896437,
+            "mean_width": 10.3942696,
+            "n": 504960,
+            "poisson_deviance": 1.497577,
+            "rmse": 7.7671303,
+            "upper_pinball": 0.4366516,
+            "wape": 0.2411019
+          },
+          "weekend": {
+            "bias": -0.3557583,
+            "coverage": 0.8858642,
+            "lower_pinball": 0.3129423,
+            "mae": 2.5127257,
+            "mase": 1.0790216,
+            "mean_width": 10.4065362,
+            "n": 252217,
+            "poisson_deviance": 1.9227443,
+            "rmse": 7.9540391,
+            "upper_pinball": 0.4757892,
+            "wape": 0.2851888
+          }
+        },
+        "day": {
+          "airports": {
+            "bias": 0.0360079,
+            "coverage": 0.8533055,
+            "lower_pinball": 2.3597951,
+            "mae": 19.6171124,
+            "mase": 8.4240347,
+            "mean_width": 66.4759755,
+            "n": 8637,
+            "poisson_deviance": 18.9324013,
+            "rmse": 34.6122052,
+            "upper_pinball": 4.5337617,
+            "wape": 0.3048146
+          },
+          "borough_Bronx": {
+            "bias": 0.0018821,
+            "coverage": 0.9806457,
+            "lower_pinball": 0.0089966,
+            "mae": 0.2751198,
+            "mase": 0.1181427,
+            "mean_width": 1.2692472,
+            "n": 123797,
+            "poisson_deviance": 3.567756,
+            "rmse": 0.6399101,
+            "upper_pinball": 0.0789736,
+            "wape": 1.5288863
+          },
+          "borough_Brooklyn": {
+            "bias": -0.0051931,
+            "coverage": 0.9329571,
+            "lower_pinball": 0.0335106,
+            "mae": 0.7373234,
+            "mase": 0.3166235,
+            "mean_width": 2.1918016,
+            "n": 175619,
+            "poisson_deviance": 7.1651598,
+            "rmse": 1.618691,
+            "upper_pinball": 0.2138094,
+            "wape": 1.13577
+          },
+          "borough_EWR": {
+            "bias": 0.0006947,
+            "coverage": 0.9551928,
+            "lower_pinball": 0.0167072,
+            "mae": 0.4807225,
+            "mase": 0.2064332,
+            "mean_width": 1.5352553,
+            "n": 2879,
+            "poisson_deviance": 5.9914906,
+            "rmse": 0.8992297,
+            "upper_pinball": 0.1208406,
+            "wape": 1.4386694
+          },
+          "borough_Manhattan": {
+            "bias": 0.254557,
+            "coverage": 0.8838264,
+            "lower_pinball": 1.3479854,
+            "mae": 10.0445102,
+            "mase": 4.3133414,
+            "mean_width": 39.7839377,
+            "n": 198651,
+            "poisson_deviance": 9.2871315,
+            "rmse": 20.4930435,
+            "upper_pinball": 2.0855737,
+            "wape": 0.3190594
+          },
+          "borough_Queens": {
+            "bias": 0.0043242,
+            "coverage": 0.9519761,
+            "lower_pinball": 0.1279699,
+            "mae": 1.3695023,
+            "mase": 0.5880955,
+            "mean_width": 4.786953,
+            "n": 198651,
+            "poisson_deviance": 5.7519893,
+            "rmse": 7.3345722,
+            "upper_pinball": 0.3412935,
+            "wape": 0.4137682
+          },
+          "borough_Staten Island": {
+            "bias": -3.47e-05,
+            "coverage": 0.99967,
+            "lower_pinball": 0.0002709,
+            "mae": 0.0105592,
+            "mase": 0.0045344,
+            "mean_width": 1.0063737,
+            "n": 57580,
+            "poisson_deviance": 0.1474736,
+            "rmse": 0.1115118,
+            "upper_pinball": 0.0504472,
+            "wape": 1.9487179
+          },
+          "lower_volume_half": {
+            "bias": 0.0008697,
+            "coverage": 0.988954,
+            "lower_pinball": 0.0055359,
+            "mae": 0.1818433,
+            "mase": 0.0780876,
+            "mean_width": 1.1549308,
+            "n": 377149,
+            "poisson_deviance": 2.4423277,
+            "rmse": 0.5046365,
+            "upper_pinball": 0.0658127,
+            "wape": 1.645402
+          },
+          "observed_zero": {
+            "bias": 0.2536661,
+            "coverage": 0.9993432,
+            "lower_pinball": 0.0050927,
+            "mae": 0.2536661,
+            "mase": 0.10893,
+            "mean_width": 1.4206151,
+            "n": 470461,
+            "poisson_deviance": 0.5073339,
+            "rmse": 1.266631,
+            "upper_pinball": 0.0712988,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": 0.0301777,
+            "coverage": 0.9367169,
+            "lower_pinball": 0.3969347,
+            "mae": 3.0556039,
+            "mase": 1.3121459,
+            "mean_width": 11.4169661,
+            "n": 536257,
+            "poisson_deviance": 6.3238739,
+            "rmse": 11.2799005,
+            "upper_pinball": 0.6930845,
+            "wape": 0.3657342
+          },
+          "peak": {
+            "bias": 0.1564594,
+            "coverage": 0.9411552,
+            "lower_pinball": 0.3956344,
+            "mae": 3.5956681,
+            "mase": 1.5440618,
+            "mean_width": 15.100679,
+            "n": 220920,
+            "poisson_deviance": 5.9843902,
+            "rmse": 10.9307196,
+            "upper_pinball": 0.7288002,
+            "wape": 0.3092506
+          },
+          "upper_volume_half": {
+            "bias": 0.1326744,
+            "coverage": 0.8874557,
+            "lower_pinball": 0.7846124,
+            "mae": 6.2215468,
+            "mase": 2.6716739,
+            "mean_width": 23.7426953,
+            "n": 380028,
+            "poisson_deviance": 9.9786638,
+            "rmse": 15.7717211,
+            "upper_pinball": 1.3363667,
+            "wape": 0.3374172
+          },
+          "weekday": {
+            "bias": -0.268849,
+            "coverage": 0.9425083,
+            "lower_pinball": 0.3993013,
+            "mae": 3.0273447,
+            "mase": 1.3000108,
+            "mean_width": 12.313001,
+            "n": 504960,
+            "poisson_deviance": 5.7292626,
+            "rmse": 10.6613529,
+            "upper_pinball": 0.6468383,
+            "wape": 0.3167151
+          },
+          "weekend": {
+            "bias": 0.7394664,
+            "coverage": 0.9290095,
+            "lower_pinball": 0.3910575,
+            "mae": 3.5852302,
+            "mase": 1.5395795,
+            "mean_width": 12.8496374,
+            "n": 252217,
+            "poisson_deviance": 7.2169785,
+            "rmse": 12.1496799,
+            "upper_pinball": 0.8169572,
+            "wape": 0.4069156
+          }
+        },
+        "lightgbm": {
+          "airports": {
+            "bias": -2.0014624,
+            "coverage": 0.7683223,
+            "lower_pinball": 1.8366204,
+            "mae": 13.5019652,
+            "mase": 5.7980513,
+            "mean_width": 37.5892557,
+            "n": 8637,
+            "poisson_deviance": 6.0302146,
+            "rmse": 23.3239462,
+            "upper_pinball": 2.8890602,
+            "wape": 0.2097962
+          },
+          "borough_Bronx": {
+            "bias": 0.058559,
+            "coverage": 0.9020897,
+            "lower_pinball": 0.0090257,
+            "mae": 0.3086636,
+            "mase": 0.1325472,
+            "mean_width": 0.9412157,
+            "n": 123797,
+            "poisson_deviance": 0.6152975,
+            "rmse": 0.4689089,
+            "upper_pinball": 0.0748515,
+            "wape": 1.7152949
+          },
+          "borough_Brooklyn": {
+            "bias": -0.0062126,
+            "coverage": 0.8783275,
+            "lower_pinball": 0.0326484,
+            "mae": 0.6012586,
+            "mase": 0.2581942,
+            "mean_width": 1.7339564,
+            "n": 175619,
+            "poisson_deviance": 0.978538,
+            "rmse": 1.0472503,
+            "upper_pinball": 0.1369261,
+            "wape": 0.9261764
+          },
+          "borough_EWR": {
+            "bias": 0.0030978,
+            "coverage": 0.8572421,
+            "lower_pinball": 0.016802,
+            "mae": 0.4533762,
+            "mase": 0.19469,
+            "mean_width": 1.1526,
+            "n": 2879,
+            "poisson_deviance": 0.9051025,
+            "rmse": 0.6605846,
+            "upper_pinball": 0.1155194,
+            "wape": 1.3568295
+          },
+          "borough_Manhattan": {
+            "bias": -0.2521425,
+            "coverage": 0.8993964,
+            "lower_pinball": 0.7006825,
+            "mae": 5.6852034,
+            "mase": 2.4413558,
+            "mean_width": 23.5517011,
+            "n": 198651,
+            "poisson_deviance": 2.1291916,
+            "rmse": 10.5876362,
+            "upper_pinball": 0.9698195,
+            "wape": 0.180588
+          },
+          "borough_Queens": {
+            "bias": -0.0462723,
+            "coverage": 0.8902799,
+            "lower_pinball": 0.104829,
+            "mae": 1.0711875,
+            "mase": 0.4599923,
+            "mean_width": 3.0889875,
+            "n": 198651,
+            "poisson_deviance": 1.0590059,
+            "rmse": 4.9662064,
+            "upper_pinball": 0.2346756,
+            "wape": 0.3236382
+          },
+          "borough_Staten Island": {
+            "bias": 0.0689656,
+            "coverage": 0.9949983,
+            "lower_pinball": 0.0002709,
+            "mae": 0.0787398,
+            "mase": 0.0338127,
+            "mean_width": 0.6953158,
+            "n": 57580,
+            "poisson_deviance": 0.1647894,
+            "rmse": 0.1078842,
+            "upper_pinball": 0.0362666,
+            "wape": 14.531533
+          },
+          "lower_volume_half": {
+            "bias": 0.0768424,
+            "coverage": 0.9282909,
+            "lower_pinball": 0.0055311,
+            "mae": 0.2395847,
+            "mase": 0.1028831,
+            "mean_width": 0.8475945,
+            "n": 377149,
+            "poisson_deviance": 0.4885523,
+            "rmse": 0.373183,
+            "upper_pinball": 0.0611491,
+            "wape": 2.1678731
+          },
+          "observed_zero": {
+            "bias": 0.2824457,
+            "coverage": 0.9933618,
+            "lower_pinball": 0.0021047,
+            "mae": 0.2824457,
+            "mase": 0.1212886,
+            "mean_width": 1.0470141,
+            "n": 470461,
+            "poisson_deviance": 0.5648914,
+            "rmse": 0.4896507,
+            "upper_pinball": 0.0524615,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": -0.0837474,
+            "coverage": 0.9007137,
+            "lower_pinball": 0.2054741,
+            "mae": 1.8485822,
+            "mase": 0.7938233,
+            "mean_width": 6.9945443,
+            "n": 536257,
+            "poisson_deviance": 1.1629853,
+            "rmse": 5.8458715,
+            "upper_pinball": 0.3506855,
+            "wape": 0.2212622
+          },
+          "peak": {
+            "bias": -0.019156,
+            "coverage": 0.8971302,
+            "lower_pinball": 0.2568521,
+            "mae": 2.265489,
+            "mase": 0.9728526,
+            "mean_width": 9.0789248,
+            "n": 220920,
+            "poisson_deviance": 1.2212377,
+            "rmse": 6.4051142,
+            "upper_pinball": 0.3935844,
+            "wape": 0.1948466
+          },
+          "upper_volume_half": {
+            "bias": -0.2055719,
+            "coverage": 0.8712621,
+            "lower_pinball": 0.4337697,
+            "mae": 3.687749,
+            "mase": 1.5836034,
+            "mean_width": 14.3066301,
+            "n": 380028,
+            "poisson_deviance": 1.8661725,
+            "rmse": 8.4813998,
+            "upper_pinball": 0.6629667,
+            "wape": 0.2000001
+          },
+          "weekday": {
+            "bias": -0.075132,
+            "coverage": 0.9034577,
+            "lower_pinball": 0.2204642,
+            "mae": 1.9382354,
+            "mase": 0.8323224,
+            "mean_width": 7.6323812,
+            "n": 504960,
+            "poisson_deviance": 1.1461255,
+            "rmse": 6.020292,
+            "upper_pinball": 0.3566135,
+            "wape": 0.2027745
+          },
+          "weekend": {
+            "bias": -0.0444197,
+            "coverage": 0.892081,
+            "lower_pinball": 0.2204652,
+            "mae": 2.0342627,
+            "mase": 0.8735587,
+            "mean_width": 7.5432752,
+            "n": 252217,
+            "poisson_deviance": 1.2477641,
+            "rmse": 6.0026335,
+            "upper_pinball": 0.3763927,
+            "wape": 0.2308843
+          }
+        },
+        "poisson": {
+          "airports": {
+            "bias": -2.0814161,
+            "coverage": 0.7582494,
+            "lower_pinball": 2.0549331,
+            "mae": 15.5153752,
+            "mase": 6.6626553,
+            "mean_width": 43.8463348,
+            "n": 8637,
+            "poisson_deviance": 7.6648299,
+            "rmse": 26.0931746,
+            "upper_pinball": 3.1946956,
+            "wape": 0.241081
+          },
+          "borough_Bronx": {
+            "bias": 0.2282789,
+            "coverage": 0.9223083,
+            "lower_pinball": 0.0090649,
+            "mae": 0.4404906,
+            "mase": 0.1891567,
+            "mean_width": 1.1661009,
+            "n": 123797,
+            "poisson_deviance": 0.8233825,
+            "rmse": 0.5299662,
+            "upper_pinball": 0.0762994,
+            "wape": 2.4478796
+          },
+          "borough_Brooklyn": {
+            "bias": -0.0090279,
+            "coverage": 0.8682717,
+            "lower_pinball": 0.0327152,
+            "mae": 0.6678641,
+            "mase": 0.2867961,
+            "mean_width": 1.7106233,
+            "n": 175619,
+            "poisson_deviance": 1.1200157,
+            "rmse": 1.1174925,
+            "upper_pinball": 0.1541561,
+            "wape": 1.0287752
+          },
+          "borough_EWR": {
+            "bias": 0.038314,
+            "coverage": 0.8402223,
+            "lower_pinball": 0.0167072,
+            "mae": 0.4917575,
+            "mase": 0.2111719,
+            "mean_width": 1.1264786,
+            "n": 2879,
+            "poisson_deviance": 0.9490118,
+            "rmse": 0.6667394,
+            "upper_pinball": 0.1203248,
+            "wape": 1.4716943
+          },
+          "borough_Manhattan": {
+            "bias": -0.4361577,
+            "coverage": 0.8806047,
+            "lower_pinball": 0.7692193,
+            "mae": 6.4813296,
+            "mase": 2.7832305,
+            "mean_width": 26.525006,
+            "n": 198651,
+            "poisson_deviance": 2.8137193,
+            "rmse": 11.9856358,
+            "upper_pinball": 1.1496911,
+            "wape": 0.2058766
+          },
+          "borough_Queens": {
+            "bias": 0.0578253,
+            "coverage": 0.8999401,
+            "lower_pinball": 0.1145374,
+            "mae": 1.2658316,
+            "mase": 0.5435769,
+            "mean_width": 3.5458611,
+            "n": 198651,
+            "poisson_deviance": 1.3129818,
+            "rmse": 5.5422418,
+            "upper_pinball": 0.2548094,
+            "wape": 0.3824461
+          },
+          "borough_Staten Island": {
+            "bias": 0.2372793,
+            "coverage": 0.995033,
+            "lower_pinball": 0.0002709,
+            "mae": 0.2455406,
+            "mase": 0.1054407,
+            "mean_width": 0.8031279,
+            "n": 57580,
+            "poisson_deviance": 0.4907361,
+            "rmse": 0.2514418,
+            "upper_pinball": 0.0412112,
+            "wape": 45.3148342
+          },
+          "lower_volume_half": {
+            "bias": 0.2471193,
+            "coverage": 0.9412832,
+            "lower_pinball": 0.0055399,
+            "mae": 0.3842989,
+            "mase": 0.1650267,
+            "mean_width": 1.0373992,
+            "n": 377149,
+            "poisson_deviance": 0.7337296,
+            "rmse": 0.4486653,
+            "upper_pinball": 0.0637554,
+            "wape": 3.4773148
+          },
+          "observed_zero": {
+            "bias": 0.419787,
+            "coverage": 0.994922,
+            "lower_pinball": 0.0011604,
+            "mae": 0.419787,
+            "mase": 0.1802661,
+            "mean_width": 1.1942063,
+            "n": 470461,
+            "poisson_deviance": 0.8395739,
+            "rmse": 0.5361487,
+            "upper_pinball": 0.0597714,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": -0.0647407,
+            "coverage": 0.8989775,
+            "lower_pinball": 0.2247079,
+            "mae": 2.1359687,
+            "mase": 0.9172336,
+            "mean_width": 7.8430273,
+            "n": 536257,
+            "poisson_deviance": 1.499135,
+            "rmse": 6.5156807,
+            "upper_pinball": 0.4012092,
+            "wape": 0.2556603
+          },
+          "peak": {
+            "bias": 4.16e-05,
+            "coverage": 0.8962566,
+            "lower_pinball": 0.2805959,
+            "mae": 2.6295863,
+            "mase": 1.1292042,
+            "mean_width": 10.2389758,
+            "n": 220920,
+            "poisson_deviance": 1.5637732,
+            "rmse": 7.4104741,
+            "upper_pinball": 0.4666482,
+            "wape": 0.2261613
+          },
+          "upper_volume_half": {
+            "bias": -0.3365786,
+            "coverage": 0.8554107,
+            "lower_pinball": 0.4747047,
+            "mae": 4.1613208,
+            "mase": 1.7869659,
+            "mean_width": 15.9899238,
+            "n": 380028,
+            "poisson_deviance": 2.2963177,
+            "rmse": 9.5723931,
+            "upper_pinball": 0.7741479,
+            "wape": 0.2256836
+          },
+          "weekday": {
+            "bias": -0.0418368,
+            "coverage": 0.8999228,
+            "lower_pinball": 0.2414624,
+            "mae": 2.2750151,
+            "mase": 0.9769433,
+            "mean_width": 8.5876785,
+            "n": 504960,
+            "poisson_deviance": 1.5132267,
+            "rmse": 6.8778424,
+            "upper_pinball": 0.4246492,
+            "wape": 0.2380078
+          },
+          "weekend": {
+            "bias": -0.0538527,
+            "coverage": 0.8947018,
+            "lower_pinball": 0.240117,
+            "mae": 2.2899517,
+            "mase": 0.9833574,
+            "mean_width": 8.4508129,
+            "n": 252217,
+            "poisson_deviance": 1.5275396,
+            "rmse": 6.607383,
+            "upper_pinball": 0.4115991,
+            "wape": 0.2599044
+          }
+        },
+        "previous": {
+          "airports": {
+            "bias": -0.0467755,
+            "coverage": 0.8003937,
+            "lower_pinball": 2.5092741,
+            "mae": 18.7574389,
+            "mase": 8.0548713,
+            "mean_width": 53.7250203,
+            "n": 8637,
+            "poisson_deviance": 18.0703406,
+            "rmse": 31.5747879,
+            "upper_pinball": 3.8755992,
+            "wape": 0.2914568
+          },
+          "borough_Bronx": {
+            "bias": 5.65e-05,
+            "coverage": 0.9785617,
+            "lower_pinball": 0.0090018,
+            "mae": 0.2980605,
+            "mase": 0.127994,
+            "mean_width": 1.4240006,
+            "n": 123797,
+            "poisson_deviance": 4.1192252,
+            "rmse": 0.7633187,
+            "upper_pinball": 0.089711,
+            "wape": 1.656372
+          },
+          "borough_Brooklyn": {
+            "bias": 0.0010306,
+            "coverage": 0.9330084,
+            "lower_pinball": 0.0324717,
+            "mae": 0.7378985,
+            "mase": 0.3168704,
+            "mean_width": 2.4125237,
+            "n": 175619,
+            "poisson_deviance": 8.7470042,
+            "rmse": 1.5163034,
+            "upper_pinball": 0.2042011,
+            "wape": 1.1366559
+          },
+          "borough_EWR": {
+            "bias": -0.0,
+            "coverage": 0.9478986,
+            "lower_pinball": 0.0170372,
+            "mae": 0.534908,
+            "mase": 0.2297017,
+            "mean_width": 1.7683223,
+            "n": 2879,
+            "poisson_deviance": 7.417918,
+            "rmse": 1.0953183,
+            "upper_pinball": 0.1418895,
+            "wape": 1.6008316
+          },
+          "borough_Manhattan": {
+            "bias": 0.0263225,
+            "coverage": 0.8797086,
+            "lower_pinball": 0.9944262,
+            "mae": 8.225355,
+            "mase": 3.5321547,
+            "mean_width": 33.5827204,
+            "n": 198651,
+            "poisson_deviance": 9.7497062,
+            "rmse": 14.7813439,
+            "upper_pinball": 1.4901979,
+            "wape": 0.2612748
+          },
+          "borough_Queens": {
+            "bias": -0.0017971,
+            "coverage": 0.9443698,
+            "lower_pinball": 0.1347089,
+            "mae": 1.3839497,
+            "mase": 0.5942995,
+            "mean_width": 4.3670457,
+            "n": 198651,
+            "poisson_deviance": 7.1915756,
+            "rmse": 6.7557097,
+            "upper_pinball": 0.331324,
+            "wape": 0.4181332
+          },
+          "borough_Staten Island": {
+            "bias": 3.47e-05,
+            "coverage": 0.99967,
+            "lower_pinball": 0.0002709,
+            "mae": 0.0106634,
+            "mase": 0.0045791,
+            "mean_width": 1.0132338,
+            "n": 57580,
+            "poisson_deviance": 0.147948,
+            "rmse": 0.1365735,
+            "upper_pinball": 0.0507902,
+            "wape": 1.9679487
+          },
+          "lower_volume_half": {
+            "bias": 2.92e-05,
+            "coverage": 0.9884634,
+            "lower_pinball": 0.0055288,
+            "mae": 0.19207,
+            "mase": 0.0824792,
+            "mean_width": 1.2629041,
+            "n": 377149,
+            "poisson_deviance": 2.6621753,
+            "rmse": 0.597319,
+            "upper_pinball": 0.0717275,
+            "wape": 1.7379381
+          },
+          "observed_zero": {
+            "bias": 0.2077494,
+            "coverage": 0.9997173,
+            "lower_pinball": 0.0006926,
+            "mae": 0.2077494,
+            "mase": 0.0892123,
+            "mean_width": 1.4757674,
+            "n": 470461,
+            "poisson_deviance": 0.4155007,
+            "rmse": 0.837657,
+            "upper_pinball": 0.0738248,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": 0.1792965,
+            "coverage": 0.9370861,
+            "lower_pinball": 0.2891143,
+            "mae": 2.59481,
+            "mase": 1.1142705,
+            "mean_width": 10.1294696,
+            "n": 536257,
+            "poisson_deviance": 7.0335264,
+            "rmse": 8.2050611,
+            "upper_pinball": 0.5154495,
+            "wape": 0.3105804
+          },
+          "peak": {
+            "bias": -0.4123076,
+            "coverage": 0.9284945,
+            "lower_pinball": 0.3446766,
+            "mae": 3.1054454,
+            "mase": 1.333549,
+            "mean_width": 12.5392223,
+            "n": 220920,
+            "poisson_deviance": 7.557431,
+            "rmse": 8.7326645,
+            "upper_pinball": 0.6144048,
+            "wape": 0.2670883
+          },
+          "upper_volume_half": {
+            "bias": 0.0132911,
+            "coverage": 0.8811035,
+            "lower_pinball": 0.6028511,
+            "mae": 5.2761928,
+            "mase": 2.2657173,
+            "mean_width": 20.3297152,
+            "n": 380028,
+            "poisson_deviance": 11.6763204,
+            "rmse": 11.7888466,
+            "upper_pinball": 1.0133352,
+            "wape": 0.2861472
+          },
+          "weekday": {
+            "bias": -0.0427519,
+            "coverage": 0.9360504,
+            "lower_pinball": 0.3064046,
+            "mae": 2.7135377,
+            "mase": 1.1652549,
+            "mean_width": 10.8175796,
+            "n": 504960,
+            "poisson_deviance": 7.0715567,
+            "rmse": 8.4033075,
+            "upper_pinball": 0.5390272,
+            "wape": 0.2838852
+          },
+          "weekend": {
+            "bias": 0.105663,
+            "coverage": 0.9316343,
+            "lower_pinball": 0.3031653,
+            "mae": 2.8043788,
+            "mase": 1.2042641,
+            "mean_width": 10.8625469,
+            "n": 252217,
+            "poisson_deviance": 7.416281,
+            "rmse": 8.2800101,
+            "upper_pinball": 0.554921,
+            "wape": 0.3182907
+          }
+        },
+        "week": {
+          "airports": {
+            "bias": -1.1321061,
+            "coverage": 0.8423064,
+            "lower_pinball": 2.1510247,
+            "mae": 17.3240709,
+            "mase": 7.4393504,
+            "mean_width": 60.7113581,
+            "n": 8637,
+            "poisson_deviance": 16.4513751,
+            "rmse": 30.4101331,
+            "upper_pinball": 3.9937247,
+            "wape": 0.2691848
+          },
+          "borough_Bronx": {
+            "bias": 0.0069549,
+            "coverage": 0.9797329,
+            "lower_pinball": 0.0096024,
+            "mae": 0.2779631,
+            "mase": 0.1193637,
+            "mean_width": 1.2455148,
+            "n": 123797,
+            "poisson_deviance": 3.5627695,
+            "rmse": 0.6468905,
+            "upper_pinball": 0.0787321,
+            "wape": 1.5446873
+          },
+          "borough_Brooklyn": {
+            "bias": -0.0075049,
+            "coverage": 0.9341814,
+            "lower_pinball": 0.036463,
+            "mae": 0.6727063,
+            "mase": 0.2888754,
+            "mean_width": 1.9885377,
+            "n": 175619,
+            "poisson_deviance": 6.3613881,
+            "rmse": 1.397498,
+            "upper_pinball": 0.1816241,
+            "wape": 1.036234
+          },
+          "borough_EWR": {
+            "bias": 0.0076415,
+            "coverage": 0.9544981,
+            "lower_pinball": 0.0178708,
+            "mae": 0.4696075,
+            "mase": 0.2016602,
+            "mean_width": 1.4775964,
+            "n": 2879,
+            "poisson_deviance": 5.6950901,
+            "rmse": 0.8761436,
+            "upper_pinball": 0.115752,
+            "wape": 1.4054054
+          },
+          "borough_Manhattan": {
+            "bias": -0.909112,
+            "coverage": 0.8793412,
+            "lower_pinball": 0.9755564,
+            "mae": 7.8809772,
+            "mase": 3.384271,
+            "mean_width": 33.5661889,
+            "n": 198651,
+            "poisson_deviance": 6.3564528,
+            "rmse": 15.2779804,
+            "upper_pinball": 1.7397073,
+            "wape": 0.2503358
+          },
+          "borough_Queens": {
+            "bias": -0.0388319,
+            "coverage": 0.9479187,
+            "lower_pinball": 0.1220215,
+            "mae": 1.2739327,
+            "mase": 0.5470557,
+            "mean_width": 4.3795551,
+            "n": 198651,
+            "poisson_deviance": 5.4840468,
+            "rmse": 6.4775599,
+            "upper_pinball": 0.3144079,
+            "wape": 0.3848937
+          },
+          "borough_Staten Island": {
+            "bias": 0.0003821,
+            "coverage": 0.99967,
+            "lower_pinball": 0.0002709,
+            "mae": 0.0109413,
+            "mase": 0.0046984,
+            "mean_width": 1.0064606,
+            "n": 57580,
+            "poisson_deviance": 0.1478274,
+            "rmse": 0.113212,
+            "upper_pinball": 0.0504515,
+            "wape": 2.0192308
+          },
+          "lower_volume_half": {
+            "bias": 0.0035927,
+            "coverage": 0.9890733,
+            "lower_pinball": 0.0058359,
+            "mae": 0.1814588,
+            "mase": 0.0779225,
+            "mean_width": 1.143373,
+            "n": 377149,
+            "poisson_deviance": 2.3861543,
+            "rmse": 0.5033502,
+            "upper_pinball": 0.0648288,
+            "wape": 1.6419232
+          },
+          "observed_zero": {
+            "bias": 0.2232364,
+            "coverage": 0.9960911,
+            "lower_pinball": 0.0049493,
+            "mae": 0.2232364,
+            "mase": 0.0958628,
+            "mean_width": 1.3155097,
+            "n": 470461,
+            "poisson_deviance": 0.4464744,
+            "rmse": 0.7715329,
+            "upper_pinball": 0.066036,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": -0.2287168,
+            "coverage": 0.9367169,
+            "lower_pinball": 0.2769879,
+            "mae": 2.4336223,
+            "mase": 1.0450528,
+            "mean_width": 9.7911114,
+            "n": 536257,
+            "poisson_deviance": 5.0991724,
+            "rmse": 8.2355989,
+            "upper_pinball": 0.5631869,
+            "wape": 0.2912874
+          },
+          "peak": {
+            "bias": -0.2990766,
+            "coverage": 0.9339263,
+            "lower_pinball": 0.3492561,
+            "mae": 3.0242531,
+            "mase": 1.2986831,
+            "mean_width": 12.9143129,
+            "n": 220920,
+            "poisson_deviance": 5.4354926,
+            "rmse": 9.2076233,
+            "upper_pinball": 0.6831471,
+            "wape": 0.2601052
+          },
+          "upper_volume_half": {
+            "bias": -0.5001684,
+            "coverage": 0.8831349,
+            "lower_pinball": 0.5880971,
+            "mae": 5.0120728,
+            "mase": 2.1522982,
+            "mean_width": 20.1889334,
+            "n": 380028,
+            "poisson_deviance": 7.987149,
+            "rmse": 12.030853,
+            "upper_pinball": 1.1275055,
+            "wape": 0.271823
+          },
+          "weekday": {
+            "bias": -0.275499,
+            "coverage": 0.9387872,
+            "lower_pinball": 0.3018214,
+            "mae": 2.5524477,
+            "mase": 1.0960792,
+            "mean_width": 10.7990474,
+            "n": 504960,
+            "poisson_deviance": 5.1197539,
+            "rmse": 8.5851212,
+            "upper_pinball": 0.5951572,
+            "wape": 0.2670322
+          },
+          "weekend": {
+            "bias": -0.1966838,
+            "coverage": 0.9301276,
+            "lower_pinball": 0.2905696,
+            "mae": 2.7130645,
+            "mase": 1.1650517,
+            "mean_width": 10.5087881,
+            "n": 252217,
+            "poisson_deviance": 5.3525537,
+            "rmse": 8.4205523,
+            "upper_pinball": 0.6042541,
+            "wape": 0.3079268
+          }
+        }
+      },
+      "test": {
+        "average": {
+          "bias": -0.7889621,
+          "coverage": 0.9053669,
+          "lower_pinball": 0.3048367,
+          "mae": 2.3739209,
+          "mase": 1.0194157,
+          "mean_width": 10.3983556,
+          "n": 757177,
+          "poisson_deviance": 1.639201,
+          "rmse": 7.8298856,
+          "upper_pinball": 0.4496884,
+          "wape": 0.2550006
+        },
+        "day": {
+          "bias": 0.0670226,
+          "coverage": 0.9380119,
+          "lower_pinball": 0.3965553,
+          "mae": 3.2131774,
+          "mase": 1.3798115,
+          "mean_width": 12.4917556,
+          "n": 757177,
+          "poisson_deviance": 6.2248234,
+          "rmse": 11.1791476,
+          "upper_pinball": 0.7035052,
+          "wape": 0.3451514
+        },
+        "lightgbm": {
+          "bias": -0.0649017,
+          "coverage": 0.8996681,
+          "lower_pinball": 0.2204645,
+          "mae": 1.9702223,
+          "mase": 0.8460583,
+          "mean_width": 7.6026998,
+          "n": 757177,
+          "poisson_deviance": 1.1799815,
+          "rmse": 6.0144157,
+          "upper_pinball": 0.363202,
+          "wape": 0.2116363
+        },
+        "poisson": {
+          "bias": -0.0458393,
+          "coverage": 0.8981836,
+          "lower_pinball": 0.2410143,
+          "mae": 2.2799905,
+          "mase": 0.9790798,
+          "mean_width": 8.5420883,
+          "n": 757177,
+          "poisson_deviance": 1.5179943,
+          "rmse": 6.7889488,
+          "upper_pinball": 0.4203022,
+          "wape": 0.2449108
+        },
+        "previous": {
+          "bias": 0.0066854,
+          "coverage": 0.9345794,
+          "lower_pinball": 0.3053256,
+          "mae": 2.743797,
+          "mase": 1.1782489,
+          "mean_width": 10.8325583,
+          "n": 757177,
+          "poisson_deviance": 7.186385,
+          "rmse": 8.3624388,
+          "upper_pinball": 0.5443215,
+          "wape": 0.2947318
+        },
+        "week": {
+          "bias": -0.2492456,
+          "coverage": 0.9359027,
+          "lower_pinball": 0.2980734,
+          "mae": 2.6059495,
+          "mase": 1.119054,
+          "mean_width": 10.7023615,
+          "n": 757177,
+          "poisson_deviance": 5.1972999,
+          "rmse": 8.5306556,
+          "upper_pinball": 0.5981874,
+          "wape": 0.2799245
+        }
+      },
+      "training_examples": 400000,
+      "validation": {
+        "average": {
+          "bias": -1.4899497,
+          "mae": 2.5469931,
+          "mase": 1.0937368,
+          "n": 403442,
+          "poisson_deviance": 1.6116133,
+          "rmse": 8.721852,
+          "wape": 0.2541671
+        },
+        "day": {
+          "bias": -0.1556234,
+          "mae": 3.0781252,
+          "mase": 1.3218171,
+          "n": 403442,
+          "poisson_deviance": 5.8694842,
+          "rmse": 10.9372292,
+          "wape": 0.3071693
+        },
+        "lightgbm": {
+          "bias": -0.2049419,
+          "mae": 1.9391048,
+          "mase": 0.8326958,
+          "n": 403442,
+          "poisson_deviance": 1.1070845,
+          "rmse": 5.9960745,
+          "wape": 0.1935053
+        },
+        "poisson": {
+          "bias": -0.0864621,
+          "mae": 2.2426046,
+          "mase": 0.9630255,
+          "n": 403442,
+          "poisson_deviance": 1.4404873,
+          "rmse": 6.6225042,
+          "wape": 0.2237918
+        },
+        "previous": {
+          "bias": -0.0131518,
+          "mae": 2.8689973,
+          "mase": 1.2320128,
+          "n": 403442,
+          "poisson_deviance": 7.1227134,
+          "rmse": 9.0407477,
+          "wape": 0.2863002
+        },
+        "week": {
+          "bias": -0.6756362,
+          "mae": 2.3241606,
+          "mase": 0.9980475,
+          "n": 403442,
+          "poisson_deviance": 4.845966,
+          "rmse": 7.3556038,
+          "wape": 0.2319304
+        }
+      }
+    },
+    "60": {
+      "bounds": {
+        "calibration": [
+          13148,
+          14584
+        ],
+        "test": [
+          14588,
+          17465
+        ],
+        "train": [
+          673,
+          11608
+        ],
+        "validation": [
+          11612,
+          13144
+        ]
+      },
+      "calibration": {
+        "average": {
+          "level": 0.9,
+          "sizes": [
+            207364,
+            70599,
+            22517,
+            15738,
+            14542,
+            18072,
+            15987,
+            12849
+          ],
+          "widths": [
+            0.7931034415960312,
+            2.2183908224105835,
+            4.758620738983154,
+            8.310344696044922,
+            16.23255729675293,
+            32.425289154052734,
+            58.52941131591797,
+            111.48275756835938
+          ]
+        },
+        "day": {
+          "level": 0.9,
+          "sizes": [
+            198385,
+            51764,
+            42356,
+            20927,
+            16241,
+            18798,
+            15679,
+            13518
+          ],
+          "widths": [
+            1.0,
+            2.0,
+            4.0,
+            9.0,
+            20.0,
+            41.0,
+            66.0,
+            125.0
+          ]
+        },
+        "lightgbm": {
+          "level": 0.9,
+          "sizes": [
+            163635,
+            104403,
+            28299,
+            17147,
+            15212,
+            18461,
+            16332,
+            14179
+          ],
+          "widths": [
+            0.5796883404254913,
+            1.5950238704681396,
+            3.571821451187134,
+            6.318817138671875,
+            11.28532600402832,
+            20.97762680053711,
+            38.2421875,
+            71.5999755859375
+          ]
+        },
+        "poisson": {
+          "level": 0.9,
+          "sizes": [
+            119684,
+            154293,
+            27139,
+            15080,
+            14057,
+            17351,
+            15193,
+            14871
+          ],
+          "widths": [
+            0.5260573029518127,
+            1.4759676456451416,
+            4.279340505599976,
+            7.691122531890869,
+            12.982566833496094,
+            23.709613800048828,
+            42.601356506347656,
+            82.51516723632812
+          ]
+        },
+        "previous": {
+          "level": 0.9,
+          "sizes": [
+            261728,
+            0,
+            36087,
+            12391,
+            20084,
+            18238,
+            15809,
+            13331
+          ],
+          "widths": [
+            2.0,
+            14.0,
+            4.0,
+            9.0,
+            20.0,
+            40.0,
+            63.0,
+            114.0
+          ]
+        },
+        "week": {
+          "level": 0.9,
+          "sizes": [
+            198885,
+            50675,
+            41652,
+            20714,
+            15779,
+            18036,
+            16059,
+            15868
+          ],
+          "widths": [
+            1.0,
+            2.0,
+            3.0,
+            7.0,
+            14.0,
+            28.0,
+            54.0,
+            114.0
+          ]
+        }
+      },
+      "champion": "lightgbm",
+      "features": [
+        "zone",
+        "x_km",
+        "y_km",
+        "area_km2",
+        "airport_km",
+        "month",
+        "weekday",
+        "slot",
+        "weekend",
+        "holiday",
+        "peak",
+        "sin_clock",
+        "cos_clock",
+        "sin_week",
+        "cos_week",
+        "lag15",
+        "last30",
+        "last60",
+        "mean60",
+        "std60",
+        "min60",
+        "max60",
+        "ema",
+        "momentum",
+        "day",
+        "week",
+        "neighbor_lag",
+        "neighbor_trend"
+      ],
+      "gain": {
+        "airport_km": 0.000163,
+        "area_km2": 5.9e-05,
+        "cos_clock": 0.0006,
+        "cos_week": 6.1e-05,
+        "day": 0.020501,
+        "ema": 0.02113,
+        "holiday": 4.8e-05,
+        "lag15": 0.047178,
+        "last30": 0.010431,
+        "last60": 0.002484,
+        "max60": 0.000259,
+        "mean60": 8.4e-05,
+        "min60": 0.000195,
+        "momentum": 1.2e-05,
+        "month": 3.7e-05,
+        "neighbor_lag": 0.000411,
+        "neighbor_trend": 0.000385,
+        "peak": 3e-06,
+        "sin_clock": 0.00052,
+        "sin_week": 0.000135,
+        "slot": 0.000572,
+        "std60": 2.1e-05,
+        "week": 0.894019,
+        "weekday": 0.000328,
+        "weekend": 4e-06,
+        "x_km": 0.000167,
+        "y_km": 0.000154,
+        "zone": 4.3e-05
+      },
+      "horizon": 60,
+      "parameters": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 1.0,
+        "deterministic": true,
+        "feature_fraction": 0.9,
+        "force_col_wise": true,
+        "importance_type": "split",
+        "learning_rate": 0.085,
+        "max_depth": -1,
+        "min_child_samples": 65,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 120,
+        "n_jobs": 2,
+        "num_leaves": 48,
+        "objective": "poisson",
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "verbosity": -1
+      },
+      "reference": {
+        "airport_km": {
+          "mean": 11.3107328414917,
+          "std": 6.919827461242676
+        },
+        "area_km2": {
+          "mean": 3.019860029220581,
+          "std": 2.9392340183258057
+        },
+        "cos_clock": {
+          "mean": -0.001494761323556304,
+          "std": 0.7074164748191833
+        },
+        "cos_week": {
+          "mean": 0.01356140524148941,
+          "std": 0.7096653580665588
+        },
+        "day": {
+          "mean": 17.14539337158203,
+          "std": 53.111419677734375
+        },
+        "ema": {
+          "mean": 4.305909156799316,
+          "std": 13.114625930786133
+        },
+        "holiday": {
+          "mean": 0.017512500286102295,
+          "std": 0.1311710923910141
+        },
+        "lag15": {
+          "mean": 4.310412406921387,
+          "std": 13.573527336120605
+        },
+        "last30": {
+          "mean": 8.615347862243652,
+          "std": 26.888628005981445
+        },
+        "last60": {
+          "mean": 17.229698181152344,
+          "std": 53.388370513916016
+        },
+        "max60": {
+          "mean": 5.567582607269287,
+          "std": 15.963665962219238
+        },
+        "mean60": {
+          "mean": 4.307424545288086,
+          "std": 13.347092628479004
+        },
+        "min60": {
+          "mean": 3.215714931488037,
+          "std": 11.074944496154785
+        },
+        "momentum": {
+          "mean": 0.005477500148117542,
+          "std": 3.6594913005828857
+        },
+        "month": {
+          "mean": 2.585814952850342,
+          "std": 1.0907560586929321
+        },
+        "neighbor_lag": {
+          "mean": 4.691884517669678,
+          "std": 11.626775741577148
+        },
+        "neighbor_trend": {
+          "mean": 0.0048459977842867374,
+          "std": 2.8786656856536865
+        },
+        "peak": {
+          "mean": 0.29163751006126404,
+          "std": 0.45451685786247253
+        },
+        "sin_clock": {
+          "mean": 0.000501344446092844,
+          "std": 0.7067970037460327
+        },
+        "sin_week": {
+          "mean": 0.006303173955529928,
+          "std": 0.7043819427490234
+        },
+        "slot": {
+          "mean": 47.51261901855469,
+          "std": 27.690113067626953
+        },
+        "std60": {
+          "mean": 0.9286973476409912,
+          "std": 2.308687448501587
+        },
+        "week": {
+          "mean": 16.984224319458008,
+          "std": 52.56428146362305
+        },
+        "weekday": {
+          "mean": 2.9558024406433105,
+          "std": 2.00991153717041
+        },
+        "weekend": {
+          "mean": 0.2806825041770935,
+          "std": 0.44933322072029114
+        },
+        "x_km": {
+          "mean": 590.2711791992188,
+          "std": 8.051057815551758
+        },
+        "y_km": {
+          "mean": 4508.880859375,
+          "std": 9.51053237915039
+        },
+        "zone": {
+          "mean": 131.9145050048828,
+          "std": 75.93557739257812
+        }
+      },
+      "rounds": 120,
+      "scale": 3.9068024158477783,
+      "seconds": 41.737,
+      "seed": 42,
+      "slices": {
+        "average": {
+          "airports": {
+            "bias": -16.1673686,
+            "coverage": 0.8609663,
+            "lower_pinball": 3.459531,
+            "mae": 28.426308,
+            "mase": 7.2761059,
+            "mean_width": 103.4177193,
+            "n": 8631,
+            "poisson_deviance": 15.5065673,
+            "rmse": 50.8476307,
+            "upper_pinball": 5.694596,
+            "wape": 0.220905
+          },
+          "borough_Bronx": {
+            "bias": -0.0744852,
+            "coverage": 0.9126351,
+            "lower_pinball": 0.0180045,
+            "mae": 0.3880879,
+            "mase": 0.0993364,
+            "mean_width": 1.3532297,
+            "n": 123711,
+            "poisson_deviance": 0.8741269,
+            "rmse": 0.6857372,
+            "upper_pinball": 0.0989642,
+            "wape": 1.0777546
+          },
+          "borough_Brooklyn": {
+            "bias": -0.4865159,
+            "coverage": 0.8660205,
+            "lower_pinball": 0.0646862,
+            "mae": 0.9318942,
+            "mase": 0.2385312,
+            "mean_width": 2.5493718,
+            "n": 175497,
+            "poisson_deviance": 1.6171391,
+            "rmse": 2.062612,
+            "upper_pinball": 0.2546493,
+            "wape": 0.7181231
+          },
+          "borough_EWR": {
+            "bias": -0.1556273,
+            "coverage": 0.8901634,
+            "lower_pinball": 0.0334376,
+            "mae": 0.5876573,
+            "mase": 0.150419,
+            "mean_width": 1.8132619,
+            "n": 2877,
+            "poisson_deviance": 1.131003,
+            "rmse": 0.9154604,
+            "upper_pinball": 0.1422632,
+            "wape": 0.878737
+          },
+          "borough_Manhattan": {
+            "bias": -4.6908094,
+            "coverage": 0.9177434,
+            "lower_pinball": 1.9520438,
+            "mae": 13.4325404,
+            "mase": 3.4382441,
+            "mean_width": 62.5511212,
+            "n": 198513,
+            "poisson_deviance": 5.8144292,
+            "rmse": 26.3190527,
+            "upper_pinball": 2.3291573,
+            "wape": 0.2133224
+          },
+          "borough_Queens": {
+            "bias": -0.8774959,
+            "coverage": 0.8992812,
+            "lower_pinball": 0.1983192,
+            "mae": 1.9075941,
+            "mase": 0.488275,
+            "mean_width": 6.8869306,
+            "n": 198513,
+            "poisson_deviance": 1.8044131,
+            "rmse": 10.724206,
+            "upper_pinball": 0.4093641,
+            "wape": 0.2882343
+          },
+          "borough_Staten Island": {
+            "bias": -0.004726,
+            "coverage": 0.9901807,
+            "lower_pinball": 0.000537,
+            "mae": 0.0163107,
+            "mase": 0.0041749,
+            "mean_width": 0.7991177,
+            "n": 57540,
+            "poisson_deviance": 0.1808334,
+            "rmse": 0.1121207,
+            "upper_pinball": 0.0421496,
+            "wape": 1.5186372
+          },
+          "lower_volume_half": {
+            "bias": -0.0615357,
+            "coverage": 0.9190102,
+            "lower_pinball": 0.011055,
+            "mae": 0.2648211,
+            "mase": 0.0677846,
+            "mean_width": 1.0646288,
+            "n": 376887,
+            "poisson_deviance": 0.7205857,
+            "rmse": 0.5451267,
+            "upper_pinball": 0.0821111,
+            "wape": 1.1977396
+          },
+          "observed_zero": {
+            "bias": 0.2297808,
+            "coverage": 0.9997393,
+            "lower_pinball": 0.0003076,
+            "mae": 0.2297808,
+            "mase": 0.0588156,
+            "mean_width": 1.234568,
+            "n": 402722,
+            "poisson_deviance": 0.4595619,
+            "rmse": 0.5021219,
+            "upper_pinball": 0.0617446,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": -1.6121186,
+            "coverage": 0.9010772,
+            "lower_pinball": 0.5444428,
+            "mae": 4.1295955,
+            "mase": 1.057027,
+            "mean_width": 17.2992041,
+            "n": 535731,
+            "poisson_deviance": 2.6612121,
+            "rmse": 14.6961167,
+            "upper_pinball": 0.8193991,
+            "wape": 0.2484347
+          },
+          "peak": {
+            "bias": -1.5255996,
+            "coverage": 0.916128,
+            "lower_pinball": 0.6740305,
+            "mae": 4.7394911,
+            "mase": 1.2131382,
+            "mean_width": 23.4593995,
+            "n": 220920,
+            "poisson_deviance": 2.2286195,
+            "rmse": 14.3420734,
+            "upper_pinball": 0.7442619,
+            "wape": 0.2019971
+          },
+          "upper_volume_half": {
+            "bias": -3.1006241,
+            "coverage": 0.8920356,
+            "lower_pinball": 1.1491747,
+            "mae": 8.3198856,
+            "mase": 2.1295896,
+            "mean_width": 36.9943589,
+            "n": 379764,
+            "poisson_deviance": 4.3354849,
+            "rmse": 20.5922307,
+            "upper_pinball": 1.5073921,
+            "wape": 0.2255995
+          },
+          "weekday": {
+            "bias": -2.0128685,
+            "coverage": 0.9220552,
+            "lower_pinball": 0.5774683,
+            "mae": 4.1627112,
+            "mase": 1.0655034,
+            "mean_width": 19.0146419,
+            "n": 504960,
+            "poisson_deviance": 2.3027981,
+            "rmse": 14.4062802,
+            "upper_pinball": 0.7713509,
+            "wape": 0.21734
+          },
+          "weekend": {
+            "bias": -0.7321648,
+            "coverage": 0.8722004,
+            "lower_pinball": 0.5919295,
+            "mae": 4.598488,
+            "mase": 1.1770465,
+            "mean_width": 19.2646415,
+            "n": 251691,
+            "poisson_deviance": 3.0005822,
+            "rmse": 14.9624438,
+            "upper_pinball": 0.8498455,
+            "wape": 0.2620235
+          }
+        },
+        "day": {
+          "airports": {
+            "bias": 0.1083304,
+            "coverage": 0.8563318,
+            "lower_pinball": 4.5076469,
+            "mae": 34.3379678,
+            "mase": 8.7892768,
+            "mean_width": 119.9224887,
+            "n": 8631,
+            "poisson_deviance": 28.088244,
+            "rmse": 61.3441953,
+            "upper_pinball": 7.6073514,
+            "wape": 0.2668454
+          },
+          "borough_Bronx": {
+            "bias": 0.0036779,
+            "coverage": 0.9620567,
+            "lower_pinball": 0.0180311,
+            "mae": 0.4709282,
+            "mase": 0.1205406,
+            "mean_width": 1.7813614,
+            "n": 123711,
+            "poisson_deviance": 5.530824,
+            "rmse": 0.9295886,
+            "upper_pinball": 0.124476,
+            "wape": 1.3078097
+          },
+          "borough_Brooklyn": {
+            "bias": -0.0103876,
+            "coverage": 0.9149159,
+            "lower_pinball": 0.0690166,
+            "mae": 1.2388873,
+            "mase": 0.3171103,
+            "mean_width": 3.7255908,
+            "n": 175497,
+            "poisson_deviance": 9.1819485,
+            "rmse": 2.7373802,
+            "upper_pinball": 0.3460817,
+            "wape": 0.9546938
+          },
+          "borough_EWR": {
+            "bias": 0.0013903,
+            "coverage": 0.9287452,
+            "lower_pinball": 0.0334376,
+            "mae": 0.7841502,
+            "mase": 0.2007141,
+            "mean_width": 2.4605492,
+            "n": 2877,
+            "poisson_deviance": 8.2230342,
+            "rmse": 1.2938184,
+            "upper_pinball": 0.1997741,
+            "wape": 1.1725572
+          },
+          "borough_Manhattan": {
+            "bias": 0.5022946,
+            "coverage": 0.8901432,
+            "lower_pinball": 2.7175293,
+            "mae": 18.1567253,
+            "mase": 4.6474644,
+            "mean_width": 75.5966461,
+            "n": 198513,
+            "poisson_deviance": 13.5215862,
+            "rmse": 38.32932,
+            "upper_pinball": 3.773939,
+            "wape": 0.2883472
+          },
+          "borough_Queens": {
+            "bias": 0.0099792,
+            "coverage": 0.9367044,
+            "lower_pinball": 0.2464947,
+            "mae": 2.3415242,
+            "mase": 0.5993454,
+            "mean_width": 8.306383,
+            "n": 198513,
+            "poisson_deviance": 7.6727528,
+            "rmse": 12.9506552,
+            "upper_pinball": 0.551278,
+            "wape": 0.3538004
+          },
+          "borough_Staten Island": {
+            "bias": 3.48e-05,
+            "coverage": 0.9992006,
+            "lower_pinball": 0.000537,
+            "mae": 0.0205422,
+            "mase": 0.0052581,
+            "mean_width": 1.0222628,
+            "n": 57540,
+            "poisson_deviance": 0.2855273,
+            "rmse": 0.157315,
+            "upper_pinball": 0.0514798,
+            "wape": 1.9126214
+          },
+          "lower_volume_half": {
+            "bias": 0.0016636,
+            "coverage": 0.9754276,
+            "lower_pinball": 0.0110874,
+            "mae": 0.3205868,
+            "mase": 0.0820586,
+            "mean_width": 1.4760366,
+            "n": 376887,
+            "poisson_deviance": 4.0623866,
+            "rmse": 0.7397807,
+            "upper_pinball": 0.0960825,
+            "wape": 1.449958
+          },
+          "observed_zero": {
+            "bias": 0.3492335,
+            "coverage": 0.9991607,
+            "lower_pinball": 0.0051614,
+            "mae": 0.3492335,
+            "mase": 0.0893911,
+            "mean_width": 1.7360139,
+            "n": 402722,
+            "poisson_deviance": 0.6984685,
+            "rmse": 1.5762621,
+            "upper_pinball": 0.0870723,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": 0.0587011,
+            "coverage": 0.9261906,
+            "lower_pinball": 0.8040379,
+            "mae": 5.4545621,
+            "mase": 1.3961704,
+            "mean_width": 21.1499372,
+            "n": 535731,
+            "poisson_deviance": 8.8843166,
+            "rmse": 21.011856,
+            "upper_pinball": 1.2214597,
+            "wape": 0.3281442
+          },
+          "peak": {
+            "bias": 0.3118007,
+            "coverage": 0.9334239,
+            "lower_pinball": 0.7791019,
+            "mae": 6.4553187,
+            "mase": 1.6523279,
+            "mean_width": 28.3598995,
+            "n": 220920,
+            "poisson_deviance": 8.072891,
+            "rmse": 20.1660245,
+            "upper_pinball": 1.285127,
+            "wape": 0.2751256
+          },
+          "upper_volume_half": {
+            "bias": 0.262542,
+            "coverage": 0.8815343,
+            "lower_pinball": 1.5764753,
+            "mae": 11.1318134,
+            "mase": 2.8493413,
+            "mean_width": 44.8690424,
+            "n": 379764,
+            "poisson_deviance": 13.1976865,
+            "rmse": 29.3060913,
+            "upper_pinball": 2.3753484,
+            "wape": 0.3018469
+          },
+          "weekday": {
+            "bias": -0.5905181,
+            "coverage": 0.9338918,
+            "lower_pinball": 0.8039577,
+            "mae": 5.3507803,
+            "mase": 1.3696061,
+            "mean_width": 22.7548737,
+            "n": 504960,
+            "poisson_deviance": 7.813564,
+            "rmse": 19.597576,
+            "upper_pinball": 1.1223831,
+            "wape": 0.2793705
+          },
+          "weekend": {
+            "bias": 1.5833661,
+            "coverage": 0.9170888,
+            "lower_pinball": 0.7823114,
+            "mae": 6.5411834,
+            "mase": 1.6743062,
+            "mean_width": 24.2584955,
+            "n": 251691,
+            "poisson_deviance": 10.3203119,
+            "rmse": 22.9380252,
+            "upper_pinball": 1.4761175,
+            "wape": 0.372719
+          }
+        },
+        "lightgbm": {
+          "airports": {
+            "bias": -2.8315195,
+            "coverage": 0.7935349,
+            "lower_pinball": 3.2582009,
+            "mae": 23.7664047,
+            "mase": 6.0833393,
+            "mean_width": 69.2121601,
+            "n": 8631,
+            "poisson_deviance": 9.4852636,
+            "rmse": 41.1263074,
+            "upper_pinball": 4.7387149,
+            "wape": 0.1846922
+          },
+          "borough_Bronx": {
+            "bias": 0.1295681,
+            "coverage": 0.9106708,
+            "lower_pinball": 0.0185322,
+            "mae": 0.5041206,
+            "mase": 0.1290366,
+            "mean_width": 1.4414919,
+            "n": 123711,
+            "poisson_deviance": 0.8887723,
+            "rmse": 0.7055509,
+            "upper_pinball": 0.0997129,
+            "wape": 1.3999878
+          },
+          "borough_Brooklyn": {
+            "bias": 0.0046018,
+            "coverage": 0.8760663,
+            "lower_pinball": 0.0648689,
+            "mae": 0.9701958,
+            "mase": 0.248335,
+            "mean_width": 2.8900496,
+            "n": 175497,
+            "poisson_deviance": 1.334103,
+            "rmse": 1.7351341,
+            "upper_pinball": 0.2080564,
+            "wape": 0.7476385
+          },
+          "borough_EWR": {
+            "bias": 0.0023713,
+            "coverage": 0.8682656,
+            "lower_pinball": 0.0343091,
+            "mae": 0.7019367,
+            "mase": 0.1796704,
+            "mean_width": 1.8495471,
+            "n": 2877,
+            "poisson_deviance": 1.1962334,
+            "rmse": 0.9752238,
+            "upper_pinball": 0.1570358,
+            "wape": 1.0496216
+          },
+          "borough_Manhattan": {
+            "bias": -0.5958252,
+            "coverage": 0.8988731,
+            "lower_pinball": 1.3129586,
+            "mae": 10.1093561,
+            "mase": 2.5876292,
+            "mean_width": 43.1907611,
+            "n": 198513,
+            "poisson_deviance": 3.3163775,
+            "rmse": 19.5330385,
+            "upper_pinball": 1.8212119,
+            "wape": 0.1605468
+          },
+          "borough_Queens": {
+            "bias": -0.0349758,
+            "coverage": 0.8877051,
+            "lower_pinball": 0.189774,
+            "mae": 1.8053399,
+            "mase": 0.4621017,
+            "mean_width": 5.3344296,
+            "n": 198513,
+            "poisson_deviance": 1.5045182,
+            "rmse": 8.7178767,
+            "upper_pinball": 0.3643399,
+            "wape": 0.2727839
+          },
+          "borough_Staten Island": {
+            "bias": 0.137911,
+            "coverage": 0.9907369,
+            "lower_pinball": 0.000537,
+            "mae": 0.1553361,
+            "mase": 0.0397604,
+            "mean_width": 0.7314277,
+            "n": 57540,
+            "poisson_deviance": 0.3146392,
+            "rmse": 0.1833684,
+            "upper_pinball": 0.0390942,
+            "wape": 14.4628507
+          },
+          "lower_volume_half": {
+            "bias": 0.1536777,
+            "coverage": 0.9296845,
+            "lower_pinball": 0.0112684,
+            "mae": 0.4028465,
+            "mase": 0.1031141,
+            "mean_width": 1.1948072,
+            "n": 376887,
+            "poisson_deviance": 0.7428656,
+            "rmse": 0.5670927,
+            "upper_pinball": 0.0797766,
+            "wape": 1.822004
+          },
+          "observed_zero": {
+            "bias": 0.447916,
+            "coverage": 0.9846271,
+            "lower_pinball": 0.0043057,
+            "mae": 0.447916,
+            "mase": 0.1146503,
+            "mean_width": 1.3337107,
+            "n": 402722,
+            "poisson_deviance": 0.8958319,
+            "rmse": 0.6731142,
+            "upper_pinball": 0.0669121,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": -0.1681538,
+            "coverage": 0.8985237,
+            "lower_pinball": 0.3846134,
+            "mae": 3.2207484,
+            "mase": 0.824395,
+            "mean_width": 12.5291037,
+            "n": 535731,
+            "poisson_deviance": 1.7263889,
+            "rmse": 10.6422015,
+            "upper_pinball": 0.6127068,
+            "wape": 0.1937589
+          },
+          "peak": {
+            "bias": -0.0468866,
+            "coverage": 0.901702,
+            "lower_pinball": 0.4801247,
+            "mae": 3.9985357,
+            "mase": 1.0234804,
+            "mean_width": 16.5380356,
+            "n": 220920,
+            "poisson_deviance": 1.800463,
+            "rmse": 11.7974215,
+            "upper_pinball": 0.7114094,
+            "wape": 0.1704176
+          },
+          "upper_volume_half": {
+            "bias": -0.4170024,
+            "coverage": 0.8694479,
+            "lower_pinball": 0.8106918,
+            "mae": 6.4697646,
+            "mase": 1.6560255,
+            "mean_width": 26.1096491,
+            "n": 379764,
+            "poisson_deviance": 2.7455524,
+            "rmse": 15.5053459,
+            "upper_pinball": 1.1990179,
+            "wape": 0.1754322
+          },
+          "weekday": {
+            "bias": -0.1520468,
+            "coverage": 0.9047231,
+            "lower_pinball": 0.4122712,
+            "mae": 3.3783213,
+            "mase": 0.864728,
+            "mean_width": 13.7520247,
+            "n": 504960,
+            "poisson_deviance": 1.6939382,
+            "rmse": 10.9733003,
+            "upper_pinball": 0.6327415,
+            "wape": 0.1763861
+          },
+          "weekend": {
+            "bias": -0.0940273,
+            "coverage": 0.8888756,
+            "lower_pinball": 0.4129588,
+            "mae": 3.5873121,
+            "mase": 0.918222,
+            "mean_width": 13.5944063,
+            "n": 251691,
+            "poisson_deviance": 1.8565118,
+            "rmse": 11.0295656,
+            "upper_pinball": 0.6591472,
+            "wape": 0.2044064
+          }
+        },
+        "poisson": {
+          "airports": {
+            "bias": -2.4735004,
+            "coverage": 0.768393,
+            "lower_pinball": 3.61718,
+            "mae": 27.0598149,
+            "mase": 6.9263331,
+            "mean_width": 78.7742574,
+            "n": 8631,
+            "poisson_deviance": 12.255612,
+            "rmse": 45.9475949,
+            "upper_pinball": 5.3669752,
+            "wape": 0.2102858
+          },
+          "borough_Bronx": {
+            "bias": 0.3068557,
+            "coverage": 0.9255038,
+            "lower_pinball": 0.0196203,
+            "mae": 0.6358969,
+            "mase": 0.1627666,
+            "mean_width": 1.7612584,
+            "n": 123711,
+            "poisson_deviance": 1.1250609,
+            "rmse": 0.7822064,
+            "upper_pinball": 0.1054496,
+            "wape": 1.7659425
+          },
+          "borough_Brooklyn": {
+            "bias": -0.0827539,
+            "coverage": 0.861821,
+            "lower_pinball": 0.0663661,
+            "mae": 1.039664,
+            "mase": 0.2661164,
+            "mean_width": 2.8422226,
+            "n": 175497,
+            "poisson_deviance": 1.5324001,
+            "rmse": 1.8529241,
+            "upper_pinball": 0.2425539,
+            "wape": 0.8011712
+          },
+          "borough_EWR": {
+            "bias": 0.0198501,
+            "coverage": 0.8460202,
+            "lower_pinball": 0.034996,
+            "mae": 0.7375425,
+            "mase": 0.1887842,
+            "mean_width": 1.8090898,
+            "n": 2877,
+            "poisson_deviance": 1.2650911,
+            "rmse": 0.984639,
+            "upper_pinball": 0.1674598,
+            "wape": 1.1028637
+          },
+          "borough_Manhattan": {
+            "bias": -0.788266,
+            "coverage": 0.8809801,
+            "lower_pinball": 1.4587968,
+            "mae": 11.4715532,
+            "mase": 2.9363024,
+            "mean_width": 48.3247278,
+            "n": 198513,
+            "poisson_deviance": 4.4333409,
+            "rmse": 21.8218832,
+            "upper_pinball": 2.1544221,
+            "wape": 0.1821799
+          },
+          "borough_Queens": {
+            "bias": 0.0722686,
+            "coverage": 0.8987522,
+            "lower_pinball": 0.2067811,
+            "mae": 2.0635268,
+            "mase": 0.5281882,
+            "mean_width": 6.081558,
+            "n": 198513,
+            "poisson_deviance": 1.8454832,
+            "rmse": 9.7237147,
+            "upper_pinball": 0.4082477,
+            "wape": 0.3117955
+          },
+          "borough_Staten Island": {
+            "bias": 0.3774079,
+            "coverage": 0.9914147,
+            "lower_pinball": 0.000537,
+            "mae": 0.3908438,
+            "mase": 0.1000419,
+            "mean_width": 0.9325302,
+            "n": 57540,
+            "poisson_deviance": 0.7770652,
+            "rmse": 0.3954201,
+            "upper_pinball": 0.0477749,
+            "wape": 36.3902116
+          },
+          "lower_volume_half": {
+            "bias": 0.3488445,
+            "coverage": 0.9442114,
+            "lower_pinball": 0.0118315,
+            "mae": 0.5609163,
+            "mase": 0.1435743,
+            "mean_width": 1.5216479,
+            "n": 376887,
+            "poisson_deviance": 1.0317883,
+            "rmse": 0.660228,
+            "upper_pinball": 0.0863524,
+            "wape": 2.5369262
+          },
+          "observed_zero": {
+            "bias": 0.6194821,
+            "coverage": 0.9804505,
+            "lower_pinball": 0.0044281,
+            "mae": 0.6194821,
+            "mase": 0.158565,
+            "mean_width": 1.6260222,
+            "n": 402722,
+            "poisson_deviance": 1.2389642,
+            "rmse": 0.744873,
+            "upper_pinball": 0.0815342,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": -0.1370036,
+            "coverage": 0.8975643,
+            "lower_pinball": 0.4287472,
+            "mae": 3.6755539,
+            "mase": 0.9408088,
+            "mean_width": 13.9994253,
+            "n": 535731,
+            "poisson_deviance": 2.2356244,
+            "rmse": 11.8091757,
+            "upper_pinball": 0.7093648,
+            "wape": 0.2211198
+          },
+          "peak": {
+            "bias": -0.1064919,
+            "coverage": 0.8947538,
+            "lower_pinball": 0.5212367,
+            "mae": 4.5424479,
+            "mase": 1.1627022,
+            "mean_width": 18.4500273,
+            "n": 220920,
+            "poisson_deviance": 2.286805,
+            "rmse": 13.3340895,
+            "upper_pinball": 0.8488958,
+            "wape": 0.1935991
+          },
+          "upper_volume_half": {
+            "bias": -0.6014214,
+            "coverage": 0.8496356,
+            "lower_pinball": 0.8963083,
+            "mae": 7.2708938,
+            "mase": 1.8610856,
+            "mean_width": 28.9717214,
+            "n": 379764,
+            "poisson_deviance": 3.4601138,
+            "rmse": 17.3126674,
+            "upper_pinball": 1.4088267,
+            "wape": 0.1971554
+          },
+          "weekday": {
+            "bias": -0.1356501,
+            "coverage": 0.900099,
+            "lower_pinball": 0.4599842,
+            "mae": 3.8762807,
+            "mase": 0.9921875,
+            "mean_width": 15.3219147,
+            "n": 504960,
+            "poisson_deviance": 2.2294734,
+            "rmse": 12.2714074,
+            "upper_pinball": 0.7517146,
+            "wape": 0.2023851
+          },
+          "weekend": {
+            "bias": -0.1129376,
+            "coverage": 0.890012,
+            "lower_pinball": 0.4472592,
+            "mae": 4.0337519,
+            "mase": 1.0324945,
+            "mean_width": 15.2526395,
+            "n": 251691,
+            "poisson_deviance": 2.2928882,
+            "rmse": 12.2792117,
+            "upper_pinball": 0.7468721,
+            "wape": 0.2298447
+          }
+        },
+        "previous": {
+          "airports": {
+            "bias": -0.1333565,
+            "coverage": 0.7902908,
+            "lower_pinball": 5.833426,
+            "mae": 38.6660874,
+            "mase": 9.8971187,
+            "mean_width": 108.3676283,
+            "n": 8631,
+            "poisson_deviance": 42.6018831,
+            "rmse": 64.095452,
+            "upper_pinball": 7.5143958,
+            "wape": 0.3004798
+          },
+          "borough_Bronx": {
+            "bias": 0.0001051,
+            "coverage": 0.981958,
+            "lower_pinball": 0.0180578,
+            "mae": 0.5939892,
+            "mase": 0.1520397,
+            "mean_width": 2.5802394,
+            "n": 123711,
+            "poisson_deviance": 8.3319539,
+            "rmse": 1.3984501,
+            "upper_pinball": 0.1393591,
+            "wape": 1.6495611
+          },
+          "borough_Brooklyn": {
+            "bias": 0.0028092,
+            "coverage": 0.9214175,
+            "lower_pinball": 0.0655832,
+            "mae": 1.4581047,
+            "mase": 0.373222,
+            "mean_width": 4.3248261,
+            "n": 175497,
+            "poisson_deviance": 18.22811,
+            "rmse": 2.8849486,
+            "upper_pinball": 0.3546217,
+            "wape": 1.123624
+          },
+          "borough_EWR": {
+            "bias": -0.0,
+            "coverage": 0.9555092,
+            "lower_pinball": 0.0334376,
+            "mae": 1.0698644,
+            "mase": 0.2738466,
+            "mean_width": 3.1317344,
+            "n": 2877,
+            "poisson_deviance": 15.1522998,
+            "rmse": 2.0281303,
+            "upper_pinball": 0.1978797,
+            "wape": 1.5997921
+          },
+          "borough_Manhattan": {
+            "bias": 0.0670989,
+            "coverage": 0.8524429,
+            "lower_pinball": 2.2372933,
+            "mae": 17.3299482,
+            "mase": 4.4358394,
+            "mean_width": 70.9887514,
+            "n": 198513,
+            "poisson_deviance": 22.18487,
+            "rmse": 31.3362036,
+            "upper_pinball": 3.2720059,
+            "wape": 0.2752172
+          },
+          "borough_Queens": {
+            "bias": -0.0057225,
+            "coverage": 0.939606,
+            "lower_pinball": 0.3055417,
+            "mae": 2.7930866,
+            "mase": 0.7149291,
+            "mean_width": 8.426627,
+            "n": 198513,
+            "poisson_deviance": 14.9965192,
+            "rmse": 13.6620708,
+            "upper_pinball": 0.601788,
+            "wape": 0.4220308
+          },
+          "borough_Staten Island": {
+            "bias": 0.0001043,
+            "coverage": 0.9998957,
+            "lower_pinball": 0.000537,
+            "mae": 0.0211679,
+            "mase": 0.0054182,
+            "mean_width": 2.017049,
+            "n": 57540,
+            "poisson_deviance": 0.2932616,
+            "rmse": 0.247897,
+            "upper_pinball": 0.1004197,
+            "wape": 1.9708738
+          },
+          "lower_volume_half": {
+            "bias": -1.59e-05,
+            "coverage": 0.9916023,
+            "lower_pinball": 0.0110752,
+            "mae": 0.3841682,
+            "mase": 0.0983332,
+            "mean_width": 2.3502588,
+            "n": 376887,
+            "poisson_deviance": 5.3806433,
+            "rmse": 1.0958394,
+            "upper_pinball": 0.1186138,
+            "wape": 1.7375255
+          },
+          "observed_zero": {
+            "bias": 0.2883081,
+            "coverage": 0.9999255,
+            "lower_pinball": 0.0008775,
+            "mae": 0.2883081,
+            "mase": 0.0737964,
+            "mean_width": 2.4698229,
+            "n": 402722,
+            "poisson_deviance": 0.576618,
+            "rmse": 1.346677,
+            "upper_pinball": 0.1235373,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": 0.4499702,
+            "coverage": 0.9262036,
+            "lower_pinball": 0.657122,
+            "mae": 5.4416582,
+            "mase": 1.3928675,
+            "mean_width": 20.9761821,
+            "n": 535731,
+            "poisson_deviance": 15.2715486,
+            "rmse": 17.3950924,
+            "upper_pinball": 1.0643549,
+            "wape": 0.3273679
+          },
+          "peak": {
+            "bias": -1.033709,
+            "coverage": 0.9189616,
+            "lower_pinball": 0.7541909,
+            "mae": 6.3963924,
+            "mase": 1.6372449,
+            "mean_width": 25.9399919,
+            "n": 220920,
+            "poisson_deviance": 15.7964309,
+            "rmse": 18.0022235,
+            "upper_pinball": 1.2883093,
+            "wape": 0.2726142
+          },
+          "upper_volume_half": {
+            "bias": 0.0334471,
+            "coverage": 0.8570876,
+            "lower_pinball": 1.3547424,
+            "mae": 11.0162311,
+            "mase": 2.8197564,
+            "mean_width": 42.3485954,
+            "n": 379764,
+            "poisson_deviance": 25.3928625,
+            "rmse": 24.7829823,
+            "upper_pinball": 2.1332122,
+            "wape": 0.2987128
+          },
+          "weekday": {
+            "bias": -0.1213462,
+            "coverage": 0.9258753,
+            "lower_pinball": 0.6929614,
+            "mae": 5.6931737,
+            "mase": 1.4572464,
+            "mean_width": 22.3606028,
+            "n": 504960,
+            "poisson_deviance": 15.2949061,
+            "rmse": 17.7786299,
+            "upper_pinball": 1.1406442,
+            "wape": 0.2972472
+          },
+          "weekend": {
+            "bias": 0.2938961,
+            "coverage": 0.9205057,
+            "lower_pinball": 0.6704201,
+            "mae": 5.7750615,
+            "mase": 1.4782067,
+            "mean_width": 22.5556099,
+            "n": 251691,
+            "poisson_deviance": 15.685399,
+            "rmse": 17.157715,
+            "upper_pinball": 1.1078724,
+            "wape": 0.3290651
+          }
+        },
+        "week": {
+          "airports": {
+            "bias": -2.238327,
+            "coverage": 0.848685,
+            "lower_pinball": 3.9651605,
+            "mae": 29.0037076,
+            "mase": 7.4238993,
+            "mean_width": 105.3970571,
+            "n": 8631,
+            "poisson_deviance": 23.3635358,
+            "rmse": 51.6991388,
+            "upper_pinball": 6.2232418,
+            "wape": 0.225392
+          },
+          "borough_Bronx": {
+            "bias": 0.0139195,
+            "coverage": 0.9599712,
+            "lower_pinball": 0.0200491,
+            "mae": 0.4753013,
+            "mase": 0.1216599,
+            "mean_width": 1.7152881,
+            "n": 123711,
+            "poisson_deviance": 5.497687,
+            "rmse": 0.9472597,
+            "upper_pinball": 0.1232283,
+            "wape": 1.3199542
+          },
+          "borough_Brooklyn": {
+            "bias": -0.0142339,
+            "coverage": 0.9127449,
+            "lower_pinball": 0.0724676,
+            "mae": 1.1024804,
+            "mase": 0.2821951,
+            "mean_width": 3.2536568,
+            "n": 175497,
+            "poisson_deviance": 7.8348783,
+            "rmse": 2.2115556,
+            "upper_pinball": 0.2812954,
+            "wape": 0.8495778
+          },
+          "borough_EWR": {
+            "bias": 0.0152937,
+            "coverage": 0.9221411,
+            "lower_pinball": 0.0370872,
+            "mae": 0.7632951,
+            "mase": 0.1953759,
+            "mean_width": 2.2877998,
+            "n": 2877,
+            "poisson_deviance": 7.7624471,
+            "rmse": 1.2531504,
+            "upper_pinball": 0.187487,
+            "wape": 1.1413721
+          },
+          "borough_Manhattan": {
+            "bias": -1.8076247,
+            "coverage": 0.8862644,
+            "lower_pinball": 1.8175528,
+            "mae": 13.5088835,
+            "mase": 3.4577852,
+            "mean_width": 60.9254255,
+            "n": 198513,
+            "poisson_deviance": 8.051139,
+            "rmse": 27.1342201,
+            "upper_pinball": 3.0491232,
+            "wape": 0.2145348
+          },
+          "borough_Queens": {
+            "bias": -0.0764031,
+            "coverage": 0.9303723,
+            "lower_pinball": 0.2261084,
+            "mae": 2.1086931,
+            "mase": 0.5397491,
+            "mean_width": 7.3126999,
+            "n": 198513,
+            "poisson_deviance": 7.1456314,
+            "rmse": 10.9636249,
+            "upper_pinball": 0.4831011,
+            "wape": 0.31862
+          },
+          "borough_Staten Island": {
+            "bias": 0.000869,
+            "coverage": 0.9991832,
+            "lower_pinball": 0.000537,
+            "mae": 0.0213764,
+            "mase": 0.0054716,
+            "mean_width": 1.0230796,
+            "n": 57540,
+            "poisson_deviance": 0.2877,
+            "rmse": 0.16027,
+            "upper_pinball": 0.0515381,
+            "wape": 1.9902913
+          },
+          "lower_volume_half": {
+            "bias": 0.0072064,
+            "coverage": 0.9753825,
+            "lower_pinball": 0.0120641,
+            "mae": 0.3183607,
+            "mase": 0.0814888,
+            "mean_width": 1.4422652,
+            "n": 376887,
+            "poisson_deviance": 3.9093692,
+            "rmse": 0.7346357,
+            "upper_pinball": 0.092799,
+            "wape": 1.4398896
+          },
+          "observed_zero": {
+            "bias": 0.3102214,
+            "coverage": 0.9936582,
+            "lower_pinball": 0.00786,
+            "mae": 0.3102214,
+            "mase": 0.0794055,
+            "mean_width": 1.5860147,
+            "n": 402722,
+            "poisson_deviance": 0.6204445,
+            "rmse": 0.9163343,
+            "upper_pinball": 0.0797144,
+            "wape": null
+          },
+          "off_peak": {
+            "bias": -0.4469407,
+            "coverage": 0.9256679,
+            "lower_pinball": 0.5168375,
+            "mae": 4.1185259,
+            "mase": 1.0541935,
+            "mean_width": 17.3075144,
+            "n": 535731,
+            "poisson_deviance": 6.6239347,
+            "rmse": 14.4302454,
+            "upper_pinball": 0.9466388,
+            "wape": 0.2477688
+          },
+          "peak": {
+            "bias": -0.6121945,
+            "coverage": 0.922533,
+            "lower_pinball": 0.6524679,
+            "mae": 5.2035941,
+            "mase": 1.3319317,
+            "mean_width": 23.1877603,
+            "n": 220920,
+            "poisson_deviance": 7.0709675,
+            "rmse": 16.4027889,
+            "upper_pinball": 1.1866956,
+            "wape": 0.2217771
+          },
+          "upper_volume_half": {
+            "bias": -0.9937803,
+            "coverage": 0.8745063,
+            "lower_pinball": 1.096687,
+            "mae": 8.5211184,
+            "mase": 2.1810979,
+            "mean_width": 36.473286,
+            "n": 379764,
+            "poisson_deviance": 9.5779875,
+            "rmse": 21.2068706,
+            "upper_pinball": 1.9336583,
+            "wape": 0.2310561
+          },
+          "weekday": {
+            "bias": -0.5528834,
+            "coverage": 0.9276656,
+            "lower_pinball": 0.5697074,
+            "mae": 4.3327471,
+            "mase": 1.1090264,
+            "mean_width": 19.156046,
+            "n": 504960,
+            "poisson_deviance": 6.6766888,
+            "rmse": 15.1033146,
+            "upper_pinball": 1.0134652,
+            "wape": 0.2262178
+          },
+          "weekend": {
+            "bias": -0.3794415,
+            "coverage": 0.9189085,
+            "lower_pinball": 0.5298147,
+            "mae": 4.6411513,
+            "mase": 1.1879667,
+            "mean_width": 18.760206,
+            "n": 251691,
+            "poisson_deviance": 6.9104757,
+            "rmse": 14.8907684,
+            "upper_pinball": 1.0232752,
+            "wape": 0.2644545
+          }
+        }
+      },
+      "test": {
+        "average": {
+          "bias": -1.5868576,
+          "coverage": 0.9054716,
+          "lower_pinball": 0.5822786,
+          "mae": 4.3076672,
+          "mase": 1.1026069,
+          "mean_width": 19.0978013,
+          "n": 756651,
+          "poisson_deviance": 2.5349077,
+          "rmse": 14.5936342,
+          "upper_pinball": 0.7974612,
+          "wape": 0.2313494
+        },
+        "day": {
+          "bias": 0.1325988,
+          "coverage": 0.9283025,
+          "lower_pinball": 0.7967574,
+          "mae": 5.7467538,
+          "mase": 1.4709609,
+          "mean_width": 23.2550357,
+          "n": 756651,
+          "poisson_deviance": 8.647404,
+          "rmse": 20.7684588,
+          "upper_pinball": 1.2400486,
+          "wape": 0.3086376
+        },
+        "lightgbm": {
+          "bias": -0.1327473,
+          "coverage": 0.8994517,
+          "lower_pinball": 0.4124999,
+          "mae": 3.4478396,
+          "mase": 0.8825221,
+          "mean_width": 13.6995948,
+          "n": 756651,
+          "poisson_deviance": 1.7480164,
+          "rmse": 10.9920483,
+          "upper_pinball": 0.641525,
+          "wape": 0.1851712
+        },
+        "poisson": {
+          "bias": -0.1280951,
+          "coverage": 0.8967437,
+          "lower_pinball": 0.4557514,
+          "mae": 3.9286616,
+          "mase": 1.0055952,
+          "mean_width": 15.2988711,
+          "n": 756651,
+          "poisson_deviance": 2.2505676,
+          "rmse": 12.274004,
+          "upper_pinball": 0.7501038,
+          "wape": 0.2109944
+        },
+        "previous": {
+          "bias": 0.0167792,
+          "coverage": 0.9240892,
+          "lower_pinball": 0.6854633,
+          "mae": 5.7204127,
+          "mase": 1.4642186,
+          "mean_width": 22.4254696,
+          "n": 756651,
+          "poisson_deviance": 15.4247989,
+          "rmse": 17.574525,
+          "upper_pinball": 1.129743,
+          "wape": 0.3072229
+        },
+        "week": {
+          "bias": -0.49519,
+          "coverage": 0.9247526,
+          "lower_pinball": 0.5564376,
+          "mae": 4.4353341,
+          "mase": 1.135285,
+          "mean_width": 19.0243745,
+          "n": 756651,
+          "poisson_deviance": 6.7544552,
+          "rmse": 15.0329472,
+          "upper_pinball": 1.0167284,
+          "wape": 0.238206
+        }
+      },
+      "training_examples": 400000,
+      "validation": {
+        "average": {
+          "bias": -2.9779119,
+          "mae": 4.7003531,
+          "mase": 1.2031202,
+          "n": 402916,
+          "poisson_deviance": 2.5318608,
+          "rmse": 16.4314365,
+          "wape": 0.234473
+        },
+        "day": {
+          "bias": -0.309871,
+          "mae": 5.4254286,
+          "mase": 1.3887133,
+          "n": 402916,
+          "poisson_deviance": 8.0225744,
+          "rmse": 20.1088007,
+          "wape": 0.2706427
+        },
+        "lightgbm": {
+          "bias": -0.4492693,
+          "mae": 3.2645451,
+          "mase": 0.8356054,
+          "n": 402916,
+          "poisson_deviance": 1.5384046,
+          "rmse": 10.343536,
+          "wape": 0.162849
+        },
+        "poisson": {
+          "bias": -0.3827011,
+          "mae": 3.6569734,
+          "mase": 0.9360528,
+          "n": 402916,
+          "poisson_deviance": 1.9749233,
+          "rmse": 10.9243423,
+          "wape": 0.1824249
+        },
+        "previous": {
+          "bias": -0.0459922,
+          "mae": 6.0207214,
+          "mase": 1.5410868,
+          "n": 402916,
+          "poisson_deviance": 15.4596643,
+          "rmse": 19.0763047,
+          "wape": 0.3003384
+        },
+        "week": {
+          "bias": -1.3528651,
+          "mae": 3.8106379,
+          "mase": 0.9753854,
+          "n": 402916,
+          "poisson_deviance": 6.0739967,
+          "rmse": 12.1803608,
+          "wape": 0.1900903
+        }
+      }
+    }
+  },
+  "revision": "b59aa952f34a20b44e14550e0eb69454e07c6fed"
+}

@@ -33,7 +33,44 @@ export type View =
   | "Data"
   | "Settings";
 export type Entry = { bins: number; mean_per_bin: number; total: number };
+type Scores = {
+  n: number;
+  mae: number;
+  rmse: number;
+  wape: number | null;
+  coverage: number;
+  mean_width: number;
+  poisson_deviance: number;
+};
+export type Experiment = {
+  segments?: Record<string, Record<string, Scores>>;
+  champion: string;
+  validation: Record<string, Scores>;
+  test: Record<string, Scores>;
+  gain: Record<string, number>;
+  training_examples: number;
+  rounds: number;
+  seconds: number;
+  parameters: Record<string, number>;
+};
+export type ModelBook = {
+  id: string;
+  duration_s: number;
+  revision: string;
+  created: string;
+  available_after_bins: number;
+  horizons: Record<string, Experiment>;
+};
+export const modelNames: Record<string, string> = {
+  previous: "Last interval",
+  day: "Previous day",
+  week: "Previous week",
+  average: "Zone-time mean",
+  poisson: "Poisson GLM",
+  lightgbm: "LightGBM",
+};
 export type Context = {
+  models?: ModelBook | null;
   dataset: string;
   city: string;
   profile: string;

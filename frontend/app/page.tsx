@@ -12,6 +12,8 @@ import {
   FileText,
   History,
   LayoutDashboard,
+  TrendingUp,
+  FlaskConical,
   Map as MapIcon,
   MapPin,
   PanelRightClose,
@@ -40,11 +42,14 @@ import { HOME } from "@/lib/map";
 import GeoMap from "@/components/GeoMap";
 import { Insights } from "@/components/Insights";
 import { Timing } from "@/components/Timeline";
+import { ForecastPanel } from "@/components/ForecastPanel";
 
 const pages: [View, typeof LayoutDashboard][] = [
   ["Overview", LayoutDashboard],
   ["Map explorer", MapIcon],
   ["Mobility", ChartNoAxesCombined],
+  ["Forecast", TrendingUp],
+  ["Models", FlaskConical],
   ["Reports", FileText],
   ["Data", Database],
   ["Settings", Settings2],
@@ -119,6 +124,7 @@ function Workspace({ study }: { study: Snapshot }) {
   const { meta } = study;
   const [index, setIndex] = useState(meta.default_index);
   const [horizon, setHorizon] = useState(60);
+  const [model, setModel] = useState("");
   const [selection, setSelection] = useState<number[]>([]);
   const [frame, setFrame] = useState<Frame>();
   const [trend, setTrend] = useState<Trend>();
@@ -149,7 +155,12 @@ function Workspace({ study }: { study: Snapshot }) {
     const controller = new AbortController();
     setPending(true);
     setFailure("");
-    const args = "index=" + index + "&horizon=" + horizon;
+    const args =
+      "index=" +
+      index +
+      "&horizon=" +
+      horizon +
+      (model ? "&model=" + encodeURIComponent(model) : "");
     Promise.all([
       api<Frame>("mobility/statistics?" + args, undefined, controller.signal),
       api<Trend>("mobility/trend?" + args + ids, undefined, controller.signal),
@@ -170,7 +181,7 @@ function Workspace({ study }: { study: Snapshot }) {
         if (!controller.signal.aborted) setPending(false);
       });
     return () => controller.abort();
-  }, [index, horizon, ids, retry]);
+  }, [index, horizon, ids, retry, model]);
   const seek = useCallback(
     (i: number) => setIndex(Math.max(0, Math.min(meta.bins - horizon / 15, i))),
     [meta, horizon],
@@ -208,12 +219,16 @@ function Workspace({ study }: { study: Snapshot }) {
     setExpanded(false);
     setWide(false);
     if (v === "Overview") setMetric("actual");
+    if (v === "Forecast") {
+      if (index < meta.test_start) seek(meta.default_index);
+      setMetric("forecast");
+    }
     document.querySelector(".insights")?.scrollTo(0, 0);
   };
   const select = (z: number[]) => {
     setSelection(z);
     if (z.length) {
-      if (!["Overview", "Mobility"].includes(view)) go("Overview");
+      if (!["Overview", "Mobility", "Forecast"].includes(view)) go("Overview");
       setExpanded(false);
     }
   };
@@ -236,11 +251,21 @@ function Workspace({ study }: { study: Snapshot }) {
   const save = () => {
     if (frame)
       download(
-        "reports/zones.csv?index=" + frame.index + "&horizon=" + frame.horizon + ids,
+        "reports/zones.csv?index=" +
+          frame.index +
+          "&horizon=" +
+          frame.horizon +
+          ids +
+          (frame.model ? "&model=" + frame.model : ""),
         "GeoMind-" + frame.issue.slice(0, 10) + "-" + frame.index + ".csv",
       ).catch((e) => setFailure(e.message));
   };
-  const nums = useMemo(() => (frame ? values(frame, zones, metric) : []), [frame, zones, metric]);
+  const activeMetric =
+    !frame?.forecast && ["forecast", "uncertainty", "error"].includes(metric) ? "actual" : metric;
+  const nums = useMemo(
+    () => (frame ? values(frame, zones, activeMetric) : []),
+    [frame, zones, activeMetric],
+  );
   return (
     <main className={"workspace " + (expanded ? "map-expanded " : "") + (wide ? "wide-nav" : "")}>
       <header className="app-header">
@@ -405,9 +430,11 @@ function Workspace({ study }: { study: Snapshot }) {
             <GeoMap
               study={study}
               values={nums}
-              metric={metric}
+              metric={activeMetric}
               onMetric={setMetric}
-              available={layerList}
+              available={
+                frame.forecast ? [...layerList, "forecast", "uncertainty", "error"] : layerList
+              }
               selected={selection}
               select={select}
               focus={focus}
@@ -443,26 +470,47 @@ function Workspace({ study }: { study: Snapshot }) {
       </section>
       {!expanded && (
         <aside className="insights" aria-label="Zone insights" aria-busy={pending}>
-          {frame && trend && (
-            <Insights
-              {...{
-                study,
-                frame,
-                trend,
-                view,
-                go,
-                horizon,
-                changeHorizon,
-                choose,
-                selected: selection,
-                clear: () => select([]),
-                metric,
-                nums,
-                seek,
-                save,
-              }}
-            />
-          )}
+          {frame &&
+            trend &&
+            (view === "Forecast" || view === "Models" ? (
+              <ForecastPanel
+                {...{
+                  study,
+                  frame,
+                  trend,
+                  view,
+                  horizon,
+                  changeHorizon,
+                  choose,
+                  selected: selection,
+                  clear: () => select([]),
+                  seek,
+                  model,
+                  setModel,
+                  metric: activeMetric,
+                  setMetric,
+                }}
+              />
+            ) : (
+              <Insights
+                {...{
+                  study,
+                  frame,
+                  trend,
+                  view,
+                  go,
+                  horizon,
+                  changeHorizon,
+                  choose,
+                  selected: selection,
+                  clear: () => select([]),
+                  metric: activeMetric,
+                  nums,
+                  seek,
+                  save,
+                }}
+              />
+            ))}
         </aside>
       )}
     </main>
