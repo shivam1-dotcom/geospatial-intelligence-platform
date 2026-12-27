@@ -37,7 +37,7 @@ def versions() -> dict:
         "nvidia-ml-py",
         "cuda-toolkit",
     )
-    values = {}
+    values: dict[str, str | None] = {}
     for name in packages:
         try:
             values[name] = metadata.version(name)

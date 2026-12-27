@@ -192,11 +192,11 @@ class History:
 
         def rows(start: int, stop: int, limit: int, seed: int):
             size = (stop - start) * z
-            if limit > size:
+            maximum = min(size, max(TRAIN_SIZES) if start < test else TEST_SIZE)
+            if not 0 < limit <= maximum:
                 raise ValueError("Sample exceeds support")
             # Sample a common set then shuffle before taking nested prefixes.
             rng = np.random.default_rng(seed)
-            maximum = min(size, max(TRAIN_SIZES) if start < test else TEST_SIZE)
             pool = rng.choice(size, size=maximum, replace=False, shuffle=True)
             time, zone = np.divmod(pool[:limit], z)
             return self.features(time + start, zone, points)
