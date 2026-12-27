@@ -67,3 +67,47 @@ The [backup tool](../../scripts/warehouse_backup.py) runs [pg_dump](https://www.
 Plan recovery according to your own recovery-point and recovery-time objectives. This archive covers PostgreSQL only. To preserve the whole local deployment, drain running work, stop all services, and use the Docker host's volume backup facility for a consistent set of `postgres`, `queue`, `objects` and `tracking` volumes. Escrow the corresponding credential volumes separately and keep the release revision and image digests. Use encrypted storage and limit backup access. Restore to an isolated, compatible project with **matched** state and key volumes before first boot. Verify the reader, a previously completed job's digest and MLflow artifacts before accepting new work. A new database alone cannot recover job payloads or tracking data.
 
 For optional service health dashboards and trace inspection see [Monitoring](../monitoring/README.md).
+
+## Optional pipeline profiles
+
+Run `python -m scripts.check_compose` to audit the resolved service list, loopback bindings, workloads, image references and mounts. This command runs without starting services. It requires the Compose plugin. Monitoring, tracing and their health checks are in the [monitoring guide](../monitoring/README.md).
+
+Start the [Kafka image](https://kafka.apache.org/43/getting-started/docker/) alone for a disposable KRaft replay. Only the external listener is published. It uses plaintext on the local loopback interface. The broker is for historical testing. A single controller, short retention and no durable host mount cannot protect a production stream.
+
+```bash
+docker compose --profile kafka up -d --wait kafka
+geomind stream publish --transport kafka --start 2024-06-18T00:00:00-04:00 --topic example --steps 4 --speed 360
+geomind stream consume --transport kafka --topic example --reader kafka-demo --idle 5
+geomind stream inspect --reader kafka-demo --kind weather
+docker compose --profile kafka stop kafka
+```
+
+Use the [streaming extra and commands](../../docs/STREAMING.md). The client defaults to 127.0.0.1:19092. If that port is busy set `GEOMIND_KAFKA_PORT` for Compose and `GEOMIND_KAFKA_BOOTSTRAP` for the client to match. Use distinct consumer and topic names after a broker reset.
+
+Build and run only the desired batch service on Linux. Each service has a specific completion condition and exits. There is no scheduler or listener in these three profiles. Runtime network access is disabled and the only writable host path is the corresponding results directory. Use your ordinary non-root user and create the output directories before launching. Never mount a directory of secrets as data. First builds use the network and can consume several GB, especially CUDA.
+
+```bash
+export GEOMIND_BATCH_UID="$(id -u)" GEOMIND_BATCH_GID="$(id -g)"
+mkdir -p runs/verified runs/spark runs/acceleration
+docker compose --profile airflow build airflow
+docker compose --profile airflow run --rm airflow
+
+python -m pipelines.spark.prepare --spatial-only
+export GEOMIND_CPU="$(awk -F ': ' '/^model name/{print $2;exit}' /proc/cpuinfo)"
+docker compose --profile spark build spark
+docker compose --profile spark run --rm spark
+```
+
+- [Airflow](../../pipelines/airflow/README.md) runs a manual five-task audit of the published NYC data and models. It uses a private temporary SQLite metadata store and writes a verified release receipt in `runs/verified`. Only this receipt survives removal.
+- [Spark](../../pipelines/spark/README.md) runs two local threads and a hash-checked Sedona extension. Check `runs/spark/reconciliation.json`. For all six months of mobility data first prepare the full study and repeat preparation without `--spatial-only`. The job needs read access to the study files in `data`.
+- [GPU worker](../../pipelines/gpu/README.md) requires compatible Linux x86-64 NVIDIA hardware, a driver and [Docker GPU access](https://docs.docker.com/compose/how-tos/gpu-support/). Check the probe before a full run. Work files go to `runs/acceleration`. Use separate directories for partial and publishable evidence.
+
+```bash
+docker compose --profile gpu build gpu-worker
+docker compose --profile gpu run --rm gpu-worker --probe --device cuda
+docker compose --profile gpu run --rm gpu-worker --device cuda --quick \
+  --work runs/acceleration/quick --report runs/acceleration/quick/result.json
+docker compose --profile gpu run --rm gpu-worker
+```
+
+All batch jobs return a process exit code. Check their JSON receipts independently. A successful configuration audit does not establish that an image built, the application ran or a device was used.
