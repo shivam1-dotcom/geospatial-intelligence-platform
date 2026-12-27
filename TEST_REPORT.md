@@ -211,3 +211,7 @@ The [first hosted run](https://github.com/shivam1-dotcom/geospatial-intelligence
 ### Local staging
 
 The [staging receipt](reports/staging.json) includes successful isolated serving and 120-round candidate training, with the same release ID, and a following 80-path Compose probe using existing volumes. The first Compose API start exited 135 after a WSL loop device read error. The affected services started on retry. The probe checked two imported MLflow runs, four cached forecast frames through Redis and object storage, the PostGIS reader and WebSocket replay. The earlier fresh submission is covered separately. No registry publication or cloud run was attempted.
+
+### Parks
+
+The park integration tests read synthetic OSM and GeoParquet inputs and published checked GeoJSON and NPZ files in a disposable directory. Six park tests passed, including the expected 66% footprint in a tract containing an overlapping park, a lake, a private parcel and incomplete OSM relations. A mismatched projection, changed access archive and inconsistent population weights were rejected.
