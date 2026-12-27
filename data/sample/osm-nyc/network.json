@@ -1,0 +1,31 @@
+{
+  "as_of": "2024-01-01T21:21:15Z",
+  "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+  "blocked_nodes_in_extract": 10482,
+  "bounds": [
+    -74.266,
+    40.482,
+    -73.695,
+    40.925
+  ],
+  "directed_edges": 235164,
+  "extract_files": {
+    "buildings.json": "b68ee56a3724c9f82147aa4026612bf3317c99d1df1c9e6e8fd059e8e666b94e",
+    "controls.jsonl": "14af85b2f8ab3c79c16b12c32b8c7ee6388575e8861d64c3303177a586cbdb04",
+    "places.jsonl.gz": "a43647ae8235872711b8fb49a22317c7e3c5576d26c5b251ebeab88c57578fe1",
+    "ways.jsonl.gz": "9bddcdf59f7e11ec98b71b683548e20eccc67a8e05f49df7fa553240c533b3b5"
+  },
+  "files": {
+    "labels.json": "1e5052e3b968f47e8cb50d5c0b2c2bc85d03a29beb07c4ac24879caf6e39e05a",
+    "roads.npz": "390fd1c0ab63dad1b941ae1fbcfa0e684684104a061670e5c8c64dea4d610ef5"
+  },
+  "forbidden_pairs": 4216,
+  "id": "a8ebee69b5407378",
+  "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+  "nodes": 104035,
+  "physical_segments": 148437,
+  "source": "04304c5191be19dd7b7c8ea0614615d389c28db93d40e28e3d8daae910144a54",
+  "street_names": 10459,
+  "turn_rules": 4002,
+  "version": 1
+}

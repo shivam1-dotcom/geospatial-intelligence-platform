@@ -20,3 +20,27 @@ Windows, i5-12450H, 12 logical processors, 7.68 GiB system memory. Full study f9
 The [HTTP samples](reports/http.json) use 50 repeated, body-checked requests per operation after three warmups. The [browser samples](reports/browser.json) use 10 fresh contexts in one Chrome 159 process, 1440 × 930, production build, 2D canvas. The median navigation was 1,146.5 ms. Selection took 166 ms at the median. P95 uses nearest rank, so the browser P95 is the maximum of this small sample. Selection starts after search results appear. Browser timing ends after the selected data settles, before the camera animation necessarily completes.
 
 To repeat, start `uv run geomind demo --port 8317`. In a second shell run `uv run geomind benchmark --url http://127.0.0.1:8317` then `node frontend/scripts/capture.mjs`. Install Playwright Chromium first, or set GEOMIND_BROWSER to chrome to use an installed browser. Run against a test instance. The capture command updates screenshots and timings. The service rate limiter applies.
+
+## Street search on the bundled New York network
+
+Run `python scripts/street_study.py`. [Raw observations](reports/street-study.json) cover eight ordered point pairs in the five boroughs and two objectives. Load and sparse transition construction took 0.243 s. Each method ran once per case after initialization. All 64 runs returned legal transitions with matching cost at each fixed trip and objective. Machine load varied. Per-method P95 below describes this small trip set only.
+
+| Search | Metres median / P95 ms | Duration median / P95 ms |
+|---|---:|---:|
+| Dijkstra | 32.574 / 175.110 | 40.499 / 132.712 |
+| A* | 3.320 / 29.746 | 18.186 / 78.124 |
+| Bidirectional | 28.791 / 154.268 | 27.305 / 205.052 |
+| Sparse, complete origin tree | 47.237 / 60.795 | 58.669 / 94.416 |
+
+A trip from the Empire State Building vicinity to Grand Central gave 136.413 s under modeled speeds. The reverse trip took 207.116 s under the same assumptions. Closing OSM way 988956476 increased the first estimate to 231.733 s. A ten-minute search from the same origin reached 5,280 junctions in 409 H3 cells. These scenarios use the historical network. Taxi records play no role in the street-level measurements.
+
+The [example tour](examples/tour.json) has two active vehicles at distinct depots, one disabled vehicle, eight required services and a paired load. Matrix construction took 901.383 ms, end-to-end 1,417.970 ms. The example is a constructed logistics request using actual New York streets.
+
+| Assignment | Distance km | Driving seconds | Duty seconds | Violations | Assignment ms |
+|---|---:|---:|---:|---:|---:|
+| OR-Tools | 15.729 | 2,167 | 3,007 | 0 | 510.651 |
+| Random seed 42 | 31.298 | 3,953 | 5,108 | 5 | 0.228 |
+| Nearest | 22.737 | 3,028 | 3,868 | 0 | 0.601 |
+| Greedy insertion | 18.458 | 2,459 | 3,398 | 0 | 1.732 |
+
+The randomized route exceeded capacity at four stops and missed one service window. Only feasible proposals were eligible. The search budget and these four proposals do not certify global optimality or predict operational savings.

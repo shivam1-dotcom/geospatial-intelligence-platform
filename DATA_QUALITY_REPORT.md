@@ -24,3 +24,9 @@ The complete grid has 17,468 UTC quarter-hours × 263 TLC zones. Of 4,594,084 ce
 - The training flow graph only includes trips with a valid mapped destination and end time before validation. Full-period statistics are retrospective.
 
 Reproduce with `geomind data process --profile full` then `python scripts/quality_report.py`. Inspect rejection records under `data/quarantine/yellow`.
+
+## OSM extraction
+
+Two complete scans of the pinned archive produced identical SHA-256 values for ways, controls, place observations and building summaries. [Receipt](reports/osm-extract.json). The second completed in 369.6 s including Windows worker startup. The clip contains 80,511 tagged drivable ways, 69,665 mapped amenity and other place objects and 1,168,578 accepted simple building polygons. The streaming filter excluded 622 clipped or invalid candidate ways whose first vertex was inside the study area. Of 18,237 simple via-node turn rules identified statewide, 4,002 matched applicable junctions and directions in the study graph. The extract flagged 2,454 unsupported restriction relations statewide. Those statewide counts are not New York City coverage rates.
+
+The [compiled database](data/sample/osm-nyc/) contains 148,437 physical segments, 104,035 junctions, 235,164 directed edges, 4,216 forbidden edge pairs and 1,703 strongly connected components before turn rules. The largest component has 99,342 junctions. Only these are available for snapping. Audit the reported offsets when interpreting results. Facility candidates are OSM features, which can duplicate institutions or represent centroid points outside entrances.

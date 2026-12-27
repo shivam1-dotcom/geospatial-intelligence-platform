@@ -76,6 +76,8 @@ def test_route_details_and_alternatives(streets):
     assert 14 not in net.way[list(search(net, start, end, costs(net, closed=[14])).edges)]
     paths = alternatives(net, start, end, base, "astar", 3)
     assert 2 <= len({p.edges for p in paths}) == len(paths) <= 3
+    durations = [base.seconds[list(path.edges)].sum() for path in paths]
+    assert durations == sorted(durations)
     item = describe(net, fastest, base)
     assert item["geometry"]["coordinates"][0] == list(net.xy(start))
     assert item["geometry"]["coordinates"][-1] == list(net.xy(end))

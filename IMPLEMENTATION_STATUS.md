@@ -12,6 +12,8 @@ Use [release gates](ROADMAP.md) for scope, [progress](PROGRESS.md) for the imple
 | Fleet planning and comparison | Solvers tested. 360 paired scenarios across 30 dates. [Evidence](reports/fleet-study.json) |
 | Reproducible report and tests | JSON to HTML verification, API and CLI checks, five browser tests. [Verification](TEST_REPORT.md) |
 | Graph prediction | Published the first 263-node graph fit, issue-aligned map, weights, validation and [model card](models/nyc/stgcn/README.md). Multi-seed study in progress |
+| Controlled tabular and seasonal studies | [25 full fits](reports/tabular-full.json), spatial transfer, calibration, quantiles and [extended horizons](EXPERIMENTS.md) |
+| Street routing and dispatch | Offline directed network, facility search, driving catchments and tours. [Guide](docs/ROUTING.md) and [measurements](reports/street-study.json) |
 | Independent extensions | In progress following the first end-to-end workflow |
 
 The mobility demo is local and historical. Fleet outcomes are simulations. No live or cloud deployment is implied by these checks.

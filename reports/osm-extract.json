@@ -1,0 +1,51 @@
+{
+  "as_of": "2024-01-01T21:21:15Z",
+  "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+  "bounds": [
+    -74.266,
+    40.482,
+    -73.695,
+    40.925
+  ],
+  "counts": {
+    "barriers": 10482,
+    "buildings": 1168578,
+    "clipped_or_invalid_ways": 622,
+    "drivable_ways": 80511,
+    "simple_turn_rules_statewide": 18237,
+    "unsupported_turn_rules_statewide": 2454
+  },
+  "files": {
+    "buildings.json": "b68ee56a3724c9f82147aa4026612bf3317c99d1df1c9e6e8fd059e8e666b94e",
+    "controls.jsonl": "14af85b2f8ab3c79c16b12c32b8c7ee6388575e8861d64c3303177a586cbdb04",
+    "places.jsonl.gz": "a43647ae8235872711b8fb49a22317c7e3c5576d26c5b251ebeab88c57578fe1",
+    "ways.jsonl.gz": "9bddcdf59f7e11ec98b71b683548e20eccc67a8e05f49df7fa553240c533b3b5"
+  },
+  "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+  "places": {
+    "bus": 11340,
+    "charging": 69,
+    "commercial": 563,
+    "ferry": 55,
+    "fire": 341,
+    "food": 12497,
+    "fuel": 668,
+    "grocery": 3043,
+    "health": 493,
+    "hospital": 104,
+    "library": 270,
+    "office": 2691,
+    "park": 2047,
+    "parking": 4410,
+    "pharmacy": 999,
+    "police": 128,
+    "post": 285,
+    "rail": 2553,
+    "school": 1945,
+    "shop": 16702,
+    "transit": 8462
+  },
+  "seconds": 369.6,
+  "source": "04304c5191be19dd7b7c8ea0614615d389c28db93d40e28e3d8daae910144a54",
+  "version": 1
+}

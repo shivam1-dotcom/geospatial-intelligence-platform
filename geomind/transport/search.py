@@ -184,7 +184,7 @@ def alternatives(
             result.append(candidate)
             if len(result) == count:
                 break
-    return result
+    return sorted(result, key=lambda path: float(scenario.weight[list(path.edges)].sum()))
 
 
 def describe(net: Network, route: PathResult, scenario: Costs, *, detail: bool = True) -> dict:

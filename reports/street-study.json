@@ -1,0 +1,837 @@
+{
+  "as_of": "2024-01-01T21:21:15Z",
+  "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+  "components": 1703,
+  "core_nodes": 99342,
+  "example": {
+    "alternatives": [
+      {
+        "edges": 19,
+        "metres": 1190.28,
+        "seconds": 136.413
+      },
+      {
+        "edges": 19,
+        "metres": 1192.68,
+        "seconds": 141.964
+      },
+      {
+        "edges": 19,
+        "metres": 1185.29,
+        "seconds": 157.447
+      }
+    ],
+    "catchment": {
+      "cells": 409,
+      "minutes": 10,
+      "ms": 46.959,
+      "reached_junctions": 5280
+    },
+    "closures": [
+      {
+        "closed": 68674961,
+        "metres": 1185.29,
+        "name": "Park Avenue",
+        "seconds": 157.447
+      },
+      {
+        "closed": 420904658,
+        "metres": 1192.68,
+        "name": "East 34th Street",
+        "seconds": 141.964
+      },
+      {
+        "closed": 988956476,
+        "metres": 1879.23,
+        "name": "Park Avenue",
+        "seconds": 231.733
+      }
+    ],
+    "fuel": {
+      "eligible": 667,
+      "mapped": 668,
+      "ms": 245.736
+    },
+    "tour": {
+      "comparisons": [
+        {
+          "duty_s": 3007,
+          "feasible": true,
+          "metres": 15729,
+          "ms": 510.651,
+          "policy": "ortools",
+          "seconds": 2167,
+          "used": 2,
+          "violation_count": 0,
+          "violations": {}
+        },
+        {
+          "duty_s": 5108,
+          "feasible": false,
+          "metres": 31298,
+          "ms": 0.228,
+          "policy": "random",
+          "seconds": 3953,
+          "used": 2,
+          "violation_count": 5,
+          "violations": {
+            "capacity": 4,
+            "window": 1
+          }
+        },
+        {
+          "duty_s": 3868,
+          "feasible": true,
+          "metres": 22737,
+          "ms": 0.601,
+          "policy": "nearest",
+          "seconds": 3028,
+          "used": 2,
+          "violation_count": 0,
+          "violations": {}
+        },
+        {
+          "duty_s": 3398,
+          "feasible": true,
+          "metres": 18458,
+          "ms": 1.732,
+          "policy": "greedy",
+          "seconds": 2459,
+          "used": 2,
+          "violation_count": 0,
+          "violations": {}
+        }
+      ],
+      "matrix_ms": 901.383,
+      "ms": 1417.97,
+      "request_id": "5eb3894671b59c75",
+      "selected": "ortools",
+      "solver_status": 1
+    }
+  },
+  "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+  "load_seconds": 0.243,
+  "method": "One timed run per method and objective per ordered trip after network initialization. Sparse includes one complete origin tree.",
+  "network": "a8ebee69b5407378",
+  "observations": [
+    {
+      "end": [
+        -73.9772,
+        40.7527
+      ],
+      "metric": "distance",
+      "results": {
+        "astar": {
+          "expanded": 54,
+          "metres": 1185.29,
+          "ms": 0.293,
+          "seconds": 157.447
+        },
+        "bidirectional": {
+          "expanded": 91,
+          "metres": 1185.29,
+          "ms": 0.305,
+          "seconds": 157.447
+        },
+        "dijkstra": {
+          "expanded": 430,
+          "metres": 1185.29,
+          "ms": 1.361,
+          "seconds": 157.447
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 1185.29,
+          "ms": 62.004,
+          "seconds": 157.447
+        }
+      },
+      "snap_metres": [
+        61.4,
+        62.9
+      ],
+      "start": [
+        -73.9857,
+        40.7484
+      ],
+      "trip": "Midtown"
+    },
+    {
+      "end": [
+        -73.9857,
+        40.7484
+      ],
+      "metric": "distance",
+      "results": {
+        "astar": {
+          "expanded": 79,
+          "metres": 1723.75,
+          "ms": 0.668,
+          "seconds": 240.959
+        },
+        "bidirectional": {
+          "expanded": 316,
+          "metres": 1723.75,
+          "ms": 1.594,
+          "seconds": 240.959
+        },
+        "dijkstra": {
+          "expanded": 771,
+          "metres": 1723.75,
+          "ms": 2.564,
+          "seconds": 240.959
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 1723.75,
+          "ms": 58.549,
+          "seconds": 240.959
+        }
+      },
+      "snap_metres": [
+        62.9,
+        61.4
+      ],
+      "start": [
+        -73.9772,
+        40.7527
+      ],
+      "trip": "Midtown reverse"
+    },
+    {
+      "end": [
+        -73.9903,
+        40.6935
+      ],
+      "metric": "distance",
+      "results": {
+        "astar": {
+          "expanded": 290,
+          "metres": 3264.56,
+          "ms": 2.309,
+          "seconds": 343.146
+        },
+        "bidirectional": {
+          "expanded": 2311,
+          "metres": 3264.56,
+          "ms": 9.173,
+          "seconds": 343.146
+        },
+        "dijkstra": {
+          "expanded": 3141,
+          "metres": 3264.56,
+          "ms": 6.394,
+          "seconds": 343.146
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 3264.56,
+          "ms": 58.468,
+          "seconds": 343.146
+        }
+      },
+      "snap_metres": [
+        93.5,
+        16.8
+      ],
+      "start": [
+        -74.006,
+        40.713
+      ],
+      "trip": "Lower Manhattan to Brooklyn"
+    },
+    {
+      "end": [
+        -73.9128,
+        40.757
+      ],
+      "metric": "distance",
+      "results": {
+        "astar": {
+          "expanded": 6751,
+          "metres": 13276.3,
+          "ms": 34.046,
+          "seconds": 1833.024
+        },
+        "bidirectional": {
+          "expanded": 35289,
+          "metres": 13276.3,
+          "ms": 156.191,
+          "seconds": 1833.024
+        },
+        "dijkstra": {
+          "expanded": 63688,
+          "metres": 13276.3,
+          "ms": 218.974,
+          "seconds": 1833.024
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 13276.3,
+          "ms": 56.968,
+          "seconds": 1833.024
+        }
+      },
+      "snap_metres": [
+        104.7,
+        9.1
+      ],
+      "start": [
+        -73.9854,
+        40.6727
+      ],
+      "trip": "Brooklyn to Queens"
+    },
+    {
+      "end": [
+        -73.9272,
+        40.8296
+      ],
+      "metric": "distance",
+      "results": {
+        "astar": {
+          "expanded": 1243,
+          "metres": 10157.02,
+          "ms": 4.33,
+          "seconds": 1236.995
+        },
+        "bidirectional": {
+          "expanded": 18421,
+          "metres": 10157.02,
+          "ms": 48.408,
+          "seconds": 1236.995
+        },
+        "dijkstra": {
+          "expanded": 24397,
+          "metres": 10157.02,
+          "ms": 53.029,
+          "seconds": 1236.995
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 10157.02,
+          "ms": 33.282,
+          "seconds": 1236.995
+        }
+      },
+      "snap_metres": [
+        4.4,
+        75.8
+      ],
+      "start": [
+        -73.9857,
+        40.758
+      ],
+      "trip": "Midtown to the Bronx"
+    },
+    {
+      "end": [
+        -73.9832,
+        40.6758
+      ],
+      "metric": "distance",
+      "results": {
+        "astar": {
+          "expanded": 7208,
+          "metres": 17725.44,
+          "ms": 21.759,
+          "seconds": 2068.37
+        },
+        "bidirectional": {
+          "expanded": 46461,
+          "metres": 17725.44,
+          "ms": 150.697,
+          "seconds": 2068.37
+        },
+        "dijkstra": {
+          "expanded": 42364,
+          "metres": 17725.44,
+          "ms": 93.649,
+          "seconds": 2068.37
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 17725.44,
+          "ms": 37.507,
+          "seconds": 2068.37
+        }
+      },
+      "snap_metres": [
+        26.1,
+        62.7
+      ],
+      "start": [
+        -74.0744,
+        40.6425
+      ],
+      "trip": "Staten Island to Brooklyn"
+    },
+    {
+      "end": [
+        -73.959,
+        40.775
+      ],
+      "metric": "distance",
+      "results": {
+        "astar": {
+          "expanded": 472,
+          "metres": 4640.0,
+          "ms": 1.846,
+          "seconds": 565.471
+        },
+        "bidirectional": {
+          "expanded": 3676,
+          "metres": 4640.0,
+          "ms": 8.73,
+          "seconds": 565.471
+        },
+        "dijkstra": {
+          "expanded": 7385,
+          "metres": 4640.0,
+          "ms": 12.119,
+          "seconds": 565.471
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 4640.0,
+          "ms": 36.611,
+          "seconds": 565.471
+        }
+      },
+      "snap_metres": [
+        47.4,
+        9.5
+      ],
+      "start": [
+        -73.944,
+        40.808
+      ],
+      "trip": "Uptown"
+    },
+    {
+      "end": [
+        -73.814,
+        40.706
+      ],
+      "metric": "distance",
+      "results": {
+        "astar": {
+          "expanded": 2048,
+          "metres": 8181.45,
+          "ms": 7.557,
+          "seconds": 1212.867
+        },
+        "bidirectional": {
+          "expanded": 17467,
+          "metres": 8181.45,
+          "ms": 62.699,
+          "seconds": 1212.867
+        },
+        "dijkstra": {
+          "expanded": 32256,
+          "metres": 8181.45,
+          "ms": 66.831,
+          "seconds": 1212.867
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 8181.45,
+          "ms": 34.328,
+          "seconds": 1212.867
+        }
+      },
+      "snap_metres": [
+        137.0,
+        92.9
+      ],
+      "start": [
+        -73.847,
+        40.7577
+      ],
+      "trip": "Queens"
+    },
+    {
+      "end": [
+        -73.9772,
+        40.7527
+      ],
+      "metric": "time",
+      "results": {
+        "astar": {
+          "expanded": 125,
+          "metres": 1190.28,
+          "ms": 0.381,
+          "seconds": 136.413
+        },
+        "bidirectional": {
+          "expanded": 71,
+          "metres": 1190.28,
+          "ms": 0.19,
+          "seconds": 136.413
+        },
+        "dijkstra": {
+          "expanded": 341,
+          "metres": 1190.28,
+          "ms": 0.606,
+          "seconds": 136.413
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 1190.28,
+          "ms": 39.937,
+          "seconds": 136.413
+        }
+      },
+      "snap_metres": [
+        61.4,
+        62.9
+      ],
+      "start": [
+        -73.9857,
+        40.7484
+      ],
+      "trip": "Midtown"
+    },
+    {
+      "end": [
+        -73.9857,
+        40.7484
+      ],
+      "metric": "time",
+      "results": {
+        "astar": {
+          "expanded": 253,
+          "metres": 1805.71,
+          "ms": 0.742,
+          "seconds": 207.116
+        },
+        "bidirectional": {
+          "expanded": 276,
+          "metres": 1805.71,
+          "ms": 0.937,
+          "seconds": 207.116
+        },
+        "dijkstra": {
+          "expanded": 661,
+          "metres": 1805.71,
+          "ms": 1.275,
+          "seconds": 207.116
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 1805.71,
+          "ms": 41.67,
+          "seconds": 207.116
+        }
+      },
+      "snap_metres": [
+        62.9,
+        61.4
+      ],
+      "start": [
+        -73.9772,
+        40.7527
+      ],
+      "trip": "Midtown reverse"
+    },
+    {
+      "end": [
+        -73.9903,
+        40.6935
+      ],
+      "metric": "time",
+      "results": {
+        "astar": {
+          "expanded": 1071,
+          "metres": 3264.56,
+          "ms": 3.683,
+          "seconds": 343.146
+        },
+        "bidirectional": {
+          "expanded": 1322,
+          "metres": 3264.56,
+          "ms": 4.208,
+          "seconds": 343.146
+        },
+        "dijkstra": {
+          "expanded": 2382,
+          "metres": 3264.56,
+          "ms": 4.952,
+          "seconds": 343.146
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 3264.56,
+          "ms": 40.192,
+          "seconds": 343.146
+        }
+      },
+      "snap_metres": [
+        93.5,
+        16.8
+      ],
+      "start": [
+        -74.006,
+        40.713
+      ],
+      "trip": "Lower Manhattan to Brooklyn"
+    },
+    {
+      "end": [
+        -73.9128,
+        40.757
+      ],
+      "metric": "time",
+      "results": {
+        "astar": {
+          "expanded": 19065,
+          "metres": 15781.08,
+          "ms": 56.292,
+          "seconds": 1234.685
+        },
+        "bidirectional": {
+          "expanded": 21345,
+          "metres": 15781.08,
+          "ms": 59.174,
+          "seconds": 1234.685
+        },
+        "dijkstra": {
+          "expanded": 55807,
+          "metres": 15781.08,
+          "ms": 126.486,
+          "seconds": 1234.685
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 15781.08,
+          "ms": 39.236,
+          "seconds": 1234.685
+        }
+      },
+      "snap_metres": [
+        104.7,
+        9.1
+      ],
+      "start": [
+        -73.9854,
+        40.6727
+      ],
+      "trip": "Brooklyn to Queens"
+    },
+    {
+      "end": [
+        -73.9272,
+        40.8296
+      ],
+      "metric": "time",
+      "results": {
+        "astar": {
+          "expanded": 6916,
+          "metres": 12843.7,
+          "ms": 29.091,
+          "seconds": 991.026
+        },
+        "bidirectional": {
+          "expanded": 14666,
+          "metres": 12843.7,
+          "ms": 80.814,
+          "seconds": 991.026
+        },
+        "dijkstra": {
+          "expanded": 19524,
+          "metres": 12843.7,
+          "ms": 51.856,
+          "seconds": 991.026
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 12843.7,
+          "ms": 95.318,
+          "seconds": 991.026
+        }
+      },
+      "snap_metres": [
+        4.4,
+        75.8
+      ],
+      "start": [
+        -73.9857,
+        40.758
+      ],
+      "trip": "Midtown to the Bronx"
+    },
+    {
+      "end": [
+        -73.9832,
+        40.6758
+      ],
+      "metric": "time",
+      "results": {
+        "astar": {
+          "expanded": 12462,
+          "metres": 18744.86,
+          "ms": 89.88,
+          "seconds": 1649.456
+        },
+        "bidirectional": {
+          "expanded": 28939,
+          "metres": 18744.86,
+          "ms": 271.95,
+          "seconds": 1649.456
+        },
+        "dijkstra": {
+          "expanded": 31541,
+          "metres": 18744.86,
+          "ms": 136.064,
+          "seconds": 1649.456
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 18744.86,
+          "ms": 85.932,
+          "seconds": 1649.456
+        }
+      },
+      "snap_metres": [
+        26.1,
+        62.7
+      ],
+      "start": [
+        -74.0744,
+        40.6425
+      ],
+      "trip": "Staten Island to Brooklyn"
+    },
+    {
+      "end": [
+        -73.959,
+        40.775
+      ],
+      "metric": "time",
+      "results": {
+        "astar": {
+          "expanded": 2992,
+          "metres": 4659.43,
+          "ms": 20.045,
+          "seconds": 564.396
+        },
+        "bidirectional": {
+          "expanded": 3264,
+          "metres": 4659.43,
+          "ms": 18.292,
+          "seconds": 564.396
+        },
+        "dijkstra": {
+          "expanded": 6961,
+          "metres": 4659.43,
+          "ms": 29.143,
+          "seconds": 564.396
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 4659.43,
+          "ms": 75.667,
+          "seconds": 564.396
+        }
+      },
+      "snap_metres": [
+        47.4,
+        9.5
+      ],
+      "start": [
+        -73.944,
+        40.808
+      ],
+      "trip": "Uptown"
+    },
+    {
+      "end": [
+        -73.814,
+        40.706
+      ],
+      "metric": "time",
+      "results": {
+        "astar": {
+          "expanded": 3079,
+          "metres": 9336.35,
+          "ms": 16.327,
+          "seconds": 716.528
+        },
+        "bidirectional": {
+          "expanded": 6976,
+          "metres": 9336.35,
+          "ms": 36.318,
+          "seconds": 716.528
+        },
+        "dijkstra": {
+          "expanded": 18436,
+          "metres": 9336.35,
+          "ms": 67.985,
+          "seconds": 716.528
+        },
+        "sparse": {
+          "expanded": null,
+          "metres": 9336.35,
+          "ms": 92.74,
+          "seconds": 716.528
+        }
+      },
+      "snap_metres": [
+        137.0,
+        92.9
+      ],
+      "start": [
+        -73.847,
+        40.7577
+      ],
+      "trip": "Queens"
+    }
+  ],
+  "os": "Windows",
+  "source": "04304c5191be19dd7b7c8ea0614615d389c28db93d40e28e3d8daae910144a54",
+  "summary": {
+    "distance": {
+      "astar": {
+        "median_ms": 3.32,
+        "p95_ms": 29.746
+      },
+      "bidirectional": {
+        "median_ms": 28.791,
+        "p95_ms": 154.268
+      },
+      "dijkstra": {
+        "median_ms": 32.574,
+        "p95_ms": 175.11
+      },
+      "sparse": {
+        "median_ms": 47.237,
+        "p95_ms": 60.795
+      }
+    },
+    "time": {
+      "astar": {
+        "median_ms": 18.186,
+        "p95_ms": 78.124
+      },
+      "bidirectional": {
+        "median_ms": 27.305,
+        "p95_ms": 205.052
+      },
+      "dijkstra": {
+        "median_ms": 40.499,
+        "p95_ms": 132.712
+      },
+      "sparse": {
+        "median_ms": 58.669,
+        "p95_ms": 94.416
+      }
+    }
+  },
+  "transition_arcs": 843591,
+  "versions": {
+    "h3": "4.5.1",
+    "numpy": "2.4.6",
+    "ortools": "9.15.6755",
+    "scipy": "1.18.1"
+  }
+}
