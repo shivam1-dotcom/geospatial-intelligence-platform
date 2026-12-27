@@ -1877,6 +1877,34 @@ dd {
   font: 600 12px var(--mono);
   box-shadow: 0 1px 5px #020e1c99;
 }
+.street-name {
+  font-size: 10px;
+  font-weight: 530;
+  letter-spacing: 0.1px;
+  fill: #afc1d2;
+  stroke: #17283b;
+  paint-order: stroke;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.domain-pin em {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 155px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  font:
+    600 11px/1.4 "Inter Variable",
+    sans-serif;
+  text-shadow:
+    0 0 4px #070d14,
+    0 1px 2px #070d14;
+}
 span.domain-pin {
   pointer-events: none;
 }

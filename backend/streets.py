@@ -3,7 +3,7 @@
 import threading
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 
 from geomind.transport.contracts import Directions, Isochrone, Nearest, Tour
 from geomind.transport.service import RoadRequest, Streets
@@ -37,6 +37,22 @@ def routes(path: Path) -> APIRouter:
     def directions(request: Directions) -> dict:
         """Best legal path for modeled costs with optional heuristic alternatives."""
         return run(request)
+
+    @api.get("/labels")
+    def labels(
+        lon: float = Query(ge=-180, le=180),
+        lat: float = Query(ge=-90, le=90),
+        zoom: int = Query(ge=12, le=17),
+    ) -> list[dict]:
+        """Street label anchors visible near a snapped viewport centre."""
+        if not slot.acquire(timeout=0.5):
+            return []
+        try:
+            return service.net.labels(lon, lat, zoom)
+        except FileNotFoundError:
+            return []
+        finally:
+            slot.release()
 
     @api.post("/nearest")
     def nearest(request: Nearest) -> dict:

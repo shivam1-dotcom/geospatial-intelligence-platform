@@ -131,3 +131,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Completed 14 full and 12 development neural fits. Matched timestamps and zones against reference and XGBoost predictions. Graph structure helped without weather, while delayed weather worsened both primary models. Graph MAE fell below LightGBM and remained higher than XGBoost at every horizon. [Evidence and paired intervals](EXPERIMENTS.md).
 
 - Replayed every XGBoost prediction from its native UBJ file. All 2,271,268 values matched. The initial publication check caught differing Git heads during training. The training implementation fingerprints agreed, so the revised manifest preserves exact member revisions as well as the shared source ID. Verified explanation additivity on 6,144 rows. Eleven model, report and scenario tests passed.
+
+- Added the matched forecast comparison, error-difference intervals, XGBoost TreeSHAP attribution, and a separate street-name layer that follows the close-zoom route map. Production TypeScript and export succeeded. Confirmed the forecast and both route cases in Chrome and reviewed refreshed route and reach screenshots.

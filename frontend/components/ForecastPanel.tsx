@@ -48,6 +48,13 @@ export function ForecastPanel({
   const single = zones.length === 1 ? zones[0] : null;
   const choice = frame.model || model || experiment.champion;
   const challenger = run.challengers?.[choice];
+  const boosted = run.challengers?.xgboost;
+  const comparison = boosted?.name === "xgboost" ? boosted.comparisons[String(horizon)] : null;
+  const contributions =
+    challenger?.name === "xgboost" ? challenger.contributions[String(horizon)] : null;
+  const drivers = Object.entries(contributions?.mean_abs_log_contribution ?? {})
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 7);
   const scores = experiment.test[choice];
   const gain = Object.entries(experiment.gain)
     .sort((a, b) => b[1] - a[1])
@@ -100,10 +107,16 @@ export function ForecastPanel({
         <div className="row form-line">
           Horizon <Horizon value={horizon} change={changeHorizon} />
         </div>
-        {challenger && (
+        {challenger?.name === "stgcn" && (
           <p className="caution">
             Research model · {fmt(challenger.parameters)} parameters. Joint 15, 30 and 60 minute
             forecasts use a common issue window.
+          </p>
+        )}
+        {contributions && (
+          <p className="caution">
+            Research model · {contributions.trees} boosted trees fitted independently for this
+            horizon. The original deployment choice stays fixed.
           </p>
         )}
         {!lab &&
@@ -236,12 +249,67 @@ export function ForecastPanel({
       </section>
       {lab && (
         <>
-          {challenger && (
+          {comparison && (
+            <section className="section">
+              <h3>Matched model study</h3>
+              <p>
+                June · {fmt(comparison.n)} matching zone windows. Each difference is the change in
+                MAE when moving from the reference below to the graph model. Negative values favor
+                the graph.
+              </p>
+              <dl>
+                <dt>Graph · three-seed MAE</dt>
+                <dd>{fmt(comparison.mae.stgcn_graph, 3)}</dd>
+                {(["lightgbm", "xgboost", "stgcn_identity"] as const).map((k) => {
+                  const r = comparison.paired["stgcn_graph minus " + k];
+                  return (
+                    <div key={k} style={{ display: "contents" }}>
+                      <dt>{k === "stgcn_identity" ? "Self only" : modelNames[k]}</dt>
+                      <dd>
+                        {fmt(r.delta_mae, 3)} [{r.paired_block_95.map((x) => fmt(x, 3)).join(", ")}]
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
+              <p>
+                95% intervals resample three-day blocks. Graph errors are averaged across three
+                seeds. Boosted trees use one seed. The map shows an individual fitted run.
+              </p>
+            </section>
+          )}
+          {challenger?.name === "xgboost" && contributions && (
+            <section className="section">
+              <h3>XGBoost contributions</h3>
+              <p>
+                Mean absolute TreeSHAP contribution to the log rate on{" "}
+                {fmt(contributions.explanation_rows)} sampled test rows. Related features can share
+                credit.
+              </p>
+              {drivers.map(([name, n]) => (
+                <div className="importance" key={name}>
+                  <span>{name.replaceAll("_", " ")}</span>
+                  <i style={{ width: (100 * n) / drivers[0][1] + "%" }} />
+                  <b>{fmt(n, 3)}</b>
+                </div>
+              ))}
+              <dl>
+                <dt>Experiment</dt>
+                <dd>{challenger.id}</dd>
+                <dt>Horizon run</dt>
+                <dd>{challenger.members[String(horizon)]}</dd>
+                <dt>Rescored rows</dt>
+                <dd>{fmt(contributions.native_rows)}</dd>
+                <dt>Max replay error</dt>
+                <dd>{fmt(contributions.max_native_delta, 6)}</dd>
+              </dl>
+            </section>
+          )}
+          {challenger?.name === "stgcn" && (
             <section className="section">
               <h3>Graph support weights</h3>
               <p>
-                Learned mixture of neighboring signals. These shares describe the network, not
-                causal effects.
+                Learned mixture of neighboring signals. These model weights cannot show causality.
               </p>
               {["Boundaries", "Distance", "Outbound", "Inbound", "Time band"].map((label, i) => (
                 <div className="importance" key={label}>

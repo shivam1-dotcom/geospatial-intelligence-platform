@@ -18,6 +18,7 @@ test("street routing, restrictions, nearest facility, travel-time area and assig
   expect(first.routes[0].seconds).toBeGreaterThan(0);
   await expect(page.locator(".results-area")).toContainText("Best path");
   await expect(page.locator(".domain-layer polyline").first()).toBeVisible();
+  await expect(page.locator(".street-name").first()).toBeVisible();
   await page.getByText("Test a closure or delay").click();
   await page
     .getByRole("button", { name: /^Delay / })

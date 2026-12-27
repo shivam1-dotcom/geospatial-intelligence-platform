@@ -54,22 +54,47 @@ export type Experiment = {
   seconds: number;
   parameters: Record<string, number>;
 };
-export type ModelBook = {
-  challengers?: Record<
+export type MatchedScore = {
+  n: number;
+  mae: Record<string, number>;
+  paired: Record<
     string,
-    {
-      id: string;
+    { delta_mae: number; paired_block_95: number[]; better_dates: number; dates: number }
+  >;
+};
+type Challenger = {
+  id: string;
+  revision: string;
+  duration_s: number;
+  start: number;
+  stop: number;
+} & (
+  | {
+      name: "stgcn";
       graph: string;
-      revision: string;
-      duration_s: number;
       parameters: number;
       learning: { training_issues: number; selected_epoch: number };
       options: { width: number; dropout: number; epochs: number };
       mix: number[];
-      start: number;
-      stop: number;
     }
-  >;
+  | {
+      name: "xgboost";
+      members: Record<string, string>;
+      comparisons: Record<string, MatchedScore>;
+      contributions: Record<
+        string,
+        {
+          mean_abs_log_contribution: Record<string, number>;
+          trees: number;
+          native_rows: number;
+          explanation_rows: number;
+          max_native_delta: number;
+        }
+      >;
+    }
+);
+export type ModelBook = {
+  challengers?: Record<string, Challenger>;
   id: string;
   duration_s: number;
   revision: string;
@@ -85,6 +110,7 @@ export const modelNames: Record<string, string> = {
   poisson: "Poisson GLM",
   lightgbm: "LightGBM",
   stgcn: "Graph · STGCN",
+  xgboost: "XGBoost",
 };
 export type Context = {
   models?: ModelBook | null;

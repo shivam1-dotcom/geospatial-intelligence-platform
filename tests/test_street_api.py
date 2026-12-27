@@ -15,6 +15,11 @@ def test_route_integration(streets, tmp_path, monkeypatch):
     meta = client.get(base + "context").json()
     assert meta["available"] and meta["id"] == streets.meta["id"]
     a, b = streets.xy(0), streets.xy(2)
+    anchors = client.get(base + "labels", params={"lon": a[0], "lat": a[1], "zoom": 14}).json()
+    assert anchors and len(anchors) == len({row["text"] for row in anchors})
+    assert (
+        client.get(base + "labels", params={"lon": a[0], "lat": a[1], "zoom": 4}).status_code == 422
+    )
     query = {"start": a, "end": b, "algorithm": "bidirectional", "count": 2}
     route = client.post(base + "directions", json=query)
     assert route.is_success and len(route.json()["routes"]) == 2

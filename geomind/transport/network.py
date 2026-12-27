@@ -287,6 +287,48 @@ class Network:
         xy = self.vertices[self.offsets[i - 1] : self.offsets[i]] / SCALE
         return xy if ref > 0 else xy[::-1]
 
+    def labels(self, lon: float, lat: float, zoom: int) -> list[dict]:
+        """Position close-zoom street names on relatively straight, long segments."""
+        radius = 0.11 * 2 ** (12 - zoom)
+        inside = (np.abs(self.lon - lon) < radius) & (np.abs(self.lat - lat) < radius * COS_LAT)
+        candidates = np.flatnonzero(
+            inside[self.u] & inside[self.v] & (self.street > 0) & (self.length >= 35)
+        )
+        priority = {
+            "primary": 4,
+            "motorway": 4,
+            "trunk": 4,
+            "secondary": 3,
+            "tertiary": 2,
+            "residential": 1,
+        }
+        output = []
+        seen = set()
+
+        def importance(e: int) -> float:
+            k = int(self.u[e])
+            ratio = math.hypot((self.lon[k] - lon) * COS_LAT, self.lat[k] - lat) / radius
+            return (
+                priority.get(self.kinds[self.category[e]], 0)
+                + min(float(self.length[e]) / 180, 1)
+                - ratio
+            )
+
+        for e in sorted(map(int, candidates), key=importance, reverse=True):
+            if self.street[e] in seen:
+                continue
+            a, b = self.xy(self.u[e]), self.xy(self.v[e])
+            if metres(*a, *b) < 0.96 * self.length[e]:
+                continue
+            name = self.name(e)
+            if len(name) > 38:
+                continue
+            seen.add(self.street[e])
+            output.append({"a": a, "b": b, "text": name, "class": self.kinds[self.category[e]]})
+            if len(output) >= 300:
+                break
+        return output
+
     def name(self, edge: int) -> str:
         return (
             self.names[self.street[edge]]
