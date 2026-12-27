@@ -101,3 +101,15 @@ Qwen 2.5 0.5B Instruct Q4_K_M ran at loopback with llama.cpp b13368, two CPU thr
 Question 65 asked about refused rides. All modes supplied completed pickups instead, an unsupported answer. The appropriate response is that the public records cannot measure refused requests. Two ranking counts were misread, five geography or subject phrasings went unrecognized in the offline path, two glossary requests missed and the final STGCN issue was outside archive support. See the individual records for these failures. Query execution, conversational interpretation and truthfulness require separate checks.
 
 The [original auditor result](reports/copilot-auditor-v1.json) is retained for transparency. The [measurement correction](EXPERIMENTS.md#copilot-measurement-correction) concerned reported SQL equality only. All three columns above use the corrected boundary capture. This small internal evaluation does not establish accuracy on unrestricted user questions.
+
+### Development regression
+
+The [revised interpretation rules](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/commit/4617303) strengthen scope recognition, keep rejected and canceled requests distinct from recorded pickups, parse display counts and use the requested approved glossary heading. Running the same questions after inspecting failures measures regression behavior. **These are reused questions. Use the first evaluation for the comparison on unseen phrasing.**
+
+| Follow-up configuration | Full checks | Numerical | SQL tasks | Unsupported results | Subsequent p50 / p95 |
+|---|---:|---:|---:|---:|---:|
+| [Offline](reports/copilot-followup-offline.json) | 63/64 | 59/59 | 25/25 | 0/16 | 229 / 686 ms |
+| [PostGIS + Qdrant](reports/copilot-followup-postgis.json) | 63/64 | 59/59 | 25/25 | 0/16 | 235 / 943 ms |
+| [Local Qwen](reports/copilot-followup-local.json) | 63/64 | 59/59 | 25/25 | 0/16 | 1,656 / 2,851 ms |
+
+All three declined the unavailable final graph prediction. Each returned 63 answers with matching expected citations and 136 in-tolerance fields. Each declined or clarified the other 24 requests. In one case an unknown place elicited clarification instead of an explicit out-of-scope label. The revised runs executed 46 statements each. The number changed because refusal happens before SQL, and a previously misinterpreted spatial request now runs.

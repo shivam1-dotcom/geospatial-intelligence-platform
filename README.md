@@ -27,6 +27,9 @@ Open [the local dashboard](http://127.0.0.1:8000) or [the API explorer](http://1
 | 3 | In **Fleet**, set available vehicles and travel constraints | The solver conserves every car. Amber arrows connect zone anchors. |
 | 4 | Open **Simulator** and reduce the fleet by 20% | Compare the unshocked reference to the scenario, then inspect the five policies under common simulated requests. |
 | 5 | In **Reports**, download the brief and JSON | A content ID links the selected data, run, scenario and evidence. The header also exports CSV. |
+| 6 | In **Copilot**, ask “Compare pickups in Brooklyn and Queens in February”, then “And for March?” | Check the area, time period and query bindings. Save the matching printable brief and JSON. |
+
+[Copilot guide](docs/COPILOT.md) · [First evaluation and error analysis](BENCHMARKS.md#geomind-copilot) · [Phone view](docs/screens/copilot-mobile.png)
 
 [Forecast screenshot](docs/screens/forecast.png) · [Simulator screenshot](docs/screens/simulator.png) · [Step-by-step demonstration](docs/DEMO.md)
 

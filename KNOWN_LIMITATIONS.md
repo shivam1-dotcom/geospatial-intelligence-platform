@@ -13,3 +13,7 @@ The imagery study covers a regional square crossing administrative boundaries. T
 - [Terrain screening](docs/ENVIRONMENT.md#topography-and-recorded-flooding) performed poorly in the non-tidal FloodNet cohort. Dates of deployment cannot verify uptime. Elevation tiles use different acquisition periods. No output predicts storms, water depth, casualties or safety.
 
 - The [pickup anomaly benchmark](docs/ANOMALIES.md) demonstrates ranking, workload and reaction to artificial changes. There is no ground-truth incident registry. Winter comparisons favor increases in June. A volume gate can leave geographically sparse areas unreviewed. A different temporal, spatial or traffic reference can change the alert count materially.
+
+### Copilot
+
+The analyst supports specific English intents, a bounded set of places and time windows, and archived studies. A valid SQL result may still answer a misunderstood question. Check the interpreted scope, period and measures. The [first evaluation](BENCHMARKS.md#geomind-copilot) includes a serious example involving refused trips. Corrections passed the reused prompts. Unseen user language still needs monitoring. Chat history is per tab. Canceled server computation can still finish. The local language model is optional and has low raw proposal accuracy. It never decides access or supplies numerical evidence. The configurable external provider was tested with transport doubles only.

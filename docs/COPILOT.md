@@ -150,3 +150,5 @@ For the warehouse measurement configure the [analytics login](../database/README
 ```
 
 On Windows use `.venv\Scripts\python.exe`. Changed code requires the explicit `--development` flag. The run stores the changed hashes and labels the scores accordingly. The same questions can serve as regression checks only after inspection.
+
+For questions naming one glossary method, the service now prioritizes that method's approved passage over a nearby topic. This affects explanatory text only. A numeric question still needs a validated analytical plan. The [results and failure history](../BENCHMARKS.md#geomind-copilot) include the original confusion between geodesic and driving distances.
