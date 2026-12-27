@@ -20,7 +20,9 @@ Use [release gates](ROADMAP.md) for scope, [progress](PROGRESS.md) for the imple
 | Urban environment | [Air and precipitation experiments](models/environment/README.md), terrain screen, green-space buffers, thermal contrasts and [spatial regression](docs/ENVIRONMENT.md). Five [interactive studies](docs/screens/environment.png) verified on desktop and mobile |
 | Anomaly review | [Nine detectors, four July rules and three sensor archives](docs/ANOMALIES.md) with delayed overview, [map](docs/screens/anomalies.png), queue and evidence export |
 | Conversational analytics | [Copilot](docs/COPILOT.md) over 16 typed actions, bounded read-only SQL, optional PostGIS and Qdrant, local Qwen trial, interactive evidence, [frozen and development scores](BENCHMARKS.md#geomind-copilot) |
-| Independent extensions | In progress following the first end-to-end workflow |
+| Event processing | [Replay](docs/STREAMING.md) over HTTP and WebSockets, SQLite and Kafka recovery, two full-day reconciliations, desktop and phone checks |
+| Independent data pipelines | [Spark and Sedona](pipelines/spark/README.md), [incremental dbt](pipelines/dbt/README.md) and [Airflow release audit](pipelines/airflow/README.md) executed locally |
+| Model operations and deployment | In progress following the first end-to-end workflow |
 
 The mobility demo is local and historical. Fleet outcomes are simulations. No live or cloud deployment is implied by these checks.
 

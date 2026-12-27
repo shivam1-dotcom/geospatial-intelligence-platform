@@ -1,0 +1,128 @@
+{
+  "airflow": "3.4.1",
+  "python": "3.12.16",
+  "environment": "Ubuntu on WSL2, DAG.test, SQLite metadata, one task at a time",
+  "inputs": {
+    "requirements.txt": "c62cc267da77f56f48b6c105521b0271d12ce846bbb74ca43051d5facb63a88e",
+    "nyc.py": "0850db9796b633bb20f60c996fbda5bf791b506f59fbb7786a4008c154cd8e0c",
+    "audit.py": "4a6e39a72a305493e39a125edc1e5991559a21c545bac019a3e2191955e3678f"
+  },
+  "runs": [
+    {
+      "id": "manual__2026-12-27T13:49:54.829451+00:00",
+      "mode": "verify",
+      "profile": "full",
+      "state": "success",
+      "start_utc": "2026-12-27 13:50:03.814192",
+      "end_utc": "2026-12-27 13:50:48.156693",
+      "elapsed_seconds": 44.342501,
+      "tasks": [
+        {
+          "task": "stage",
+          "state": "success",
+          "attempts": 1,
+          "seconds": 13.832743
+        },
+        {
+          "task": "fingerprint",
+          "state": "success",
+          "attempts": 1,
+          "seconds": 2.143088
+        },
+        {
+          "task": "calendar",
+          "state": "success",
+          "attempts": 1,
+          "seconds": 5.363172
+        },
+        {
+          "task": "scores",
+          "state": "success",
+          "attempts": 1,
+          "seconds": 10.11788
+        },
+        {
+          "task": "receipt",
+          "state": "success",
+          "attempts": 1,
+          "seconds": 4.019832
+        }
+      ],
+      "receipt_sha256": "6b4a034965c5978a51d7fe0d43f499a159e68581d33f00b7a2f316cef43fa8b7",
+      "counts": {
+        "accepted": 20254960,
+        "bins": 17468,
+        "dataset": "f9a0cfd4c17ed85c",
+        "missing": 0,
+        "split": 14588,
+        "zeros": 3283660,
+        "zones": 263
+      },
+      "version": {
+        "dataset": "f9a0cfd4c17ed85c",
+        "files": 16,
+        "release": "025f74bef36980ccf864db841b2014eabf968c065ba9215dd6e2309a51cdc749"
+      },
+      "predictions": 18168829,
+      "checks": 24
+    },
+    {
+      "id": "manual__2026-12-27T13:51:59.849938+00:00",
+      "mode": "verify",
+      "profile": "dev",
+      "state": "success",
+      "start_utc": "2026-12-27 13:52:09.096562",
+      "end_utc": "2026-12-27 13:53:00.073627",
+      "elapsed_seconds": 50.977065,
+      "tasks": [
+        {
+          "task": "stage",
+          "state": "success",
+          "attempts": 1,
+          "seconds": 13.499282
+        },
+        {
+          "task": "fingerprint",
+          "state": "success",
+          "attempts": 1,
+          "seconds": 2.237416
+        },
+        {
+          "task": "calendar",
+          "state": "success",
+          "attempts": 1,
+          "seconds": 10.815897
+        },
+        {
+          "task": "scores",
+          "state": "success",
+          "attempts": 1,
+          "seconds": 3.049722
+        },
+        {
+          "task": "receipt",
+          "state": "success",
+          "attempts": 1,
+          "seconds": 10.15001
+        }
+      ],
+      "receipt_sha256": "d31b4559004495fc83601895d6be1c45f0e552d3868a4fb589995cc4630fb8a6",
+      "counts": {
+        "accepted": 2840334,
+        "bins": 2976,
+        "dataset": "e8ef000c47d144ca",
+        "missing": 0,
+        "split": 2304,
+        "zeros": 29639,
+        "zones": 58
+      },
+      "version": {
+        "dataset": "e8ef000c47d144ca",
+        "files": 9,
+        "release": "299a9988e227cdbfab28269fa9613eb821ecfffbc5bb62fa4b69811303dc0240"
+      },
+      "predictions": 700176,
+      "checks": 18
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "counts": {
+    "accepted": 20254960,
+    "bins": 17468,
+    "dataset": "f9a0cfd4c17ed85c",
+    "missing": 0,
+    "split": 14588,
+    "zeros": 3283660,
+    "zones": 263
+  },
+  "predictions": {
+    "dataset": "f9a0cfd4c17ed85c",
+    "evaluations": [
+      {
+        "coverage": 0.9045020067596113,
+        "horizon": 15,
+        "mae": 1.3468738368111992,
+        "model": "average",
+        "n": 757440,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.9524054710604141,
+        "horizon": 15,
+        "mae": 1.83691381495564,
+        "model": "day",
+        "n": 757440,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.9005650612589776,
+        "horizon": 15,
+        "mae": 1.183860955514191,
+        "model": "lightgbm",
+        "n": 757440,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.9001346641318124,
+        "horizon": 15,
+        "mae": 1.3732279135990002,
+        "model": "poisson",
+        "n": 757440,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.957669254330376,
+        "horizon": 15,
+        "mae": 1.4345030629488804,
+        "model": "previous",
+        "n": 757440,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.9506772813688213,
+        "horizon": 15,
+        "mae": 1.5608483840304181,
+        "model": "week",
+        "n": 757440,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.9005631394130187,
+        "horizon": 15,
+        "mae": 1.155960944622428,
+        "model": "stgcn",
+        "n": 756651,
+        "run": "b2b46ffe21dd557b"
+      },
+      {
+        "coverage": 0.9015275137304605,
+        "horizon": 15,
+        "mae": 1.1280816414819492,
+        "model": "xgboost",
+        "n": 757440,
+        "run": "9dd6f4252cbe97c7"
+      },
+      {
+        "coverage": 0.9053669089261824,
+        "horizon": 30,
+        "mae": 2.373920863719361,
+        "model": "average",
+        "n": 757177,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.9380118519183758,
+        "horizon": 30,
+        "mae": 3.213177368039441,
+        "model": "day",
+        "n": 757177,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.8996681093060143,
+        "horizon": 30,
+        "mae": 1.9702222674628023,
+        "model": "lightgbm",
+        "n": 757177,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.8981836479449323,
+        "horizon": 30,
+        "mae": 2.2799904953970733,
+        "model": "poisson",
+        "n": 757177,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.9345793651946639,
+        "horizon": 30,
+        "mae": 2.7437970250020802,
+        "model": "previous",
+        "n": 757177,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.935902701746091,
+        "horizon": 30,
+        "mae": 2.6059494675617456,
+        "model": "week",
+        "n": 757177,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.90034639483725,
+        "horizon": 30,
+        "mae": 1.9210937419937988,
+        "model": "stgcn",
+        "n": 756651,
+        "run": "b2b46ffe21dd557b"
+      },
+      {
+        "coverage": 0.9006573099816819,
+        "horizon": 30,
+        "mae": 1.866043813954358,
+        "model": "xgboost",
+        "n": 757177,
+        "run": "9dd6f4252cbe97c7"
+      },
+      {
+        "coverage": 0.9054716110862208,
+        "horizon": 60,
+        "mae": 4.307667204285485,
+        "model": "average",
+        "n": 756651,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.928302480271618,
+        "horizon": 60,
+        "mae": 5.74675378741322,
+        "model": "day",
+        "n": 756651,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.8994516626555704,
+        "horizon": 60,
+        "mae": 3.4478395907474964,
+        "model": "lightgbm",
+        "n": 756651,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.8967436770717279,
+        "horizon": 60,
+        "mae": 3.9286616463182575,
+        "model": "poisson",
+        "n": 756651,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.9240891771767962,
+        "horizon": 60,
+        "mae": 5.720412713390982,
+        "model": "previous",
+        "n": 756651,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.9247526270367712,
+        "horizon": 60,
+        "mae": 4.435334123658067,
+        "model": "week",
+        "n": 756651,
+        "run": "4a655819fdc76909"
+      },
+      {
+        "coverage": 0.8998349305029664,
+        "horizon": 60,
+        "mae": 3.3561245600912195,
+        "model": "stgcn",
+        "n": 756651,
+        "run": "b2b46ffe21dd557b"
+      },
+      {
+        "coverage": 0.9008367133592634,
+        "horizon": 60,
+        "mae": 3.2221389981390285,
+        "model": "xgboost",
+        "n": 756651,
+        "run": "9dd6f4252cbe97c7"
+      }
+    ],
+    "scored_values": 18168829
+  },
+  "validator": "4a6e39a72a305493e39a125edc1e5991559a21c545bac019a3e2191955e3678f",
+  "version": {
+    "dataset": "f9a0cfd4c17ed85c",
+    "files": 16,
+    "release": "025f74bef36980ccf864db841b2014eabf968c065ba9215dd6e2309a51cdc749"
+  }
+}

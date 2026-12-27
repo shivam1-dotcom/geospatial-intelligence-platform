@@ -167,3 +167,7 @@ Keep the historical dashboard independent of a broker. A connection-local WebSoc
 ### Optional batch checks
 
 [PostGIS reporting transformations](pipelines/dbt/README.md) read the aggregate views with a separate restricted login. Target rows are keyed by dataset, zone and New York civil date. They preserve observed support, null percentages for missing or zero baselines and the 92-quarter spring transition. [Spark and Sedona](pipelines/spark/README.md) cross-check trip aggregation and exact WKB spatial assignments independently, with a local two-thread launcher and no dependency on a live database.
+
+### Publication boundary
+
+An [on-demand Airflow DAG](pipelines/airflow/README.md) wraps an optional isolated build and two independent verification tasks. It checks source identities before and after the read, reconstructs calendar-aware counts and recomputes errors and coverage directly from archived arrays. Small run summaries travel through the Airflow metadata store. The atomic local receipt ties dataset, file-set digest, validator and numerical checks together. Operational approval remains separate from these integrity checks.

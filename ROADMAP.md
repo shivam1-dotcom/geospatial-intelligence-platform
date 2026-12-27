@@ -27,7 +27,7 @@ These gates cover the 16 minimum acceptance criteria. A small local demonstratio
 | 14 · Imagery | Georeferenced, masked change analysis and held-out metrics where labels exist |
 | 15 · Environment | Spatial exposure and anomaly diagnostics with coverage labels |
 | 16 · Copilot | Grounded tools, refusal of unsupported questions, read-only enforcement |
-| 17 · Streaming | Checkpoints, deduplication, lateness and optional scale-out |
+| 17 · Streaming | [Two event transports](docs/STREAMING.md), restart, deduplication, lateness and optional local scale-out checks complete. [Release validation](pipelines/airflow/README.md) run on two builds |
 | 18 · Operations | Evaluation, model validation, promotion, rollback and drift |
 | 19 · Infrastructure | Local containers, optional cloud templates and hardware benchmarks |
 | 20 · Release | Clean-run acceptance, technical and executive reports, demonstration, limitations |

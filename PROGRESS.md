@@ -285,3 +285,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Completed the optional [Spark and Sedona audit](pipelines/spark/README.md) under WSL2. The independent SQL calculations matched all six months of pickup counts and every OSM point assignment, including unmatched elements. Published timings and source digests. No cluster was provisioned.
 
 - Built the [PostGIS reporting marts](pipelines/dbt/README.md) using a dedicated restricted reporting login. Four models and 16 data tests succeeded twice. The first incremental table held 49,664 zone-days across full and development versions, the repeat inserted zero rows. [Sanitized report](reports/dbt-results.json).
+
+- Completed the [Airflow verification workflow](pipelines/airflow/README.md) on both NYC releases. The full bundle yielded 18,168,829 forecast values across 24 model and horizon checks. The 58-zone build yielded 700,176 across 18 checks. Both wrote receipts after checking the source again. This closes the local pipeline verification phase.
