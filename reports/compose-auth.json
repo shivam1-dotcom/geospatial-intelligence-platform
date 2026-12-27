@@ -2,7 +2,8 @@
   "acceleration": "2432b74d49c955eb136cf556a297ea4587533c9e9c5cbf0c0a60224f61a2113c",
   "api_paths": 83,
   "authenticated": true,
-  "checked_utc": "2026-12-27T21:24:00.776430+00:00",
+  "checked_utc": "2026-12-27T21:58:36.406548+00:00",
+  "compose_revision": "7fdbe3ba5dcf330aa23cc14c2ad7fab781f81c43",
   "dataset": "f9a0cfd4c17ed85c",
   "job": {
     "attempts": 1,
@@ -41,6 +42,18 @@
     "s3",
     "external"
   ],
+  "shutdown_exit_codes": {
+    "api": 0,
+    "broker": 0,
+    "check-storage": 0,
+    "credentials": 0,
+    "frontend": 0,
+    "migrate": 0,
+    "storage": 0,
+    "tracking": 0,
+    "warehouse": 0,
+    "worker": 0
+  },
   "sql_engine": "postgis",
   "tracking": {
     "experiments_returned": 2,

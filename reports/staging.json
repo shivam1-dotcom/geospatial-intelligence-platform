@@ -1,18 +1,19 @@
 {
+  "api_image": "sha256:1ad2578be33a4626ae55bf02cd3be965d0e7e24e2dc1998150a20a7dc0c9d975",
   "candidate": {
     "deployed": false,
     "files": {
       "card.json": "2b9c8c4e11dd8fe1184833d43b7d4b51153a9530bfb67822670a44a10e99024c",
-      "execution.json": "389a4d66c959ff495f0d9aa5a6b1d619c38db624027bdcb94fa5efbd3158e78c",
+      "execution.json": "9bb26b0c0fe7a86789923f8ffecd739382b83586471af2070db0c7d8846631fe",
       "model.txt": "af1f3896d4aaccbbbe340cc5ab6d9752af98807aa0469e42c9c59f9c0006bd03"
     },
-    "job": "d71edb2c7e70415ead6da598279a6528",
+    "job": "adb8767d04ce40cc9b0591aff8962d45",
     "release": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a"
   },
   "combined": {
     "active": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a",
     "anonymous_context": 401,
-    "checked_utc": "2026-12-27T21:15:13.233015+00:00",
+    "checked_utc": "2026-12-27T21:45:12.660563+00:00",
     "civic": "5a89b523d3c3e66c",
     "dashboard": true,
     "dataset": "f9a0cfd4c17ed85c",
@@ -26,7 +27,7 @@
     "local_only": true,
     "online_batch_agreement": true,
     "operator_metrics": 200,
-    "revision": "93a6bdfb9b7561c50b17163f941bec5c2d4abd17",
+    "revision": "bf5af3046f5cc0cd57ddbba552387904b1b29f00",
     "services": "767579a94dd8a17d",
     "viewer_metrics": 403,
     "zones": [
@@ -38,7 +39,7 @@
     "acceleration": "2432b74d49c955eb136cf556a297ea4587533c9e9c5cbf0c0a60224f61a2113c",
     "api_paths": 83,
     "authenticated": false,
-    "checked_utc": "2026-12-27T21:19:31.423242+00:00",
+    "checked_utc": "2026-12-27T21:48:44.498602+00:00",
     "dataset": "f9a0cfd4c17ed85c",
     "job": {
       "attempts": 1,
@@ -79,12 +80,51 @@
     "zone_230_march_pickups": 122966
   },
   "deployed": false,
-  "environment": "Local Docker Engine in WSL. Existing named volumes. Standard Compose, then an authenticated pass in a new job namespace.",
-  "image": "sha256:1fb9ef855c213e571168703e4b74a0fdc01293648111b1228c253a0464f51687",
+  "earlier_access_check": {
+    "api_oom_killed": false,
+    "checked_utc": "2026-12-27T21:54:43.551526+00:00",
+    "compose_revision": "b8d5e7cf47d447331aae45378c517548616b2bc1",
+    "exit_codes": {
+      "api": 137,
+      "broker": 0,
+      "check-storage": 0,
+      "credentials": 0,
+      "frontend": 0,
+      "migrate": 0,
+      "storage": 0,
+      "tracking": 0,
+      "warehouse": 0,
+      "worker": 0
+    },
+    "job_digest": "c1486695780fe3f9f4935a549e291d972ab728d9d07b9aee547c037411c646e1"
+  },
+  "environment": "Local Docker Engine in WSL. Existing named volumes. Standard Compose, then two authenticated runs in separate job namespaces.",
+  "frontend_image": "sha256:6885fcb05826f9391c3aeeab4b6d9cbe81289f10efc20c58451db815a647b098",
+  "image": "sha256:a36be9dcbd235b025084541a0ee4fd11fafe60d27e381d31056ab31e09564866",
   "network_disabled_for": [
     "combined",
     "candidate"
   ],
   "published": false,
-  "source_revision": "93a6bdfb9b7561c50b17163f941bec5c2d4abd17"
+  "source_revision": "bf5af3046f5cc0cd57ddbba552387904b1b29f00",
+  "standard_startup": {
+    "api": "healthy",
+    "broker": "healthy",
+    "check-storage": "completed",
+    "credentials": "completed",
+    "frontend": "healthy",
+    "migrate": "completed",
+    "storage": "healthy",
+    "tracking": "healthy",
+    "warehouse": "healthy",
+    "worker": "healthy"
+  },
+  "tracking_shutdown": {
+    "authenticated_compose_revision": "7fdbe3ba5dcf330aa23cc14c2ad7fab781f81c43",
+    "grace_seconds": 60,
+    "initial_exit": 137,
+    "oom_killed": false,
+    "rehearsal_elapsed_seconds": 16,
+    "rehearsal_exit": 0
+  }
 }
