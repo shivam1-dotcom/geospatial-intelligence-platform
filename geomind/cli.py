@@ -119,6 +119,20 @@ def anomalies_conditional(
     emit(run(cfg, model_dir, output))
 
 
+@anomalies_app.command("july")
+def anomalies_july(
+    model_dir: Path = Path("models/anomalies"),
+    reference: Path = Path("data/sample/anomalies/demand"),
+    conditional: Path = Path("models/anomalies-conditional"),
+    target: Path = Path("data/sample/anomalies/later"),
+    output: Path = Path("reports/anomaly-july.json"),
+) -> None:
+    """Freeze second-half June review budgets and evaluate July unchanged and perturbed cases."""
+    from geomind.anomalies.july import run
+
+    emit(run(settings("full"), model_dir, reference, conditional, target, output))
+
+
 @environment_app.command("download")
 def environment_data(
     refresh: bool = False,

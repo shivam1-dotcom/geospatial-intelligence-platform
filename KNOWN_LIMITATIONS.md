@@ -11,3 +11,5 @@ The imagery study covers a regional square crossing administrative boundaries. T
 - Prior-day environmental records assume source availability. Test PM2.5 MAE did not improve on persistence and only 64% of wet days were inside the station-only precipitation intervals. [Results and assumptions](docs/ENVIRONMENT.md#one-published-day-ahead).
 
 - [Terrain screening](docs/ENVIRONMENT.md#topography-and-recorded-flooding) performed poorly in the non-tidal FloodNet cohort. Dates of deployment cannot verify uptime. Elevation tiles use different acquisition periods. No output predicts storms, water depth, casualties or safety.
+
+- The [pickup anomaly benchmark](docs/ANOMALIES.md) demonstrates ranking, workload and reaction to artificial changes. There is no ground-truth incident registry. Winter comparisons favor increases in June. A volume gate can leave geographically sparse areas unreviewed. A different temporal, spatial or traffic reference can change the alert count materially.

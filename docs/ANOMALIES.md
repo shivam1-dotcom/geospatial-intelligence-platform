@@ -51,3 +51,34 @@ Compare six preselected zones between 10 am and 5 pm on each designated date wit
 | [June 30, lower Fifth Avenue and Village](https://www.nyc.gov/assets/cecm/downloads/pdf/june-2024-pride-street-closures-info.pdf) | 1,740 | 3,647.75 | 23 | 0 |
 
 Every event-window review was a decline. Road restrictions, service availability, weather, reporting and ordinary calendar variation are possible explanations. These comparisons establish temporal coincidence only. Neither a taxi zone nor a date identifies parade participants.
+
+## Does conditioning on the rest of the city help?
+
+The [follow-up design](../EXPERIMENTS.md#anomaly-follow-up-registered-before-scoring-july) preserves June as the first test and adds the independent July 2024 file. After running the June study, run the following.
+
+```sh
+geomind anomalies conditional
+geomind anomalies july
+python -m scripts.anomaly_workload
+```
+
+The [conditional expectation](../models/anomalies-conditional) is computed **after** the quarter closes. A busy city and unusually high demand at one location can carry different meanings. The model uses earlier pickups and activity at the same time elsewhere in NYC, excluding the focal count. The rolling alternative only uses the four previous occurrences of that weekday around that time.
+
+For each alternative rank the absolute square-root Poisson deviance in four expected-activity bands using June 1–15. Freeze the largest June 16–30 review volume within the original ensemble budget (1,251), preserving ties. This gave 1,250 reviews for rolling and 1,248 for conditional. Keep the original ensemble and spatial rules unchanged. Differences still need to exceed both size gates. For these alternatives the second gate uses 1.5 times the square root of the expected count with a scale floor of one.
+
+The [July test](../reports/anomaly-july.json) covers 782,688 recorded zone-quarters. The four rightmost columns are sensitivities to isolated artificial changes at the same 2,048 sampled points across 49 zones.
+
+| Rule | Observed reviews | Declines | July 4 reviews | +50% | Double | Half | Zero |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Ensemble | 1,836 | 682 | 433 | 2.2% | 20.5% | 4.8% | 50.1% |
+| Spatial | 1,636 | 50 | 122 | 8.9% | 47.8% | 5.8% | 53.0% |
+| Rolling | 3,878 | 2,590 | 1,086 | 7.6% | 44.4% | 10.0% | 99.2% |
+| Conditional | 2,422 | 917 | 179 | 18.8% | 66.7% | 22.6% | 100% |
+
+The baseline changed the meaning of a decline. July 4 accounted for 28% of the rolling reviews. Even the best rule missed most 50% increases. On unchanged sampled cells the conditional rule marked 0.20% and rolling marked 0.44%. The winter rules marked none by design. Mean absolute differences from observed pickups were 1.310 for winter, 1.280 for rolling and 0.982 for conditional. Those are descriptive errors for expectations of a closed quarter.
+
+### How much is due to higher review volume?
+
+A [separate analysis](../reports/anomaly-workload.json) matched workloads using July scores **after observing July**, making it a retrospective comparison. At 1,636 reviews the conditional rule detected 59.8% of the injected doublings versus 47.8% with spatial contrast. Both reached this budget without splitting a tie. The difference was +12.0 percentage points (95% paired day bootstrap range +9.3 to +14.6). In a broader sample of 2,048 cells with at least eight pickups, the difference was +9.8 points (+8.1 to +11.7). Other budgets can require fractional weighting of tied cases. The script publishes both boundaries and the weighting. These ranges condition on the fitted models, July thresholds and available dates.
+
+For a team looking for isolated changes with access to the entire closed panel, the conditional rule deserves a monitored trial. Keep a separate citywide and delivery check. A simultaneous shock can move the reference along with the observation. Verify alert value against an independently adjudicated queue before relying on either method for operations.

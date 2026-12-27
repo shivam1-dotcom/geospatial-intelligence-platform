@@ -64,3 +64,5 @@ The [regional raster build](reports/satellite-qa.json) took 27.72 s on the study
 ## Pickup anomaly benchmark
 
 The [nine-method run](reports/anomaly-fit.json) scored 1,540,128 May–June zone-quarters in 69.50 s after 7.47 s preparation and 22.09 s training and verification on two CPU threads. Whole function 99.56 s, peak process working set 682,971,136 bytes. Excludes interpreter startup and subsequent calibration. The [full comparison](docs/ANOMALIES.md) includes review workload and per-method perturbation outcomes.
+
+- **Anomaly review** · [June](reports/anomaly-evaluation.json) and [July](reports/anomaly-july.json) span 1,540,128 recorded quarters by zone. The original ensemble identified 2,390 June and 1,836 July reviews. Conditional July detection of isolated injected doublings reached 66.7% at 2,422 reviews and 59.8% at a [retrospectively matched](reports/anomaly-workload.json) 1,636 reviews. The independent unit for paired resampling was the date. These checks do not estimate incident precision.
