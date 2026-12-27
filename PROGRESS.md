@@ -104,3 +104,7 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Added a separate model run identity for reports and allocation records, bounds checks for the last partial horizons and an optional dashboard archive. Ten replay, plan and report checks passed. TypeScript passed. The reference deployment still needs no deep-learning runtime.
 
 - The corrected scientific export passed both paired tests. Re-executed all eleven development regressions, including two completely excluded borough groups and warm versus cold local history. Numeric block contrasts now serialize correctly. The results show why current pickup history matters in sparse geographic transfer.
+
+### Extended forecast designs
+
+- Added a forward-only two-step citywide seasonal model, rolling-origin Optuna search, calibrated quantile regressors and isolated 180- and 1,440-minute fits. Three tests passed, including equality to a truncated Statsmodels filter, no effect from future changes, ordered quantiles, conformal adjustment and fold embargoes.
