@@ -269,3 +269,9 @@ The [catalog and file dictionary](DATA_DICTIONARY.md) received eight offline che
 ### Client release
 
 The production export at [93a6bdf](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/commit/93a6bdfb9b7561c50b17163f941bec5c2d4abd17) passed 59 of 59 Playwright tests locally on Windows, one Chrome 159 worker in 4.1 minutes. Coverage includes deferred panels, phone viewports, reports, offline API reference, map selections and WebGL arc teardown. The test process alone used the higher loopback request limit. The [independent Ubuntu job](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/runs/52171465545) passed the paper rebuild, documentation link check, 876 Python tests and 59 browser flows with 94.94% backend coverage. See [startup variation](BENCHMARKS.md#startup-variation-and-deferred-panels) for the individual timing misses.
+
+### Browser verification of the recorded scenario
+
+At [bf5af30](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/commit/bf5af3046f5cc0cd57ddbba552387904b1b29f00), Chrome passed **62 of 62 Playwright tests** in 4.1 minutes against the production export on Windows. The three new [fleet checks](frontend/e2e/fleet.spec.ts) verify the result heading and download control after scrolling at desktop, tablet and phone sizes.
+
+The 68.05-second [recording](docs/demo/GeoMind-Walkthrough.mp4?raw=true) used the separate base installation. Running `geomind report` against its [exported inputs](docs/demo/GeoMind-Scenario.json) reproduced the [HTML](docs/demo/GeoMind-Scenario.html) byte for byte, with SHA-256 `01738ef388c3f659aa34249c14cbb3e9e733254764600ba8a0f55abbc89da7d0`. The [offline review](docs/demo/index.html) loaded the video, compared all five policy counts against that export and resolved local links without requesting the network in Chrome at 320, 390, 1,024 and 1,420 CSS pixels wide.

@@ -59,6 +59,8 @@ Open the [dashboard](http://127.0.0.1:8080), [API reference](http://127.0.0.1:80
 
 ### Reproduce the recording
 
+After cloning, open [docs/demo/index.html](docs/demo/index.html) directly in your browser. It plays the video and compares all five policies offline. The full dashboard runs separately.
+
 During this one-hour simulation, the risk-adjusted policy serves 6,360 trips with 1,500 available vehicles. It serves 5,687 after a 20% fleet reduction. Both scenarios use the same generated requests. Open the downloaded [printable brief](docs/demo/GeoMind-Scenario.html) or rebuild it from the [browser export](docs/demo/GeoMind-Scenario.json) after installing the Python environment.
 
 ```sh
@@ -184,7 +186,7 @@ The base installation skips tests requiring external services, raw inputs or opt
 | Evidence | Observed result |
 |---|---|
 | [Five local Python environments](reports/test-matrix.json) | 902 unique cases passed, 95.59% backend line coverage |
-| [Chromium](TEST_REPORT.md) | 59 desktop and mobile browser flows |
+| [Chromium](TEST_REPORT.md) | 62 desktop and mobile browser flows |
 | [Local load test](reports/locust.json) | 2,600 validated requests at 1, 4 and 8 clients |
 | [Initial map timing](BENCHMARKS.md#startup-variation-and-deferred-panels) | 2.00 s p95 over 30 fresh contexts. One of those loads exceeded 3 s. |
 | [CPU and CUDA](BENCHMARKS.md#accelerator-study) | 23 of 24 device pairs met output tolerances. One small XGBoost fit is excluded. |

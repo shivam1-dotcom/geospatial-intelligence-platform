@@ -70,7 +70,7 @@ All 16 core steps have an executed local path. The [demonstration](docs/DEMO.md)
 | Map, playback, selection and data export | Chrome desktop and phone viewport. [Screens](docs/screens) |
 | Baselines, gradient boosting and intervals | Fitted, selected, calibrated and scored on chronological periods. [Card](MODEL_CARD.md) |
 | Fleet planning and comparison | Solvers tested. 360 paired scenarios across 30 dates. [Evidence](reports/fleet-study.json) |
-| Reproducible report and tests | JSON to HTML verification, API and CLI checks, 59 browser flows on Chrome. [Verification](TEST_REPORT.md) |
+| Reproducible report and tests | JSON to HTML verification, API and CLI checks, 62 browser flows on Chrome. [Verification](TEST_REPORT.md) |
 | Graph prediction | Published the 263-node graph fit and [model card](models/nyc/stgcn/README.md). [14 citywide fits](reports/neural-full.json) and [12 development fits](reports/neural-dev.json) compared on aligned timestamps |
 | Controlled tabular and seasonal studies | [25 full fits](reports/tabular-full.json), spatial transfer, calibration, quantiles and [extended horizons](EXPERIMENTS.md) |
 | Street routing and dispatch | Offline directed network, facility search, driving catchments and tours. [Guide](docs/ROUTING.md) and [measurements](reports/street-study.json) |
