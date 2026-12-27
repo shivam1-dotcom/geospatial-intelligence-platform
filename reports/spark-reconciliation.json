@@ -1,0 +1,108 @@
+{
+  "code": "1c377ea0dd953b381b3360d7868d417c644a79748bc1667e885af3681e560d36",
+  "configuration": {
+    "spark.driver.memory": "800m",
+    "spark.sql.adaptive.enabled": "false",
+    "spark.sql.autoBroadcastJoinThreshold": "-1",
+    "spark.sql.files.maxPartitionBytes": "33554432",
+    "spark.sql.shuffle.partitions": "24"
+  },
+  "cpu": "Intel Core i5-12450H",
+  "dataset": "f9a0cfd4c17ed85c",
+  "default_parallelism": 2,
+  "driver_elapsed_s": 155.9490942859993,
+  "jar_sha256": "0ee2a6886d864c7e52d33b1a08208effc89e0778ce03fbe8b35f32e9c235611a",
+  "java": "17.0.21.1",
+  "master": "local[2]",
+  "mobility": {
+    "cells": 4594084,
+    "elapsed_s": 27.13560478299769,
+    "files": 6,
+    "first_quarter": 1893428,
+    "last_quarter": 1910895,
+    "mismatches": 0,
+    "pickups": 20254960,
+    "zero": 3283660
+  },
+  "platform": "Linux 6.18.58.1-microsoft-standard-WSL2",
+  "python": "3.12.16",
+  "sedona": "sedona-spark-shaded-3.5_2.12-1.9.1.jar",
+  "sources": {
+    "assignment_s": 0.7287249000000884,
+    "bins": 17468,
+    "cells": 4594084,
+    "code": "a12233a09cdc847e54732716ef2cec2d50f1feb2a50c946f03233decad758e9f",
+    "dataset": "f9a0cfd4c17ed85c",
+    "extra_matches": 0,
+    "files": {
+      "gold/full/panel.parquet": "c308c2b992f8180a75450b507e71952b9e587697230d3c81c7ec9187494722b3",
+      "sample/nyc/analysis.parquet": "582b84e0d9b96b7423630e3531c162a44a459df55206e9df0accb973d9addd9a",
+      "sample/osm-nyc/places.jsonl.gz": "a43647ae8235872711b8fb49a22317c7e3c5576d26c5b251ebeab88c57578fe1",
+      "silver/yellow/month=2024-01/trips.parquet": "d339c7e42eacde4524bcc0c290bcb046b7d292a27dffc324131a4ce6f5cca67b",
+      "silver/yellow/month=2024-02/trips.parquet": "ce3ec91072ddad6a6eda38629a67436fb342da254bac87624321b6dcb1c883e1",
+      "silver/yellow/month=2024-03/trips.parquet": "c61c073613ff23c7401c0429f345de7db98de54c3c8be95b1903341a04c90103",
+      "silver/yellow/month=2024-04/trips.parquet": "fbda6cb8a5a4ee564715571bd8c00dddd1c67e5d9c1907d437009a47ec67ade9",
+      "silver/yellow/month=2024-05/trips.parquet": "ecfe2a320d425916a258c60c80f5aaf1f2ee8ede3b4f354dc5dce9dabcc057dc",
+      "silver/yellow/month=2024-06/trips.parquet": "b7b3f6b33458b9e6573ab5e004b8075c13f383e267bfc45abe0026038f7f5b8b"
+    },
+    "geos": "3.14.1",
+    "pair_rows": 69665,
+    "panel": "gold/full/panel.parquet",
+    "pickups": 20254960,
+    "places": "sample/osm-nyc/places.jsonl.gz",
+    "poi": 69665,
+    "pyarrow": "24.0.0",
+    "reference_sha256": "1a36629deabb7c90dd1e3e802b67fd136c7b453ed7b988702460994496f5a0cc",
+    "shapely": "2.2.0",
+    "silver": {
+      "2024-01": {
+        "accepted": 2952588,
+        "path": "silver/yellow/month=2024-01/trips.parquet"
+      },
+      "2024-02": {
+        "accepted": 2996418,
+        "path": "silver/yellow/month=2024-02/trips.parquet"
+      },
+      "2024-03": {
+        "accepted": 3568957,
+        "path": "silver/yellow/month=2024-03/trips.parquet"
+      },
+      "2024-04": {
+        "accepted": 3501432,
+        "path": "silver/yellow/month=2024-04/trips.parquet"
+      },
+      "2024-05": {
+        "accepted": 3709937,
+        "path": "silver/yellow/month=2024-05/trips.parquet"
+      },
+      "2024-06": {
+        "accepted": 3525628,
+        "path": "silver/yellow/month=2024-06/trips.parquet"
+      }
+    },
+    "source_s": 3.029940500000521,
+    "unmatched": 3184,
+    "zero": 3283660,
+    "zone_count": 263,
+    "zones": "sample/nyc/analysis.parquet"
+  },
+  "spark": "3.5.8",
+  "spark_session_s": 19.889202778002073,
+  "spatial": {
+    "elapsed_s": 103.44600202899892,
+    "extra_matches": 0,
+    "join_operators": [
+      "BroadcastIndexJoin",
+      "SpatialIndex"
+    ],
+    "n": 263,
+    "pair_errors": 0,
+    "pair_rows": 69665,
+    "partitions": 8,
+    "poi": 69665,
+    "unmatched": 3184,
+    "valid_anchors": 263
+  },
+  "verification_s": 4.903619687996979,
+  "virtual_memory_bytes": 3935064064
+}
