@@ -78,3 +78,9 @@ Calibrate on 368 gauge-days in October through December. Divide absolute residua
 Compared with the average, the 14-day paired calendar-block 95% interval for the MAE difference was [−0.617, −0.062] mm. A UTC−4 day gave 1.960 mm for the median and 2.188 mm for the average. The predicted wet-day probability reduced Brier error from 0.1947 to 0.0997 relative to a constant training frequency. In the 20–40% bin actual occurrence reached 52.1%. Check [reliability by bin](../reports/precip-outlook.json) before interpreting these probabilities.
 
 The 90% interval covered 88.0% overall and 78.8% of wet days. Real delivery timestamps remain unknown. This is a test of archived forecast information. Differences from the station-only experiment also reflect a different year and site set.
+
+## Park proximity
+
+After [preparing the site study](SITES.md), run `geomind environment parks` with the streets extra. This reads the January 2024 OpenStreetMap extract, resolves rings including interior exclusions, and selects park ways and multipolygons without a restrictive access tag. Unmarked access does not establish public entry. The point-only features are excluded from the polygon analysis. Compute straight-line buffers in EPSG:32618, union overlaps and intersect each with the tract land geometry.
+
+The [results](../reports/parks.json) compare several residential support assumptions. At 500 m, spreading ACS residents uniformly over land yields 90.39% within reach of park area. Removing parks from the residential denominator gives 90.34% (about 7.79 million). A check on 14,493 tract land fragments gave 7.81 million using distance to polygon area and 7.21 million with the earlier point-based park inventory. The geometric representation and feature inclusion rules both differ. The metric ignores fences, routes, entrances, hours and access rights. The [derived database](../data/sample/osm-nyc/parks) is distributed under ODbL.

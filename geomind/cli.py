@@ -138,6 +138,19 @@ def environment_outlook(
     emit(run(Settings().home, model_dir, output, mirror, refresh))
 
 
+@environment_app.command("parks")
+def environment_parks(
+    streets: Path = Path("data/sample/osm-nyc"), output: Path = Path("reports/parks.json")
+) -> None:
+    """Compare straight-line proximity to mapped park areas against POI anchors."""
+    from geomind.environment.parks import run
+    from geomind.io import write_json
+
+    result = run(Settings().home, streets)
+    write_json(output, result)
+    emit(result["results"])
+
+
 @satellite_app.command("download")
 def satellite_data(
     refresh: bool = False,

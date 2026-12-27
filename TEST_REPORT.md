@@ -59,3 +59,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Environmental forecasts · 36 tests passed. Replacing future observations left fitted parameters and calibration unchanged. Reloaded JSON coefficients and text-format boosters reproduced all issued test predictions and probabilities. Static checks passed for 111 source files.
 
 - Forecast archive · 39 environmental tests passed including UTC accumulation boundaries, rejected units and locations, strict missing-hour propagation and invariance of fitted parameters and predictions to changing the entire 2025 outcome panel. Ruff and mypy passed after making the alternate clock argument list explicit.
+
+- Parks · Four tests verified fragmented rings and interior holes, overlapping records, nested reweighting and a 144-tract comparison against direct geometry intersections. Confirmed that the published map includes Central Park, Prospect Park, Van Cortlandt Park and Flushing Meadows-Corona Park.

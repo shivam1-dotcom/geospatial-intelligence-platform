@@ -125,3 +125,5 @@ Regional inference verifies the selected training artifacts and input split, che
 The environment silver tables separate measurements from deployment metadata. Validate the inventory relationship before export and attach the exact source digest set to the published manifest. Analyses can read the four compact tables without fetching new national archives or interpreting provider schemas at query time.
 
 The original station panel remains frozen. A [second observation reader](geomind/environment/outlook_data.py) checks the 2025 gauge clock and aligns only the requested archived lead times. Both experiments preserve separate model, input and output hashes, allowing comparison without rewriting previous evaluation dates.
+
+Park proximity reuses the Census tract identifiers and independently computed residential integration points. The [derived park database](data/sample/osm-nyc/parks) remains inside the ODbL data partition. Environmental release assembly verifies its tract IDs, records its version and joins it by position only after alignment.

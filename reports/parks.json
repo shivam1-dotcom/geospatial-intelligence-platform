@@ -1,0 +1,94 @@
+{
+  "as_of": "2024-01-01T21:21:15Z",
+  "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+  "bands": [
+    0,
+    300,
+    500,
+    800,
+    1000,
+    1500
+  ],
+  "census": "bf0ef4ebd2fe44df",
+  "files": {
+    "parks.geojson.gz": "7f04562e109f598f627d4dc962e8f0263c22dc9511c672563c1d0b22e5032631",
+    "proximity.npz": "3cdd20a0c8c516877535bef4ce50cd027a74a71059fbdc394a55a2c642802274"
+  },
+  "id": "9092a8f892210dfa",
+  "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+  "notice": "Uniform population over tract land. Straight-line proximity to park area ignores barriers, entrances, opening hours, and actual permission to enter.",
+  "people": 8622467,
+  "results": {
+    "0": {
+      "anchor_people": 0.0,
+      "area_km2": 93.79822695780076,
+      "area_weighted_people": 313841.32697217754,
+      "fraction": 0.036398089661830835,
+      "integration_people": 305841.02087935124
+    },
+    "1000": {
+      "anchor_people": 8559773.2593021,
+      "area_km2": 745.4473394211495,
+      "area_weighted_people": 8602357.511250991,
+      "fraction": 0.9976677801435473,
+      "integration_people": 8599416.163451837,
+      "outside_fraction": 0.9976633446014369,
+      "outside_people": 8602319.265935518,
+      "outside_support": 8622467.0
+    },
+    "1500": {
+      "anchor_people": 8616415.06213567,
+      "area_km2": 765.5289265571506,
+      "area_weighted_people": 8620632.132925376,
+      "fraction": 0.9997871992928911,
+      "integration_people": 8620507.223916672,
+      "outside_fraction": 0.9997869204208489,
+      "outside_people": 8620629.728360396,
+      "outside_support": 8622467.0
+    },
+    "300": {
+      "anchor_people": 4778493.496054782,
+      "area_km2": 475.9885277908003,
+      "area_weighted_people": 6023875.58928733,
+      "fraction": 0.6986255313342841,
+      "integration_people": 6028261.204124154,
+      "outside_fraction": 0.6952891738764372,
+      "outside_people": 5995107.957206842,
+      "outside_support": 8622467.0
+    },
+    "500": {
+      "anchor_people": 7210017.729063852,
+      "area_km2": 635.0884288288981,
+      "area_weighted_people": 7794213.032666371,
+      "fraction": 0.9039423441883131,
+      "integration_people": 7809149.063942093,
+      "outside_fraction": 0.9033627365069646,
+      "outside_people": 7789215.384560998,
+      "outside_support": 8622467.0
+    },
+    "800": {
+      "anchor_people": 8384656.012130796,
+      "area_km2": 725.7542983533992,
+      "area_weighted_people": 8519080.973885622,
+      "fraction": 0.9880096930362995,
+      "integration_people": 8527676.11628867,
+      "outside_fraction": 0.9879559901075802,
+      "outside_people": 8518617.922154937,
+      "outside_support": 8622467.0
+    }
+  },
+  "seconds": 53.92382079999879,
+  "sites": "a3d101431aaef4a7",
+  "source": "04304c5191be19dd7b7c8ea0614615d389c28db93d40e28e3d8daae910144a54",
+  "support": {
+    "area_nodes": 54668,
+    "incomplete_relation": 3,
+    "incomplete_way": 6,
+    "ineligible_way": 75,
+    "mapped_relation": 108,
+    "mapped_way": 1946,
+    "needed_nodes": 174449,
+    "nested_skipped": 1
+  },
+  "tracts": 2324
+}
