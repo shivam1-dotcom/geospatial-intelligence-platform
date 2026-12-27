@@ -95,3 +95,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 
 - Added XGBoost, CatBoost, bounded random forests, training-fitted NB2 count regression and a common LightGBM comparison. Native numeric model reloads matched predictions. Seven checks passed for artifact round trips, interval validity, weather feature restrictions and complete geographic separation.
 - Added block-paired feature and geographic comparisons, calibrated uncertainty, bias maps via Moran statistics, and LightGBM log-scale TreeSHAP contribution checks against raw predictions.
+
+- The first dev benchmark export converted NumPy sufficient statistics to strings, blocking resampling. Replaced both writers with explicit numeric list export, and added a JSON round-trip regression check. Rebuild the daily tables from unrounded model predictions.

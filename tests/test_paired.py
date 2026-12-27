@@ -11,6 +11,11 @@ def test_common_days_and_block_draws() -> None:
     a = daily(t, y, y + 2)
     b = daily(t, y, y + 5)
     assert a.counts.tolist() == [48, 46, 48, 48]
+    import json
+
+    decoded = json.loads(json.dumps(a.record(), allow_nan=False))
+    assert decoded["counts"] == [48, 46, 48, 48]
+    assert decoded["totals"] == [96, 92, 96, 96]
     assert a.contrast(b)["paired_block_95"] == [-3.0, -3.0]
     assert a.contrast(b)["better_dates"] == 4
     assert pool([a, b]).mae == 3.5

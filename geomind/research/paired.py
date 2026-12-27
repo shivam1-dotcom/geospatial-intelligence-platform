@@ -26,6 +26,10 @@ class Daily:
     def mae(self) -> float:
         return float(self.totals.sum() / self.counts.sum())
 
+    def record(self) -> dict:
+        """Persist numeric arrays as JSON lists, never as formatted NumPy strings."""
+        return {"dates": self.dates, "totals": self.totals.tolist(), "counts": self.counts.tolist()}
+
     def contrast(self, other: "Daily", length: int = 3, reps: int = 5000, seed: int = 42) -> dict:
         """Paired circular moving-block bootstrap. Keep days, zones and within-day leads together."""
         if self.dates != other.dates or not np.array_equal(self.counts, other.counts):

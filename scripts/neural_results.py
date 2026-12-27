@@ -2,7 +2,6 @@
 
 import argparse
 from collections import defaultdict
-from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
@@ -116,7 +115,7 @@ def compute(cfg: Settings, study: Path) -> dict:
             "n": int(y.size),
             "mae": {key: v.mae for key, v in avg.items()},
             "paired": {a + " minus " + b: avg[a].contrast(avg[b]) for a, b in comparisons},
-            "daily": {key: asdict(v) for key, v in avg.items()},
+            "daily": {key: v.record() for key, v in avg.items()},
             "runs": detail,
         }
     out = {

@@ -185,7 +185,7 @@ def run(cfg: Settings, f: Features, s: Spec, force: bool = False) -> dict:
         "test": test,
         "segments": groups,
         "residual": residual,
-        "daily": asdict(by_day),
+        "daily": by_day.record(),
         "diagnostics": extra,
         "fit_seconds": round(fit_seconds, 3),
         "seconds": round(time.perf_counter() - start, 3),
