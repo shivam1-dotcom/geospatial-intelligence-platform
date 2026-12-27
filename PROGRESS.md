@@ -90,3 +90,8 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - A three-epoch real January pilot with delayed weather selected epoch two on validation. Added a frozen full-study protocol to compare graph connectivity and lagged weather independently. The new model family does not replace the reference forecast archive.
 
 - Implemented common-calendar evaluation with matched block resampling and spatial residual diagnostics. Two tests passed including the 23-hour spring-transition day and graphs with exactly known residual autocorrelation. The separate trained-weight restore and tamper-detection check also passed.
+
+### Tabular research
+
+- Added XGBoost, CatBoost, bounded random forests, training-fitted NB2 count regression and a common LightGBM comparison. Native numeric model reloads matched predictions. Seven checks passed for artifact round trips, interval validity, weather feature restrictions and complete geographic separation.
+- Added block-paired feature and geographic comparisons, calibrated uncertainty, bias maps via Moran statistics, and LightGBM log-scale TreeSHAP contribution checks against raw predictions.
