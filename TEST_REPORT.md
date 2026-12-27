@@ -1,6 +1,6 @@
 # Verification
 
-Preflight only. Record executed checks, counts, skips and dependencies with each release.
+At the first mobility gate, 33 Python tests passed, with one isolated PostGIS test skipped in the default environment and executed separately. Backend line coverage was 464/484 (95.9%). Including ingestion, database, model training and CLI code, the initial total was 1,632/2,305 (70.8%). See later runs below for expanded coverage. A test client dependency emits an HTTPX deprecation warning.
 
 Phase 1 ran `pytest -q` (3 passed), `ruff check .` and `mypy geomind` with Python 3.13.4 on Windows. A permissions issue in the host's existing pytest temp directory was isolated using a fresh project-specific base temp.
 
@@ -9,3 +9,5 @@ Phase 5 checked the API, a separate live PostgreSQL 17.12 + PostGIS 3.7 integrat
 Phase 10 exercised common random numbers, vehicle accounting, inventory delays, issue-time leakage boundaries, solver feasibility and role checks. The report suite compares HTTP and CLI content after regeneration, verifies ID rejection, validates selection sums and checks that historical windows omit forecasts. Four browser tests on the production export passed before adding the report download case.
 
 The expanded five-test Playwright suite passed on installed Chrome with the production build, including mobile, model selection, simulating 850 cars, invalid constraints and download of both HTML and JSON for a 20% fleet reduction. The first run of the expanded suite matched the framework route announcer too. The corrected test targets the application sidebar and checks the infeasibility message explicitly.
+
+Two further integration checks passed in 19.97 seconds. They exercised the offline CLI and repeated real January training in a disposable home. A six-round LightGBM fit with the same seed, code, threads and inputs reproduced the native booster checksum and test scores. Published forecasts matched fresh inference. The integrity check rejected a deliberately corrupted disposable copy. Prepare the development profile first to run the latter test.

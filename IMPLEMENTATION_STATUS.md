@@ -5,5 +5,12 @@ Use [release gates](ROADMAP.md) for scope, [progress](PROGRESS.md) for the imple
 | Area | State |
 |---|---|
 | Architecture, acceptance and preflight | Reviewed |
-| Mobility workflow | In development |
-| Independent extensions | Queued after mobility acceptance |
+| Real trip acquisition, zone repair, audit and 15-minute aggregation | Executed on January–June 2024. [Reconciliation](DATA_QUALITY_REPORT.md) |
+| Spatial warehouse and queryability | DuckDB Spatial and PostgreSQL 17.12 / PostGIS 3.7 checked on real data. [Warehouse](database/README.md) |
+| Map, playback, selection and data export | Chrome desktop and phone viewport. [Screens](docs/screens) |
+| Baselines, gradient boosting and intervals | Fitted, selected, calibrated and scored on chronological periods. [Card](MODEL_CARD.md) |
+| Fleet planning and comparison | Solvers tested. 360 paired scenarios across 30 dates. [Evidence](reports/fleet-study.json) |
+| Reproducible report and tests | JSON to HTML verification, API and CLI checks, five browser tests. [Verification](TEST_REPORT.md) |
+| Independent extensions | In progress following the first end-to-end workflow |
+
+The mobility demo is local and historical. Fleet outcomes are simulations. No live or cloud deployment is implied by these checks.

@@ -70,3 +70,7 @@
 
 - Connected planning and simulation to the time, model and horizon controls. Show directional movements, export data and separate the reference scenario from counterfactual policies. Invalidated stale outputs. All five Playwright cases passed on Chrome.
 - Executed the one-command development build. Loaded 58 zones and 2,840,334 pickups, then generated report 9c3508d78d28bb17. Collected repeatable browser and HTTP [measurements](BENCHMARKS.md).
+
+## Mobility release gate
+
+All sixteen first-workflow checks now have local evidence. Added setup instructions, a [six-minute walkthrough](docs/DEMO.md), repeat-training verification and a release status matrix. The isolated PostGIS run is distinct from the default suite. The live-service and field-effect limitations still apply.
