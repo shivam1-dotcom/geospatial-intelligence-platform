@@ -287,3 +287,22 @@ Estimate the distribution of a **reported, geocoded collision location condition
 5. Also report mean probability loss relative to uniform, the share landing in previously empty training groups, and the share captured by the top tenth of eligible **cells**. Allocate a proportional fraction of boundary ties to avoid ID-dependent ranking. Record dates and excluded counts. No individual coordinates, times, report IDs or cell-level risk scores will be published.
 
 The holdout is specific to this comparison. June has appeared in previous descriptive summaries. Reports are selected by reporting practices and geocoding, repeated locations can be snapped intersections, and cells have different usable land, road and traffic exposure. Performance over discrete cells does not imply accuracy per square meter. H3's [region API](https://h3geo.org/docs/api/regions/) describes the overlap option and the [hierarchy API](https://h3geo.org/docs/api/hierarchy/) defines logical parents. The [Python binding](https://uber.github.io/h3-py/api_quick.html) marks the multi-mode region function experimental.
+
+### Held-out results
+
+[Model card](models/location-scale/README.md) · [Machine-readable results](reports/location-scale.json) · [Protocol revision](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/commit/423bbda7b05fce3a01609354e51e0b09739ec2d5)
+
+There were 20,818 mapped reports for training, 7,699 for selection and 7,493 for final scoring. Each model allocated probability across the same 55,505 fine target cells. Higher resolution splits the groups used to pool reports. The uniform model scored 10.92423 nats per report. Lower log loss is better.
+
+| H3 | Groups | May loss | June loss | June difference from 7 (95% paired interval) | In top tenth | In unseen group |
+|---|---:|---:|---:|---:|---:|---:|
+| 7 | 231 | 10.59020 | 10.58726 | Reference | 28.36% | 0.04% |
+| 8 | 1,360 | 10.49508 | 10.49546 | −0.09180 [−0.09861, −0.08497] | 30.75% | 0.37% |
+| 9 | 8,476 | **10.43957** | **10.45568** | **−0.13158 [−0.15462, −0.10798]** | 33.47% | 6.09% |
+| 10 | 55,505 | 10.63970 | 10.69525 | +0.10799 [+0.04299, +0.17168] | 43.09% | 36.05% |
+
+The May choice, resolution 9, had lower loss than 7 on each of 30 June dates. The finest ranking captured more reports inside its highest-scored cells but assigned little probability to a substantial share of the remaining reports. Concentration and whole-distribution accuracy answer different questions.
+
+**The result depends on data volume and regularization.** With only January training, resolution 8 had the lowest June loss (10.54302), as it did with January and February (10.50926). At 5% smoothing and three months, resolution 9 retained the lowest loss (10.48242). At 25%, resolution 10 scored 10.45230 against 10.45364 for 9. That small reversal is exploratory. Neither sensitivity result changed the predefined selection. Intervals for the other three scales are descriptive and have no multiple-comparison adjustment. The 474 unplaced June records may have a different distribution.
+
+This is an example of the modifiable areal unit problem. Reassigning events to different groups can change a model ranking even if the fine evaluation cells stay fixed. Location and density results cannot be attributed to individuals. Compare the separate [place aggregation audit](docs/EXPLORER.md#h3-comparison) for boundary and display effects.

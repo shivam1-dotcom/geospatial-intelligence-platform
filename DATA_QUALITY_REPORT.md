@@ -108,3 +108,7 @@ No other malformed coordinates were found. Coverage uses full repaired WGS84 pol
 
 - Meters have 15,598 unique object IDs. Six meter numbers repeat. Status normalization yields 12,798 active, 2,763 inactive and 37 unknown. No inventory record is deduplicated by number. The separate 11,185 ParkNYC block-face records reconcile by reported borough after case normalization. Neither source supplies free parking spaces.
 - The CECM extract has 130,591 start rows from 18,019 distinct event IDs. Each ID maps to one borough, event type and closure category here. 5,104 IDs have starts in multiple months. Across the full period, 1,275 IDs with a full street closure designation correspond to 1,377 start rows. Retain the 122 zero-length intervals and one reversed interval as starts only. No duration, realized attendance or road disruption is derived.
+
+## Spatial resolution comparison
+
+The [location study](reports/location-scale.json) uses the original NYPD report coordinates, the same geocoding rules as the civic layer and a polygon-defined support of 55,505 H3 resolution 10 cells. Each of the 263 zone counts plus unplaced reports matched the published monthly totals. Of 45,568 reports, 42,688 were mapped. There were 2,719 missing locations, 107 zero pairs, 54 outside the study area and zero assignment ties. No assigned record fell outside the precomputed support. April contributes 6,678 mapped records to coverage accounting only. The holdout excludes 474 of 7,967 June reports. The estimated distribution is conditional on inclusion.
