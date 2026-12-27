@@ -36,6 +36,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+deep = ["torch>=2.10,<2.13", "torch-geometric>=2.7,<3", "safetensors>=0.6,<1"]
 warehouse = ["psycopg[binary]>=3.2.5,<4", "sqlalchemy>=2.0.39,<2.2", "geoalchemy2>=0.17,<1", "alembic>=1.15,<2"]
 
 [project.scripts]
@@ -43,6 +44,14 @@ geomind = "geomind.cli:app"
 
 [tool.hatch.build.targets.wheel]
 packages = ["geomind", "backend"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
 
 [dependency-groups]
 dev = ["pytest>=8.3,<10", "pytest-cov>=6,<8", "ruff>=0.12,<1", "mypy>=1.15,<2"]

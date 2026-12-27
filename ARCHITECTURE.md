@@ -77,3 +77,9 @@ The objective charges for empty distance and time, and for uncovered expected pi
 ### Publication
 
 A report request contains the replay coordinates, selected zone IDs, model choice and optional citywide scenario. The server recomputes values, retains the original file hashes and distinguishes marginal zone bounds from aggregate totals. Content IDs exclude runtime measurements. JSON can be passed to the CLI to verify a replay and regenerate the HTML copy. The HTML includes no remote assets or executable code.
+
+### Typed graph input
+
+Run `geomind spatial build-graph --profile full` after processing. Checksum the zone layer and contributing training partitions. Build a queen graph from projected intersections, an inverse-distance graph within 6 km, separately normalized directed incoming and outgoing matrices and eight incoming graphs by local six-hour band and weekend. Flows exclude self trips and require completion before validation minus the reporting lag. Each row reads its neighbours' columns. Retain eight strong edges per non-geometric flow row by default, break ties in stable zone order and keep islands empty. Geography and time band are known at issue time. Full-study descriptive maps and OD summaries are outside this path.
+
+Optional deep models use the [PyG base installation](https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html) and [uv explicit CPU wheel index](https://docs.astral.sh/uv/guides/integration/pytorch/). Install with `uv sync --locked --extra deep`. Combine extras in a single sync to retain them.

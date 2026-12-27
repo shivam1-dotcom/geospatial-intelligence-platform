@@ -165,6 +165,14 @@ def spatial_check_command(profile: str | None = None, install: bool = False) -> 
     emit(spatial_check(settings(profile), install))
 
 
+@spatial_app.command("build-graph")
+def graph_command(profile: str | None = None, top_k: int = typer.Option(8, min=1, max=100)) -> None:
+    """Build static, directed and time-varying graphs from the training prefix."""
+    from geomind.research.graph import build
+
+    emit(build(settings(profile), top_k))
+
+
 @spatial_app.command("explore")
 def explore_command(
     profile: str | None = None, permutations: int = typer.Option(999, min=9, max=9999)
