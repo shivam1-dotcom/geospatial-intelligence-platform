@@ -1,5 +1,6 @@
 """Small content-addressed lake. Manifests contain public URLs only."""
 
+import shutil
 import tempfile
 import time
 from collections.abc import Callable
@@ -62,6 +63,7 @@ def acquire(
     *,
     refresh: bool = False,
     attempts: int = 3,
+    local: Path | None = None,
 ) -> dict[str, Any]:
     manifest = receipt(home, source)
     if manifest.exists() and not refresh:
@@ -75,6 +77,12 @@ def acquire(
     with tempfile.TemporaryDirectory(dir=home / "tmp") as scratch:
         tmp = Path(scratch) / source.name
         for attempt in range(attempts):
+            if local is not None:
+                # Work on a copy so an editable import can never mutate a bronze hard link.
+                if not local.is_file() or not local.stat().st_size:
+                    raise ValueError("Local source is missing or empty")
+                shutil.copyfile(local, tmp)
+                break
             try:
                 with client.stream("GET", source.url) as response:
                     response.raise_for_status()
@@ -102,8 +110,6 @@ def acquire(
                 if checksum(raw) != digest:
                     raise ValueError("Concurrent checksum conflict") from None
             except OSError:
-                import shutil
-
                 with staged(raw) as temp_copy:
                     shutil.copyfile(tmp, temp_copy)
         result = asdict(source) | {

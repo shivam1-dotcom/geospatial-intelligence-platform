@@ -44,6 +44,10 @@ research = [
     "statsmodels>=0.14.4,<0.16",
     "xgboost>=3.0,<4",
 ]
+streets = [
+    "osmium>=4.0,<5",
+    "osmnx>=2.0.2,<3",
+]
 
 [project.scripts]
 geomind = "geomind.cli:app"

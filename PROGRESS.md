@@ -108,3 +108,8 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 ### Extended forecast designs
 
 - Added a forward-only two-step citywide seasonal model, rolling-origin Optuna search, calibrated quantile regressors and isolated 180- and 1,440-minute fits. Three tests passed, including equality to a truncated Statsmodels filter, no effect from future changes, ordered quantiles, conformal adjustment and fold embargoes.
+
+## Phase 12 • Historical street data
+
+- Inspected the actual New York Geofabrik PBF, verified header, extent, SHA-256, node/way coordinates, access tags and relation roles. Added pinned acquisition and local import with a copy isolated from later edits. Cache reuse passed. Kept OSM derivatives separately attributed.
+- Six acquisition and extraction tests passed. A tiny deterministic OSM file checks node IDs and E7 coordinates, one-way handling, building summaries, a hospital marker and a turn relation. Started the statewide extract with a disk-backed location cache.

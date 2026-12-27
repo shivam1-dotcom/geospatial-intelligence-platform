@@ -116,6 +116,14 @@ def download_data(
     emit([{k: r[k] for k in ("name", "bytes", "sha256", "quality")} for r in results])
 
 
+@data_app.command("osm")
+def osm_command(local: Path | None = None, refresh: bool = False) -> None:
+    """Acquire the pinned January 2024 New York PBF, or import the exact file."""
+    from geomind.ingestion.osm import download
+
+    emit(download(Settings(), local, refresh))
+
+
 @data_app.command("weather")
 def weather_command(refresh: bool = False) -> None:
     """Acquire non-commercial historical IFS estimates from Open-Meteo for the NYC study."""
@@ -171,6 +179,14 @@ def spatial_check_command(profile: str | None = None, install: bool = False) -> 
     from geomind.lake.session import spatial_check
 
     emit(spatial_check(settings(profile), install))
+
+
+@spatial_app.command("extract-streets")
+def street_extract(force: bool = False) -> None:
+    """Stream New York driving ways, controls, facilities and building summaries."""
+    from geomind.transport.extract import extract
+
+    emit(extract(Settings(), force))
 
 
 @spatial_app.command("build-graph")

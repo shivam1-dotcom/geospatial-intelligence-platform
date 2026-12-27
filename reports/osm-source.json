@@ -1,0 +1,42 @@
+{
+  "acquired_at": "2026-12-27T07:28:23.453441+00:00",
+  "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+  "bytes": 436144592,
+  "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+  "name": "new-york-240101.osm.pbf",
+  "period": "2024-01-01T21:21:15Z",
+  "provider": "OpenStreetMap contributors, Geofabrik extract",
+  "quality": "schema_verified",
+  "refresh": "Frozen historical archive",
+  "schema": {
+    "extent": "(-79.8240200/40.4392160 -71.6608010/45.0713300)",
+    "generator": "osmium/1.14.0",
+    "observed": [
+      "node.id",
+      "location",
+      "way.nodes",
+      "highway",
+      "maxspeed",
+      "oneway",
+      "name",
+      "amenity",
+      "restriction",
+      "relation.members.from",
+      "relation.members.via",
+      "relation.members.to"
+    ],
+    "project_bounds": [
+      -74.266,
+      40.482,
+      -73.695,
+      40.925
+    ],
+    "timestamp": "2024-01-01T21:21:15Z"
+  },
+  "schema_version": "osm-pbf-v1",
+  "seconds": 5.718,
+  "sha256": "04304c5191be19dd7b7c8ea0614615d389c28db93d40e28e3d8daae910144a54",
+  "spatial_resolution": "New York State OSM nodes, ways and relations, WGS84",
+  "temporal_resolution": "Snapshot",
+  "url": "https://download.geofabrik.de/north-america/us/new-york/new-york-240101.osm.pbf"
+}
