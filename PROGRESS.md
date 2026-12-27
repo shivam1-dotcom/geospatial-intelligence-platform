@@ -400,3 +400,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - The full local Locust trial passed 2,600 response checks. The eight-client P95s were 18.095 ms for cached summaries and 26.603 ms for polygon intersections. The [receipt](reports/locust.json) includes individual response times, code hashes, build reference and environment. The isolated test server was stopped after verification.
 
 - Exported [39 PostGIS relations](database/SCHEMA.md) from the migrated local instance in a read-only transaction. Checked 45 foreign keys across 11 rendered diagrams and documented the compact and full loaders. All five initial offline and live checks passed. The release inventory has a [separate reader guide](DATA_DICTIONARY.md).
+
+- Verified [the 100-file analytical sample](docs/FILES.md). Reconciled the Yellow hourly series and both complete movement counts with the primary panel, including tests of all valid forward-window lengths. Eight dictionary tests passed. [The guide](DATA_DICTIONARY.md) covers source fields, units, geography, missing values, forecast alignment, and downstream simulations.

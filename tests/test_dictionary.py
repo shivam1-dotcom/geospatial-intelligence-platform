@@ -35,3 +35,34 @@ def test_stale_schema_is_rejected(failure: str, match: str) -> None:
         doc["relations"]["fact_zone_arrivals"]["fk"][0]["targets"].reverse()
     with pytest.raises(ValueError, match=match):
         render(doc)
+
+
+def test_packaged_files_and_alignment() -> None:
+    from scripts.dictionary import REFERENCE, validate
+    from scripts.dictionary import render as render_files
+
+    validate()
+    report = render_files()
+    assert report == REFERENCE.read_text(encoding="utf8")
+    assert report.count("](../data/sample/") - report.count("OSM record order") == 100
+
+
+@pytest.mark.parametrize(("horizon", "end"), [(15, 8), (30, 7), (60, 5)])
+def test_incomplete_windows_cannot_be_zero(horizon: int, end: int) -> None:
+    import numpy as np
+
+    from scripts.dictionary import check_windows
+
+    values = np.zeros((8, 2))
+    values[end:] = np.nan
+    check_windows(values, 8, 2, horizon, padded=True)
+    check_windows(values[:end], 8, 2, horizon, padded=False)
+    with pytest.raises(ValueError, match="axes"):
+        check_windows(values[: end - 1], 8, 2, horizon, padded=False)
+    if end < 8:
+        values[end, 1] = 0
+        with pytest.raises(ValueError, match="Incomplete"):
+            check_windows(values, 8, 2, horizon, padded=True)
+    values[0, 0] = np.nan
+    with pytest.raises(ValueError, match="complete forward"):
+        check_windows(values, 8, 2, horizon, padded=True)
