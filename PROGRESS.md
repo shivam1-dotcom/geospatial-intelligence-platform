@@ -315,3 +315,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Connected the [Reports console](docs/screens/jobs.png) to the worker. Operators can submit studies, monitor active jobs, cancel publication, retry failures and download verified results. The dashboard reads eligibility dates and the deployed horizon from the API.
 
 - Locked the isolated Linux CUDA environment and [hardware comparison protocol](pipelines/gpu/PROTOCOL.md) before measurement. Keep complete outputs and absolute error checks even when a timing comparison is disqualified. The portable app continues to use the CPU environment.
+
+- Built a hash-checked [benchmark input path](pipelines/gpu/sources.py) and host/device memory sampler. Three input checks verified complete histories, the one-quarter reporting gap under label perturbation, normalized features, repeatable node samples and alignment of all 40 site points to the road graph. These are CPU-side preparation checks.
