@@ -150,3 +150,21 @@ def predict(
     from geomind.lifecycle.serving import Predictor, catalog
 
     emit(Predictor(home, design(snapshot), catalog(home)).infer([index], zone))
+
+
+@app.command()
+def monitor(
+    home: Path = DEFAULT, snapshot: Path = SOURCE, threads: int = typer.Option(2, min=1, max=16)
+) -> None:
+    """Compare the active model with May reference distributions and delayed outcomes."""
+    from geomind.lifecycle.commands import design
+    from geomind.lifecycle.monitor import monitor
+
+    result = monitor(home, design(snapshot), home / "monitoring", threads)
+    emit(
+        {
+            "id": result["id"],
+            "run": result["monitoring_run"],
+            "periods": [{"first": p["first"], "alerts": p["alerts"]} for p in result["periods"]],
+        }
+    )
