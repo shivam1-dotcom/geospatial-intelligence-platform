@@ -1,8 +1,8 @@
 {
   "acceleration": "2432b74d49c955eb136cf556a297ea4587533c9e9c5cbf0c0a60224f61a2113c",
-  "api_paths": 69,
+  "api_paths": 83,
   "authenticated": true,
-  "checked_utc": "2026-12-27T17:34:55.550510+00:00",
+  "checked_utc": "2026-12-27T21:24:00.776430+00:00",
   "dataset": "f9a0cfd4c17ed85c",
   "job": {
     "attempts": 1,
@@ -12,7 +12,7 @@
       "gzip"
     ],
     "generation": 4,
-    "initial_status": "succeeded",
+    "initial_status": "queued",
     "release": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a",
     "sha256": "c1486695780fe3f9f4935a549e291d972ab728d9d07b9aee547c037411c646e1",
     "verified_frames": 4,

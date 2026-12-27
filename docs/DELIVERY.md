@@ -14,6 +14,18 @@ The [GitHub Actions security guide](https://docs.github.com/en/actions/reference
 
 ## Reproduce the build locally
 
+### Verify a default installation
+
+Start `uv run --no-sync geomind demo --port 8322` from a base [installation](../README.md#single-local-process). In a second terminal, check the dashboard assets, packaged data, DuckDB query, private cache, native LightGBM explanation, job result and WebSocket playback.
+
+```sh
+uv run --no-sync python -m scripts.check_stack --mode base --url http://127.0.0.1:8322 --report runs/base.json
+```
+
+The [default environment receipt](../reports/base-smoke.json) comes from a separate Windows installation with the default development group and no extras. The CI workflow uses a second environment without the development group for this check. `--mode local` requires the research extra and scores XGBoost. `--mode compose` adds PostGIS, Redis, S3-compatible storage, the external worker and MLflow. Neither mode silently substitutes LightGBM for XGBoost.
+
+### Full verification
+
 Run the following in a clean Linux checkout with Docker Compose and the same tool versions. On Windows, activate the virtual environment using `.venv\Scripts\Activate.ps1`. Run from the project root except inside the two indicated subshells.
 
 ```sh
@@ -110,4 +122,4 @@ probe_image - "$rev" < infra/gcp/smoke.py
 probe_image -m infra.gcp.candidate --local /tmp/candidate
 ```
 
-[Recorded local evidence](../reports/staging.json) includes a retried service start in WSL. The combined image and Compose app were built from `5d2db72`. The test harness was sent over standard input. No registry write, hosted staging or cloud deployment is inferred from that run.
+[Local staging](../reports/staging.json) records the API, client and combined image from `93a6bdf`. The combined image served predictions and trained a candidate with networking disabled. The Compose run used existing volumes. The [authenticated pass](../reports/compose-auth.json) used a fresh queue namespace, processed an initially queued request in one attempt, then reused the completed result. The [base demo](../reports/base-smoke.json) delivered the same four-frame payload. The workflow remains a local rehearsal. The image was neither published nor deployed to a cloud project.

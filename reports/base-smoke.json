@@ -1,0 +1,39 @@
+{
+  "acceleration": "2432b74d49c955eb136cf556a297ea4587533c9e9c5cbf0c0a60224f61a2113c",
+  "api_paths": 83,
+  "authenticated": false,
+  "checked_utc": "2026-12-27T21:25:11.881458+00:00",
+  "dataset": "f9a0cfd4c17ed85c",
+  "job": {
+    "attempts": 1,
+    "duplicate_reused": true,
+    "encodings": [
+      "identity"
+    ],
+    "generation": 4,
+    "initial_status": "succeeded",
+    "release": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a",
+    "sha256": "c1486695780fe3f9f4935a549e291d972ab728d9d07b9aee547c037411c646e1",
+    "verified_frames": 4,
+    "zones": [
+      132,
+      230
+    ]
+  },
+  "lightgbm": {
+    "max_prediction_error": 4.868165348170805e-06,
+    "max_sum_error": 1.5987211554602254e-14
+  },
+  "replay": [
+    14588,
+    14589
+  ],
+  "revalidated": 304,
+  "services": [
+    "sqlite",
+    "local",
+    "local"
+  ],
+  "sql_engine": "duckdb",
+  "zone_230_march_pickups": 122966
+}

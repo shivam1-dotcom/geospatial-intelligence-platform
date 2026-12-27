@@ -83,6 +83,20 @@ jobs:
           npm run build
           npm run typecheck
           npx --no-install playwright install --with-deps chromium
+      - name: Rehearse the packaged demo with only runtime dependencies
+        env:
+          GEOMIND_URL: http://127.0.0.1:8322
+        run: |
+          export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/geomind-base"
+          uv sync --locked --no-dev
+          python_base="$UV_PROJECT_ENVIRONMENT/bin/python"
+          "$python_base" -m geomind.cli demo --port 8322 > "$RUNNER_TEMP/base.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl -fsS --retry 25 --retry-delay 2 --retry-connrefused "$GEOMIND_URL/api/v1/health"
+          "$python_base" -m scripts.check_stack --mode base --url "$GEOMIND_URL" --report runs/ci/base.json
+          node frontend/scripts/tour.mjs --check --out runs/ci/base-tour
+          "$python_base" -m geomind.cli report --request runs/ci/base-tour/GeoMind-Scenario.json --output runs/ci/rebuilt.html
       - name: Verify HTTP, WebSocket, reports, jobs and browser flows
         env:
           GEOMIND_URL: http://127.0.0.1:8317

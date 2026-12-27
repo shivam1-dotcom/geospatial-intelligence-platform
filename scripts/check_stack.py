@@ -128,7 +128,8 @@ def replay(origin: str, first: int, token: str | None) -> list[int]:
     return frames
 
 
-def validate(client: httpx.Client, compose: bool) -> dict:
+def validate(client: httpx.Client, compose: bool, *, base: bool = False) -> dict:
+    require(not (compose and base), "Base mode only covers the single-process demo")
     page = client.get("/").raise_for_status()
     require("GeoMind" in page.text, "Dashboard missing")
     script = client.get("/maplibre-gl-worker.mjs").raise_for_status()
@@ -177,9 +178,10 @@ def validate(client: httpx.Client, compose: bool) -> dict:
         and "private" in initial.headers["cache-control"],
         "Conditional frame caching failed",
     )
+    model = "lightgbm" if base else "xgboost"
     explanation = (
         client.get(
-            API + "/forecast/explain", params={"zone_id": 230, "index": first, "model": "xgboost"}
+            API + "/forecast/explain", params={"zone_id": 230, "index": first, "model": model}
         )
         .raise_for_status()
         .json()
@@ -198,8 +200,8 @@ def validate(client: httpx.Client, compose: bool) -> dict:
         sql_engine=cp["analytics"],
         zone_230_march_pickups=count,
         revalidated=repeated.status_code,
-        xgboost=explanation["verification"],
         job=task(client, first, cfg["forecast"]["release"]),
+        **{model: explanation["verification"]},
     )
 
 
@@ -281,12 +283,18 @@ def roles(origin: str, first: int, viewer: str, *, compose: bool) -> dict:
 
 
 def run(
-    url: str, compose: bool, mlflow: str, token: str | None = None, viewer: str | None = None
+    url: str,
+    compose: bool,
+    mlflow: str,
+    token: str | None = None,
+    viewer: str | None = None,
+    *,
+    base: bool = False,
 ) -> dict:
     origin = local(url)
     headers = {"Authorization": "Bearer " + token} if token else {}
     with httpx.Client(base_url=origin, trust_env=False, timeout=100, headers=headers) as client:
-        report = validate(client, compose)
+        report = validate(client, compose, base=base)
     first = read_json(DATA / "snapshot.json")["test_start"]
     report["replay"] = replay(origin, first, token)
     report["authenticated"] = bool(token)
@@ -303,7 +311,12 @@ def run(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:8080")
-    parser.add_argument("--mode", choices=["local", "compose"], default="compose")
+    parser.add_argument(
+        "--mode",
+        choices=["base", "local", "compose"],
+        default="compose",
+        help="base checks LightGBM on a standalone demo. local and compose require XGBoost.",
+    )
     parser.add_argument("--mlflow", default="http://127.0.0.1:5001")
     parser.add_argument("--report", type=Path)
     parser.add_argument(
@@ -319,7 +332,14 @@ if __name__ == "__main__":
         path = os.getenv("GEOMIND_VIEWER_FILE")
         viewer = Path(path).read_text("utf8").strip() if path else os.getenv("GEOMIND_VIEWER_KEY")
         require(key and viewer and key != viewer, "Set distinct viewer and operator credentials")
-    evidence = run(options.url, options.mode == "compose", options.mlflow, key, viewer)
+    evidence = run(
+        options.url,
+        options.mode == "compose",
+        options.mlflow,
+        key,
+        viewer,
+        base=options.mode == "base",
+    )
     if options.report:
         write_json(options.report, evidence)
     print(json.dumps(evidence, indent=2))

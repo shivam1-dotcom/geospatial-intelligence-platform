@@ -33,6 +33,8 @@ uv run --no-sync geomind demo
 
 Open the [dashboard](http://127.0.0.1:8000) or [interactive API reference](http://127.0.0.1:8000/docs). The demo installs the locked frontend dependencies and builds the static site on first use. After changing frontend code, add `--rebuild`. Use `--port 8317` if 8000 is taken.
 
+The default installation supports the walkthrough, the bundled challenger predictions and native LightGBM explanations. For a new XGBoost explanation run `uv sync --locked --extra research` and restart the server. [Check the default installation](docs/DELIVERY.md#verify-a-default-installation) or [record the guided tour](docs/DEMO.md#run-the-guided-demonstration).
+
 ### Docker Compose
 
 Use Linux containers with BuildKit. The [stack guide](infra/containers/README.md) covers supported architectures, health checks, configuration and optional profiles. Copy `.env.example` to `.env` only if you want to change defaults.

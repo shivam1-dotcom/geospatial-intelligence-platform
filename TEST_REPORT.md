@@ -18,6 +18,12 @@ The [independent Ubuntu verification](https://github.com/shivam1-dotcom/geospati
 
 Two additional reproducibility commands compare the [nine decision cases](docs/CASES.md) and [fleet margin sensitivity](reports/fleet-economics.json) with their archives. The [publication check](docs/reports/README.md) rebuilds both papers, compares Markdown and PDF drawing commands, validates bookmarks, and resolves all 55 evidence links. `python -m scripts.check_docs` checks links between tracked files and local heading anchors. It does not crawl third-party sites.
 
+### Standalone and container comparison
+
+The [standalone check](reports/base-smoke.json) used a new uv environment, Python 3.13.4 and 73 packages from the default lock including developer tools. It passed without optional extensions. A first attempt using the research probe received the documented 503 for native XGBoost explanations. Explicit `base` mode now verifies the default LightGBM TreeSHAP identities. The full probes still require XGBoost.
+
+The [combined image](reports/staging.json) ran without networking and rejected anonymous access. Its batch and online outputs agreed. Offline candidate training reproduced the active release. The standard Compose check on existing volumes returned a previously completed result. A [second run with the access overlay](reports/compose-auth.json) used a new queue namespace. The submitted state was queued. One worker attempt delivered four prediction frames. All three environments produced the same uncompressed result digest, including a repeat submission. The viewer could replay both frames but could not access jobs. Both Compose runs used 83 OpenAPI paths, PostGIS and two imported tracking runs. These checks ran on the local machine without publishing images.
+
 ## Development history
 
 At the first mobility gate, 33 Python tests passed, with one isolated PostGIS test skipped in the default environment and executed separately. Backend line coverage was 464/484 (95.9%). Including ingestion, database, model training and CLI code, the initial total was 1,632/2,305 (70.8%). See later runs below for expanded coverage. A test client dependency emits an HTTPX deprecation warning.
@@ -230,7 +236,7 @@ The [first hosted run](https://github.com/shivam1-dotcom/geospatial-intelligence
 
 ### Local staging
 
-The [staging receipt](reports/staging.json) includes successful isolated serving and 120-round candidate training, with the same release ID, and a following 80-path Compose probe using existing volumes. The first Compose API start exited 135 after a WSL loop device read error. The affected services started on retry. The probe checked two imported MLflow runs, four cached forecast frames through Redis and object storage, the PostGIS reader and WebSocket replay. The earlier fresh submission is covered separately. No registry publication or cloud run was attempted.
+The [earlier staging receipt](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/blob/607f2485c39f757e168b6c3119a729c2f5400dc4/reports/staging.json) includes successful isolated serving and 120-round candidate training, with the same release ID, and a following 80-path Compose probe using existing volumes. The first Compose API start exited 135 after a WSL loop device read error. The affected services started on retry. The probe checked two imported MLflow runs, four cached forecast frames through Redis and object storage, the PostGIS reader and WebSocket replay. The earlier fresh submission is covered separately. No registry publication or cloud run was attempted.
 
 ### Parks
 
