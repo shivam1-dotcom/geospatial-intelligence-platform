@@ -1,0 +1,54 @@
+{
+  "acceleration": "2432b74d49c955eb136cf556a297ea4587533c9e9c5cbf0c0a60224f61a2113c",
+  "api_paths": 69,
+  "authenticated": true,
+  "checked_utc": "2026-12-27T17:34:55.550510+00:00",
+  "dataset": "f9a0cfd4c17ed85c",
+  "job": {
+    "attempts": 1,
+    "duplicate_reused": true,
+    "encodings": [
+      "identity",
+      "gzip"
+    ],
+    "generation": 4,
+    "initial_status": "succeeded",
+    "release": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a",
+    "sha256": "c1486695780fe3f9f4935a549e291d972ab728d9d07b9aee547c037411c646e1",
+    "verified_frames": 4,
+    "zones": [
+      132,
+      230
+    ]
+  },
+  "replay": [
+    14588,
+    14589
+  ],
+  "revalidated": 304,
+  "roles": {
+    "anonymous_http": 401,
+    "anonymous_replay": 4401,
+    "viewer_jobs": 403,
+    "viewer_metrics": 404,
+    "viewer_replay": [
+      14588,
+      14589
+    ]
+  },
+  "services": [
+    "redis",
+    "s3",
+    "external"
+  ],
+  "sql_engine": "postgis",
+  "tracking": {
+    "experiments_returned": 2,
+    "verified_imports": 2
+  },
+  "xgboost": {
+    "max_prediction_error": 0.0,
+    "max_sum_error": 8.349306881427765e-07
+  },
+  "zone_230_march_pickups": 122966
+}

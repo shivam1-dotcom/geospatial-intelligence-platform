@@ -108,3 +108,39 @@ def test_tracking_check_requires_exactly_one_release_experiment(count):
     ) as client:
         with pytest.raises(RuntimeError, match="experiment missing or duplicated"):
             experiments(client)
+
+
+def test_role_check_cannot_use_remote_or_otherwise_invalid_origins():
+    from scripts.check_stack import roles
+
+    with pytest.raises(ValueError):
+        roles("https://example.org", 0, "dummy", compose=True)
+
+
+def test_internal_auth_contract(monkeypatch):
+    from fastapi.testclient import TestClient
+    from pydantic import SecretStr
+
+    from backend.api import create_app
+    from backend.core import Access
+    from infra.containers import check_access
+
+    tokens = {"viewer": "role-test-viewer-000000000", "collector": "role-test-collector-000000"}
+    access = Access(
+        viewer_key=SecretStr(tokens["viewer"]),
+        metrics_key=SecretStr(tokens["collector"]),
+        operator_key=SecretStr("role-test-operator-0000000000"),
+        require_auth=True,
+    )
+    with TestClient(create_app(access=access)) as client:
+
+        def fetch(path, role):
+            return client.get(
+                path, headers={"Authorization": "Bearer " + tokens[role]} if role else {}
+            ).status_code
+
+        monkeypatch.setattr(check_access, "status", fetch)
+        check_access.verify()
+        monkeypatch.setattr(check_access, "status", lambda *_: 200)
+        with pytest.raises(RuntimeError, match="Unexpected"):
+            check_access.verify()

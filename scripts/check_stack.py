@@ -242,7 +242,47 @@ def experiments(client: httpx.Client) -> dict:
     return result
 
 
-def run(url: str, compose: bool, mlflow: str, token: str | None = None) -> dict:
+def roles(origin: str, first: int, viewer: str, *, compose: bool) -> dict:
+    """Verify the role overlay on a loopback origin. Never send keys to the tracking server."""
+    from websockets.exceptions import ConnectionClosed
+
+    origin = local(origin)
+    with httpx.Client(base_url=origin, trust_env=False, timeout=50) as client:
+        require(client.get(API + "/health").is_success, "Public health unavailable")
+        require(client.get(API + "/context").status_code == 401, "Anonymous analysis allowed")
+        require(client.get(API + "/jobs").status_code == 401, "Anonymous job read allowed")
+        client.headers.update({"Authorization": "Bearer " + viewer})
+        client.get(API + "/context").raise_for_status()
+        require(
+            client.get(API + "/pipelines").raise_for_status().json()["can_manage"] is False,
+            "Expected viewer access",
+        )
+        require(client.get(API + "/jobs").status_code == 403, "Viewer job listing allowed")
+        require(
+            client.post(API + "/jobs", json={}).status_code == 403, "Viewer job submission allowed"
+        )
+        # The public nginx origin has no metrics route. FastAPI enforces the role
+        # separately on the internal scrape listener.
+        metrics = client.get("/metrics").status_code
+        require(metrics == (404 if compose else 403), "Unexpected viewer metrics response")
+    try:
+        replay(origin, first, None)
+    except ConnectionClosed as exc:
+        require(exc.rcvd is not None and exc.rcvd.code == 4401, "Unexpected anonymous close code")
+    else:
+        raise RuntimeError("Replay allowed anonymous access")
+    return dict(
+        anonymous_http=401,
+        anonymous_replay=4401,
+        viewer_jobs=403,
+        viewer_metrics=metrics,
+        viewer_replay=replay(origin, first, viewer),
+    )
+
+
+def run(
+    url: str, compose: bool, mlflow: str, token: str | None = None, viewer: str | None = None
+) -> dict:
     origin = local(url)
     headers = {"Authorization": "Bearer " + token} if token else {}
     with httpx.Client(base_url=origin, trust_env=False, timeout=100, headers=headers) as client:
@@ -250,6 +290,9 @@ def run(url: str, compose: bool, mlflow: str, token: str | None = None) -> dict:
     first = read_json(DATA / "snapshot.json")["test_start"]
     report["replay"] = replay(origin, first, token)
     report["authenticated"] = bool(token)
+    if viewer:
+        require(token and viewer != token, "Set distinct operator and viewer keys")
+        report["roles"] = roles(origin, first, viewer, compose=compose)
     if compose:
         with httpx.Client(base_url=local(mlflow), trust_env=False, timeout=45) as tracking:
             report["tracking"] = experiments(tracking)
@@ -263,10 +306,20 @@ if __name__ == "__main__":
     parser.add_argument("--mode", choices=["local", "compose"], default="compose")
     parser.add_argument("--mlflow", default="http://127.0.0.1:5001")
     parser.add_argument("--report", type=Path)
+    parser.add_argument(
+        "--check-roles",
+        action="store_true",
+        help="Require viewer and operator files or keys. Check anonymous denials too.",
+    )
     options = parser.parse_args()
     path = os.getenv("GEOMIND_OPERATOR_FILE")
     key = Path(path).read_text("utf8").strip() if path else os.getenv("GEOMIND_OPERATOR_KEY")
-    evidence = run(options.url, options.mode == "compose", options.mlflow, key)
+    viewer = None
+    if options.check_roles:
+        path = os.getenv("GEOMIND_VIEWER_FILE")
+        viewer = Path(path).read_text("utf8").strip() if path else os.getenv("GEOMIND_VIEWER_KEY")
+        require(key and viewer and key != viewer, "Set distinct viewer and operator credentials")
+    evidence = run(options.url, options.mode == "compose", options.mlflow, key, viewer)
     if options.report:
         write_json(options.report, evidence)
     print(json.dumps(evidence, indent=2))

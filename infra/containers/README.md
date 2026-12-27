@@ -111,3 +111,14 @@ docker compose --profile gpu run --rm gpu-worker
 ```
 
 All batch jobs return a process exit code. Check their JSON receipts independently. A successful configuration audit does not establish that an image built, the application ran or a device was used.
+
+### Verify the access overlay
+
+When both secret files are configured and the authenticated stack is running, run these two commands from the checkout. The [external check](../../reports/compose-auth.json) verifies both roles plus anonymous denials for HTTP and WebSocket replay. The second test runs inside the container to verify the internal scrape path. The public nginx address returns 404 for that path. The internal server returns 403 for a viewer and accepts its own collector key. The collector key has no user permissions.
+
+```sh
+python -m scripts.check_stack --check-roles --report runs/access-check.json
+docker compose -f compose.yaml -f infra/containers/auth.yaml exec -T api python - < infra/containers/check_access.py
+```
+
+In PowerShell pipe `Get-Content -Raw infra/containers/check_access.py` into the same `docker compose ... exec -T api python -` invocation. Neither test prints secrets. The full tracking test assumes the default `GEOMIND_IMPORT_HISTORY=true`.
