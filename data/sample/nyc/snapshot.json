@@ -1,10 +1,11 @@
 {
   "bins": 17468,
   "city": "New York City",
-  "created": "2026-12-27T06:17:42.201551+00:00",
+  "created": "2026-12-27T11:34:47.261937+00:00",
   "dataset": "f9a0cfd4c17ed85c",
   "default_index": 14660,
   "files": {
+    "analysis.parquet": "582b84e0d9b96b7423630e3531c162a44a459df55206e9df0accb973d9addd9a",
     "base.geojson.gz": "a0ffae6bf56420460d6367b7461ed16e6f047e3c7bb73901e425926772c70b4f",
     "cartography.json": "6024cf3ccced20b3ddfa5fdf0b74adc5145385e98206b82c8220867c8a640d50",
     "flows.json": "bd477b548ed232846e09129bc52584c8a7a4e4ceb18b6169e30d8ba49d2a9b0f",

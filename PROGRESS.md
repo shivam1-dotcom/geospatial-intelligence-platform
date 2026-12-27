@@ -232,3 +232,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Registered [numerical, spatial, routing and attribution checks](EXPERIMENTS.md#copilot-evaluation-protocol). Inspected the warehouse daily materialization, source panel, zone anchors, snapshot, spatial APIs and application roles. Added forward migration 003 for two aggregate and geographic views, with a separate no-inheritance login script.
 
 - Applied the migration and provisioned the restricted role in the isolated test database. Reconciled both panels. Verified login defaults, ordinary grants, denied table access and protection against replacing a role. [Database guide](database/README.md#restricted-analytical-login).
+
+- Comparing PostGIS and the offline map exposed 3 cm of anchor rounding in a Times Square distance. Added an analytical GeoParquet file to the release with full repaired boundaries and original anchor precision. Republished the full snapshot. Its dataset ID, counts and preexisting member hashes were unchanged.

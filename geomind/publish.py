@@ -27,6 +27,11 @@ def publish_history(cfg: Settings, output: Path) -> dict:
     if analysis.get("dataset") != panel.dataset:
         analysis = explore(cfg)
     zone = panel.zones.copy()
+    # Keep the original repaired polygons and unrounded anchor points for spatial predicates.
+    with staged(output / "analysis.parquet") as tmp:
+        zone[["zone_id", "lon", "lat", "geometry"]].to_crs(4326).to_parquet(
+            tmp, index=False, compression="zstd"
+        )
     zone.geometry = zone.geometry.simplify(14, preserve_topology=True)
     features = []
     stats = pd.read_parquet(cfg.gold / "trip_stats.parquet").set_index("zone_id")
@@ -99,6 +104,7 @@ def publish_history(cfg: Settings, output: Path) -> dict:
             f: checksum(output / f)
             for f in (
                 "history.npz",
+                "analysis.parquet",
                 "zones.geojson.gz",
                 "flows.json",
                 "train_flows.json",

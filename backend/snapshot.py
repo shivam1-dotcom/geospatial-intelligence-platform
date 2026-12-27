@@ -6,6 +6,8 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import numpy as np
+import shapely
+from shapely.geometry import shape
 
 from backend.forecasts import Forecasts
 from geomind.config import NY
@@ -44,6 +46,23 @@ class Snapshot:
         self.lookup = {v: i for i, v in enumerate(self.ids)}
         if self.meta["zone_ids"] != self.ids:
             raise ValueError("Invalid snapshot geography")
+        self.precise = "analysis.parquet" in self.meta["files"]
+        if self.precise:
+            import pyarrow.parquet as pq
+
+            table = pq.read_table(path / "analysis.parquet", use_threads=False)
+            if table["zone_id"].to_pylist() != self.ids:
+                raise ValueError("Invalid analytical zone order")
+            self.geometries = shapely.from_wkb(table["geometry"].to_pylist())
+            self.anchors = np.column_stack([table["lon"].to_numpy(), table["lat"].to_numpy()])
+            if not (
+                shapely.is_valid(self.geometries).all()
+                and shapely.covers(self.geometries, shapely.points(self.anchors)).all()
+            ):
+                raise ValueError("Invalid analytical geography")
+        else:
+            self.geometries = np.array([shape(f["geometry"]) for f in self.features])
+            self.anchors = np.array([[s["lon"], s["lat"]] for s in self.zones])
         with np.load(path / "history.npz", allow_pickle=False) as archive:
             self.pickups = archive["pickups"].astype("float32")
             self.arrivals = archive["arrivals"].astype("float32")

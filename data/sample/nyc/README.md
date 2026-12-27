@@ -9,3 +9,5 @@ The offline backdrop derives from [Census Bureau TIGER/Line roads](https://www.c
 Regenerate from a prepared full profile with `geomind publish --profile full --basemap --output data/replay`. Use a new destination to preserve the reference snapshot.
 
 The optional graph challenger has its own manifest and compressed archive. `challenger.json` describes the 2,877 common June issues. Each of the three arrays in `replay-stgcn.npz` is issue-major with columns in snapshot zone order. Graph output is withheld at issues without a full 60-minute window, even for its shorter heads. The archive is distinct from the original six-model selection.
+
+`analysis.parquet` holds the complete repaired polygons in WGS84 with zone IDs and full-precision anchor coordinates. API intersections and Copilot point queries use this GeoParquet source. In-browser drawing and rendering use the lighter simplified GeoJSON. A boundary selection may differ at the display scale.

@@ -12,7 +12,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel, ConfigDict, Field
-from shapely.geometry import Point, box, shape
+from shapely.geometry import Point, box
 from shapely.strtree import STRtree
 
 from backend.core import Access, install
@@ -62,8 +62,7 @@ def create_app(
     install(app, access)
     data = Snapshot(bundle or Path(os.getenv("GEOMIND_BUNDLE", str(ROOT / "data/sample/nyc"))))
     app.state.data = data
-    geometries = [shape(f["geometry"]) for f in data.features]
-    spatial = STRtree(geometries)
+    spatial = STRtree(data.geometries)
     api = APIRouter(prefix="/api/v1")
 
     @app.exception_handler(ValueError)
@@ -155,7 +154,9 @@ def create_app(
             raise ValueError("Draw a valid polygon")
         return {
             "ids": [data.ids[i] for i in sorted(spatial.query(poly, predicate="intersects"))],
-            "method": "Intersects simplified display geometry",
+            "method": "Intersects full zone geometry"
+            if data.precise
+            else "Intersects simplified display geometry",
         }
 
     @api.get("/spatial/nearest", tags=["Geography"])
@@ -172,9 +173,9 @@ def create_app(
                 {
                     "id": r["zone_id"],
                     "name": r["name"],
-                    "metres": round(distance_m((lon, lat), (r["lon"], r["lat"]))),
+                    "metres": round(distance_m((lon, lat), (x, y))),
                 }
-                for r in data.zones
+                for r, (x, y) in zip(data.zones, data.anchors, strict=True)
             ],
             key=lambda r: r["metres"],
         )
