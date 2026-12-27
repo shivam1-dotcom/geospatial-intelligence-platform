@@ -1,0 +1,167 @@
+{
+  "artifacts": {},
+  "dataset": "f9a0cfd4c17ed85c",
+  "method": "rolling",
+  "results": {
+    "criterion": "Mean of March and April MAE, one-hour leads on hourly origins",
+    "folds": [
+      {
+        "first_issue": "2024-03-01T00:00:00-05:00",
+        "last_issue": "2024-03-31T22:00:00-04:00",
+        "latest_training_target_end": "2024-02-29T23:45:00-05:00",
+        "score_rows": 195146,
+        "train_rows": 100000
+      },
+      {
+        "first_issue": "2024-04-01T00:00:00-04:00",
+        "last_issue": "2024-04-30T22:00:00-04:00",
+        "latest_training_target_end": "2024-03-31T23:45:00-04:00",
+        "score_rows": 189097,
+        "train_rows": 100000
+      }
+    ],
+    "trials": [
+      {
+        "folds": [
+          3.359252667528736,
+          3.3444122580492106
+        ],
+        "n": 0,
+        "params": {
+          "learning_rate": 0.085,
+          "min_child_samples": 65,
+          "num_leaves": 48,
+          "rounds": 120
+        },
+        "score": 3.3518324627889733
+      },
+      {
+        "folds": [
+          3.3785317580438923,
+          3.3558225529675
+        ],
+        "n": 1,
+        "params": {
+          "learning_rate": 0.09808133110441171,
+          "min_child_samples": 110,
+          "num_leaves": 32,
+          "rounds": 120
+        },
+        "score": 3.367177155505696
+      },
+      {
+        "folds": [
+          3.3367375446907546,
+          3.3186763112470485
+        ],
+        "n": 2,
+        "params": {
+          "learning_rate": 0.05354393000619322,
+          "min_child_samples": 110,
+          "num_leaves": 96,
+          "rounds": 160
+        },
+        "score": 3.3277069279689018
+      },
+      {
+        "folds": [
+          3.2453584156429387,
+          3.2369992250811768
+        ],
+        "n": 3,
+        "params": {
+          "learning_rate": 0.1134994965327172,
+          "min_child_samples": 180,
+          "num_leaves": 96,
+          "rounds": 160
+        },
+        "score": 3.241178820362058
+      },
+      {
+        "folds": [
+          3.353053024386619,
+          3.365568162658089
+        ],
+        "n": 4,
+        "params": {
+          "learning_rate": 0.14349540881359815,
+          "min_child_samples": 180,
+          "num_leaves": 64,
+          "rounds": 80
+        },
+        "score": 3.3593105935223537
+      },
+      {
+        "folds": [
+          3.7600756545537473,
+          3.7827515120337605
+        ],
+        "n": 5,
+        "params": {
+          "learning_rate": 0.03580340405879159,
+          "min_child_samples": 180,
+          "num_leaves": 96,
+          "rounds": 160
+        },
+        "score": 3.7714135832937536
+      },
+      {
+        "folds": [
+          3.413161654512606,
+          3.3965788788595326
+        ],
+        "n": 6,
+        "params": {
+          "learning_rate": 0.1475069493240775,
+          "min_child_samples": 30,
+          "num_leaves": 16,
+          "rounds": 160
+        },
+        "score": 3.4048702666860695
+      },
+      {
+        "folds": [
+          4.0872359219063545,
+          4.121059021608368
+        ],
+        "n": 7,
+        "params": {
+          "learning_rate": 0.06342497542289816,
+          "min_child_samples": 180,
+          "num_leaves": 96,
+          "rounds": 80
+        },
+        "score": 4.104147471757361
+      }
+    ],
+    "winner": {
+      "learning_rate": 0.1134994965327172,
+      "min_child_samples": 180,
+      "num_leaves": 96,
+      "rounds": 160
+    },
+    "winner_value": 3.241178820362058
+  },
+  "revision": "11113814584af4cded1f9c6cf2b54a7a654370b8",
+  "seconds": 93.567,
+  "seed": 42,
+  "study": {
+    "availability_lag_bins": 1,
+    "calibration": "2024-05-17",
+    "end": "2024-07-01",
+    "max_train_rows": 400000,
+    "seed": 42,
+    "start": "2024-01-01",
+    "test": "2024-06-01",
+    "validation": "2024-05-01",
+    "zone_ids": []
+  },
+  "threads": 2,
+  "versions": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "optuna": "4.9.0",
+    "pandas": "2.3.3",
+    "statsmodels": "0.15.0"
+  }
+}

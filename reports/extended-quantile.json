@@ -1,0 +1,77 @@
+{
+  "artifacts": {
+    "q5.txt": "2b17f5ced9291473362cd6d5ae413270390aec7bff33af1f2de877456f1b2395",
+    "q50.txt": "d084c7ab33d3923e01b49c9b63ca65b380361f177c8adb650ff579987e97d30a",
+    "q95.txt": "956d65d4b14d0afd596db048aedb301a835544fc8ddafd3b09e912011df9a9f6"
+  },
+  "dataset": "f9a0cfd4c17ed85c",
+  "method": "quantile",
+  "results": {
+    "calibrated": {
+      "coverage": 0.9328646892688968,
+      "mean_width": 15.788965983008223,
+      "n": 756651,
+      "pinball_05": 0.4947882720272328,
+      "pinball_50": 1.763398055536737,
+      "pinball_95": 0.5673945979315764
+    },
+    "calibrated_airports": {
+      "coverage": 0.8715096744293824,
+      "mean_width": 108.43054348561539,
+      "n": 8631,
+      "pinball_05": 4.2027519716952675,
+      "pinball_50": 12.2255370129008,
+      "pinball_95": 3.895439498071576
+    },
+    "horizon": 60,
+    "median_errors": {
+      "bias": -0.7953238,
+      "mae": 3.5267961,
+      "mase": null,
+      "n": 756651,
+      "poisson_deviance": 4.1563858,
+      "rmse": 11.6622905,
+      "wape": 0.1894116
+    },
+    "ordered": {
+      "coverage": 0.9328646892688968,
+      "mean_width": 15.788965983008223,
+      "n": 756651,
+      "pinball_05": 0.4947882720272328,
+      "pinball_50": 1.763398055536737,
+      "pinball_95": 0.5673945979315764
+    },
+    "radius": 0.0,
+    "raw_crossing_fraction": 0.011223139862367195,
+    "validation": {
+      "coverage": 0.9369719743072998,
+      "mean_width": 16.60851215120174,
+      "n": 402916,
+      "pinball_05": 0.5234681609483949,
+      "pinball_50": 1.6503133226861326,
+      "pinball_95": 0.5104390305089442
+    }
+  },
+  "revision": "b2f587ca9710d994b2e6b0419bb92b94c5967078",
+  "seconds": 63.845,
+  "seed": 42,
+  "study": {
+    "availability_lag_bins": 1,
+    "calibration": "2024-05-17",
+    "end": "2024-07-01",
+    "max_train_rows": 400000,
+    "seed": 42,
+    "start": "2024-01-01",
+    "test": "2024-06-01",
+    "validation": "2024-05-01",
+    "zone_ids": []
+  },
+  "threads": 2,
+  "versions": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "optuna": "4.9.0",
+    "pandas": "2.3.3",
+    "statsmodels": "0.15.0"
+  }
+}

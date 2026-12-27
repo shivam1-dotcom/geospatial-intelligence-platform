@@ -66,3 +66,19 @@ Averaging the daily absolute errors for seeds 42, 11 and 97 before the block boo
 - **Unseen geography** compares two refits at seed 42, each excluding the target borough. Local histories reduced MAE from 7.311 to 1.948 in Queens (change −5.364 [−5.563, −5.153]) and from 1.791 to 1.020 in Brooklyn (−0.771 [−0.816, −0.728]). Both improved on all 30 dates. Even warm transfer missed the nominal 90% band in both areas, with 87.35% and 86.47% empirical coverage respectively. Recalibration merits testing before transferring any pickup service.
 
 The report stores means of absolute LightGBM TreeSHAP contributions on the raw log-rate scale. Correlated histories can redistribute credit between features. No attribution establishes a causal effect.
+
+### Extended study findings
+
+| Forecast unit | Validation choice or design | June MAE | June observations | Empirical coverage |
+|---|---|---:|---:|---:|
+| [Citywide hour](reports/extended-sarima.json) | SARIMA | 699.144 | 720 | 86.39% |
+| Citywide hour | Previous week | 641.679 | 720 | — |
+| Citywide hour | Sum of reference forecasts | 375.242 | 720 | — |
+| [Zone hour](reports/extended-quantile.json) | Quantile median | 3.527 | 756,651 | 93.29% |
+| [Zone 3 hours](reports/extended-180.json) | LightGBM | 8.619 | 754,547 | 89.76% |
+| [Zone 24 hours](reports/extended-1440.json) | Log-linear Poisson | 56.050 | 732,455 | 87.33% |
+
+- The seasonal time-series model had a 57.465 higher MAE than previous week, with a paired 95% interval [−174.262, 280.923] that includes zero. It underperformed the finer-grain summed zone model by 323.902 [209.497, 442.924]. This comparison mixes information availability and algorithm differences. The separate [hourly export](reports/hourly-forecast.csv) makes the aggregation explicit.
+- Quantiles crossed before rearrangement on 1.12% of held-out rows. The calibration correction was zero. Width averaged 15.789, with airport coverage 87.15%. Wider aggregate bands still left airport gaps.
+- Three-hour LightGBM improved on the previous week MAE of 10.612. At 24 hours the simpler Poisson model led in May, yet LightGBM achieved 52.473 on June data. Retain the prespecified May selection to illustrate this rank reversal. Many rolling 24-hour windows overlap and cannot count as independent replicates.
+- The [forward search](reports/extended-rolling.json) chose 96 leaves, 180 minimum examples per leaf, learning rate 0.11350 and 160 rounds with March–April mean MAE 3.241, against 3.352 for the reference settings. Selection used these two folds. This score is optimistic as an estimate of generalization. No dashboard model changes result from tuning.

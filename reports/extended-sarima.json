@@ -1,0 +1,129 @@
+{
+  "artifacts": {},
+  "dataset": "f9a0cfd4c17ed85c",
+  "method": "sarima",
+  "results": {
+    "calibration": {
+      "level": 0.9,
+      "sizes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        358
+      ],
+      "widths": [
+        1416.145454567628,
+        1416.145454567628,
+        1416.145454567628,
+        1416.145454567628,
+        1416.145454567628,
+        1416.145454567628,
+        1416.145454567628,
+        1422.2796996966445
+      ]
+    },
+    "dataset": "f9a0cfd4c17ed85c",
+    "design": "SARIMA(1,0,1)(0,1,0)[24] on log1p hourly totals with drift. Forecast at hour t uses observations through hour t-2. The summed zone model can use finer-grained counts through t minus 15 minutes.",
+    "fit_last_included_hour": "2024-04-30T22:00:00-04:00",
+    "params": {
+      "ar.L1": 0.8076288946034914,
+      "intercept": -0.00030503690324795794,
+      "ma.L1": 0.4747258646394183,
+      "sigma2": 0.046155768723294785
+    },
+    "reference": "4a655819fdc76909",
+    "sarima_minus_week": {
+      "better_dates": 12,
+      "block_days": 3,
+      "dates": 30,
+      "delta_mae": 57.46469850756955,
+      "paired_block_95": [
+        -174.26175206286325,
+        280.923062392867
+      ],
+      "replicates": 5000,
+      "seed": 42
+    },
+    "sarima_minus_zone_model": {
+      "better_dates": 2,
+      "block_days": 3,
+      "dates": 30,
+      "delta_mae": 323.9020296103994,
+      "paired_block_95": [
+        209.49701876789962,
+        442.9239345656116
+      ],
+      "replicates": 5000,
+      "seed": 42
+    },
+    "test": {
+      "previous_week": {
+        "bias": -131.5319444,
+        "mae": 641.6791667,
+        "mase": 1.2434294,
+        "n": 720,
+        "poisson_deviance": 192.8015378,
+        "rmse": 956.600177,
+        "wape": 0.131043
+      },
+      "sarima": {
+        "bias": -7.2680968,
+        "coverage": 0.8638889,
+        "lower_pinball": 127.9569077,
+        "mae": 699.1438652,
+        "mase": 1.354783,
+        "mean_width": 2726.0272419,
+        "n": 720,
+        "poisson_deviance": 255.4170138,
+        "rmse": 1017.0395348,
+        "upper_pinball": 113.7798601,
+        "wape": 0.1427784
+      },
+      "summed_zone_lightgbm": {
+        "bias": -49.5268561,
+        "mae": 375.2418356,
+        "mase": 0.727134,
+        "n": 720,
+        "poisson_deviance": 58.544857,
+        "rmse": 547.4475198,
+        "wape": 0.0766315
+      }
+    },
+    "unit": "Total recorded pickups in the next civil hour, all study zones",
+    "validation": {
+      "bias": -37.038633,
+      "mae": 665.8248127,
+      "mase": 1.2902182,
+      "n": 383,
+      "poisson_deviance": 215.1587954,
+      "rmse": 960.8612482,
+      "wape": 0.1264118
+    }
+  },
+  "revision": "11113814584af4cded1f9c6cf2b54a7a654370b8",
+  "seconds": 3.411,
+  "seed": 42,
+  "study": {
+    "availability_lag_bins": 1,
+    "calibration": "2024-05-17",
+    "end": "2024-07-01",
+    "max_train_rows": 400000,
+    "seed": 42,
+    "start": "2024-01-01",
+    "test": "2024-06-01",
+    "validation": "2024-05-01",
+    "zone_ids": []
+  },
+  "threads": 2,
+  "versions": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "optuna": "4.9.0",
+    "pandas": "2.3.3",
+    "statsmodels": "0.15.0"
+  }
+}
