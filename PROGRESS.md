@@ -295,3 +295,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Added content-addressed native LightGBM packages and independent readiness calculation. Five tests passed on small synthetic panels, including an underfit rejection, altered held-out labels, corrupt bytes, invalid intervals and changed readiness observations. These fixture results are separate from the two planned citywide fits.
 
 - The real [60-minute rehearsal](models/operations/README.md) logged both fits in MLflow 3.19, registered native artifacts, validated fresh scores four times and verified both aliases after activation, promotion, rollback and restoration. A complete Parquet export and 25,511 one-issue outputs agreed with the original point forecasts and both bounds. Added a [full parity check](scripts/check_rollout.py) and a fixed drift comparison protocol.
+
+- Connected the local catalog to the read-only forecast routes. A diagnostic run confirmed all three API scenarios with the locked tracking environment and a separate test reconciled zone aggregates to citywide losses. Added the weekly spatial breakdown for a fresh monitoring run.

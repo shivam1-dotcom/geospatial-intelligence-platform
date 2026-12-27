@@ -43,6 +43,25 @@ def catalog(home: Path) -> dict:
     return state
 
 
+def monitoring(home: Path, state: dict) -> dict | None:
+    """Hide quality reports from superseded releases. A partial export is never accepted."""
+    if (home / "deployments.sqlite").is_file():
+        path = home / "monitoring" / "monitoring.json"
+        if not path.is_file():
+            return None
+    else:
+        key = read_json(home / "catalog.json").get("monitoring_sha256")
+        if not key:
+            return None
+        path = home / "monitoring.json"
+        if checksum(path) != key:
+            raise ValueError("Monitoring integrity failure")
+    result = read_json(path)
+    if result["generation"] != state["generation"] or result["id"] != state["active"]:
+        return None
+    return result
+
+
 def export_catalog(home: Path, destination: Path) -> dict:
     """Export weights, cards and receipts only. Leave tracking databases and settings private."""
     state = catalog(home)
@@ -58,7 +77,12 @@ def export_catalog(home: Path, destination: Path) -> dict:
             with staged(target) as tmp:
                 shutil.copyfile(location(home, identifier) / name, tmp)
         load_package(destination, identifier)
-    write_json(destination / "catalog.json", {"sha256": digest(state), "state": state})
+    envelope: dict[str, Any] = {"sha256": digest(state), "state": state}
+    report = monitoring(home, state)
+    if report:
+        write_json(destination / "monitoring.json", report)
+        envelope["monitoring_sha256"] = checksum(destination / "monitoring.json")
+    write_json(destination / "catalog.json", envelope)
     return catalog(destination)
 
 

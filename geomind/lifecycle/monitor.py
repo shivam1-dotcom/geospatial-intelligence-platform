@@ -36,6 +36,31 @@ class Window:
             airports=stats(mask & self.airport) if (mask & self.airport).any() else None,
         )
 
+    def geography(self, mask: np.ndarray) -> dict:
+        """Aggregate each zone on the same issue set as the pooled coverage monitor."""
+        zone = self.z[mask]
+        count = np.bincount(zone, minlength=self.worker.f.N)
+        if not (count > 0).all():
+            raise ValueError("Missing zone in deployment window")
+        actual = self.truth[mask].astype(float)
+        point = self.predicted[mask].astype(float)
+        lo, hi = self.worker.intervals.apply(point)
+
+        def mean(values: np.ndarray) -> list[float]:
+            total = np.bincount(zone, weights=values, minlength=len(count))
+            return (total / count).round(7).tolist()
+
+        return dict(
+            zone_ids=self.worker.ids,
+            n=count.tolist(),
+            forecast=mean(point),
+            actual=mean(actual),
+            bias=mean(point - actual),
+            mae=mean(np.abs(point - actual)),
+            coverage=mean((lo <= actual) & (actual <= hi)),
+            mean_width=mean(hi - lo),
+        )
+
     def sample(self, mask: np.ndarray, seed: int) -> pd.DataFrame:
         ids = np.flatnonzero(mask)
         if len(ids) > SAMPLE:
@@ -90,6 +115,7 @@ def evaluate(worker: Predictor, destination: Path, threads: int = 2) -> dict:
                 sample_seed=sample_seed,
                 **stats,
                 distribution=drift,
+                geography=current.geography(mask),
                 conditional=change,
                 alerts=checks,
             )

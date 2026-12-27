@@ -71,6 +71,7 @@ def install(app: FastAPI, access: Access) -> None:
                     not in {
                         "/api/v1/spatial/query",
                         "/api/v1/environment/study",
+                        "/api/v1/forecast/batch",
                         "/api/v1/reports/generate",
                         "/api/v1/copilot/chat",
                         "/api/v1/copilot/report",

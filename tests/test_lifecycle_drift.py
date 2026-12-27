@@ -50,3 +50,40 @@ def test_real_evidently_distribution():
     new.iloc[2, 0] = np.nan
     with pytest.raises(ValueError, match="Incomplete"):
         movement(ref, new)
+
+
+def test_geography_reconciles_to_pooled_losses(panel, tmp_path):
+    from geomind.forecasting.features import Features
+    from geomind.lifecycle.ledger import Ledger
+    from geomind.lifecycle.monitor import Window
+    from geomind.lifecycle.package import load_package, train_candidate
+    from geomind.lifecycle.serving import Predictor
+
+    ledger = Ledger(tmp_path)
+    f = Features(panel)
+    run = train_candidate(tmp_path, f, 60, 80, 1)
+    card, _ = load_package(tmp_path, run["id"])
+    ledger.record(
+        run | dict(name="fixture", version=1, run_id="demo", artifact_sha256=card["sha256"])
+    )
+    ledger.change(
+        run["id"],
+        action="promote",
+        expected=0,
+        actor="ops",
+        reason="geography test",
+        f=f,
+        minutes=60,
+    )
+    period = Window(Predictor(tmp_path, f, ledger.status()), "test", 1)
+    keep = period.t > period.t.min() + 5
+    pooled = period.summary(keep)["all"]
+    spatial = period.geography(keep)
+    assert spatial["zone_ids"] == panel.zones.zone_id.tolist()
+    assert sum(spatial["n"]) == pooled["n"]
+    for metric in ("mae", "bias", "mean_width", "coverage"):
+        assert np.average(spatial[metric], weights=spatial["n"]) == pytest.approx(
+            pooled[metric], abs=1e-6
+        )
+    with pytest.raises(ValueError, match="Missing zone"):
+        period.geography(period.z > 0)
