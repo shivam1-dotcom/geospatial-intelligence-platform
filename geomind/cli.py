@@ -192,9 +192,11 @@ def street_extract(force: bool = False) -> None:
 @spatial_app.command("build-streets")
 def compile_streets(output: Path = Path("data/sample/osm-nyc")) -> None:
     """Compile a directed offline motorcar graph with turn restrictions."""
+    from geomind.transport.access import publish
     from geomind.transport.network import build
 
-    emit(build(Settings().home / "silver" / "osm", output))
+    src = Settings().home / "silver" / "osm"
+    emit({"network": build(src, output), "observations": publish(src, output)})
 
 
 @spatial_app.command("build-graph")
