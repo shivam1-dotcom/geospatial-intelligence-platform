@@ -1,0 +1,25 @@
+{
+  "atlas": "46ace2103f63adc5",
+  "attribution": [
+    "Contains modified Copernicus Sentinel data 2018, 2023",
+    "Land cover from Impact Observatory, Microsoft and Esri, CC BY 4.0 (2018 and 2023)"
+  ],
+  "cell_area_km2": 0.0004,
+  "cells": 2359296,
+  "classes": [
+    "water",
+    "vegetation",
+    "built"
+  ],
+  "dataset": "f9a0cfd4c17ed85c",
+  "epsg": 32618,
+  "files": {
+    "areas.json": "229807a248168c8410168436d9a8a71bb537fa165f7f6a71263c40213baf5825"
+  },
+  "geometry": "582b84e0d9b96b7423630e3531c162a44a459df55206e9df0accb973d9addd9a",
+  "id": "9ad53db5f59e2015",
+  "ndvi_cells": 2307470,
+  "rule": "Cell centre, smallest zone ID on ties. Zone 0 retains regional cells outside the study zones.",
+  "study": "0ee1af4bb1513420",
+  "zone_count": 263
+}

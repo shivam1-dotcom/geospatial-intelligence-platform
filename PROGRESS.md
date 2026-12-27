@@ -248,3 +248,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Linked forecast totals, zone intervals, local explanations and simulated placement. Eleven tests passed across four forecast families, two explanation methods and whole or incremental fleet scenarios. Reconstructed all placements from returned movements and checked the residual targets independently.
 
 - Connected the directional street graph, mapped AHP/TOPSIS shortlist, existing hospital and other profile access, and ACS population tools. The four place scenarios passed, covering time versus distance, snapped points, warehouse exclusions, insufficient candidates, unsupported land and resident sums at two thresholds. The application can reuse the same cached network.
+
+- Built native-grid [zonal imagery summaries](docs/IMAGERY.md#what-changed-inside-the-taxi-zones). Every 2018–2023 model and reference transition reconciles with the regional study. Three tests passed including regeneration and an independent cell-centre audit. Only 224 zones have some comparable labels and the vegetation estimates disagree in sign over their matched area.

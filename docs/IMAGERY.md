@@ -95,3 +95,16 @@ Use the local `/api/v1/satellite/context` catalog, fetch its exact `/layer/{name
 ![Aligned before and after comparison](screens/satellite.png)
 
 Open **Satellite** to swipe between both dates. Drag the central handle or use arrow keys, Home or End. Select **Indices** for [the same extent in NDVI](screens/indices.png). Click any covered location for the acquisition dates, reference labels, scores and index values. Open **Change** to compare the estimates on common support. Jump from a flagged review area to the original imagery. Export analysis downloads the view settings, sampled location, study identifiers, dates, evaluation and attributions.
+
+## What changed inside the taxi zones?
+
+Run `geomind satellite summarize` with the raster extra after both imagery publication and the full mobility publication. See the [paired area dictionary](../data/sample/imagery-zones/README.md), [zonal reducer](../geomind/satellite/zonal.py) and [result](../reports/imagery-areas.json). It is possible to get different answers to an apparently similar question simply by changing the geography.
+
+| Spatial support | Matched cover area | Model vegetation net | Reference vegetation net | Mean NDVI in 2018 → 2023 |
+|---|---:|---:|---:|---:|
+| Entire regional footprint | 912.0792 km² | −10.7508 km² | −0.1344 km² | 0.2348 → 0.2325 |
+| Observed portions of TLC zones | 447.1164 km² | −5.9060 km² | +0.3408 km² | 0.2899 → 0.2919 |
+
+The second row covers 224 of 263 zones to some extent. It does not represent all NYC land. The full-scene result includes western areas outside NYC. NDVI uses 2,307,470 matched cells regionally and 1,129,789 matched cells inside TLC boundaries. The stricter four-label intersection for class areas has 2,280,198 and 1,117,791 cells respectively. Spectral greenness and a discrete vegetation label are different quantities. Direction disagreements remain unresolved, and even agreement cannot establish physical change. Labels and spectral data are correlated.
+
+`pytest -q tests/test_satellite_zonal.py` checks the released transition sums and support bounds. With native rasters present it regenerates the table, independently identifies cell centres inside Times Square with Shapely and compares paired NDVI sums.

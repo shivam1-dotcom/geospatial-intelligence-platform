@@ -330,6 +330,22 @@ def analyse_imagery(
     emit({k: report[k] for k in ("id", "selected", "validation", "seconds")})
 
 
+@satellite_app.command("summarize")
+def satellite_areas(
+    mobility: Path = Path("data/sample/nyc"),
+    atlas: Path = Path("data/sample/imagery"),
+    dest: Path = Path("data/sample/imagery-zones"),
+    output: Path = Path("reports/imagery-areas.json"),
+) -> None:
+    """Tabulate matched 20 m land cover and NDVI for geographic questions."""
+    from geomind.io import write_json
+    from geomind.satellite.zonal import build
+
+    result = build(Settings().home, mobility, atlas, dest)
+    write_json(output, result)
+    emit({k: result[k] for k in ("id", "zones_with_support")})
+
+
 @satellite_app.command("clip")
 def imagery_clip(
     raster: Path, area: Path, out: Path, band: list[str] | None = typer.Option(None)

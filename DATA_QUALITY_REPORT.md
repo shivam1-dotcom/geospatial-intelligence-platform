@@ -72,3 +72,7 @@ Five GHCN station CSVs supplied 3,653 of 3,655 precipitation station-days in 202
 Applied the identical TLC partition checks to July 2024. Of 3,076,903 rows, retained 3,065,128, with 11,728 unmapped pickups and 47 outside July. A single possible duplicate was retained. There are 1,029 unusable end times, 24,358 invalid destinations, 98 invalid distances and 58,383 negative fares. These additional flags do not disqualify a recorded pickup.
 
 - For [sensor anomaly scoring](reports/anomaly-sensors.json), 114,996 road-link quarters, 2,372 PM2.5 site-days and 920 precipitation site-days had both a valid value and enough history. The smallest reference count per sensor was 1,073, 163 and 545 respectively. All 1,760 missing observations remain unscored. Receipt time and confirmed device status are unavailable.
+
+### Matched imagery for geographic questions
+
+The [zone partition](reports/imagery-areas.json) preserves all 2,359,296 cell centres, including a separate outside-zone bin, and both full transition matrices. Zone 230 contains 1,314 cell centres but only 622 have a common land-cover label across two products and dates. The independent Shapely centre test reproduced the valid NDVI count and sums. The [interpretation](docs/IMAGERY.md#what-changed-inside-the-taxi-zones) distinguishes class area and spectral greenness.
