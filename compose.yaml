@@ -183,6 +183,7 @@ services:
     pull_policy: never
     environment:
       GEOMIND_IMPORT_HISTORY: "${GEOMIND_IMPORT_HISTORY:-true}"
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"
     post_start:
       - command: ["python", "-m", "infra.containers.import_runs"]
     build:

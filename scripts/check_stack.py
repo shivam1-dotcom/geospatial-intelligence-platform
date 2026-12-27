@@ -192,6 +192,45 @@ def validate(client: httpx.Client, compose: bool) -> dict:
     )
 
 
+def experiments(client: httpx.Client) -> dict:
+    client.get("/health").raise_for_status()
+    data = (
+        client.post("/api/2.0/mlflow/experiments/search", json={"max_results": 100})
+        .raise_for_status()
+        .json()
+    )
+    records = data.get("experiments", [])
+    require(records, "Tracking experiment list missing")
+    result = {"experiments_returned": len(records)}
+    ids = [x["experiment_id"] for x in records if x["name"] == "NYC historical releases"]
+    if ids:
+        query = {"experiment_ids": ids, "max_results": 100}
+        runs = (
+            client.post("/api/2.0/mlflow/runs/search", json=query)
+            .raise_for_status()
+            .json()
+            .get("runs", [])
+        )
+        versions = read_json(Path("models/operations/catalog.json"))["state"]["versions"]
+        matches = set()
+        for run in runs:
+            tags = {t["key"]: t["value"] for t in run["data"].get("tags", [])}
+            if tags.get("origin") != "historical import" or run["info"]["status"] != "FINISHED":
+                continue
+            for version in versions:
+                if tags.get("release") == version["id"]:
+                    require(version["id"] not in matches, "Duplicate imported run")
+                    require(
+                        tags["source_run"] == version["run_id"]
+                        and tags["source_revision"] == version["revision"],
+                        "Tracking provenance mismatch",
+                    )
+                    matches.add(version["id"])
+        require(len(matches) == len(versions), "Historical runs missing")
+        result["verified_imports"] = len(matches)
+    return result
+
+
 def run(url: str, compose: bool, mlflow: str, token: str | None = None) -> dict:
     origin = local(url)
     headers = {"Authorization": "Bearer " + token} if token else {}
@@ -202,14 +241,7 @@ def run(url: str, compose: bool, mlflow: str, token: str | None = None) -> dict:
     report["authenticated"] = bool(token)
     if compose:
         with httpx.Client(base_url=local(mlflow), trust_env=False, timeout=45) as tracking:
-            tracking.get("/health").raise_for_status()
-            data = (
-                tracking.post("/api/2.0/mlflow/experiments/search", json={})
-                .raise_for_status()
-                .json()
-            )
-            require(data.get("experiments"), "Tracking experiment list missing")
-            report["tracking_experiments"] = len(data["experiments"])
+            report["tracking"] = experiments(tracking)
     report["checked_utc"] = datetime.now(UTC).isoformat()
     return report
 

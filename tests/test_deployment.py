@@ -44,3 +44,47 @@ def test_smoke_calendar_checks_support_and_integrity():
     meta["files"]["history.npz"] = "invalid"
     with pytest.raises(RuntimeError, match="checksum"):
         march(230, meta)
+
+
+def test_tracking_check_sets_positive_limits_and_validates_all_imports():
+    import json
+
+    from scripts.check_stack import experiments
+
+    versions = read_json(Path("models/operations/catalog.json"))["state"]["versions"]
+    runs = [
+        dict(
+            info={"status": "FINISHED"},
+            data={
+                "tags": [
+                    {"key": "release", "value": v["id"]},
+                    {"key": "origin", "value": "historical import"},
+                    {"key": "source_run", "value": v["run_id"]},
+                    {"key": "source_revision", "value": v["revision"]},
+                ]
+            },
+        )
+        for v in versions
+    ]
+
+    def answer(request):
+        if request.url.path == "/health":
+            return httpx.Response(200)
+        assert json.loads(request.content)["max_results"] > 0
+        if request.url.path.endswith("/experiments/search"):
+            return httpx.Response(
+                200,
+                json={"experiments": [{"experiment_id": "1", "name": "NYC historical releases"}]},
+            )
+        return httpx.Response(200, json={"runs": runs})
+
+    with httpx.Client(
+        base_url="http://localhost:5001", transport=httpx.MockTransport(answer)
+    ) as api:
+        assert experiments(api)["verified_imports"] == 2
+        runs.append(runs[0])
+        with pytest.raises(RuntimeError, match="Duplicate"):
+            experiments(api)
+        del runs[1:]
+        with pytest.raises(RuntimeError, match="missing"):
+            experiments(api)

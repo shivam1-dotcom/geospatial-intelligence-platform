@@ -327,3 +327,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Integrated a [local monitoring profile](infra/monitoring/README.md), worker completion timestamps and a distinct metrics credential. The collector path needs no job access. Added checks for the stored alerts, dashboard queries and correlation between an HTTP request and an exported trace.
 
 - [GCP infrastructure](infra/gcp/README.md) includes protected storage, BigQuery GIS, optional Cloud SQL, IAM-restricted Cloud Run, Pub/Sub, GKE, Cloud Monitoring and a manual training job specification. Six mock-provider plans passed. No live cloud calls were required to validate plans.
+
+- The tracking container imported both historical releases on startup. A repeat fetched each model and card, verified both pairs and created zero duplicates. The server's REST search rejected an omitted page size. The live retry with an explicit limit returned both expected validation scores and source revisions.
