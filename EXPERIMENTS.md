@@ -314,3 +314,19 @@ This is a secondary analysis of the previously inspected [1,800 simulated policy
 Report changes in requests served, empty kilometres and modeled cost, and the share of dates on which the first policy served more. Resample 5,000 circular sequences of three consecutive dates, seed 42. Retain all 12 scenarios per date and the same resampled dates for all contrasts. For an illustrative contribution per additional completed request of $0, $5, $6, $8, $10, $15 and $20, report `contribution × service difference − movement cost difference`. It is an assumption in USD, unrelated to the model's shortage penalty. Quote a positive crossover only where the paired resamples have a stable direction for the service contrast and the two costs move in that same direction. This is a trade-off under assumptions, without observed contribution margins or a claim of profit.
 
 Keep these exploratory pointwise intervals separate from the original independent-day study. Use the joint service and cost resamples for each calculation. Retain any inconclusive contrasts. No additional search over hour, fleet size or coverage thresholds.
+
+### Service and movement trade-off
+
+[Implementation](geomind/fleet/sensitivity.py) · [Full estimates and input hashes](reports/fleet-economics.json). Run `python -m scripts.fleet_economics --verify`. Each policy saw the same number of requests for every matched issue and seed. The check also validates conservation, every cost against moved distance and the scenario's assumed speed, and policy means against the original receipt. Date blocks keep seed and time replicates together. These are simulated one-hour outcomes.
+
+| First policy minus second | Extra services, mean [95%] | Movement cost change, USD [95%] | Days with more services | Contribution at crossover, USD [95%] |
+|---|---:|---:|---:|---:|
+| Point forecast minus stay | 76.42 [68.08, 85.41] | +453.88 [409.86, 494.86] | 30/30 | 5.94 [5.12, 6.91] |
+| Historical minus stay | 69.39 [52.91, 86.82] | +472.67 [453.97, 493.39] | 30/30 | 6.81 [5.29, 9.19] |
+| Risk-adjusted minus stay | 58.91 [52.42, 66.12] | +342.25 [295.01, 386.56] | 30/30 | 5.81 [4.96, 6.81] |
+| Point forecast minus historical | 7.04 [−6.93, 18.98] | −18.79 [−52.26, 10.43] | 19/30 | Unstable |
+| Risk-adjusted minus point forecast | −17.52 [−21.56, −13.34] | −111.63 [−129.02, −96.66] | 3/30 | 6.37 [5.28, 7.99] |
+
+The risk-adjusted target adds 35% of the gap between the point and the upper prediction bound. It saved 93.81 empty km per simulated hour relative to the point forecast, with fewer services on average. At an illustrative $6 contribution per service, the estimated net difference of $6.51 favors risk adjustment, with a wide interval from −$14.99 to $28.04. At $8 it favors the point forecast by $28.52, with an interval from $0.13 to $57.16. These adjacent sensitivities illustrate the consequences of a margin assumption. They do not establish a deployment threshold.
+
+The crossover uses the ratio of the paired means and the distribution of paired ratios. The calculation is withheld unless every resample keeps both differences nonzero and of the same sign. The point forecast versus the historical average fails that test. The original independent-day intervals and these three-day block intervals answer related questions under different date-dependence assumptions. Neither accounts for errors in estimated travel times, driver availability, customer requests, policy compliance or contribution margins.

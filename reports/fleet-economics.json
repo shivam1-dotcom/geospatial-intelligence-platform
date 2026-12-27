@@ -1,0 +1,334 @@
+{
+  "comparisons": {
+    "forecast_vs_historical": {
+      "contribution_sensitivity_usd": {
+        "0": {
+          "estimate": 18.78775,
+          "high": 52.260656,
+          "low": -10.426038
+        },
+        "10": {
+          "estimate": 89.148861,
+          "high": 190.803809,
+          "low": -26.605359
+        },
+        "15": {
+          "estimate": 124.329417,
+          "high": 284.540415,
+          "low": -61.099992
+        },
+        "20": {
+          "estimate": 159.509972,
+          "high": 379.762058,
+          "low": -95.556383
+        },
+        "5": {
+          "estimate": 53.968306,
+          "high": 97.618193,
+          "low": 6.812137
+        },
+        "6": {
+          "estimate": 61.004417,
+          "high": 116.5792,
+          "low": 0.653117
+        },
+        "8": {
+          "estimate": 75.076639,
+          "high": 153.464949,
+          "low": -12.839697
+        }
+      },
+      "cost": {
+        "estimate": -18.78775,
+        "high": 10.426037,
+        "low": -52.260656
+      },
+      "crossover_usd": null,
+      "dates_equal_served": 0,
+      "dates_more_served": 19,
+      "empty_km": {
+        "estimate": -15.788292,
+        "high": 8.76164,
+        "low": -43.9167
+      },
+      "served": {
+        "estimate": 7.036111,
+        "high": 18.983611,
+        "low": -6.930833
+      }
+    },
+    "forecast_vs_stay": {
+      "contribution_sensitivity_usd": {
+        "0": {
+          "estimate": -453.880167,
+          "high": -409.861371,
+          "low": -494.857904
+        },
+        "10": {
+          "estimate": 310.369833,
+          "high": 407.148861,
+          "low": 212.245992
+        },
+        "15": {
+          "estimate": 692.494833,
+          "high": 833.159737,
+          "low": 554.155902
+        },
+        "20": {
+          "estimate": 1074.619833,
+          "high": 1257.646681,
+          "low": 897.907651
+        },
+        "5": {
+          "estimate": -71.755167,
+          "high": -10.075536,
+          "low": -133.353957
+        },
+        "6": {
+          "estimate": 4.669833,
+          "high": 71.79441,
+          "low": -63.009396
+        },
+        "8": {
+          "estimate": 157.519833,
+          "high": 238.473285,
+          "low": 75.362466
+        }
+      },
+      "cost": {
+        "estimate": 453.880167,
+        "high": 494.857904,
+        "low": 409.861371
+      },
+      "crossover_usd": {
+        "estimate": 5.938897,
+        "high": 6.909481,
+        "low": 5.123765
+      },
+      "dates_equal_served": 0,
+      "dates_more_served": 30,
+      "empty_km": {
+        "estimate": 381.411808,
+        "high": 415.846945,
+        "low": 344.420582
+      },
+      "served": {
+        "estimate": 76.425,
+        "high": 85.409653,
+        "low": 68.0775
+      }
+    },
+    "historical_vs_stay": {
+      "contribution_sensitivity_usd": {
+        "0": {
+          "estimate": -472.667917,
+          "high": -453.967833,
+          "low": -493.393129
+        },
+        "10": {
+          "estimate": 221.220972,
+          "high": 409.073535,
+          "low": 42.645058
+        },
+        "15": {
+          "estimate": 568.165417,
+          "high": 842.21746,
+          "low": 306.751085
+        },
+        "20": {
+          "estimate": 915.109861,
+          "high": 1277.390859,
+          "low": 572.148496
+        },
+        "5": {
+          "estimate": -125.723472,
+          "high": -25.546363,
+          "low": -221.738503
+        },
+        "6": {
+          "estimate": -56.334583,
+          "high": 60.723404,
+          "low": -169.192933
+        },
+        "8": {
+          "estimate": 82.443194,
+          "high": 234.547967,
+          "low": -63.590482
+        }
+      },
+      "cost": {
+        "estimate": 472.667917,
+        "high": 493.393129,
+        "low": 453.967833
+      },
+      "crossover_usd": {
+        "estimate": 6.811867,
+        "high": 9.194831,
+        "low": 5.292585
+      },
+      "dates_equal_served": 0,
+      "dates_more_served": 30,
+      "empty_km": {
+        "estimate": 397.2001,
+        "high": 414.616162,
+        "low": 381.485548
+      },
+      "served": {
+        "estimate": 69.388889,
+        "high": 86.818264,
+        "low": 52.908264
+      }
+    },
+    "robust_vs_forecast": {
+      "contribution_sensitivity_usd": {
+        "0": {
+          "estimate": 111.6315,
+          "high": 129.021494,
+          "low": 96.655371
+        },
+        "10": {
+          "estimate": -63.562944,
+          "high": -28.065923,
+          "low": -100.035845
+        },
+        "15": {
+          "estimate": -151.160167,
+          "high": -95.454879,
+          "low": -206.705108
+        },
+        "20": {
+          "estimate": -238.757389,
+          "high": -162.550194,
+          "low": -313.9715
+        },
+        "5": {
+          "estimate": 24.034278,
+          "high": 42.756329,
+          "low": 5.750903
+        },
+        "6": {
+          "estimate": 6.514833,
+          "high": 28.040375,
+          "low": -14.99154
+        },
+        "8": {
+          "estimate": -28.524056,
+          "high": -0.132254,
+          "low": -57.161219
+        }
+      },
+      "cost": {
+        "estimate": -111.6315,
+        "high": -96.655371,
+        "low": -129.021494
+      },
+      "crossover_usd": {
+        "estimate": 6.371863,
+        "high": 7.990191,
+        "low": 5.280626
+      },
+      "dates_equal_served": 0,
+      "dates_more_served": 3,
+      "empty_km": {
+        "estimate": -93.808125,
+        "high": -81.223492,
+        "low": -108.421525
+      },
+      "served": {
+        "estimate": -17.519444,
+        "high": -13.336042,
+        "low": -21.561111
+      }
+    },
+    "robust_vs_stay": {
+      "contribution_sensitivity_usd": {
+        "0": {
+          "estimate": -342.248667,
+          "high": -295.013063,
+          "low": -386.558077
+        },
+        "10": {
+          "estimate": 246.806889,
+          "high": 323.079043,
+          "low": 173.190808
+        },
+        "15": {
+          "estimate": 541.334667,
+          "high": 648.812088,
+          "low": 441.838338
+        },
+        "20": {
+          "estimate": 835.862444,
+          "high": 978.346092,
+          "low": 708.017713
+        },
+        "5": {
+          "estimate": -47.720889,
+          "high": 2.297251,
+          "low": -99.926576
+        },
+        "6": {
+          "estimate": 11.184667,
+          "high": 65.700967,
+          "low": -44.381281
+        },
+        "8": {
+          "estimate": 128.995778,
+          "high": 193.883906,
+          "low": 65.311474
+        }
+      },
+      "cost": {
+        "estimate": 342.248667,
+        "high": 386.558077,
+        "low": 295.013063
+      },
+      "crossover_usd": {
+        "estimate": 5.810125,
+        "high": 6.809677,
+        "low": 4.963894
+      },
+      "dates_equal_served": 0,
+      "dates_more_served": 30,
+      "empty_km": {
+        "estimate": 287.603683,
+        "high": 324.838452,
+        "low": 247.910209
+      },
+      "served": {
+        "estimate": 58.905556,
+        "high": 66.116736,
+        "low": 52.424653
+      }
+    }
+  },
+  "dataset": "f9a0cfd4c17ed85c",
+  "input_sha256_lf": {
+    "geomind/fleet/sensitivity.py": "6df1db991d4f05174506740bb3bc3ecdcbf4c092badd4ec7c53b148857692d6c",
+    "reports/fleet-paired.csv": "da2fe246803cc88aa36c056eb4f7e49a376ac8285422029f99a916970dd8f53c",
+    "reports/fleet-study.json": "7c92ed3495b6881f149f359f23be8dce1233a4d595729c94bb4c1bb590f46b61",
+    "scripts/fleet_economics.py": "c53b2554b9e53ef5afa7f5b0286e47a0eeb552879d87fa5d784634bb37f9a532"
+  },
+  "matched_scenarios": 360,
+  "method": {
+    "block_days": 3,
+    "confidence": 0.95,
+    "crossover": "Cost delta divided by service delta only when both keep the same nonzero sign in all draws.",
+    "days": 30,
+    "difference": "first minus second",
+    "pairing": [
+      "date",
+      "hour",
+      "seed"
+    ],
+    "replicates": 5000,
+    "resampling": "circular consecutive calendar dates, percentile intervals",
+    "seed": 42,
+    "unit": "mean per one-hour scenario"
+  },
+  "observations": "Historical June pickups with synthetic supply, requests, assignment and movement.",
+  "policy_rows": 1800,
+  "run": "4a655819fdc76909",
+  "scope": "Exploratory reanalysis. USD contribution per additional simulated service is assumed. No measured profit or field effect.",
+  "vehicles": 1500
+}
