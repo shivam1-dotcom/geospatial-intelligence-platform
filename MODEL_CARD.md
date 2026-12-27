@@ -1,5 +1,22 @@
 # NYC Yellow Taxi pickup counts
 
+This card describes the default reference shown in Forecast. The same dashboard exposes experimental challengers, a separate model-release exercise, and specialist studies. Check the prediction unit, availability clock and holdout on each card before comparing values.
+
+| Model or study | Question and evaluation unit | Read next |
+|---|---|---|
+| Yellow taxi LightGBM | Future pickups over 15, 30 and 60 minutes per taxi zone | [Decision and scorecard](#decision) |
+| XGBoost | Matched pickup windows and raw log-rate contributions | [Challenger card](models/nyc/xgboost/README.md) |
+| STGCN | Three forecast horizons over a training-only 263-node graph | [Graph card](models/nyc/stgcn/README.md) |
+| Deployment exercise | Native model, validation gate, promotion journal and rollback | [Operational card](models/operations/README.md) |
+| Traffic | Travel measurements on monitored road links | [Sensor card](models/traffic/README.md) |
+| Anomaly analysis | Pickup deviations and the conditional likelihood of unusual counts | [Detectors](models/anomalies/README.md) and [conditional checks](models/anomalies-conditional/README.md) |
+| Reported collision locations | Probability per cell conditional on an observed, located report | [Resolution card](models/location-scale/README.md) |
+| Image analysis | Spatially separated land-cover labels and change evidence | [Satellite card](models/satellite/README.md) |
+| Environment | Station and gauge experiments under explicit publication assumptions | [Environment card](models/environment/README.md) |
+| Language model and tool selection | English analytical questions, evidence and appropriate declines | [Model configuration](docs/COPILOT.md) and [frozen benchmark](BENCHMARKS.md#geomind-copilot) |
+
+The [site screen](docs/SITES.md), [road planner](docs/ROUTING.md) and [fleet optimizer](docs/CASES.md) implement decision rules. Their validation concerns rank sensitivity, feasibility or simulated outcomes. Use the [technical report](docs/reports/GeoMind-Technical.md) for paired statistical comparisons.
+
 ## Decision
 
 Estimate recorded meter activations by taxi zone for the next 15, 30 or 60 minutes at quarter-hour boundaries. This archived experiment supports retrospective planning. It cannot infer unserved passengers, driver supply, exact locations, passenger waits or live traffic conditions.

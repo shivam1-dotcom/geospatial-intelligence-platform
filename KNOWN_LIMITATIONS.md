@@ -27,3 +27,13 @@ Conditional error monitoring covers short weekly windows on one held-out month. 
 The supplemental TLC service map covers only three recorded trip classes. Differences in service rules and coverage affect comparisons. Shares apply to observed records within this subset. They do not measure customer preference, unique riders, population or latent demand. The core prediction and dispatch workflow retains its original Yellow target. Ranged scans cannot restore the exact raw files after an upstream revision without an independent archive.
 
 The civic layers summarize separately dated public records. Unassigned collisions may be geographically biased. Permit start times can represent setup and approved conditions can differ from actual street closures. Facility rows may be programs at the same address. Meter and block-face inventories do not measure spaces, availability, prices or current regulations. Reports and applications must never be interpreted as real-time safety guidance.
+
+## Release boundaries
+
+- A fresh browser context can still miss the three-second goal. The [startup measurements](BENCHMARKS.md#startup-variation-and-deferred-panels) include one 5.07-second observation before the client split and a 3.13-second load afterwards. Smaller scripts did not establish faster navigation. The reported response times are local.
+- The [accelerator protocol](pipelines/gpu/PROTOCOL.md) excluded one small XGBoost pair for excessive row-level differences. Passing a mean tolerance on another workload provides no per-zone safety guarantee.
+- The [frozen language evaluation](BENCHMARKS.md#geomind-copilot) contains 64 English questions. The local language model satisfied every required check on 55 of those questions. Reusing those cases during development reduces their value for testing future versions.
+- Rebuilding the historical study requires disk space, upstream archives and compatible dependencies. Rolling historical APIs can revise old values. The [receipts](DATA_SOURCES.md) expose observed versions and hashes. Future byte-for-byte availability is outside the project's control.
+- The [deployment check](docs/DELIVERY.md) uses local containers. The optional Kubernetes and Google Cloud templates have no production uptime, cost, live IAM or managed-service evidence. The release makes no public service guarantee.
+
+[Next experiments](ROADMAP.md#next-experiments) describes what additional observations could resolve these limitations.
