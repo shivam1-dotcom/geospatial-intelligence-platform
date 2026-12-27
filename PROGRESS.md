@@ -102,3 +102,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 
 - Published the prespecified no-weather graph-only seed 42 model (10,744 parameters) and its 756,651 held-out observations per horizon. [Model card](models/nyc/stgcn/README.md). June 60-minute MAE was 3.356 and mean error −1.005. Reference selection stays fixed.
 - Added a separate model run identity for reports and allocation records, bounds checks for the last partial horizons and an optional dashboard archive. Ten replay, plan and report checks passed. TypeScript passed. The reference deployment still needs no deep-learning runtime.
+
+- The corrected scientific export passed both paired tests. Re-executed all eleven development regressions, including two completely excluded borough groups and warm versus cold local history. Numeric block contrasts now serialize correctly. The results show why current pickup history matters in sparse geographic transfer.
