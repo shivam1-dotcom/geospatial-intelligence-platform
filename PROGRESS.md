@@ -267,3 +267,7 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Completed [three measured configurations](BENCHMARKS.md#geomind-copilot) on one locked question set. PostGIS with Qdrant matched offline grading on all 88 cases. All 26 warehouse integration checks passed. The local Qwen trial added a correct answer on one phrasing with more latency. It selected only 40 of 81 proposed labels correctly, so deterministic mode remains the default. Subsequent changes will be graded explicitly as development work.
 
 - Completed phase 16. Strengthened the pickup availability guard, domain vocabulary, number handling, and named definitions. Added tests with alternate phrasings. The Copilot suites passed 259 checks with the warehouse pair separately verified. [Development reruns](BENCHMARKS.md#development-regression) passed all available numeric and SQL tasks in three modes and withheld unsupported results. The unavailable final STGCN prediction remains a documented refusal.
+
+## Phase 17 · Historical streams
+
+- Implemented a versioned event envelope and the transactional SQLite transport and sink. Twelve tests passed for the eight payload types, delayed release, partitioned checkpoints, event-time aggregation, restart, late events, duplicates, transient failures and fingerprint-only quarantine. Validated the June silver file schema and UTC range before adding the pickup source.
