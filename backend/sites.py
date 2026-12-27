@@ -2,6 +2,7 @@
 
 import gzip
 import threading
+from collections.abc import Callable
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
@@ -22,14 +23,14 @@ class MapQuery(BaseModel):
     include_existing: bool = False
 
 
-def routes(path: Path, census: Path) -> APIRouter:
+def routes(path: Path, census: Path, *, load: Callable[[], Sites] | None = None) -> APIRouter:
     api = APIRouter(tags=["Location intelligence"])
     slot = threading.BoundedSemaphore(1)
 
     @lru_cache(maxsize=1)
     def service() -> Sites:
         try:
-            return Sites(path, census)
+            return load() if load else Sites(path, census)
         except (ValueError, FileNotFoundError) as exc:
             raise HTTPException(
                 503, "Location data missing or incompatible. Run geomind spatial build-sites."

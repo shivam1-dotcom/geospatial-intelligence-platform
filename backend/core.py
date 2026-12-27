@@ -70,6 +70,7 @@ def install(app: FastAPI, access: Access) -> None:
                         "/api/v1/environment/study",
                         "/api/v1/reports/generate",
                         "/api/v1/copilot/chat",
+                        "/api/v1/copilot/report",
                     }
                 )
                 or path == "/metrics"

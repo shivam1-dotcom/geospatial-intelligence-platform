@@ -274,6 +274,8 @@ def create_app(
         )
 
     from backend.anomalies import routes as anomaly_routes
+    from backend.copilot.api import routes as copilot_routes
+    from backend.copilot.engine import Copilot
     from backend.environment import routes as environment_routes
     from backend.explain import Explainer
     from backend.explain import routes as explanation_routes
@@ -286,12 +288,15 @@ def create_app(
 
     api.include_router(planning_routes(data))
     explainer = Explainer(data)
+    copilot = Copilot.configured(data, explainer)
+    app.state.copilot = copilot
+    api.include_router(copilot_routes(copilot))
     api.include_router(explanation_routes(explainer))
     api.include_router(report_routes(data))
     traffic = Path(os.getenv("GEOMIND_TRAFFIC", str(ROOT / "data/sample/traffic")))
     streets = Path(os.getenv("GEOMIND_STREETS", str(ROOT / "data/sample/osm-nyc")))
     census = Path(os.getenv("GEOMIND_CENSUS", str(ROOT / "data/sample/census")))
-    api.include_router(street_routes(streets, traffic))
+    api.include_router(street_routes(streets, traffic, shared=copilot.svc.streets))
     environment = Path(os.getenv("GEOMIND_ENVIRONMENT", str(ROOT / "data/sample/environment")))
     api.include_router(
         anomaly_routes(
@@ -299,6 +304,7 @@ def create_app(
             data,
             traffic,
             environment,
+            loader=copilot.svc.review_layers,
         )
     )
     api.include_router(
@@ -316,6 +322,7 @@ def create_app(
         site_routes(
             Path(os.getenv("GEOMIND_SITES", str(ROOT / "data/sample/osm-nyc/sites"))),
             census,
+            load=lambda: copilot.svc.sites,
         )
     )
     app.include_router(api)

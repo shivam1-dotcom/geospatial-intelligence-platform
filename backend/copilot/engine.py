@@ -116,6 +116,10 @@ def refusal(
     )
 
 
+class Restricted(Exception):
+    """Apply the underlying application roles even for model-assisted planning."""
+
+
 class Copilot:
     def __init__(
         self, services: Services, *, store: Store = "numpy", provider: Provider | None = None
@@ -149,11 +153,13 @@ class Copilot:
             "notice": "Historical New York studies. All analytical values are computed by the tools. Follow-ups use the most recent successful scope.",
         }
 
-    def answer(self, q: Chat) -> Result:
+    def answer(self, q: Chat, *, operator: bool = True) -> Result:
         steps: list[Call] = []
         engine = "deterministic"
         try:
             guard(normalize(q.message))
+            if q.use_model and not operator:
+                raise Restricted
             hits = self.index.rank(q.message)
             hints = self.index.suggestions(hits)
             guess = None
@@ -186,6 +192,13 @@ class Copilot:
                 # Planning revalidates every invariant, including independent lexical support.
                 ctx = plan(q, self.svc.geo, self.svc.data, guess)
                 engine += " · model selected"
+            if not operator and ctx.intent in (
+                Intent.FLEET,
+                Intent.ROUTE,
+                Intent.SITE,
+                Intent.ACCESS,
+            ):
+                raise Restricted
             refs = self.index.references(hits, ctx)
             steps.insert(
                 0,

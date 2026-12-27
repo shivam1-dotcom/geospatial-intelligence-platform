@@ -9,9 +9,9 @@ from geomind.transport.contracts import Directions, Isochrone, Nearest, Tour
 from geomind.transport.service import RoadRequest, Streets
 
 
-def routes(path: Path, traffic: Path | None = None) -> APIRouter:
+def routes(path: Path, traffic: Path | None = None, *, shared: Streets | None = None) -> APIRouter:
     api = APIRouter(prefix="/routes", tags=["Routing"])
-    service = Streets(path, traffic)
+    service = shared or Streets(path, traffic)
     slot = threading.BoundedSemaphore(1)
 
     def run(job: RoadRequest) -> dict:

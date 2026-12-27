@@ -145,3 +145,9 @@ The [review service](backend/anomalies.py) reads three [verified archives](geomi
 ### Copilot query execution
 
 [Typed intent → generated parameterized SELECT](geomind/copilot/queries.py) → canonical validation → [temporary DuckDB views or dedicated PostGIS login](geomind/copilot/database.py). Each local query has a fresh read-only connection sharing immutable Arrow inputs. The remote path uses two owner-backed views, session privilege checks, a bounded row count and timeouts. SQL text from users and model providers cannot reach the executor. [Security model](docs/COPILOT.md).
+
+## Read-only Copilot
+
+A request carries a bounded message, optional typed prior context, map selection and replay controls. A hybrid method and geography index supplies relevant passages. Optional model proposals are constrained to a numbered list. Place matching, validation of calendar and domain constraints, authorization and actual execution remain in the application. Static dispatch calls existing immutable study services, the bounded SQL compiler or the in-memory scenario solver. Street, site, explanation and anomaly data are shared with the analytical API. There is no free-form query evaluator. A per-process admission limit bounds chat computation.
+
+Returned evidence includes a stable receipt, sources, calibrated bounds or study-specific caveats, tool calls, chart values, map identifiers and validated follow-up state. The standalone HTML export uses the executed result, escapes text and omits remote embeds and scripts. Chat and report responses set no-store. The API has no server-side chat-history table. See [execution and local model controls](docs/COPILOT.md).

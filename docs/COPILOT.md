@@ -93,3 +93,10 @@ python -m scripts.check_language --cpu 'Intel Core i5-12450H' \
 ```
 
 The [development history](../EXPERIMENTS.md#local-tool-planner-development) retains inaccurate proposals. The four trials reused the same cases. The best raw model proposal was still weaker than retrieving the highest-scoring label. This is why the built-in analyst remains primary.
+
+### HTTP
+
+- `GET /api/v1/copilot/context` advertises the available tools, storage mode, role, example questions and inference status. Endpoints, reader logins and tokens are excluded.
+- `POST /api/v1/copilot/chat` accepts `{"message":"Compare Brooklyn and Queens","index":14660,"horizon":60,"use_model":false}`. Set `selected` to the chosen TLC IDs. A follow-up supplies the last successful `context` object in `previous`. No arbitrary SQL, prompt configuration or prior answer text is accepted. Check `status` before using metrics. Inspect `calls` for the executed operations and `references` for retrieved reading.
+- Add `?include_report=true` to return a printable `report_html` string with the JSON in a single call. Download that string as a file. Do not insert it into the application DOM. `POST /api/v1/copilot/report` also accepts a fresh question and returns an HTML attachment. It runs the analysis once. A refusal has no report.
+- Operator access is required for dispatch, route solving, site and facility studies or requesting a language model. Viewer access permits the remaining analytical queries and their exports. Server inference is disabled by default. Browser clients should respect 429 and Retry-After. The request limit is independent of SQL timeouts.

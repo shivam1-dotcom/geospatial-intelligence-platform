@@ -258,3 +258,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Started an authenticated llama.cpp process on loopback using verified Apache-2.0 Qwen weights, without a remote provider. Twenty-six provider contract checks passed. The initial raw model was unreliable at 7/16 on the development prompts. Logged all proposals separately from analytics.
 
 - Completed the grounded orchestrator. Fifteen example questions, including the ten in the brief, now execute through retrieval and analytical tools. The combined engine, provider and planner suite passed 131 checks. Four [local development trials](EXPERIMENTS.md#local-tool-planner-development) kept every incorrect proposal. The numbered variant scored 9/16. Deterministic mode takes precedence. No model-supplied SQL, data or raw answers.
+
+- Exposed stateless Copilot JSON, context and portable HTML at `/api/v1/copilot`. The report uses the same analytical result and includes a chart, scope, receipt and query evidence with no executable scripts. Thirty-seven API, role, HTML and regression checks passed. Existing street, site and anomaly endpoints can share data with Copilot.
