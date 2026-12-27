@@ -1,38 +1,88 @@
 # GeoMind AI
 
-**Where will New York’s next taxi pickups occur, and would moving available cars help?**
+[![Verify GeoMind](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/workflows/verify.yml/badge.svg)](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/workflows/verify.yml)
 
-GeoMind is a reproducible geospatial workbench. Explore six months of Yellow Taxi activity, compare forecasts, plan constrained vehicle movements and replay the same requests under five dispatch strategies. The first study covers **263 taxi zones** and **20,254,960 retained pickups** from January through June 2024.
+**Where will the next hour’s taxi pickups occur, and would moving idle cars help?**
 
-[Run the demo](#run-the-demo) · [Rebuild the data](#rebuild-the-data) · [Model card](MODEL_CARD.md) · [Experiments](EXPERIMENTS.md) · [Implementation status](IMPLEMENTATION_STATUS.md)
+GeoMind turns public New York City data into a map you can question. Pick a time and place, inspect what a model knew at that moment, then compare five ways of positioning vehicles. The same workbench lets you close a street, test a new facility, inspect satellite imagery and export the evidence behind a recommendation.
 
-![GeoMind map of observed June taxi pickups with a synchronized timeline and zone ranking](docs/screens/overview.png)
+[Run locally](#run-the-demo) · [Six-minute walkthrough](docs/DEMO.md) · [Nine decision cases](docs/CASES.md) · [Executive brief](docs/reports/GeoMind-Executive.pdf) · [Technical paper](docs/reports/GeoMind-Technical.pdf) · [Verification](TEST_REPORT.md)
+
+![Interactive pickup map at 18:00 on June 1 with a linked timeline, counts and the busiest taxi zones](docs/screens/overview.png)
+
+**Study boundary.** The packaged mobility experiment contains 20,254,960 recorded Yellow Taxi pickups across 263 zones from January through June 2024. Forecasts replay a historical holdout. Idle supply, trip requests in the simulator and costs are modeled. A playback clock never represents live city conditions.
 
 ## Run the demo
 
-Use a checkout of this repository, [uv](https://docs.astral.sh/uv/), Python 3.13 and Node.js 22 or 24 with npm. Run commands from the repository root.
+Clone once. Both paths use the real derived data, model weights and local map assets included here. The first install or image build requires a network connection. Exploring the bundled study then works without cloud credentials, paid APIs, a tile service or a GPU.
 
-```shell
-uv sync --locked
-uv run geomind doctor
-uv run geomind demo
+```sh
+git clone https://github.com/shivam1-dotcom/geospatial-intelligence-platform.git
+cd geospatial-intelligence-platform
 ```
 
-Open [the local dashboard](http://127.0.0.1:8000) or [the API explorer](http://127.0.0.1:8000/docs). The first launch installs locked frontend dependencies and builds the static application. Initial dependency installation needs internet access. Subsequent use of the bundled study requires no tile service, account, database or GPU. After a frontend change use `uv run geomind demo --rebuild`.
+### Single local process
 
-| Step | Try this | Read the output |
+Use [uv](https://docs.astral.sh/uv/), Python 3.13 and Node.js 24 with npm. Run from the repository root.
+
+```sh
+uv sync --locked
+uv run --no-sync geomind doctor
+uv run --no-sync geomind demo
+```
+
+Open the [dashboard](http://127.0.0.1:8000) or [interactive API reference](http://127.0.0.1:8000/docs). The demo installs the locked frontend dependencies and builds the static site on first use. After changing frontend code, add `--rebuild`. Use `--port 8317` if 8000 is taken.
+
+### Docker Compose
+
+Use Linux containers with BuildKit. The [stack guide](infra/containers/README.md) covers supported architectures, health checks, configuration and optional profiles. Copy `.env.example` to `.env` only if you want to change defaults.
+
+```sh
+docker compose config --quiet
+docker compose up --build
+```
+
+Open the [dashboard](http://127.0.0.1:8080), [API reference](http://127.0.0.1:8080/docs) or [MLflow](http://127.0.0.1:5001). Three one-time setup jobs exit successfully as part of startup. Use `docker compose stop` to preserve local state. Keep loopback bindings for local use.
+
+## Try an hour in Times Square
+
+1. Start on **Overview** at June 1, 18:00 New York time. The next hour has 9,016 recorded pickups citywide. Search for **Times Sq** and select zone 230.
+2. Open **Forecast**, choose **60m** and compare LightGBM with the prior week. LightGBM predicts 212.16 pickups with a 140.56 to 283.76 interval. The held-out count is 163.
+3. Clear the selection. In **Fleet**, set an available fleet and travel limits. In **Simulator**, compare five policies with the same request stream. Increase travel times or constrain the relocation budget.
+4. In **Reports**, save the scenario as JSON and a printable brief. Use its content ID to check a rerun. Try the [full exercise](docs/CASES.md) for the heavy-rain scenario and a road closure.
+
+| Inspect the prediction | Test the plan |
+|---|---|
+| [![Forecast surface and observed counts for Times Square](docs/screens/forecast.png)](docs/screens/forecast.png) | [![Fleet simulation with a common request stream](docs/screens/simulator.png)](docs/screens/simulator.png) |
+
+### Work from the terminal
+
+```sh
+uv run --no-sync geomind forecast --source release --zone 230 --horizon 60
+uv run --no-sync geomind replay --steps 2 --zone 230
+uv run --no-sync geomind optimize --vehicles 500
+uv run --no-sync geomind simulate --scenario heavy-rain
+uv run --no-sync geomind report --zone 230 --simulate --output runs/brief.json
+uv run --no-sync geomind report --request runs/brief.json --output runs/brief.html
+```
+
+The [CLI guide](docs/CLI.md) distinguishes packaged weights from local training. The [API guide](docs/API.md) covers access, responses, jobs, WebSockets and downloadable results. Open `/openapi.json` on the running server for its exact contract.
+
+## Explore the city
+
+| Question | Open | Evidence |
 |---|---|---|
-| 1 | Search for Times Sq, or draw a rectangle on the map | The chart, count and ranking update to the selected geography. |
-| 2 | In **Forecast**, choose 60 minutes and switch from Previous week to LightGBM | Inspect the prediction, recorded pickups and marginal 90% bounds in the June holdout. |
-| 3 | In **Fleet**, set available vehicles and travel constraints | The solver conserves every car. Amber arrows connect zone anchors. |
-| 4 | Open **Simulator** and reduce the fleet by 20% | Compare the unshocked reference to the scenario, then inspect the five policies under common simulated requests. |
-| 5 | In **Reports**, download the brief and JSON | A content ID links the selected data, run, scenario and evidence. The header also exports CSV. |
-| 6 | In **Copilot**, ask “Compare pickups in Brooklyn and Queens in February”, then “And for March?” | Check the area, time period and query bindings. Save the matching printable brief and JSON. |
-| 7 | In **Models → Registry**, select a previous release, then open **Monitoring** and inspect LaGuardia | Recompute a native forecast. Explore weekly errors and the citywide coverage gap. [Operations guide](docs/OPERATIONS.md) |
+| How does the mix of Yellow, Green and high-volume for-hire pickups vary? | [Mobility](docs/MOBILITY.md) | [Three-service comparison](docs/screens/services.png) |
+| Which places, neighbourhoods and time ranges stand out? | [Map explorer](docs/EXPLORER.md) | [Clusters](docs/screens/clusters.png) and [H3 cells](docs/screens/hexagons.png) |
+| Which road detour or delivery tour is feasible? | [Routes and traffic](docs/ROUTING.md) | [Route map](docs/screens/routes.png) and [sensor results](models/traffic/README.md) |
+| Who gains access if facilities are added? | [Sites and expansion](docs/SITES.md) | [Coverage](docs/screens/facility-results.png) and [preference sensitivity](reports/site-study.json) |
+| Which changes warrant closer inspection? | [Satellite](docs/IMAGERY.md) and [environment](docs/ENVIRONMENT.md) | [Paired imagery](docs/screens/satellite.png) and [thermal study](docs/screens/environment.png) |
+| What do permits, collisions and parking records actually cover? | [Civic data](docs/CIVIC.md) | [Spatial resolution experiment](models/location-scale/README.md) |
+| Which time windows or sensor readings merit review? | [Anomalies](docs/ANOMALIES.md) and [replay](docs/STREAMING.md) | [Queue](docs/screens/anomalies.png) and [event replay](docs/screens/replay.png) |
+| Can I retrieve a result in plain English? | [Copilot](docs/COPILOT.md) | [Tool evidence](docs/screens/copilot.png) and [frozen evaluation](BENCHMARKS.md#geomind-copilot) |
+| How does a model behave after release? | [Models and monitoring](docs/OPERATIONS.md) | [Weekly calibration](docs/screens/monitoring.png) and [hardware study](docs/screens/hardware.png) |
 
-[Copilot guide](docs/COPILOT.md) · [First evaluation and error analysis](BENCHMARKS.md#geomind-copilot) · [Phone view](docs/screens/copilot-mobile.png)
-
-[Forecast screenshot](docs/screens/forecast.png) · [Simulator screenshot](docs/screens/simulator.png) · [Step-by-step demonstration](docs/DEMO.md)
+Try **“Compare pickups in Brooklyn and Queens in February”**, then **“And for March?”** in Copilot. The default planner works offline. The optional local language model chooses among validated tools. Inspect the time range, geography, sources and query bindings before relying on an answer.
 
 ## What the experiment found
 
@@ -45,6 +95,8 @@ Open [the local dashboard](http://127.0.0.1:8000) or [the API explorer](http://1
 MAE counts pickups per zone and issue. Fit on January–April, select and calibrate on separate May periods, then score all eligible June windows. The latest usable bin ends 15 minutes before issue time. **Airport coverage fell to 79.35% at 60 minutes.** See the [model card](MODEL_CARD.md) and [machine-readable evaluation](reports/forecast-run.json).
 
 In [360 paired scenarios](reports/fleet-study.json) with 1,500 synthetic vehicles, the point forecast strategy served 76.4 more simulated requests per hour than keeping the starting stock in place. The average repositioning cost was $453.88 under assumed rates. Its 7.0 service advantage over the historical-average strategy was inconclusive. [Read the assumptions and paired intervals](EXPERIMENTS.md).
+
+In the exploratory matched comparison, 60-minute XGBoost MAE was 3.222 versus 3.315 for the connected STGCN averaged over three fits. These later experiments reuse June. They cannot independently justify switching the reference. [Read the eight experiments](docs/reports/GeoMind-Technical.md) or [review the business decision](docs/reports/GeoMind-Executive.md).
 
 The [STGCN graph model](models/nyc/stgcn/README.md) is selectable on the same map. Its seed-42 run scored 3.356 MAE at 60 minutes and underpredicted pickups by 1.005 on average. The original LightGBM reference remains fixed. The graph model has separate weights, calibration and time support.
 
@@ -76,15 +128,7 @@ uv run geomind evaluate --profile full
 uv run geomind forecast --profile full --index 14660 --horizon 60
 ```
 
-The online forecast command uses a locally fitted booster and a matching gold panel. Without any training downloads, run the following against the bundled out-of-sample predictions.
-
-```shell
-uv run geomind optimize --vehicles 500
-uv run geomind simulate --scenario heavy-rain
-uv run geomind report --zone 230 --simulate --output runs/brief.json
-uv run geomind report --request runs/brief.json --output runs/brief.html
-uv run python scripts/fleet_study.py
-```
+The local forecast command uses a fitted booster and a matching gold panel. For graph training, tabular challengers, weather ablations, cross-borough transfer and extended forecast horizons, follow the [study protocols](EXPERIMENTS.md). To rebuild both decision reports from the archived numbers, use the [publication guide](docs/reports/README.md).
 
 ## How it fits together
 
@@ -114,26 +158,38 @@ flowchart LR
 
 ## Verify the work
 
-```shell
-uv run ruff check .
-uv run mypy geomind backend
-uv run pytest -q --cov=backend --cov-report=term-missing
-uv run geomind demo --port 8317
+```sh
+uv run --no-sync python -m scripts.decisions --verify
+uv run --no-sync python -m scripts.fleet_economics --verify
+uv run --no-sync python -m scripts.check_docs
+uv run --no-sync ruff check .
+uv run --no-sync mypy geomind backend
+uv run --no-sync pytest -q --cov=backend --cov-report=term-missing
 ```
 
-While that server runs, open another terminal at the repository root.
+The base installation skips tests requiring external services, raw inputs or optional libraries. The [verification guide](docs/DELIVERY.md) explains the full Python, browser and infrastructure checks. Use an isolated database and disposable service credentials for integration tests.
 
-```shell
-uv run geomind benchmark --url http://127.0.0.1:8317
-cd frontend
-npx playwright install chromium
-npm run typecheck
-npm test
-node scripts/capture.mjs
-```
+| Evidence | Observed result |
+|---|---|
+| [Five local Python environments](reports/test-matrix.json) | 902 unique cases passed, 95.59% backend line coverage |
+| [Chromium](TEST_REPORT.md) | 59 desktop and mobile browser flows |
+| [Local load test](reports/locust.json) | 2,600 validated requests at 1, 4 and 8 clients |
+| [Initial map timing](BENCHMARKS.md#startup-variation-and-deferred-panels) | 2.00 s p95 over 30 fresh contexts. One of those loads exceeded 3 s. |
+| [CPU and CUDA](BENCHMARKS.md#accelerator-study) | 23 of 24 device pairs met output tolerances. One small XGBoost fit is excluded. |
 
-See [test evidence](TEST_REPORT.md) and [timings, hardware and methods](BENCHMARKS.md). Keep the default loopback binding for the local demo. Configure distinct operator and viewer tokens and place the service behind a trusted TLS proxy before network exposure. Credentials and raw data do not belong in Git.
+## Engineering and deployment
+
+| Area | Start here |
+|---|---|
+| System design | [Architecture and data flows](ARCHITECTURE.md) · [ER diagrams](database/SCHEMA.md) · [Database setup](database/README.md) |
+| Data contracts | [Dictionary](DATA_DICTIONARY.md) · [Packaged files](docs/FILES.md) · [Quality review](DATA_QUALITY_REPORT.md) |
+| Reproducible pipelines | [Spark and Sedona](pipelines/spark/README.md) · [dbt](pipelines/dbt/README.md) · [Airflow](pipelines/airflow/README.md) |
+| Serving and monitoring | [Workers and artifacts](docs/JOBS.md) · [Model operations](docs/OPERATIONS.md) · [Local stack](infra/containers/README.md) |
+| Deployment options | [Kubernetes](infra/kubernetes/README.md) · [Google Cloud](infra/gcp/README.md) · [Release controls](docs/DELIVERY.md) |
+| Review and contribute | [Status](IMPLEMENTATION_STATUS.md) · [Roadmap](ROADMAP.md) · [Progress](PROGRESS.md) · [Contributing](CONTRIBUTING.md) |
+
+The reference deployment is local. Google Cloud templates and the combined image were checked without provisioning a cloud project. Review [access controls](SECURITY.md) and [known limitations](KNOWN_LIMITATIONS.md) before any networked deployment.
 
 ## Data credits
 
-NYC Taxi and Limousine Commission via NYC Open Data, and US Census Bureau TIGER/Line. Source versions, processing details, attribution and caveats are in the [register](DATA_SOURCES.md). No endorsement by the City of New York is implied.
+Mobility and civic records come from NYC TLC and other NYC agencies. Population and cartography use US Census Bureau products. Road and place data include © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Imagery includes Copernicus Sentinel and USGS Landsat products. See the [source register](DATA_SOURCES.md) and [notices](NOTICE.md) for provider terms, publication dates and redistribution limits. No provider endorsement is implied.
