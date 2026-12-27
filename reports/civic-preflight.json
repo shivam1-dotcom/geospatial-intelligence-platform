@@ -1,0 +1,919 @@
+{
+  "assets": {
+    "blockfaces": {
+      "agency": "Department of Transportation (DOT)",
+      "catalog_url": "https://data.cityofnewyork.us/api/views/e7yp-wx55.json",
+      "fields": {
+        "all_vehi_1": "text",
+        "all_vehi_2": "text",
+        "all_vehi_3": "text",
+        "all_vehicl": "text",
+        "borough": "text",
+        "commerci_1": "text",
+        "commerci_2": "text",
+        "commerci_3": "text",
+        "commercial": "text",
+        "from_stree": "text",
+        "meter_rate": "text",
+        "on_street": "text",
+        "pay_by_cel": "text",
+        "shape_leng": "number",
+        "side_of_st": "text",
+        "the_geom": "multiline",
+        "to_street": "text",
+        "vehicle_ty": "text"
+      },
+      "id": "e7yp-wx55",
+      "license_id": null,
+      "metadata_sha256": "1f68d02993bf950d43b2826ab99845a851e71b0d36acca2f9e9bff1e7913bd45",
+      "projection": [
+        "pay_by_cel",
+        "borough",
+        "vehicle_ty",
+        "meter_rate"
+      ],
+      "queries": {
+        "areas": {
+          "acquired_at": "2026-12-27T18:41:21.949377+00:00",
+          "result": [
+            {
+              "borough": "Queens",
+              "n": "3046"
+            },
+            {
+              "borough": "brooklyn",
+              "n": "3"
+            },
+            {
+              "borough": "MANHATTAN",
+              "n": "3"
+            },
+            {
+              "borough": "manhattan",
+              "n": "1"
+            },
+            {
+              "borough": "QUEENS",
+              "n": "8"
+            },
+            {
+              "borough": "Brooklyn",
+              "n": "3312"
+            },
+            {
+              "borough": "Staten Island",
+              "n": "221"
+            },
+            {
+              "borough": "Manhattan",
+              "n": "3362"
+            },
+            {
+              "borough": "Bronx",
+              "n": "1229"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/e7yp-wx55.json?%24select=borough%2Ccount%28%2A%29+as+n&%24group=borough"
+        },
+        "group": {
+          "acquired_at": "2026-12-27T18:39:52.208165+00:00",
+          "result": [
+            {
+              "n": "9592",
+              "vehicle_ty": "All Vehicles"
+            },
+            {
+              "n": "984",
+              "vehicle_ty": "Dual (Commercial / All Vehicles)"
+            },
+            {
+              "n": "605",
+              "vehicle_ty": "Commercial Only"
+            },
+            {
+              "n": "4",
+              "vehicle_ty": "Charter Bus Only"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/e7yp-wx55.json?%24select=vehicle_ty%2Ccount%28%2A%29+as+n&%24group=vehicle_ty&%24order=n+DESC&%24limit=80"
+        },
+        "rates": {
+          "acquired_at": "2026-12-27T18:41:22.327506+00:00",
+          "result": [
+            {
+              "meter_rate": "Overnight Truck",
+              "n": "3"
+            },
+            {
+              "meter_rate": "Zone 3",
+              "n": "5675"
+            },
+            {
+              "meter_rate": "Zone M2",
+              "n": "1882"
+            },
+            {
+              "meter_rate": "Zone 2",
+              "n": "2027"
+            },
+            {
+              "meter_rate": "Zone M3",
+              "n": "68"
+            },
+            {
+              "meter_rate": "Zone M1",
+              "n": "965"
+            },
+            {
+              "meter_rate": "Zone 1",
+              "n": "487"
+            },
+            {
+              "meter_rate": "Off-Street Parking",
+              "n": "78"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/e7yp-wx55.json?%24select=meter_rate%2Ccount%28%2A%29+as+n&%24group=meter_rate"
+        },
+        "size": {
+          "acquired_at": "2026-12-27T18:39:51.863709+00:00",
+          "result": [
+            {
+              "lines": "11185",
+              "n": "11185",
+              "num": "11185"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/e7yp-wx55.json?%24select=count%28%2A%29+as+n%2Ccount%28the_geom%29+as+lines%2Ccount%28distinct+pay_by_cel%29+as+num"
+        }
+      },
+      "rows_updated_utc": "2026-12-01T11:31:04+00:00",
+      "sample_sha256": "f6c9004fe726556f1daabc08bb1b29c09cf6003734b463325368585b344c1648",
+      "title": "Parking Meters - ParkNYC Block Faces",
+      "update": "Monthly"
+    },
+    "crashes": {
+      "agency": "Police Department (NYPD)",
+      "catalog_url": "https://data.cityofnewyork.us/api/views/h9gi-nx95.json",
+      "fields": {
+        "borough": "text",
+        "collision_id": "text",
+        "contributing_factor_vehicle_1": "text",
+        "contributing_factor_vehicle_2": "text",
+        "contributing_factor_vehicle_3": "text",
+        "contributing_factor_vehicle_4": "text",
+        "contributing_factor_vehicle_5": "text",
+        "crash_date": "calendar_date",
+        "crash_time": "text",
+        "cross_street_name": "text",
+        "latitude": "number",
+        "location": "location",
+        "longitude": "number",
+        "number_of_cyclist_injured": "number",
+        "number_of_cyclist_killed": "number",
+        "number_of_motorist_injured": "number",
+        "number_of_motorist_killed": "number",
+        "number_of_pedestrians_injured": "number",
+        "number_of_pedestrians_killed": "number",
+        "number_of_persons_injured": "number",
+        "number_of_persons_killed": "number",
+        "off_street_name": "text",
+        "on_street_name": "text",
+        "vehicle_type_code1": "text",
+        "vehicle_type_code2": "text",
+        "vehicle_type_code_3": "text",
+        "vehicle_type_code_4": "text",
+        "vehicle_type_code_5": "text",
+        "zip_code": "text"
+      },
+      "id": "h9gi-nx95",
+      "license_id": null,
+      "metadata_sha256": "ad1fea9bf01d728c8ce27d8434183093d77909b09ecb3c7e0e553017112505cd",
+      "projection": [
+        "collision_id",
+        "crash_date",
+        "crash_time",
+        "latitude",
+        "longitude",
+        "number_of_persons_injured",
+        "number_of_persons_killed",
+        "number_of_pedestrians_injured",
+        "number_of_cyclist_injured"
+      ],
+      "queries": {
+        "bounds": {
+          "acquired_at": "2026-12-27T18:39:44.341831+00:00",
+          "result": [
+            {
+              "earliest": "2012-07-01T00:00:00.000",
+              "latest": "2026-12-24T00:00:00.000",
+              "n": "2315532"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/h9gi-nx95.json?%24select=min%28crash_date%29+as+earliest%2Cmax%28crash_date%29+as+latest%2Ccount%28%2A%29+as+n"
+        },
+        "group": {
+          "acquired_at": "2026-12-27T18:39:45.284244+00:00",
+          "result": [
+            {
+              "n": "14099"
+            },
+            {
+              "borough": "BROOKLYN",
+              "n": "11018"
+            },
+            {
+              "borough": "QUEENS",
+              "n": "8647"
+            },
+            {
+              "borough": "MANHATTAN",
+              "n": "5501"
+            },
+            {
+              "borough": "BRONX",
+              "n": "4957"
+            },
+            {
+              "borough": "STATEN ISLAND",
+              "n": "1346"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/h9gi-nx95.json?%24select=borough%2Ccount%28%2A%29+as+n&%24group=borough&%24order=n+DESC&%24limit=80&%24where=crash_date+%3E%3D+%272024-01-01T00%3A00%3A00%27+AND+crash_date+%3C+%272024-07-01T00%3A00%3A00%27"
+        },
+        "injuries": {
+          "acquired_at": "2026-12-27T18:41:09.167257+00:00",
+          "result": [
+            {
+              "found": "45568",
+              "injured": "26232",
+              "killed": "139",
+              "known": "45568",
+              "time": "45568"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/h9gi-nx95.json?%24select=count%28number_of_persons_injured%29+as+found%2Csum%28number_of_persons_injured%29+as+injured%2Ccount%28number_of_persons_killed%29+as+known%2Csum%28number_of_persons_killed%29+as+killed%2Ccount%28crash_time%29+as+time&%24where=crash_date+%3E%3D+%272024-01-01T00%3A00%3A00%27+AND+crash_date+%3C+%272024-07-01T00%3A00%3A00%27"
+        },
+        "month": {
+          "acquired_at": "2026-12-27T18:41:08.753791+00:00",
+          "result": [
+            {
+              "ids": "7542",
+              "lat": "7084",
+              "lon": "7084",
+              "m": "1",
+              "n": "7542"
+            },
+            {
+              "ids": "6841",
+              "lat": "6425",
+              "lon": "6425",
+              "m": "2",
+              "n": "6841"
+            },
+            {
+              "ids": "7861",
+              "lat": "7388",
+              "lon": "7388",
+              "m": "3",
+              "n": "7861"
+            },
+            {
+              "ids": "7161",
+              "lat": "6700",
+              "lon": "6700",
+              "m": "4",
+              "n": "7161"
+            },
+            {
+              "ids": "8196",
+              "lat": "7715",
+              "lon": "7715",
+              "m": "5",
+              "n": "8196"
+            },
+            {
+              "ids": "7967",
+              "lat": "7537",
+              "lon": "7537",
+              "m": "6",
+              "n": "7967"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/h9gi-nx95.json?%24select=date_extract_m%28crash_date%29+as+m%2Ccount%28%2A%29+as+n%2Ccount%28distinct+collision_id%29+as+ids%2Ccount%28latitude%29+as+lat%2Ccount%28longitude%29+as+lon&%24group=date_extract_m%28crash_date%29&%24order=m&%24where=crash_date+%3E%3D+%272024-01-01T00%3A00%3A00%27+AND+crash_date+%3C+%272024-07-01T00%3A00%3A00%27"
+        },
+        "size": {
+          "acquired_at": "2026-12-27T18:39:44.922531+00:00",
+          "result": [
+            {
+              "ids": "45568",
+              "lat": "42849",
+              "lon": "42849",
+              "n": "45568"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/h9gi-nx95.json?%24select=count%28%2A%29+as+n%2Ccount%28distinct+collision_id%29+as+ids%2Ccount%28latitude%29+as+lat%2Ccount%28longitude%29+as+lon&%24where=crash_date+%3E%3D+%272024-01-01T00%3A00%3A00%27+AND+crash_date+%3C+%272024-07-01T00%3A00%3A00%27"
+        }
+      },
+      "rows_updated_utc": "2026-12-27T14:41:24+00:00",
+      "sample_sha256": "1c469fb54d62573334a0863016b20725993ccf7b5819d3a14d4b287355b44f74",
+      "title": "Motor Vehicle Collisions - Crashes",
+      "update": "Daily"
+    },
+    "facilities": {
+      "agency": "Department of City Planning (DCP)",
+      "catalog_url": "https://data.cityofnewyork.us/api/views/ji82-xba5.json",
+      "fields": {
+        "address": "text",
+        "addressnum": "text",
+        "bbl": "number",
+        "bin": "number",
+        "boro": "text",
+        "borocode": "number",
+        "capacity": "text",
+        "captype": "text",
+        "cd": "number",
+        "city": "text",
+        "council": "number",
+        "ct2010": "text",
+        "ct2020": "text",
+        "datasource": "text",
+        "facdomain": "text",
+        "facgroup": "text",
+        "facname": "text",
+        "facsubgrp": "text",
+        "factype": "text",
+        "geometry": "text",
+        "latitude": "number",
+        "longitude": "number",
+        "nta2010": "text",
+        "nta2020": "text",
+        "opabbrev": "text",
+        "opname": "text",
+        "optype": "text",
+        "overabbrev": "text",
+        "overagency": "text",
+        "overlevel": "text",
+        "policeprct": "number",
+        "schooldist": "number",
+        "servarea": "text",
+        "streetname": "text",
+        "uid": "text",
+        "xcoord": "number",
+        "ycoord": "number",
+        "zipcode": "text"
+      },
+      "id": "ji82-xba5",
+      "license_id": null,
+      "metadata_sha256": "358c736ab49b836d6fbe1b4c6e69ed218522ab00b1c737bd68b0cea7afafd278",
+      "projection": [
+        "uid",
+        "latitude",
+        "longitude",
+        "facgroup"
+      ],
+      "queries": {
+        "group": {
+          "acquired_at": "2026-12-27T18:39:51.509859+00:00",
+          "result": [
+            {
+              "facgroup": "YOUTH SERVICES",
+              "n": "4924"
+            },
+            {
+              "facgroup": "DAY CARE AND PRE-KINDERGARTEN",
+              "n": "4268"
+            },
+            {
+              "facgroup": "TRANSPORTATION",
+              "n": "3544"
+            },
+            {
+              "facgroup": "SCHOOLS (K-12)",
+              "n": "3108"
+            },
+            {
+              "facgroup": "HEALTH CARE",
+              "n": "3059"
+            },
+            {
+              "facgroup": "HUMAN SERVICES",
+              "n": "2681"
+            },
+            {
+              "facgroup": "PARKS AND PLAZAS",
+              "n": "2582"
+            },
+            {
+              "facgroup": "CULTURAL INSTITUTIONS",
+              "n": "2393"
+            },
+            {
+              "facgroup": "CHILD SERVICES AND WELFARE",
+              "n": "2068"
+            },
+            {
+              "facgroup": "SOLID WASTE",
+              "n": "1755"
+            },
+            {
+              "facgroup": "HISTORICAL SITES",
+              "n": "1095"
+            },
+            {
+              "facgroup": "OFFICES, TRAINING, AND TESTING",
+              "n": "550"
+            },
+            {
+              "facgroup": "VOCATIONAL AND PROPRIETARY SCHOOLS",
+              "n": "465"
+            },
+            {
+              "facgroup": "CITY AGENCY PARKING, MAINTENANCE, AND STORAGE",
+              "n": "424"
+            },
+            {
+              "facgroup": "CAMPS",
+              "n": "324"
+            },
+            {
+              "facgroup": "EMERGENCY SERVICES",
+              "n": "285"
+            },
+            {
+              "facgroup": "LIBRARIES",
+              "n": "254"
+            },
+            {
+              "facgroup": "WATER AND WASTEWATER",
+              "n": "172"
+            },
+            {
+              "facgroup": "ADULT SERVICES",
+              "n": "136"
+            },
+            {
+              "facgroup": "PUBLIC SAFETY",
+              "n": "128"
+            },
+            {
+              "facgroup": "HIGHER EDUCATION",
+              "n": "127"
+            },
+            {
+              "facgroup": "JUSTICE AND CORRECTIONS",
+              "n": "64"
+            },
+            {
+              "facgroup": "OTHER PROPERTY",
+              "n": "22"
+            },
+            {
+              "facgroup": "TELECOMMUNICATIONS",
+              "n": "9"
+            },
+            {
+              "facgroup": "MATERIAL SUPPLIES AND MARKETS",
+              "n": "9"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/ji82-xba5.json?%24select=facgroup%2Ccount%28%2A%29+as+n&%24group=facgroup&%24order=n+DESC&%24limit=80"
+        },
+        "size": {
+          "acquired_at": "2026-12-27T18:39:51.146659+00:00",
+          "result": [
+            {
+              "ids": "34446",
+              "lat": "34446",
+              "lon": "34446",
+              "n": "34446"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/ji82-xba5.json?%24select=count%28%2A%29+as+n%2Ccount%28distinct+uid%29+as+ids%2Ccount%28latitude%29+as+lat%2Ccount%28longitude%29+as+lon"
+        }
+      },
+      "rows_updated_utc": "2026-07-16T17:33:28+00:00",
+      "sample_sha256": "e5020a52d17e94f99bca7082fb0ff595c33c54547506134ac3b3e5814bc09c9e",
+      "title": "Facilities Database",
+      "update": "Every 6 months"
+    },
+    "meters": {
+      "agency": "Department of Transportation (DOT)",
+      "catalog_url": "https://data.cityofnewyork.us/api/views/693u-uax6.json",
+      "fields": {
+        "borough": "text",
+        "facility": "text",
+        "from_street": "text",
+        "lat": "number",
+        "location": "point",
+        "long": "number",
+        "meter_hours": "text",
+        "meter_number": "text",
+        "objectid": "text",
+        "on_street": "text",
+        "parking_facility_name": "text",
+        "pay_by_cell_number": "text",
+        "side_of_street": "text",
+        "status": "text",
+        "to_street": "text",
+        "x": "number",
+        "y": "number"
+      },
+      "id": "693u-uax6",
+      "license_id": null,
+      "metadata_sha256": "aa494a01236ae9273bb563a7afc10bb430d088ec943e583094d67e75872365b0",
+      "projection": [
+        "objectid",
+        "meter_number",
+        "lat",
+        "long",
+        "status",
+        "facility"
+      ],
+      "queries": {
+        "group": {
+          "acquired_at": "2026-12-27T18:39:50.734778+00:00",
+          "result": [
+            {
+              "n": "12796",
+              "status": "Active"
+            },
+            {
+              "n": "2763",
+              "status": "Inactive"
+            },
+            {
+              "n": "37"
+            },
+            {
+              "n": "2",
+              "status": "active"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/693u-uax6.json?%24select=status%2Ccount%28%2A%29+as+n&%24group=status&%24order=n+DESC&%24limit=80"
+        },
+        "meters": {
+          "acquired_at": "2026-12-27T18:41:20.863493+00:00",
+          "result": [
+            {
+              "facility": "Off Street",
+              "n": "184"
+            },
+            {
+              "facility": "On Street",
+              "n": "15254"
+            },
+            {
+              "facility": "ON Street",
+              "n": "2"
+            },
+            {
+              "n": "158"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/693u-uax6.json?%24select=facility%2Ccount%28%2A%29+as+n&%24group=facility"
+        },
+        "size": {
+          "acquired_at": "2026-12-27T18:39:50.264298+00:00",
+          "result": [
+            {
+              "ids": "15592",
+              "latitude": "15598",
+              "longitude": "15598",
+              "n": "15598",
+              "obj": "15598"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/693u-uax6.json?%24select=count%28%2A%29+as+n%2Ccount%28distinct+meter_number%29+as+ids%2Ccount%28distinct+objectid%29+as+obj%2Ccount%28lat%29+as+latitude%2Ccount%28long%29+as+longitude"
+        }
+      },
+      "rows_updated_utc": "2026-12-21T13:15:58+00:00",
+      "sample_sha256": "3f1c4e1bd691beb1db8272a663b8ade9d3774116e9088c6fae6ea57d9e8adb57",
+      "title": "Parking Meters Locations and Status",
+      "update": "Weekly"
+    },
+    "permits": {
+      "agency": "Office of Citywide Event Coordination and Management (CECM)",
+      "catalog_url": "https://data.cityofnewyork.us/api/views/bkfu-528j.json",
+      "fields": {
+        "cemsid": "text",
+        "community_board": "text",
+        "end_date_time": "calendar_date",
+        "event_agency": "text",
+        "event_borough": "text",
+        "event_id": "number",
+        "event_location": "text",
+        "event_name": "text",
+        "event_street_side": "text",
+        "event_type": "text",
+        "police_precinct": "text",
+        "start_date_time": "calendar_date",
+        "street_closure_type": "text"
+      },
+      "id": "bkfu-528j",
+      "license_id": null,
+      "metadata_sha256": "372f6b96dec953ffeea5dc7bda4e202c58d62b960d2b33f11ffb8703219c7e7d",
+      "projection": [
+        "event_id",
+        "start_date_time",
+        "end_date_time",
+        "event_borough",
+        "street_closure_type",
+        "event_type"
+      ],
+      "queries": {
+        "areas": {
+          "acquired_at": "2026-12-27T18:41:17.459753+00:00",
+          "result": [
+            {
+              "event_borough": "Manhattan",
+              "ids": "7031",
+              "n": "44994"
+            },
+            {
+              "event_borough": "Brooklyn",
+              "ids": "4404",
+              "n": "32288"
+            },
+            {
+              "event_borough": "Queens",
+              "ids": "3908",
+              "n": "28774"
+            },
+            {
+              "event_borough": "Bronx",
+              "ids": "2121",
+              "n": "18551"
+            },
+            {
+              "event_borough": "Staten Island",
+              "ids": "555",
+              "n": "5984"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/bkfu-528j.json?%24select=event_borough%2Ccount%28%2A%29+as+n%2Ccount%28distinct+event_id%29+as+ids&%24group=event_borough&%24order=n+desc&%24where=start_date_time+%3E%3D+%272024-01-01T00%3A00%3A00%27+AND+start_date_time+%3C+%272024-07-01T00%3A00%3A00%27"
+        },
+        "bounds": {
+          "acquired_at": "2026-12-27T18:39:46.327261+00:00",
+          "result": [
+            {
+              "earliest": "2007-12-31T18:00:00.000",
+              "latest": "2026-12-27T14:00:00.000",
+              "n": "2906868"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/bkfu-528j.json?%24select=min%28start_date_time%29+as+earliest%2Cmax%28start_date_time%29+as+latest%2Ccount%28%2A%29+as+n"
+        },
+        "dates": {
+          "acquired_at": "2026-12-27T18:41:18.998358+00:00",
+          "result": [
+            {
+              "codes": "5093",
+              "ends": "130591",
+              "starts": "5816"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/bkfu-528j.json?%24select=count%28distinct+start_date_time%29+as+starts%2Ccount%28end_date_time%29+as+ends%2Ccount%28distinct+cemsid%29+as+codes&%24where=start_date_time+%3E%3D+%272024-01-01T00%3A00%3A00%27+AND+start_date_time+%3C+%272024-07-01T00%3A00%3A00%27"
+        },
+        "group": {
+          "acquired_at": "2026-12-27T18:39:49.859755+00:00",
+          "result": [
+            {
+              "n": "125783",
+              "street_closure_type": "N/A"
+            },
+            {
+              "n": "1490",
+              "street_closure_type": "Curb Lane Only"
+            },
+            {
+              "n": "1377",
+              "street_closure_type": "Full Street Closure"
+            },
+            {
+              "n": "1091",
+              "street_closure_type": "Sidewalk and Curb Lane Closure"
+            },
+            {
+              "n": "486",
+              "street_closure_type": "Pedestrian Plaza"
+            },
+            {
+              "n": "256",
+              "street_closure_type": "Partial Sidewalk Closure"
+            },
+            {
+              "n": "54",
+              "street_closure_type": "Full Sidewalk Closure"
+            },
+            {
+              "n": "52",
+              "street_closure_type": "Sidewalk and Street Closure"
+            },
+            {
+              "n": "2",
+              "street_closure_type": "Pedestrian Island"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/bkfu-528j.json?%24select=street_closure_type%2Ccount%28%2A%29+as+n&%24group=street_closure_type&%24order=n+DESC&%24limit=80&%24where=start_date_time+%3E%3D+%272024-01-01T00%3A00%3A00%27+AND+start_date_time+%3C+%272024-07-01T00%3A00%3A00%27"
+        },
+        "month": {
+          "acquired_at": "2026-12-27T18:41:14.309949+00:00",
+          "result": [
+            {
+              "ids": "911",
+              "loc": "5967",
+              "m": "1",
+              "n": "5967"
+            },
+            {
+              "ids": "1111",
+              "loc": "6254",
+              "m": "2",
+              "n": "6254"
+            },
+            {
+              "ids": "4071",
+              "loc": "15082",
+              "m": "3",
+              "n": "15082"
+            },
+            {
+              "ids": "5565",
+              "loc": "31549",
+              "m": "4",
+              "n": "31549"
+            },
+            {
+              "ids": "7566",
+              "loc": "36525",
+              "m": "5",
+              "n": "36525"
+            },
+            {
+              "ids": "9859",
+              "loc": "35214",
+              "m": "6",
+              "n": "35214"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/bkfu-528j.json?%24select=date_extract_m%28start_date_time%29+as+m%2Ccount%28%2A%29+as+n%2Ccount%28distinct+event_id%29+as+ids%2Ccount%28event_borough%29+as+loc&%24group=date_extract_m%28start_date_time%29&%24order=m&%24where=start_date_time+%3E%3D+%272024-01-01T00%3A00%3A00%27+AND+start_date_time+%3C+%272024-07-01T00%3A00%3A00%27"
+        },
+        "size": {
+          "acquired_at": "2026-12-27T18:39:46.850181+00:00",
+          "result": [
+            {
+              "ids": "18019",
+              "loc": "130591",
+              "n": "130591"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/bkfu-528j.json?%24select=count%28%2A%29+as+n%2Ccount%28distinct+event_id%29+as+ids%2Ccount%28event_borough%29+as+loc&%24where=start_date_time+%3E%3D+%272024-01-01T00%3A00%3A00%27+AND+start_date_time+%3C+%272024-07-01T00%3A00%3A00%27"
+        },
+        "types": {
+          "acquired_at": "2026-12-27T18:41:18.221576+00:00",
+          "result": [
+            {
+              "event_type": "Sport - Youth",
+              "ids": "4215",
+              "n": "79144"
+            },
+            {
+              "event_type": "Sport - Adult",
+              "ids": "2907",
+              "n": "29217"
+            },
+            {
+              "event_type": "Special Event",
+              "ids": "8153",
+              "n": "17302"
+            },
+            {
+              "event_type": "Street Event",
+              "ids": "667",
+              "n": "1798"
+            },
+            {
+              "event_type": "Production Event",
+              "ids": "515",
+              "n": "611"
+            },
+            {
+              "event_type": "Farmers Market",
+              "ids": "36",
+              "n": "437"
+            },
+            {
+              "event_type": "Religious Event",
+              "ids": "337",
+              "n": "338"
+            },
+            {
+              "event_type": "Plaza Partner Event",
+              "ids": "78",
+              "n": "310"
+            },
+            {
+              "event_type": "Parade",
+              "ids": "294",
+              "n": "294"
+            },
+            {
+              "event_type": "Block Party",
+              "ids": "235",
+              "n": "235"
+            },
+            {
+              "event_type": "Sidewalk Sale",
+              "ids": "12",
+              "n": "185"
+            },
+            {
+              "event_type": "Plaza Event",
+              "ids": "129",
+              "n": "169"
+            },
+            {
+              "event_type": "Open Street Partner Event",
+              "ids": "48",
+              "n": "123"
+            },
+            {
+              "event_type": "Theater Load in and Load Outs",
+              "ids": "116",
+              "n": "116"
+            },
+            {
+              "event_type": "Single Block Festival",
+              "ids": "107",
+              "n": "107"
+            },
+            {
+              "event_type": "Street Festival",
+              "ids": "66",
+              "n": "88"
+            },
+            {
+              "event_type": "Health Fair",
+              "ids": "43",
+              "n": "43"
+            },
+            {
+              "event_type": "Athletic Race / Tour",
+              "ids": "21",
+              "n": "21"
+            },
+            {
+              "event_type": "Stickball",
+              "ids": "3",
+              "n": "16"
+            },
+            {
+              "event_type": "Clean-Up",
+              "ids": "12",
+              "n": "12"
+            },
+            {
+              "event_type": "Open Culture",
+              "ids": "7",
+              "n": "7"
+            },
+            {
+              "event_type": "Stationary Demonstration",
+              "ids": "6",
+              "n": "6"
+            },
+            {
+              "event_type": "Press Conference",
+              "ids": "5",
+              "n": "5"
+            },
+            {
+              "event_type": "Bike the Block",
+              "ids": "4",
+              "n": "4"
+            },
+            {
+              "event_type": "Shooting Permit",
+              "ids": "2",
+              "n": "2"
+            },
+            {
+              "event_type": "Grid Request",
+              "ids": "1",
+              "n": "1"
+            }
+          ],
+          "url": "https://data.cityofnewyork.us/resource/bkfu-528j.json?%24select=event_type%2Ccount%28%2A%29+as+n%2Ccount%28distinct+event_id%29+as+ids&%24group=event_type&%24order=n+desc&%24where=start_date_time+%3E%3D+%272024-01-01T00%3A00%3A00%27+AND+start_date_time+%3C+%272024-07-01T00%3A00%3A00%27"
+        }
+      },
+      "rows_updated_utc": "2026-07-28T18:06:44+00:00",
+      "sample_sha256": "886cbab00d82375a8dc0e68eab20d46688773d9fdf1f6fa88eb25ff89503c1e3",
+      "title": "NYC Permitted Event Information - Historical",
+      "update": "As needed"
+    }
+  },
+  "checked_utc": "2026-12-27",
+  "method": "Unauthenticated NYC Open Data catalog and resource endpoints. Projected two-row CSV samples and independent JSON aggregates. Sample digests cover the two rows and header only.",
+  "policy": "https://cityofnewyork.github.io/opendatatsm/publicpolicies.html"
+}
