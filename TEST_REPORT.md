@@ -189,3 +189,5 @@ All three passed after isolating the graphics test. The separate native run on I
 ### Explorer
 
 `npm test -- e2e/explorer.spec.ts e2e/mobility.spec.ts e2e/patterns.spec.ts` passed nine Chrome tests on the exported application. These include nonoverlapping cluster controls, detail paging, a PNG containing source attribution, offset-preserving UTC intervals through the New York spring change, geographic selection, phone layouts and recovery after HTTP 503. The first pass used an overly strict field-label selector. Resolving the Category dropdown by accessible role let both place tests exercise the same control reliably.
+
+- Service archive and API. The joint service, range and pattern API suite passed 37 tests. A follow-up check against all 12 preflight metadata records passed with six service construction tests. Ruff passed and mypy checked 208 modules. A separate source-pinned build reproduced the published NPZ and manifest hashes. The March weekend overnight test verifies 59 hours across ten dates. The JFK plus LaGuardia weekend evening query independently recovers 172,219 Yellow pickups.

@@ -317,6 +317,7 @@ def create_app(
     from backend.replay import routes as replay_routes
     from backend.reports import routes as report_routes
     from backend.satellite import routes as satellite_routes
+    from backend.services import routes as service_routes
     from backend.sites import routes as site_routes
     from backend.streets import routes as street_routes
     from backend.traffic import routes as traffic_routes
@@ -324,6 +325,7 @@ def create_app(
 
     api.include_router(planning_routes(data))
     api.include_router(pattern_routes(data))
+    api.include_router(service_routes(data))
     api.include_router(hardware_routes(ROOT / "reports"))
     explainer = Explainer(data)
     copilot = Copilot.configured(data, explainer)
