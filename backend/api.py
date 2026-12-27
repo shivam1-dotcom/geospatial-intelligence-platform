@@ -17,7 +17,7 @@ from shapely.geometry import Point, box
 from shapely.strtree import STRtree
 
 from backend.cache import FrameCache, Key
-from backend.core import Access, install
+from backend.core import API_PREFIX, Access, install
 from backend.snapshot import Snapshot
 from geomind.geospatial.operations import distance_m
 
@@ -56,6 +56,7 @@ def create_app(
             yield
         finally:
             app.state.jobs.stop()
+            app.state.telemetry.close()
 
     app = FastAPI(
         lifespan=lifespan,
@@ -81,7 +82,7 @@ def create_app(
     cache = FrameCache(serialize_frame)
     app.state.frames = cache
     spatial = STRtree(data.geometries)
-    api = APIRouter(prefix="/api/v1")
+    api = APIRouter(prefix=API_PREFIX)
 
     @app.exception_handler(ValueError)
     async def value_error(request: Request, exc: ValueError) -> JSONResponse:

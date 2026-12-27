@@ -3,23 +3,29 @@
 import hmac
 import json
 import logging
+import os
 import time
 from collections import defaultdict, deque
 from uuid import uuid4
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 from prometheus_client import Counter, Histogram
 from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from backend.telemetry import Telemetry
+
 logger = logging.getLogger("geomind.http")
+API_PREFIX = "/api/v1"
 REQUESTS = Counter("geomind_http_requests", "HTTP requests", ["path", "code"])
 LATENCY = Histogram("geomind_request_duration_seconds", "Handler duration", ["path"])
 
 
 class Access(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="GEOMIND_", env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_prefix="GEOMIND_", env_file=".env", extra="ignore", hide_input_in_errors=True
+    )
     viewer_key: SecretStr | None = None
     operator_key: SecretStr | None = None
     requests_minute: int = Field(default=360, ge=1, le=100000)
@@ -47,76 +53,130 @@ class Access(BaseSettings):
         return None
 
 
+def _document(app: FastAPI, access: Access) -> None:
+    original = app.openapi
+
+    def schema() -> dict:
+        result = original()
+        result.setdefault("components", {}).setdefault("securitySchemes", {})["GeoMindKey"] = {
+            "type": "http",
+            "scheme": "bearer",
+            "description": "Session key for a viewer or operator. The unconfigured local demo has operator access.",
+        }
+        secured: list[dict[str, list[str]]] = [{"GeoMindKey": []}]
+        if not access.require_auth and not access.viewer_key and not access.operator_key:
+            secured.append({})
+        result["security"] = secured
+        result["paths"]["/api/v1/health"]["get"]["security"] = []
+        return result
+
+    app.openapi = schema  # type: ignore[method-assign]
+
+
+VIEWER_ACTIONS = frozenset(
+    {
+        "/api/v1/spatial/query",
+        "/api/v1/environment/study",
+        "/api/v1/forecast/batch",
+        "/api/v1/reports/generate",
+        "/api/v1/copilot/chat",
+        "/api/v1/copilot/report",
+    }
+)
+
+
 def install(app: FastAPI, access: Access) -> None:
     clients: dict[str, deque[float]] = defaultdict(deque)
+    telemetry = Telemetry(os.getenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"))
+    app.state.telemetry = telemetry
+    _document(app, access)
+
+    def authorize(request: Request, path: str, start: float, trace: str) -> Response | None:
+        if path == "/api/v1/health" or request.method == "OPTIONS":
+            return None
+        role = access.role(request)
+        if role is None:
+            return JSONResponse(
+                {"detail": "Sign in with a GeoMind access key", "request_id": trace},
+                401,
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        if role == "viewer" and (
+            path == "/metrics"
+            or path.startswith("/api/v1/jobs")
+            or (request.method != "GET" and path not in VIEWER_ACTIONS)
+        ):
+            return JSONResponse({"detail": "Operator access required", "request_id": trace}, 403)
+        request.state.role = role
+        ip = request.client.host if request.client else "local"
+        if len(clients) >= 4096 and ip not in clients:
+            for old in list(clients):
+                if clients[old] and clients[old][-1] <= start - 60:
+                    del clients[old]
+            if len(clients) >= 4096:
+                ip = "overflow"
+        history = clients[ip]
+        while history and history[0] <= start - 60:
+            history.popleft()
+        if len(history) >= access.requests_minute:
+            return JSONResponse(
+                {"detail": "Rate limit reached", "request_id": trace},
+                429,
+                headers={"Retry-After": "60"},
+            )
+        history.append(start)
+        return None
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
         start = time.perf_counter()
         trace = uuid4().hex
-        path = request.url.path
+        path = request.scope["path"]
         protected = path.startswith("/api/") or path == "/metrics"
-        if protected and path != "/api/v1/health" and request.method != "OPTIONS":
-            role = access.role(request)
-            if role is None:
-                return JSONResponse(
-                    {"detail": "Sign in with a GeoMind access key", "request_id": trace},
-                    401,
-                    headers={"WWW-Authenticate": "Bearer"},
-                )
-            if role == "viewer" and (
-                (
-                    request.method != "GET"
-                    and path
-                    not in {
-                        "/api/v1/spatial/query",
-                        "/api/v1/environment/study",
-                        "/api/v1/forecast/batch",
-                        "/api/v1/reports/generate",
-                        "/api/v1/copilot/chat",
-                        "/api/v1/copilot/report",
-                    }
-                )
-                or path == "/metrics"
-                or path.startswith("/api/v1/jobs")
+        span = telemetry.begin(request.headers.get("traceparent", ""), trace) if protected else None
+        method = (
+            request.method
+            if request.method in {"GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS"}
+            else "OTHER"
+        )
+        code = 500
+        try:
+            response = authorize(request, path, start, trace) if protected else None
+            if response is None:
+                response = await call_next(request)
+            code = response.status_code
+        finally:
+            route = getattr(
+                request.scope.get("route"), "path", "unrouted" if protected else "static"
+            )
+            # A child router can retain its relative route template. Only use
+            # constants and templates here, never insert a client path parameter.
+            if (
+                path.startswith(API_PREFIX + "/")
+                and route.startswith("/")
+                and not route.startswith(API_PREFIX + "/")
             ):
-                return JSONResponse(
-                    {"detail": "Operator access required", "request_id": trace}, 403
+                route = API_PREFIX + route
+            elapsed = time.perf_counter() - start
+            LATENCY.labels(route).observe(elapsed)
+            REQUESTS.labels(route, str(code)).inc()
+            trace_id = telemetry.end(span, method, route, code)
+            if protected:
+                logger.info(
+                    json.dumps(
+                        {
+                            "request_id": trace,
+                            "trace_id": trace_id,
+                            "method": method,
+                            "route": route,
+                            "code": code,
+                            "ms": round(elapsed * 1000, 2),
+                        }
+                    )
                 )
-            request.state.role = role
-            ip = request.client.host if request.client else "local"
-            if len(clients) > 4096:
-                for old in list(clients):
-                    if clients[old] and clients[old][-1] < start - 60:
-                        del clients[old]
-            history = clients[ip]
-            while history and history[0] <= start - 60:
-                history.popleft()
-            if len(history) >= access.requests_minute:
-                return JSONResponse(
-                    {"detail": "Rate limit reached", "request_id": trace},
-                    429,
-                    headers={"Retry-After": "60"},
-                )
-            history.append(start)
-        response = await call_next(request)
         response.headers["X-Request-ID"] = trace
+        if trace_id:
+            response.headers["X-Trace-ID"] = trace_id
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "same-origin"
-        route = getattr(request.scope.get("route"), "path", "static")
-        elapsed = time.perf_counter() - start
-        LATENCY.labels(route).observe(elapsed)
-        REQUESTS.labels(route, str(response.status_code)).inc()
-        if protected:
-            logger.info(
-                json.dumps(
-                    {
-                        "request_id": trace,
-                        "method": request.method,
-                        "route": route,
-                        "code": response.status_code,
-                        "ms": round(elapsed * 1000, 2),
-                    }
-                )
-            )
         return response

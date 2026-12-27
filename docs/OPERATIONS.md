@@ -80,3 +80,11 @@ The API uses `models/operations` by default. Set `GEOMIND_DEPLOYMENT_DIR` to a c
 | `POST /api/v1/forecast/batch` | Send `{"issues":[14588,14589],"zone_ids":[132,138]}` for a bounded series |
 
 Supply a previously activated 64-character `release` in either request to replay a former version. A request accepts distinct issues and zone keys only. The batch endpoint limits calls to 32 issue times. Both routes read observations strictly before the reported exclusive cutoff. The historical feature panel is loaded locally. This is online scoring of a historical state, without any live taxi feed.
+
+## Request telemetry
+
+The server returns an `X-Request-ID` and logs one JSON record per HTTP API request with the route template, method, duration, status and identifiers. The server disables Uvicorn's raw URL access log. Keep HTTP client debug logging off. Rejected requests that never reached a handler share the `unrouted` metric label. Prometheus can scrape `/metrics` with an operator key when access keys are configured. A separate worker can publish its own metrics with `GEOMIND_WORKER_METRICS_PORT` on loopback by default. Restrict that listener to a private network.
+
+With the services extra installed, set `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` to an operator-controlled HTTP/protobuf trace endpoint including `/v1/traces`. The API uses an application-owned [OpenTelemetry tracer](https://opentelemetry.io/docs/languages/python/instrumentation/) and a [batched exporter](https://opentelemetry.io/docs/languages/python/exporters/). Leaving the variable unset disables export. Configure encrypted transport outside the local stack.
+
+Each server span has four explicit attributes. They identify the method, route template, response code and GeoMind request ID. A valid W3C parent can supply the trace ID. A request ID is always new. User-supplied paths, queries, bodies, credentials, exception messages, baggage and vendor trace state are excluded from these spans. Avoid enabling an additional auto-instrumentation agent that captures these fields. Browser replay messages and individual worker computations have their own counters and are outside this HTTP trace scope.

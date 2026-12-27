@@ -24,7 +24,8 @@ def main() -> None:
     from backend.jobs.service import JobSettings, Runner
     from backend.snapshot import Snapshot
 
-    logging.basicConfig(format="%(message)s", level=logging.INFO)
+    logging.basicConfig(format="%(message)s", level=logging.WARNING)
+    logging.getLogger("geomind").setLevel(logging.INFO)
     data = Snapshot(Path(os.getenv("GEOMIND_BUNDLE", "data/sample/nyc")))
     worker = Runner(
         JobSettings(),
@@ -34,6 +35,10 @@ def main() -> None:
     if args.once:
         worker.once()
         return
+    if port := os.getenv("GEOMIND_WORKER_METRICS_PORT"):
+        from prometheus_client import start_http_server
+
+        start_http_server(int(port), addr=os.getenv("GEOMIND_WORKER_METRICS_HOST", "127.0.0.1"))
     heartbeat.parent.mkdir(parents=True, exist_ok=True)
     for event in (signal.SIGTERM, signal.SIGINT):
         signal.signal(event, lambda *_: worker.stop())

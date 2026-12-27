@@ -737,16 +737,21 @@ def serve(
     port: int | None = typer.Option(None, min=1, max=65535),
 ) -> None:
     """Serve the API, offline demonstration and any exported frontend."""
+    import logging
+
     import uvicorn
 
     from backend.api import create_app
 
     cfg = Settings()
+    logging.basicConfig(format="%(message)s", level=logging.WARNING)
+    logging.getLogger("geomind").setLevel(logging.INFO)
     uvicorn.run(
         create_app(bundle),
         host=host or cfg.host,
         port=port or cfg.port,
         proxy_headers=False,
+        access_log=False,
         ws_max_size=4096,
         ws_max_queue=8,
     )

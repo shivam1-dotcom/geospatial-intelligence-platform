@@ -135,3 +135,7 @@ The snapshot integration suite includes `tests/test_release_mart.py`, `tests/tes
 | New database restored from the compact archive | 26 passed | 13.42 s |
 
 The recovery trial used a 1,728,098-byte custom `pg_dump` archive, an empty database from template0 and `pg_restore --exit-on-error --single-transaction --no-owner`. Before rerunning the seed checks, the reader views returned 263 zones, 47,866 zone-days, 20,254,960 recorded pickups and 4,594,084 of 4,594,084 expected observations. This tested database restore on one cluster. Cross-host disaster recovery and role restoration require separate rehearsals.
+
+### Request telemetry
+
+19 tests passed in 16.27 seconds using the services environment and the telemetry, API, cache, replay and replay API modules. The test collector decoded OTLP protobuf on loopback, confirmed trace parentage and verified that the supplied access key, longitude, private request body, baggage and vendor state were absent. A prior assertion caught a missing route prefix on nested routers. The repeat verified the full template without the job ID. This covers export at the HTTP boundary, independent of a monitoring dashboard.
