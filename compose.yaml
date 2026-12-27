@@ -1,0 +1,204 @@
+name: geomind
+
+x-logging: &limited
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-app: &application
+  image: geomind-api:local
+  pull_policy: never
+  logging: *limited
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  read_only: true
+  tmpfs:
+    - /tmp:rw,nosuid,size=192m
+    - /app/runs:rw,nosuid,uid=10001,gid=10001,size=8m
+
+x-jobs: &jobs
+  GEOMIND_JOB_MODE: external
+  GEOMIND_JOB_NAMESPACE: "${GEOMIND_JOB_NAMESPACE:-nyc}"
+  GEOMIND_LEASE_SECONDS: "${GEOMIND_LEASE_SECONDS:-180}"
+
+x-health: &health
+  interval: 15s
+  timeout: 6s
+  retries: 10
+  start_period: 30s
+
+services:
+  credentials:
+    image: python:3.13-slim-bookworm@sha256:e7eb637a371cde6969075753238611dfda78dc9eeea4b5790708ebf4f1addee7
+    network_mode: none
+    command: ["python", "-B", "/bootstrap.py"]
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    logging: *limited
+    volumes:
+      - ./infra/containers/bootstrap.py:/bootstrap.py:ro
+      - owner-key:/run/geomind/owner
+      - reader-key:/run/geomind/reader
+      - broker-key:/run/geomind/broker
+      - storage-key:/run/geomind/objects
+
+  warehouse:
+    image: postgis/postgis:17-3.6-alpine@sha256:cd2ae468934722d6f61691198ab29d4d2fd94f3a8684bc3ee6f79459e374c1b0
+    platform: linux/amd64
+    depends_on:
+      credentials: {condition: service_completed_successfully}
+    environment:
+      POSTGRES_USER: geomind
+      POSTGRES_DB: geomind
+      POSTGRES_PASSWORD_FILE: /run/geomind/owner/password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    volumes:
+      - owner-key:/run/geomind/owner:ro
+      - postgres:/var/lib/postgresql/data
+    logging: *limited
+    healthcheck:
+      <<: *health
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "geomind", "-d", "geomind"]
+
+  broker:
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    depends_on:
+      credentials: {condition: service_completed_successfully}
+    command: ["redis-server", "/run/geomind/broker/redis.conf"]
+    volumes:
+      - broker-key:/run/geomind/broker:ro
+      - queue:/data
+    logging: *limited
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$(cat /run/geomind/broker/password) redis-cli ping | grep -q PONG"]
+
+  storage:
+    image: chrislusf/seaweedfs:4.59@sha256:99e4fa17c0e5e449e75faa67957a6216b4c342f9c5ab868474c25d5f028c3aef
+    depends_on:
+      credentials: {condition: service_completed_successfully}
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        export AWS_ACCESS_KEY_ID=$$(cat /run/geomind/objects/access)
+        export AWS_SECRET_ACCESS_KEY=$$(cat /run/geomind/objects/secret)
+        export S3_BUCKET=geomind-local
+        exec weed mini -ip=storage -ip.bind=0.0.0.0 -dir=/data -volume.max=4 \
+          -webdav=false -mq.broker=false -s3.port.iceberg=0 -s3.port.lance=0 -admin.port.legacy=0
+    environment:
+      GOMAXPROCS: "2"
+    logging: *limited
+    volumes:
+      - storage-key:/run/geomind/objects:ro
+      - objects:/data
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9333/cluster/status"]
+
+  migrate:
+    <<: *application
+    command: ["python", "-m", "infra.containers.start", "prepare"]
+    volumes:
+      - owner-key:/run/geomind/owner:ro
+      - reader-key:/run/geomind/reader:ro
+    depends_on:
+      warehouse: {condition: service_healthy}
+
+  check-storage:
+    <<: *application
+    command: ["python", "-m", "infra.containers.start", "verify"]
+    volumes:
+      - broker-key:/run/geomind/broker:ro
+      - storage-key:/run/geomind/objects:ro
+    depends_on:
+      broker: {condition: service_healthy}
+      storage: {condition: service_healthy}
+
+  api:
+    <<: *application
+    build:
+      context: .
+      target: application
+      network: "${GEOMIND_BUILD_NETWORK:-default}"
+    command: ["python", "-m", "infra.containers.start", "api"]
+    environment:
+      <<: *jobs
+      GEOMIND_REQUESTS_MINUTE: "${GEOMIND_REQUESTS_MINUTE:-600}"
+      GEOMIND_REQUIRE_AUTH: "${GEOMIND_REQUIRE_AUTH:-false}"
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: "${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:-}"
+    volumes:
+      - reader-key:/run/geomind/reader:ro
+      - broker-key:/run/geomind/broker:ro
+      - storage-key:/run/geomind/objects:ro
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      check-storage: {condition: service_completed_successfully}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/v1/health',timeout=4)"]
+
+  worker:
+    <<: *application
+    command: ["python", "-m", "infra.containers.start", "worker"]
+    environment:
+      <<: *jobs
+      GEOMIND_WORKER_HEARTBEAT: /tmp/worker.heartbeat
+      GEOMIND_WORKER_METRICS_HOST: "0.0.0.0"
+      GEOMIND_WORKER_METRICS_PORT: "9102"
+    volumes:
+      - broker-key:/run/geomind/broker:ro
+      - storage-key:/run/geomind/objects:ro
+    stop_grace_period: 1m
+    depends_on:
+      check-storage: {condition: service_completed_successfully}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-m", "backend.worker", "--check"]
+
+  frontend:
+    image: geomind-frontend:local
+    pull_policy: never
+    build:
+      context: ./frontend
+      network: "${GEOMIND_BUILD_NETWORK:-default}"
+    ports: ["127.0.0.1:${GEOMIND_HTTP_PORT:-8080}:8080"]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+    logging: *limited
+    depends_on:
+      api: {condition: service_healthy}
+      worker: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/ && wget -q -O /dev/null http://127.0.0.1:8080/api/v1/health"]
+
+  tracking:
+    image: geomind-tracking:local
+    pull_policy: never
+    build:
+      context: .
+      target: tracking
+      network: "${GEOMIND_BUILD_NETWORK:-default}"
+    volumes: [tracking:/var/lib/geomind]
+    ports: ["127.0.0.1:${GEOMIND_MLFLOW_PORT:-5001}:5000"]
+    logging: *limited
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      <<: *health
+      start_period: 90s
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:5000/health',timeout=4)"]
+
+volumes:
+  owner-key:
+  reader-key:
+  broker-key:
+  storage-key:
+  postgres:
+  queue:
+  objects:
+  tracking:

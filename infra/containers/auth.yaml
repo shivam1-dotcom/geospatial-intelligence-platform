@@ -1,0 +1,12 @@
+# Overlay with docker compose -f compose.yaml -f infra/containers/auth.yaml ...
+services:
+  api:
+    environment:
+      GEOMIND_REQUIRE_AUTH: "true"
+    secrets: [viewer,operator]
+
+secrets:
+  viewer:
+    file: ${GEOMIND_VIEWER_FILE:?Set an absolute path to your viewer key}
+  operator:
+    file: ${GEOMIND_OPERATOR_FILE:?Set an absolute path to a different operator key}
