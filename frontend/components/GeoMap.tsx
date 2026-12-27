@@ -39,6 +39,7 @@ import {
 import { createCanvas, createGL, HOME, names, type Engine, type Point } from "@/lib/map";
 import type { Overlay } from "@/lib/overlay";
 import { MapOverlay } from "./MapOverlay";
+import { RegionField } from "./RegionField";
 
 const tools = {
   select: MousePointer2,
@@ -273,6 +274,9 @@ export default function GeoMap({
   const w = host.current?.clientWidth ?? 0,
     h = host.current?.clientHeight ?? 0;
   const cityCenter = map?.center();
+  // Names are ordered by geographic importance. Reserve screen space before the
+  // smaller labels, including the vertical footprint of rotated water labels.
+  const occupied: { x: number; y: number; rx: number; ry: number }[] = [];
   const markers: Zone[] = [];
   if (!overlay && map && text && metric !== "hotspots") {
     const sorted = study.geo.features
@@ -338,19 +342,33 @@ export default function GeoMap({
           <i className="spinner" /> Drawing city boundaries
         </div>
       )}
+      {overlay?.field && map && ready && <RegionField map={map} field={overlay.field} />}
       {ready &&
         text &&
         names.map(([lon, lat, name, type]) => {
           const pos = screen([lon, lat]);
-          if (pos.left < 49 || pos.left > w - 49 || pos.top < 53 || pos.top > h - 25) return null;
+          const rotated = type === "water" || type === "park";
+          const rx = rotated ? 24 : Math.ceil(name.length * (type === "borough" ? 5.6 : 3.55)) + 4;
+          const ry = rotated ? Math.ceil(name.length * 3.2) + 6 : 11;
+          if (pos.left < rx || pos.left > w - rx || pos.top < 53 + ry || pos.top > h - 19 - ry)
+            return null;
           if (
+            occupied.some(
+              (b) =>
+                Math.abs(b.x - pos.left) < b.rx + rx + 5 && Math.abs(b.y - pos.top) < b.ry + ry + 4,
+            ) ||
             (type === "minor" && (cityCenter?.zoom ?? 0) < 11.35) ||
+            overlay?.pins?.some(({ point }) => {
+              const p = screen(point);
+              return Math.abs(pos.left - p.left) < 80 && Math.abs(pos.top - p.top) < 44;
+            }) ||
             markers.some((m) => {
               const p = screen([m.lon, m.lat]);
               return Math.abs(pos.left - p.left) < 82 && Math.abs(pos.top - p.top + 15) < 40;
             })
           )
             return null;
+          occupied.push({ x: pos.left, y: pos.top, rx, ry });
           return (
             <span key={name} style={pos} className={"map-label " + type}>
               {name}
@@ -641,7 +659,15 @@ export default function GeoMap({
           </>
         )}
         <a href={study.meta.source_url} target="_blank" rel="noreferrer">
-          NYC TLC · U.S. Census Bureau
+          NYC TLC
+        </a>{" "}
+        ·{" "}
+        <a
+          href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html"
+          target="_blank"
+          rel="noreferrer"
+        >
+          U.S. Census Bureau
         </a>
       </div>
       <Compass className="north" size={20} />

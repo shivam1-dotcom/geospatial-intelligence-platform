@@ -24,6 +24,19 @@ test("coverage adds each resident once across proposed sites, boroughs and maps"
   await expect(page.getByRole("heading", { name: "Facility access" })).toBeVisible();
   await expect(page.locator(".domain-pin")).toHaveCount(3);
   await expect(page.locator(".region-field")).toBeVisible();
+  await expect(page.getByText("No gain", { exact: true })).toBeVisible();
+  await expect(page.locator(".attribution")).toContainText("ACS 2018–22");
+  const labels = page.locator(".map-label");
+  await expect(labels.first()).toBeVisible();
+  const overlaps = await labels.evaluateAll((nodes) => {
+    const boxes = nodes.map((node) => node.getBoundingClientRect());
+    return boxes.some((a, i) =>
+      boxes
+        .slice(i + 1)
+        .some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom),
+    );
+  });
+  expect(overlaps).toBe(false);
   const data = await exportData();
   const c = data.study.result;
   expect(c.sets_evaluated).toBe(9880);
@@ -45,6 +58,7 @@ test("coverage adds each resident once across proposed sites, boroughs and maps"
     page.getByRole("table", { name: "Coverage by home borough" }).locator("tbody tr"),
   ).toHaveCount(5);
   await button("Before").click();
+  await expect(page.getByText("None reached", { exact: true })).toBeVisible();
   await expect(page.locator(".domain-pin")).toHaveCount(0);
   await button("After").click();
   await expect(page.locator(".domain-pin")).toHaveCount(3);

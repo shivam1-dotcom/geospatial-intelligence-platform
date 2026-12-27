@@ -3,7 +3,6 @@ import type { Engine, Point } from "@/lib/map";
 import type { Overlay } from "@/lib/overlay";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/data";
-import { RegionField } from "./RegionField";
 import { MapRaster } from "./MapRaster";
 import { ShuttleMarker } from "./ShuttleMarker";
 
@@ -96,7 +95,6 @@ export function MapOverlay({ layer, map }: { layer: Overlay; map: Engine }) {
   return (
     <>
       {layer.raster && <MapRaster map={map} layer={layer.raster} />}
-      {layer.field && <RegionField map={map} field={layer.field} />}
       {layer.osm && <StreetLabels map={map} layer={layer} />}
       <svg className="sketch domain-layer" aria-label={layer.heading + " graphics"}>
         {layer.regions?.map((r, i) => {

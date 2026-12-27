@@ -58,3 +58,19 @@ test("phone layout keeps time and insights reachable", async ({ page }) => {
   await page.getByRole("button", { name: "Data", exact: true }).click();
   await expect(page.locator(".insights")).toContainText("Monthly quality");
 });
+
+test("all primary pages fit a laptop rail and the last item stays accessible on shorter screens", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 812 });
+  await page.goto("/");
+  const rail = page.locator(".sidebar");
+  await expect(rail.getByRole("button", { name: "Settings", exact: true })).toBeInViewport();
+  await expect(rail.getByRole("link", { name: "Source catalog" })).toBeInViewport();
+  expect(await rail.evaluate((x) => x.scrollHeight - x.clientHeight)).toBeLessThanOrEqual(1);
+  await page.setViewportSize({ width: 1200, height: 650 });
+  await rail.getByRole("button", { name: "Settings", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
+  await rail.getByRole("button", { name: "Overview", exact: true }).click();
+  await expect(page.locator(".summary h2")).toHaveText("New York City");
+});

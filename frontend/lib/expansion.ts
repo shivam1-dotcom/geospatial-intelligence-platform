@@ -105,7 +105,7 @@ export function expansionMap(
   const base = {
     heading: layer ? titles[lens] + " · " + form.minutes + " min" : "Candidate junctions",
     osm: true,
-    credit: { name: "US Census Bureau", url: "https://www.census.gov/programs-surveys/acs" },
+    credit: { name: "ACS 2018–22", url: "https://www.census.gov/programs-surveys/acs" },
   };
   const points = ctx.sites.filter((s) => !form.area || s.area === form.area);
   if (!report?.result || !land || !layer) {

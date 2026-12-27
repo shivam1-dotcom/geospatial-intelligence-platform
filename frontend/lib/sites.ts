@@ -171,7 +171,7 @@ export function fieldScale(key: LayerKey, land: Land, layer: Layer) {
       return null;
     default:
       values = layer[key];
-      thresholds = [0.00001, 0.25, 0.5, 0.9];
+      thresholds = [Number.MIN_VALUE, 0.25, 0.5, 0.9];
       format = pct;
   }
   const access = ["coverage", "gain", "existing"].includes(key);
@@ -180,7 +180,13 @@ export function fieldScale(key: LayerKey, land: Land, layer: Layer) {
   const legend: [string, string][] = colors.map((color, i) => [
     color,
     access
-      ? ["None reached", "Under 25%", "25–49%", "50–89%", "90% or more"][i]
+      ? [
+          key === "gain" ? "No gain" : "None reached",
+          "Over 0 to <25%",
+          "25 to <50%",
+          "50 to <90%",
+          "90% or more",
+        ][i]
       : i === 0
         ? "Under " + format(thresholds[0])
         : i === 4
