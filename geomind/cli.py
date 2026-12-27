@@ -733,7 +733,12 @@ def serve(
 
     cfg = Settings()
     uvicorn.run(
-        create_app(bundle), host=host or cfg.host, port=port or cfg.port, proxy_headers=False
+        create_app(bundle),
+        host=host or cfg.host,
+        port=port or cfg.port,
+        proxy_headers=False,
+        ws_max_size=4096,
+        ws_max_queue=8,
     )
 
 

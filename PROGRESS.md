@@ -275,3 +275,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Verified an issue-time archive across TLC releases, interval forecasts, lagged anomaly reviews, weather, road observations, missing sensors and a separately labelled simulated shuttle. Released taxi counts and arrivals end a full quarter before issue. The replay test replaced every later count and confirmed an unchanged frame. All 19 stream tests passed with the real Kafka integration enabled.
 
 - Reconciled two full-day [streaming trials](BENCHMARKS.md#historical-stream-ingestion) on 121,633 authentic June pickups. The local and broker transports matched every gold cell. Separate CLI publication at 360x delivered and consumed 1,214 mixed events across two release times and two Kafka partitions without retries.
+
+- Added the as-of HTTP API and authenticated WebSocket with pause, resume, speed changes, fractional progress, seek, reconnect, per-session clocks, command bounds and Prometheus counters. The combined API and stream suite passed 32 checks. The broker-specific test was already verified in the separate 24-test run.

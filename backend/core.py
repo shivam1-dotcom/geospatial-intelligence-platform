@@ -35,9 +35,12 @@ class Access(BaseSettings):
         return self
 
     def role(self, request: Request) -> str | None:
+        auth = request.headers.get("authorization", "")
+        return self.role_for(auth[7:] if auth[:7].lower() == "bearer " else "")
+
+    def role_for(self, token: str) -> str | None:
         if not self.require_auth and not self.viewer_key and not self.operator_key:
             return "operator"
-        token = request.headers.get("authorization", "").removeprefix("Bearer ")
         for role, key in (("operator", self.operator_key), ("viewer", self.viewer_key)):
             if key and hmac.compare_digest(token.encode(), key.get_secret_value().encode()):
                 return role

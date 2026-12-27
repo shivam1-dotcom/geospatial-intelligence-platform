@@ -280,11 +280,13 @@ def create_app(
     from backend.explain import Explainer
     from backend.explain import routes as explanation_routes
     from backend.planning import routes as planning_routes
+    from backend.replay import routes as replay_routes
     from backend.reports import routes as report_routes
     from backend.satellite import routes as satellite_routes
     from backend.sites import routes as site_routes
     from backend.streets import routes as street_routes
     from backend.traffic import routes as traffic_routes
+    from geomind.streaming.archive import Archive
 
     api.include_router(planning_routes(data))
     explainer = Explainer(data)
@@ -298,9 +300,22 @@ def create_app(
     census = Path(os.getenv("GEOMIND_CENSUS", str(ROOT / "data/sample/census")))
     api.include_router(street_routes(streets, traffic, shared=copilot.svc.streets))
     environment = Path(os.getenv("GEOMIND_ENVIRONMENT", str(ROOT / "data/sample/environment")))
+    anomalies = Path(os.getenv("GEOMIND_ANOMALIES", str(ROOT / "data/sample/anomalies")))
+    api.include_router(
+        replay_routes(
+            lambda: Archive(
+                data,
+                traffic=traffic,
+                environment=environment,
+                anomalies=anomalies,
+                streets=copilot.svc.streets,
+            ),
+            access,
+        )
+    )
     api.include_router(
         anomaly_routes(
-            Path(os.getenv("GEOMIND_ANOMALIES", str(ROOT / "data/sample/anomalies"))),
+            anomalies,
             data,
             traffic,
             environment,

@@ -64,3 +64,20 @@ python -m scripts.check_stream --hours 24 --cpu "Intel Core i5-12450H" --kafka -
 The last command also requires the verified silver June partition and full gold panel. Omit `--kafka` and `--runtime` for a local-only check. The audit intentionally materializes one bounded source for a paired comparison. Normal publications iterate through batches. Set `GEOMIND_TEST_KAFKA=1` to include real recovery checks in `pytest tests/test_stream*.py`. Without this setting they skip.
 
 Configure other brokers with `GEOMIND_KAFKA_BOOTSTRAP`, `GEOMIND_KAFKA_PROTOCOL` (SSL or SASL_SSL), `GEOMIND_KAFKA_CA` and, for SASL, the `GEOMIND_KAFKA_USERNAME`, `GEOMIND_KAFKA_PASSWORD` and `GEOMIND_KAFKA_MECHANISM` environment variables. Supply credentials through the local environment or a secret manager. Plaintext is limited to loopback and the development service names. The benchmark targets only local deployments.
+
+## Browser and API
+
+`GET /api/v1/replay/context` lists the historical range and source versions. `GET /api/v1/replay/frame?index=16220&horizon=15` returns one issue. An optional model selects a published challenger. The observation and prediction intervals appear separately. The general mobility and forecast exploration endpoints intentionally include outcomes for hindcast evaluation. Use the replay endpoints for an as-of view.
+
+Connect to `/api/v1/replay/ws` using the same host and the [FastAPI WebSocket protocol](https://fastapi.tiangolo.com/advanced/websockets/). Use TLS for any shared deployment. Send a JSON opening message within ten seconds. A viewer or operator key goes in its `token` field when access control is enabled. Never pass keys through the URL. For an unauthenticated local workspace, send the following messages separately.
+
+```jsonl
+{"index":16220,"playing":true,"speed":360,"horizon":15}
+{"playing":false}
+{"index":16221,"speed":10,"horizon":60,"model":"xgboost"}
+{"playing":true}
+```
+
+The first response, each command acknowledgement and each new quarter include the full `frame`, monotonically increasing per-connection `serial`, speed, play state, horizon, requested model and `elapsed_s` since issue. A null model restores the validation winner. Speed changes and pauses preserve partial quarters. To reconnect, send the last index, elapsed seconds and controls with a fresh token. Each connection has its own clock. A slow or suspended client can skip frames, so use the CLI transport for complete durable delivery. Both use the same release builder.
+
+The socket rejects query parameters and cross-origin browser requests outside the local dev origin. It accepts 4 KiB commands, up to 120 per minute or the lower configured request limit. Connections are bounded per worker at six per host and 32 in total. Paused sessions time out after 30 minutes. Set reverse proxy timeouts above the expected idle interval and forward the upgrade and original host. The HTTP throughput counters and separate replay connection and frame counters are exposed at `/metrics`.
