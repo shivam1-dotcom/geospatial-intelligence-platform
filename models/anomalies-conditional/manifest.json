@@ -1,0 +1,72 @@
+{
+  "dataset": "f9a0cfd4c17ed85c",
+  "features": [
+    "zone",
+    "east",
+    "north",
+    "dow",
+    "cos",
+    "sin",
+    "holiday",
+    "last",
+    "lag2",
+    "lag4",
+    "prior_hour",
+    "prior_three_hours",
+    "prior_sd",
+    "prior_day",
+    "prior_week",
+    "same_weekday",
+    "seasonal_sd",
+    "nearby",
+    "previous_nearby",
+    "elsewhere",
+    "previous_city"
+  ],
+  "files": {
+    "lightgbm.txt": "97d2a225502caf23e2acc8f95f1a162962bf0930d7f0b8c31835d610d71ed1ce"
+  },
+  "gain": {
+    "cos": 19618.270727157593,
+    "dow": 1769.1422853469849,
+    "east": 0.0,
+    "elsewhere": 17020.948537826538,
+    "holiday": 4966.556213378906,
+    "lag2": 36952.789026260376,
+    "lag4": 658.5537967681885,
+    "last": 2347931.1877803802,
+    "nearby": 29220.277402877808,
+    "north": 0.0,
+    "previous_city": 1158.5965003967285,
+    "previous_nearby": 7073.300619125366,
+    "prior_day": 52258.39329910278,
+    "prior_hour": 534023.428937912,
+    "prior_sd": 8692.719102859497,
+    "prior_three_hours": 81516.5738658905,
+    "prior_week": 25454.451251983643,
+    "same_weekday": 48696942.55922127,
+    "seasonal_sd": 4752.109697341919,
+    "sin": 12742.77257347107,
+    "zone": 94060.70013999939
+  },
+  "id": "0546d25674130859",
+  "implementation": "db32b21ef48e3005f576e17f468031239a7d4247592ca5f7c2c9951ab0ca4a75",
+  "params": {
+    "deterministic": true,
+    "force_col_wise": true,
+    "lambda_l2": 1.0,
+    "learning_rate": 0.07,
+    "min_data_in_leaf": 100,
+    "num_leaves": 31,
+    "num_threads": 2,
+    "objective": "poisson",
+    "seed": 42,
+    "verbosity": -1
+  },
+  "rounds": 160,
+  "sample": 400000,
+  "training_interval": [
+    5760,
+    14588
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "data": {
+    "audit": {
+      "accepted": 3065128,
+      "input": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070",
+      "invalid_distance": 98,
+      "month": "2024-07",
+      "negative_fare": 58383,
+      "possible_duplicate_excess": 1,
+      "quarantine_sha256": "79e06df10a2d43bf6d0c82d49c032308b7850d0f25772cdf9b22729b703040fa",
+      "raw": 3076903,
+      "rejected": {
+        "outside_partition": 47,
+        "unmapped_pickup": 11728
+      },
+      "seconds": 9.673,
+      "sha256": "4214716a2b1544bbb70fac389b777e745098c102270fb7630b5866a6b8a5f124",
+      "unmapped_destination": 24358,
+      "unusable_end": 1029,
+      "version": "yellow-silver-1"
+    },
+    "covered": 782688,
+    "quarters": 2976,
+    "receipt": {
+      "acquired_at": "2026-12-27T10:58:28.165347+00:00",
+      "attribution": "NYC Taxi and Limousine Commission, Trip Record Data",
+      "bytes": 52299432,
+      "license": "Unspecified \u00b7 https://www.nyc.gov/main/terms-of-use",
+      "name": "yellow_tripdata_2024-07.parquet",
+      "period": "2024-07",
+      "provider": "NYC TLC",
+      "quality": "schema_verified",
+      "refresh": "monthly",
+      "schema": {
+        "fields": {
+          "Airport_fee": "double",
+          "DOLocationID": "int32",
+          "PULocationID": "int32",
+          "RatecodeID": "int64",
+          "VendorID": "int32",
+          "congestion_surcharge": "double",
+          "extra": "double",
+          "fare_amount": "double",
+          "improvement_surcharge": "double",
+          "mta_tax": "double",
+          "passenger_count": "int64",
+          "payment_type": "int64",
+          "store_and_fwd_flag": "large_string",
+          "tip_amount": "double",
+          "tolls_amount": "double",
+          "total_amount": "double",
+          "tpep_dropoff_datetime": "timestamp[us]",
+          "tpep_pickup_datetime": "timestamp[us]",
+          "trip_distance": "double"
+        },
+        "rows": 3076903
+      },
+      "schema_version": "tlc-2024-v1",
+      "seconds": 6.532,
+      "sha256": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070",
+      "spatial_resolution": "TLC taxi zone",
+      "temporal_resolution": "trip timestamps (local)",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-07.parquet"
+    },
+    "zeros": 559925,
+    "zones": 263
+  },
+  "prepare_fit_s": 21.993833699998504,
+  "rows": 1540128,
+  "seconds": 43.132942799999,
+  "study": "455a76a94428080a",
+  "training": {
+    "dataset": "f9a0cfd4c17ed85c",
+    "features": [
+      "zone",
+      "east",
+      "north",
+      "dow",
+      "cos",
+      "sin",
+      "holiday",
+      "last",
+      "lag2",
+      "lag4",
+      "prior_hour",
+      "prior_three_hours",
+      "prior_sd",
+      "prior_day",
+      "prior_week",
+      "same_weekday",
+      "seasonal_sd",
+      "nearby",
+      "previous_nearby",
+      "elsewhere",
+      "previous_city"
+    ],
+    "files": {
+      "lightgbm.txt": "97d2a225502caf23e2acc8f95f1a162962bf0930d7f0b8c31835d610d71ed1ce"
+    },
+    "gain": {
+      "cos": 19618.270727157593,
+      "dow": 1769.1422853469849,
+      "east": 0.0,
+      "elsewhere": 17020.948537826538,
+      "holiday": 4966.556213378906,
+      "lag2": 36952.789026260376,
+      "lag4": 658.5537967681885,
+      "last": 2347931.1877803802,
+      "nearby": 29220.277402877808,
+      "north": 0.0,
+      "previous_city": 1158.5965003967285,
+      "previous_nearby": 7073.300619125366,
+      "prior_day": 52258.39329910278,
+      "prior_hour": 534023.428937912,
+      "prior_sd": 8692.719102859497,
+      "prior_three_hours": 81516.5738658905,
+      "prior_week": 25454.451251983643,
+      "same_weekday": 48696942.55922127,
+      "seasonal_sd": 4752.109697341919,
+      "sin": 12742.77257347107,
+      "zone": 94060.70013999939
+    },
+    "implementation": "db32b21ef48e3005f576e17f468031239a7d4247592ca5f7c2c9951ab0ca4a75",
+    "params": {
+      "deterministic": true,
+      "force_col_wise": true,
+      "lambda_l2": 1.0,
+      "learning_rate": 0.07,
+      "min_data_in_leaf": 100,
+      "num_leaves": 31,
+      "num_threads": 2,
+      "objective": "poisson",
+      "seed": 42,
+      "verbosity": -1
+    },
+    "rounds": 160,
+    "sample": 400000,
+    "training_interval": [
+      5760,
+      14588
+    ]
+  }
+}

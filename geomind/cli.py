@@ -105,6 +105,20 @@ def anomalies_publish(
     emit(publish(settings("full"), model_dir, target, output))
 
 
+@anomalies_app.command("conditional")
+def anomalies_conditional(
+    model_dir: Path = Path("models/anomalies-conditional"),
+    output: Path = Path("reports/anomaly-conditional.json"),
+) -> None:
+    """Build recent weekday and other-zone benchmarks for the independent July test."""
+    from geomind.anomalies.conditional import run
+    from geomind.ingestion.tlc import download
+
+    cfg = settings("full")
+    download(cfg, months=["2024-07"])
+    emit(run(cfg, model_dir, output))
+
+
 @environment_app.command("download")
 def environment_data(
     refresh: bool = False,

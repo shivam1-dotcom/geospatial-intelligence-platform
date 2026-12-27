@@ -214,3 +214,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Ran all nine detectors. Published the [model weights and fit sample](models/anomalies), [evaluation](reports/anomaly-evaluation.json) and [June ranks](data/sample/anomalies/demand). At the frozen threshold, 2,390 reviewed cells of 757,440, 1,712 episodes. Weak sensitivity to moderate individual changes. All nine tests passed.
 
 - Acquired and cleaned the July TLC monthly partition in isolation, before inspecting any July scores. Registered a [comparison of rolling and conditional expectations](EXPERIMENTS.md#anomaly-follow-up-registered-before-scoring-july) with June workload constraints and a separate July test.
+
+- Fitted the [conditional pickup model](models/anomalies-conditional) on 400,000 March–May windows. Verified that changing the target or future values cannot change its inputs and confirmed the correct weekly wall time across daylight saving. Produced 1,540,128 June and July paired estimates and the [independent July receipt](reports/anomaly-conditional.json).
