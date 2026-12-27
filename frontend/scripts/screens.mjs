@@ -35,5 +35,16 @@ try {
  await page.waitForTimeout(600);
  await save("traffic");
  }
+ if(requested("locations")){
+ await click("Locations");
+ await page.locator(".region-field").waitFor();
+ await save("locations");
+ await click("Compare");
+ await page.getByRole("img",{name:"Relative site comparison"}).waitFor();
+ await page.getByLabel("Map layer").selectOption("nearby");
+ await page.locator(".domain-layer path").first().waitFor();
+ await page.locator(".radar").evaluate(el=>el.scrollIntoView({block:"center"}));
+ await save("compare");
+ }
  await page.close();
 } finally {await browser.close();}

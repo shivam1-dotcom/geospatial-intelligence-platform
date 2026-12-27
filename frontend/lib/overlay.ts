@@ -2,7 +2,14 @@ import type { Polygon, MultiPolygon, LineString } from "geojson";
 import type { Focus } from "./data";
 import type { Point } from "./map";
 
-export type Pin = { point: Point; label: string; color: string; title?: string; pick?: () => void };
+export type Pin = {
+  point: Point;
+  label: string;
+  color: string;
+  title?: string;
+  pick?: () => void;
+  caption?: string;
+};
 export type Stroke = {
   geometry: LineString;
   color: string;
@@ -33,6 +40,7 @@ export type Overlay = {
   pins?: Pin[];
   routes?: Stroke[];
   dots?: Dot[];
+  field?: Region[];
   regions?: Region[];
   onPick?: (point: Point) => void;
   osm?: boolean;

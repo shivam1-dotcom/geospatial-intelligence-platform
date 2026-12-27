@@ -30,6 +30,7 @@ export type View =
   | "Simulator"
   | "Routes"
   | "Traffic"
+  | "Locations"
   | "Models"
   | "Reports"
   | "Data"

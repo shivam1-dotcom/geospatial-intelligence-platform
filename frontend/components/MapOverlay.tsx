@@ -3,6 +3,7 @@ import type { Engine, Point } from "@/lib/map";
 import type { Overlay } from "@/lib/overlay";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/data";
+import { RegionField } from "./RegionField";
 
 type Label = { a: Point; b: Point; text: string };
 
@@ -92,6 +93,7 @@ export function MapOverlay({ layer, map }: { layer: Overlay; map: Engine }) {
       .join(",");
   return (
     <>
+      {layer.field && <RegionField map={map} field={layer.field} />}
       {layer.osm && <StreetLabels map={map} layer={layer} />}
       <svg className="sketch domain-layer" aria-label={layer.heading + " graphics"}>
         {layer.regions?.map((r, i) => {
@@ -184,6 +186,7 @@ export function MapOverlay({ layer, map }: { layer: Overlay; map: Engine }) {
             className="domain-pin"
           >
             {pin.label}
+            {pin.caption && <em>{pin.caption}</em>}
           </button>
         ) : (
           <span key={i} title={pin.title} style={style} className="domain-pin">
