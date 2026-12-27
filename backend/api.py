@@ -302,6 +302,7 @@ def create_app(
         )
 
     from backend.anomalies import routes as anomaly_routes
+    from backend.civic import routes as civic_routes
     from backend.copilot.api import routes as copilot_routes
     from backend.copilot.engine import Copilot
     from backend.environment import routes as environment_routes
@@ -342,6 +343,7 @@ def create_app(
     census = Path(os.getenv("GEOMIND_CENSUS", str(ROOT / "data/sample/census")))
     api.include_router(street_routes(streets, traffic, shared=copilot.svc.streets))
     api.include_router(explorer_routes(data, streets))
+    api.include_router(civic_routes(data))
     environment = Path(os.getenv("GEOMIND_ENVIRONMENT", str(ROOT / "data/sample/environment")))
     anomalies = Path(os.getenv("GEOMIND_ANOMALIES", str(ROOT / "data/sample/anomalies")))
     api.include_router(
