@@ -341,6 +341,14 @@ def plan(chat: Chat, geo: Gazetteer, data: Timeline, proposal: Intent | None = N
         extra = extra or prior.additional
     return Context.model_validate(
         dict(
+            route_metric="distance"
+            if re.search(r"\b(?:shortest|minimum distance|road distance)\b", text)
+            else "time",
+            avoid_motorways=bool(
+                re.search(
+                    r"\b(?:avoid|avoiding|no|without) (?:the )?(?:motorways?|freeways?)\b", text
+                )
+            ),
             intent=intent,
             area=area,
             first=first,

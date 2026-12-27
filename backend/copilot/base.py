@@ -2,8 +2,9 @@
 
 import os
 from datetime import date, timedelta
+from functools import cached_property
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from pydantic import SecretStr
 
@@ -23,7 +24,11 @@ from geomind.copilot.contracts import (
 from geomind.copilot.database import Catalog
 from geomind.copilot.geography import Gazetteer
 from geomind.copilot.queries import Question
-from geomind.io import fingerprint
+from geomind.io import fingerprint, verify_bundle
+
+if TYPE_CHECKING:
+    from geomind.sites.service import Sites
+    from geomind.transport.service import Streets
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = "https://github.com/shivam1-dotcom/geospatial-intelligence-platform/blob/main/"
@@ -64,6 +69,34 @@ class Services:
 
     def path(self, name: str, default: str) -> Path:
         return Path(os.getenv("GEOMIND_" + name, str(self.root / default)))
+
+    @cached_property
+    def streets(self) -> "Streets":
+        from geomind.transport.service import Streets
+
+        return Streets(self.path("STREETS", "osm-nyc"), self.path("TRAFFIC", "traffic"))
+
+    @cached_property
+    def sites(self) -> "Sites":
+        from geomind.sites.service import Sites
+
+        return Sites(self.path("SITES", "osm-nyc/sites"), self.path("CENSUS", "census"))
+
+    @cached_property
+    def census(self) -> dict:
+        return verify_bundle(
+            self.path("CENSUS", "census"), ("zones.json", "weights.parquet", "land.geojson.gz")
+        )
+
+    @cached_property
+    def tracts(self) -> list[dict]:
+        from geomind.sites.service import compressed
+
+        n = self.census["mapped_tracts"]
+        features = compressed(self.path("CENSUS", "census") / "land.geojson.gz")["features"]
+        if len(features) != n:
+            raise ValueError("Incomplete tract geometry")
+        return [f["properties"] for f in features]
 
 
 class Analysis:

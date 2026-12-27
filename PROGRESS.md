@@ -246,3 +246,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Connected the history, comparison, hotspot, spatial lookup, map and neighbourhood brief tools. Seven direct execution tests passed against the shipped panel, including separate Brooklyn and Queens calendar checks, coverage failure, both Gi* tails, empty geography and a four-query report.
 
 - Linked forecast totals, zone intervals, local explanations and simulated placement. Eleven tests passed across four forecast families, two explanation methods and whole or incremental fleet scenarios. Reconstructed all placements from returned movements and checked the residual targets independently.
+
+- Connected the directional street graph, mapped AHP/TOPSIS shortlist, existing hospital and other profile access, and ACS population tools. The four place scenarios passed, covering time versus distance, snapped points, warehouse exclusions, insufficient candidates, unsupported land and resident sums at two thresholds. The application can reuse the same cached network.

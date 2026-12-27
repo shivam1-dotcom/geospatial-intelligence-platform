@@ -112,6 +112,8 @@ class Context(Structured):
     spatial: Literal["contains", "nearby"] = "nearby"
     cold: bool = False
     spike: bool = False
+    route_metric: Literal["time", "distance"] = "time"
+    avoid_motorways: bool = False
     part: Literal["weekday", "weekend"] | None = None
     theme: Literal["vegetation", "built", "cover"] = "vegetation"
     metric: Literal["pickups", "forecast", "population"] = "pickups"
