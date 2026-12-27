@@ -51,3 +51,9 @@ The [geographic tools](../backend/copilot/places.py) use the [street graph](ROUT
 Access questions use the **existing** facility network. The tract ordering is by estimated people beyond the specified drive time. A 10-minute default is a scenario choice. Users can choose 3–45 minutes. Supported and excluded residents are reported separately, and facilities can lie outside a selected borough. The map retains uncovered tracts as missing. Direction follows the service profile. Hospital access does not evaluate clinical capacity or emergency response.
 
 Borough population totals sum Census tracts. Taxi-zone estimates use the fractional land intersection and approximate margins in the census archive. Zone 1 is outside the NYC land study. The citywide estimate therefore differs from a sum over the covered taxi zones. See [population coverage](../DATA_QUALITY_REPORT.md).
+
+### Contextual studies
+
+An imagery request without a named area uses the [whole satellite study](IMAGERY.md#what-changed-inside-the-taxi-zones), which extends outside NYC. Asking explicitly for NYC, a borough or selected zones limits the calculation to the observed portions of the corresponding NYC taxi polygons. Compare the model and reference on identical cell support. A separate NDVI tool path averages paired spectral observations, including water. No extrapolation is made across masked or missing areas.
+
+Pickup anomaly requests read the [retrospective review catalog](ANOMALIES.md). The default is June's five-family ensemble. July uses a conditional detector with a different calibration and contemporaneous context. Use one month at a time. Orders reflect the same rank and absolute-deviation ties as the dashboard. A flag is a zone-quarter sent for review, with no observed incident label.

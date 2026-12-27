@@ -202,7 +202,7 @@ def classify(text: str, business: Business | None, previous: Intent | None) -> I
     if has(r"\b(?:report|brief|briefing|summary report|write up)\b"):
         return Intent.REPORT
     if has(
-        r"\b(?:anomal\w*|unusual|outliers?|flags?|flagged|demand spikes?|pickup declines?)\b"
+        r"\b(?:anomal\w*|unusual|outliers?|flags?|flagged|(?:pickup|demand) (?:spikes?|declines?|surges?|dips?))\b"
     ) and not has(FORECAST):
         return Intent.REVIEWS
     if (

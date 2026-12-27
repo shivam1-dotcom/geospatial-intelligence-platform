@@ -249,7 +249,8 @@ def plan(chat: Chat, geo: Gazetteer, data: Timeline, proposal: Intent | None = N
     placement(intent, business, area)
     if intent == Intent.IMAGERY:
         if re.search(r"\b(?!2018|2023)(?:19|20|21)\d\d\b", message) or re.search(
-            r"\b(?:annual|yearly|every year|monthly|trees?|deforestation)\b", text
+            r"\b(?:annual|yearly|every year|monthly|trees?|forest|deforestation|summer 2024)\b",
+            text,
         ):
             raise Decline(
                 "The imagery comparison covers two August composites in 2018 and 2023. It cannot measure annual trends or tree loss."
@@ -341,6 +342,11 @@ def plan(chat: Chat, geo: Gazetteer, data: Timeline, proposal: Intent | None = N
         extra = extra or prior.additional
     return Context.model_validate(
         dict(
+            direction="up"
+            if re.search(r"\b(?:spikes?|surges?|increases?|upward)\b", text)
+            else "down"
+            if re.search(r"\b(?:declines?|decreases?|downward|dips?)\b", text)
+            else "both",
             route_metric="distance"
             if re.search(r"\b(?:shortest|minimum distance|road distance)\b", text)
             else "time",
@@ -368,10 +374,18 @@ def plan(chat: Chat, geo: Gazetteer, data: Timeline, proposal: Intent | None = N
             cold="cold" in text.split(),
             spike=intent == Intent.EXPLAIN
             and bool(re.search(r"\b(?:spikes?|surges?|jump|increase)\b", text)),
-            theme="built"
+            regional=intent == Intent.IMAGERY
+            and not found.explicit
+            and not (area.ids or area.boroughs)
+            and (not prior or prior.intent != Intent.IMAGERY or prior.regional),
+            theme="ndvi"
+            if "ndvi" in text
+            else "built"
             if re.search(r"\b(?:built|urban)\b", text)
             else "cover"
             if "land cover" in text
+            else prior.theme
+            if prior and prior.intent == Intent.IMAGERY and "vegetation" not in text
             else "vegetation",
             metric="forecast"
             if intent in ISSUE

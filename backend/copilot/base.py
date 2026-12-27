@@ -27,6 +27,8 @@ from geomind.copilot.queries import Question
 from geomind.io import fingerprint, verify_bundle
 
 if TYPE_CHECKING:
+    from backend.anomalies import LayerLoader
+    from geomind.satellite.atlas import Atlas
     from geomind.sites.service import Sites
     from geomind.transport.service import Streets
 
@@ -86,6 +88,34 @@ class Services:
     def census(self) -> dict:
         return verify_bundle(
             self.path("CENSUS", "census"), ("zones.json", "weights.parquet", "land.geojson.gz")
+        )
+
+    @cached_property
+    def review_layers(self) -> "LayerLoader":
+        from backend.anomalies import catalog
+
+        return catalog(
+            self.path("ANOMALIES", "anomalies"),
+            self.data,
+            self.path("TRAFFIC", "traffic"),
+            self.path("ENVIRONMENT", "environment"),
+        )
+
+    @cached_property
+    def atlas(self) -> "Atlas":
+        from geomind.satellite.atlas import Atlas
+
+        return Atlas(self.path("IMAGERY", "imagery"))
+
+    @cached_property
+    def zonal(self) -> dict:
+        from geomind.satellite.zonal import archive
+
+        return archive(
+            self.path("IMAGERY_ZONES", "imagery-zones"),
+            self.atlas.meta,
+            self.data.meta["dataset"],
+            self.data.meta["files"]["analysis.parquet"],
         )
 
     @cached_property

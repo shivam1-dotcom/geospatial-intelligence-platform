@@ -115,7 +115,9 @@ class Context(Structured):
     route_metric: Literal["time", "distance"] = "time"
     avoid_motorways: bool = False
     part: Literal["weekday", "weekend"] | None = None
-    theme: Literal["vegetation", "built", "cover"] = "vegetation"
+    theme: Literal["vegetation", "built", "cover", "ndvi"] = "vegetation"
+    regional: bool = False
+    direction: Literal["both", "up", "down"] = "both"
     metric: Literal["pickups", "forecast", "population"] = "pickups"
 
     @model_validator(mode="after")
@@ -199,6 +201,7 @@ class Layer(Structured):
     marks: list[Mark] = Field(max_length=2500)
     line: list[Point] | None = Field(default=None, max_length=20000)
     imagery: str | None = None
+    imagery_next: str | None = None
     bounds: tuple[float, float, float, float] | None = None
     credit: str | None = None
 

@@ -1,5 +1,6 @@
 """Closed-interval reviews. Responses depend only on verified historical releases."""
 
+from collections.abc import Callable
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -16,8 +17,10 @@ from geomind.io import read_json, verify_bundle
 LayerKey = Literal["june", "july", "travel", "pm25", "precip_mm"]
 
 
-def routes(root: Path, data: Snapshot, traffic: Path, environment: Path) -> APIRouter:
-    api = APIRouter(prefix="/anomalies", tags=["Anomaly review"])
+LayerLoader = Callable[[], dict[str, release.Layer]]
+
+
+def catalog(root: Path, data: Snapshot, traffic: Path, environment: Path) -> LayerLoader:
     lock = Lock()
 
     @lru_cache(maxsize=1)
@@ -39,10 +42,28 @@ def routes(root: Path, data: Snapshot, traffic: Path, environment: Path) -> APIR
             layers.update(release.monitors(root / "sensors", traffic, environment))
         return layers
 
+    def read() -> dict[str, release.Layer]:
+        with lock:
+            return archive()
+
+    return read
+
+
+def routes(
+    root: Path,
+    data: Snapshot,
+    traffic: Path,
+    environment: Path,
+    *,
+    loader: LayerLoader | None = None,
+) -> APIRouter:
+    api = APIRouter(prefix="/anomalies", tags=["Anomaly review"])
+    lock = Lock()
+    get = loader or catalog(root, data, traffic, environment)
+
     def load() -> dict[str, release.Layer]:
         try:
-            with lock:
-                return archive()
+            return get()
         except (OSError, KeyError, TypeError, IndexError, ValueError, OverflowError) as exc:
             raise HTTPException(
                 503, "Incompatible anomaly release. Check the source and review manifests."
