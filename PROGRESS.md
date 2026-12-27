@@ -204,3 +204,7 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Published five read-only [environmental queries](docs/ENVIRONMENT.md#query-a-release), linked station histories, sensor episodes and park geometry. Reconciled all nine heat and quality combinations, borough partitions and every recorded water event.
 
 - Released the Environment view with linked map and tract inspection, heat scenarios, PM2.5 coverage and interpolation, gauge history and weather outlooks, terrain validation, sensor episodes and [park polygons](docs/screens/parks.png). Inspected [the heat screen](docs/screens/environment.png) and verified four desktop and phone tests in Chrome.
+
+## Phase 15b · Anomaly detection
+
+- Defined [historical comparison and perturbation tests](EXPERIMENTS.md#anomaly-review-protocol) before scoring. Verified two external dates. The event comparisons use preselected time bands and taxi zones. The sources contain no labels of operational incidents.
