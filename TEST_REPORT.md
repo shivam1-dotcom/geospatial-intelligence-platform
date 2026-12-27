@@ -31,3 +31,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Two ACS acquisition and four interpolation tests passed. They include premature EOF, duplicate GEO_ID, label pairs, invalid annotation codes, water-only areas, weighted margins, incompatible projections, overlapping and incomplete reporting regions.
 
 - Tested directed service surfaces against all-pairs Dijkstra on the restricted street fixture and verified population conservation at three grid spacings. Checked 24 additional sampled real paths using independent bidirectional search. [Results](reports/access-check.json).
+
+- The ten ranking and location-allocation cases verify mixed-direction scores, equal candidates, contradictory preferences, brute-force optimality for both objectives at p=1/2/3, disjoint incremental reach and hard constraints. Three API checks cover full tract GeoJSON with gzip and identity encodings, site layer agreement, CLI identifiers and absent archives.

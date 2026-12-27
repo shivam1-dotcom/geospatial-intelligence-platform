@@ -156,3 +156,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Joined 2,327 tracts, retained raw uncertainty codes and checked employment and commuting identities. Subtracted area water and constructed a sparse crosswalk to 263 TLC zones. Reconciled 99.81% assigned and the remainder outside the overlap. [Audit](reports/population.json).
 
 - Selected 40 named intersections from 44,755 eligible junctions and published 88 turn-aware access surfaces. The first build exited under host memory pressure. A second caught an early cleanup error and the corrected run completed in 17.67 seconds. [All 24 independent route comparisons](reports/access-check.json) matched within 0.00003 s and three grid and graph tests passed.
+
+- Completed the first eight profiles, AHP consistency checks, TOPSIS and weighted scores, 512 perturbations and exact location-allocation under user costs and budget. Three API and ten decision tests passed. Found a limitation in the all-purpose warehouse candidate universe and initiated a December 2023 PLUTO land-use check.

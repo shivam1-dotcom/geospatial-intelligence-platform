@@ -274,6 +274,7 @@ def create_app(
 
     from backend.planning import routes as planning_routes
     from backend.reports import routes as report_routes
+    from backend.sites import routes as site_routes
     from backend.streets import routes as street_routes
     from backend.traffic import routes as traffic_routes
 
@@ -286,6 +287,12 @@ def create_app(
         )
     )
     api.include_router(traffic_routes(traffic))
+    api.include_router(
+        site_routes(
+            Path(os.getenv("GEOMIND_SITES", str(ROOT / "data/sample/osm-nyc/sites"))),
+            Path(os.getenv("GEOMIND_CENSUS", str(ROOT / "data/sample/census"))),
+        )
+    )
     app.include_router(api)
     web = static or ROOT / "frontend" / "out"
     if (web / "index.html").is_file():

@@ -1,0 +1,6165 @@
+{
+  "archive": "f1439e86a16b2d35",
+  "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+  "context": {
+    "code": {
+      "__init__.py": "d52d1241362e360c43b626252910c9019153e6a913a2500342956bbdc1550697",
+      "build.py": "36b3009c92212f058a3b62fb6746a1b6590cd5eee35d6031ea2620ea8e02f448",
+      "contracts.py": "def3548bff5ec88b75d8aaef597958f383b352145ae61fd74f4ad597ed629faa",
+      "location.py": "575aa91809dc970e1fea1d0e366d06401d9bf073306df92eed687e0b40cf6c11",
+      "places.py": "70f24f46fbe1fe9af672343c7f3264af29785a9d2e0413db77d0b02e3ea94f73",
+      "rank.py": "360ce130c997dba43ff9a0efa1bffccde69d888a1ee1a438f11553cddbe76863",
+      "service.py": "57b68ba3b7b7803a78ae87f962425cf0c9e1b5d54975266809dcf4d65edb075c",
+      "support.py": "8a45c592d09228b6885d577d693a0f3003ea161e337aa2dbbcb7c1542f81f620",
+      "travel.py": "b6034f7cf2bfacfc7ede8dce1fe3b4b7bf28a4d0648de14f04376761696a1502",
+      "types.py": "8e83874813d9e9f6c6cd17b9b281ed9c353ed32249c823d4ae0a4577a546531c"
+    },
+    "numpy": "2.4.6",
+    "python": "3.13.4",
+    "threads": 1
+  },
+  "interpretation": "Weight perturbations are conditional scenario frequencies. They exclude sampling, map and market uncertainty.",
+  "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+  "networks": [
+    {
+      "admissible_sets": 9880,
+      "archive": "f1439e86a16b2d35",
+      "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+      "best": {
+        "affordable": true,
+        "ids": [
+          42890657,
+          42976511,
+          42981040
+        ],
+        "mean_minutes": 4.390383499975214,
+        "monthly_cost": null,
+        "newly_covered": 201942.9949399978,
+        "outside": 236833.11119384877,
+        "share": 0.972511947815571,
+        "within": 8379023.319987075
+      },
+      "eligible": 40,
+      "existing": {
+        "mean_minutes": 4.616958061634779,
+        "outside": 438776.10613384657,
+        "share": 0.9490734194982743,
+        "within": 8177080.325047078
+      },
+      "feasible": true,
+      "id": "a185d84961671e00",
+      "individual_ranking": {
+        "affordable": true,
+        "ids": [
+          42981040,
+          42976511,
+          42979345
+        ],
+        "mean_minutes": 4.4159023136199815,
+        "monthly_cost": null,
+        "newly_covered": 193974.1723493589,
+        "outside": 244801.93378448766,
+        "share": 0.9715870458450833,
+        "within": 8371054.4973964365
+      },
+      "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+      "notice": "Historical screening anchors at named junctions. No parcels, commercial lease quotes, pedestrian volumes, business outcomes or zoning permissions are observed. Road-class estimates exclude access from a location to its snapped junction.",
+      "objective": "max_cover",
+      "optimality": "All eligible subsets of this size checked. The optimum applies to these candidates and road-time assumptions only.",
+      "request": {
+        "areas": [],
+        "business": "hospital",
+        "exclude": [],
+        "fixed": [],
+        "include": [],
+        "include_existing": true,
+        "method": "topsis",
+        "minutes": 10,
+        "monthly_budget": null,
+        "monthly_costs": {},
+        "objective": "max_cover",
+        "p": 3,
+        "pairwise": null,
+        "weights": {}
+      },
+      "selected_names": [
+        "120th Street & 94th Avenue",
+        "Abingdon Avenue & Katan Avenue",
+        "Renfrew Place & Richmond Avenue"
+      ],
+      "sets_evaluated": 9880,
+      "supported_people": 8615856.431180924,
+      "wall_seconds": 3.042230600000039
+    },
+    {
+      "admissible_sets": 9880,
+      "archive": "f1439e86a16b2d35",
+      "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+      "best": {
+        "affordable": true,
+        "ids": [
+          42890657,
+          42976511,
+          42981040
+        ],
+        "mean_minutes": 4.390383499975214,
+        "monthly_cost": null,
+        "newly_covered": 201942.9949399978,
+        "outside": 236833.11119384877,
+        "share": 0.972511947815571,
+        "within": 8379023.319987075
+      },
+      "eligible": 40,
+      "existing": {
+        "mean_minutes": 4.616958061634779,
+        "outside": 438776.10613384657,
+        "share": 0.9490734194982743,
+        "within": 8177080.325047078
+      },
+      "feasible": true,
+      "id": "387bd047b602bda8",
+      "individual_ranking": {
+        "affordable": true,
+        "ids": [
+          42981040,
+          42976511,
+          42979345
+        ],
+        "mean_minutes": 4.4159023136199815,
+        "monthly_cost": null,
+        "newly_covered": 193974.1723493589,
+        "outside": 244801.93378448766,
+        "share": 0.9715870458450833,
+        "within": 8371054.4973964365
+      },
+      "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+      "notice": "Historical screening anchors at named junctions. No parcels, commercial lease quotes, pedestrian volumes, business outcomes or zoning permissions are observed. Road-class estimates exclude access from a location to its snapped junction.",
+      "objective": "p_median",
+      "optimality": "All eligible subsets of this size checked. The optimum applies to these candidates and road-time assumptions only.",
+      "request": {
+        "areas": [],
+        "business": "hospital",
+        "exclude": [],
+        "fixed": [],
+        "include": [],
+        "include_existing": true,
+        "method": "topsis",
+        "minutes": 10,
+        "monthly_budget": null,
+        "monthly_costs": {},
+        "objective": "p_median",
+        "p": 3,
+        "pairwise": null,
+        "weights": {}
+      },
+      "selected_names": [
+        "120th Street & 94th Avenue",
+        "Abingdon Avenue & Katan Avenue",
+        "Renfrew Place & Richmond Avenue"
+      ],
+      "sets_evaluated": 9880,
+      "supported_people": 8615856.431180924,
+      "wall_seconds": 3.1069488000011916
+    },
+    {
+      "admissible_sets": 780,
+      "archive": "f1439e86a16b2d35",
+      "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+      "best": {
+        "affordable": true,
+        "ids": [
+          42508200,
+          42781346
+        ],
+        "mean_minutes": 6.531823788814732,
+        "monthly_cost": null,
+        "newly_covered": 865945.8553802222,
+        "outside": 1173999.993689117,
+        "share": 0.863739605799327,
+        "within": 7441856.437491807
+      },
+      "eligible": 40,
+      "existing": {
+        "mean_minutes": 7.22213107922472,
+        "outside": 2039945.8490693392,
+        "share": 0.7632335374476829,
+        "within": 6575910.582111585
+      },
+      "feasible": true,
+      "id": "89b649755680125c",
+      "individual_ranking": {
+        "affordable": true,
+        "ids": [
+          42437580,
+          42770589
+        ],
+        "mean_minutes": 6.817587505200622,
+        "monthly_cost": null,
+        "newly_covered": 485965.13131134864,
+        "outside": 1553980.7177579906,
+        "share": 0.81963711557053,
+        "within": 7061875.713422934
+      },
+      "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+      "notice": "Historical screening anchors at named junctions. No parcels, commercial lease quotes, pedestrian volumes, business outcomes or zoning permissions are observed. Road-class estimates exclude access from a location to its snapped junction.",
+      "objective": "max_cover",
+      "optimality": "All eligible subsets of this size checked. The optimum applies to these candidates and road-time assumptions only.",
+      "request": {
+        "areas": [],
+        "business": "charging",
+        "exclude": [],
+        "fixed": [],
+        "include": [],
+        "include_existing": true,
+        "method": "topsis",
+        "minutes": 10,
+        "monthly_budget": null,
+        "monthly_costs": {},
+        "objective": "max_cover",
+        "p": 2,
+        "pairwise": null,
+        "weights": {}
+      },
+      "selected_names": [
+        "East 76th Street & Flatlands Avenue",
+        "Gleason Avenue & Taylor Avenue"
+      ],
+      "sets_evaluated": 780,
+      "supported_people": 8615856.431180924,
+      "wall_seconds": 0.3054301999982272
+    },
+    {
+      "admissible_sets": 780,
+      "archive": "f1439e86a16b2d35",
+      "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+      "best": {
+        "affordable": true,
+        "ids": [
+          42508200,
+          42770589
+        ],
+        "mean_minutes": 6.500096682598399,
+        "monthly_cost": null,
+        "newly_covered": 834432.3908980377,
+        "outside": 1205513.4581713015,
+        "share": 0.8600819932643575,
+        "within": 7410342.973009623
+      },
+      "eligible": 40,
+      "existing": {
+        "mean_minutes": 7.22213107922472,
+        "outside": 2039945.8490693392,
+        "share": 0.7632335374476829,
+        "within": 6575910.582111585
+      },
+      "feasible": true,
+      "id": "a7653b76251d94f7",
+      "individual_ranking": {
+        "affordable": true,
+        "ids": [
+          42437580,
+          42770589
+        ],
+        "mean_minutes": 6.817587505200622,
+        "monthly_cost": null,
+        "newly_covered": 485965.13131134864,
+        "outside": 1553980.7177579906,
+        "share": 0.81963711557053,
+        "within": 7061875.713422934
+      },
+      "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+      "notice": "Historical screening anchors at named junctions. No parcels, commercial lease quotes, pedestrian volumes, business outcomes or zoning permissions are observed. Road-class estimates exclude access from a location to its snapped junction.",
+      "objective": "p_median",
+      "optimality": "All eligible subsets of this size checked. The optimum applies to these candidates and road-time assumptions only.",
+      "request": {
+        "areas": [],
+        "business": "charging",
+        "exclude": [],
+        "fixed": [],
+        "include": [],
+        "include_existing": true,
+        "method": "topsis",
+        "minutes": 10,
+        "monthly_budget": null,
+        "monthly_costs": {},
+        "objective": "p_median",
+        "p": 2,
+        "pairwise": null,
+        "weights": {}
+      },
+      "selected_names": [
+        "East 76th Street & Flatlands Avenue",
+        "East 183rd Street & Tiebout Avenue"
+      ],
+      "sets_evaluated": 780,
+      "supported_people": 8615856.431180924,
+      "wall_seconds": 0.21649629999956232
+    },
+    {
+      "admissible_sets": 780,
+      "archive": "f1439e86a16b2d35",
+      "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+      "best": {
+        "affordable": true,
+        "ids": [
+          42437580,
+          2327276555
+        ],
+        "mean_minutes": 17.04517390423022,
+        "monthly_cost": null,
+        "newly_covered": null,
+        "outside": 6443080.169987986,
+        "share": 0.25218343394507203,
+        "within": 2172776.261192939
+      },
+      "eligible": 40,
+      "existing": null,
+      "feasible": true,
+      "id": "52cdeca2076ab98c",
+      "individual_ranking": {
+        "affordable": true,
+        "ids": [
+          42508200,
+          42437580
+        ],
+        "mean_minutes": 19.128028367709543,
+        "monthly_cost": null,
+        "newly_covered": null,
+        "outside": 7203175.617555567,
+        "share": 0.16396290083396028,
+        "within": 1412680.8136253569
+      },
+      "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+      "notice": "Historical screening anchors at named junctions. No parcels, commercial lease quotes, pedestrian volumes, business outcomes or zoning permissions are observed. Road-class estimates exclude access from a location to its snapped junction.",
+      "objective": "max_cover",
+      "optimality": "All eligible subsets of this size checked. The optimum applies to these candidates and road-time assumptions only.",
+      "request": {
+        "areas": [],
+        "business": "hub",
+        "exclude": [],
+        "fixed": [],
+        "include": [],
+        "include_existing": false,
+        "method": "topsis",
+        "minutes": 10,
+        "monthly_budget": null,
+        "monthly_costs": {},
+        "objective": "max_cover",
+        "p": 2,
+        "pairwise": null,
+        "weights": {}
+      },
+      "selected_names": [
+        "Bowery & Hester Street",
+        "East 170th Street & Wythe Place"
+      ],
+      "sets_evaluated": 780,
+      "supported_people": 8615856.431180924,
+      "wall_seconds": 0.18258700000114914
+    },
+    {
+      "admissible_sets": 780,
+      "archive": "f1439e86a16b2d35",
+      "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+      "best": {
+        "affordable": true,
+        "ids": [
+          42781346,
+          1372888616
+        ],
+        "mean_minutes": 16.047401555221015,
+        "monthly_cost": null,
+        "newly_covered": null,
+        "outside": 6913327.197849365,
+        "share": 0.19760417863627322,
+        "within": 1702529.2333315588
+      },
+      "eligible": 40,
+      "existing": null,
+      "feasible": true,
+      "id": "1115fc3d03b9907a",
+      "individual_ranking": {
+        "affordable": true,
+        "ids": [
+          42508200,
+          42437580
+        ],
+        "mean_minutes": 19.128028367709543,
+        "monthly_cost": null,
+        "newly_covered": null,
+        "outside": 7203175.617555567,
+        "share": 0.16396290083396028,
+        "within": 1412680.8136253569
+      },
+      "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+      "notice": "Historical screening anchors at named junctions. No parcels, commercial lease quotes, pedestrian volumes, business outcomes or zoning permissions are observed. Road-class estimates exclude access from a location to its snapped junction.",
+      "objective": "p_median",
+      "optimality": "All eligible subsets of this size checked. The optimum applies to these candidates and road-time assumptions only.",
+      "request": {
+        "areas": [],
+        "business": "hub",
+        "exclude": [],
+        "fixed": [],
+        "include": [],
+        "include_existing": false,
+        "method": "topsis",
+        "minutes": 10,
+        "monthly_budget": null,
+        "monthly_costs": {},
+        "objective": "p_median",
+        "p": 2,
+        "pairwise": null,
+        "weights": {}
+      },
+      "selected_names": [
+        "Gleason Avenue & Taylor Avenue",
+        "4th Avenue & Baltic Street"
+      ],
+      "sets_evaluated": 780,
+      "supported_people": 8615856.431180924,
+      "wall_seconds": 0.1594535000003816
+    }
+  ],
+  "notice": "Historical screening anchors at named junctions. No parcels, commercial lease quotes, pedestrian volumes, business outcomes or zoning permissions are observed. Road-class estimates exclude access from a location to its snapped junction.",
+  "ranking_seconds": 1.1999922999984847,
+  "scores": {
+    "cafe": {
+      "topsis_10": {
+        "existing": {
+          "mean_minutes": 2.332483401292566,
+          "outside": 9570.161430619657,
+          "share": 0.9988892385212008,
+          "within": 8606286.269750305
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap",
+              "rivals"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              1,
+              2
+            ],
+            "score": 0.5628319019607881,
+            "strengths": [
+              "complements",
+              "transit",
+              "commerce"
+            ],
+            "top5_fraction": 0.99609375,
+            "win_fraction": 0.91015625
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "gap",
+              "commerce"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.5257016250770032,
+            "strengths": [
+              "transit",
+              "pickups",
+              "complements"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0703125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "gap",
+              "rivals"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              2,
+              14
+            ],
+            "score": 0.49713141083581847,
+            "strengths": [
+              "transit",
+              "commerce",
+              "complements"
+            ],
+            "top5_fraction": 0.84375,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Brooklyn",
+            "id": 1372888616,
+            "limitations": [
+              "gap",
+              "pickups"
+            ],
+            "name": "4th Avenue & Baltic Street",
+            "rank_range": [
+              3,
+              8
+            ],
+            "score": 0.48418656414071737,
+            "strengths": [
+              "transit",
+              "complements",
+              "rivals"
+            ],
+            "top5_fraction": 0.791015625,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              4,
+              13
+            ],
+            "score": 0.46552484219280993,
+            "strengths": [
+              "transit",
+              "residents",
+              "pickups"
+            ],
+            "top5_fraction": 0.541015625,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 5,
+        "ranking": [
+          42445867,
+          42445039,
+          42437580,
+          1372888616,
+          42443020,
+          42442534,
+          2327276555,
+          42760441,
+          42523539,
+          42976511,
+          42435388,
+          42533011,
+          42846259,
+          42770589,
+          42434259,
+          42743242,
+          42890404,
+          42890657,
+          42821201,
+          42443492,
+          42508200,
+          42981040,
+          42979345,
+          42891694,
+          42765234,
+          42513084,
+          42524828,
+          42988499,
+          42824169,
+          42914777,
+          42465104,
+          42745653,
+          42967459,
+          42781346,
+          43000697,
+          42965903,
+          42516942,
+          42821744,
+          42719752,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 1.0,
+        "stability": {
+          "mean_top_set_overlap": 0.8343750000000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.0425531914893617,
+          "commerce": 0.10638297872340431,
+          "complements": 0.1702127659574468,
+          "gap": 0.0851063829787234,
+          "pickups": 0.0851063829787234,
+          "residents": 0.14893617021276592,
+          "rivals": 0.1276595744680851,
+          "roads": 0.0425531914893617,
+          "transit": 0.1702127659574468,
+          "travel": 0.02127659574468085
+        }
+      },
+      "topsis_15": {
+        "existing": {
+          "mean_minutes": 2.332483401292566,
+          "outside": 313.80215910822153,
+          "share": 0.9999635785297011,
+          "within": 8615542.629021816
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "rivals",
+              "residents"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              1,
+              2
+            ],
+            "score": 0.656660603808382,
+            "strengths": [
+              "complements",
+              "transit",
+              "commerce"
+            ],
+            "top5_fraction": 0.998046875,
+            "win_fraction": 0.79296875
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "commerce",
+              "rivals"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.6273224894695525,
+            "strengths": [
+              "transit",
+              "pickups",
+              "catchment"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.20703125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "rivals",
+              "pickups"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              2,
+              13
+            ],
+            "score": 0.5674099220095602,
+            "strengths": [
+              "transit",
+              "commerce",
+              "complements"
+            ],
+            "top5_fraction": 0.814453125,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Brooklyn",
+            "id": 1372888616,
+            "limitations": [
+              "pickups",
+              "commerce"
+            ],
+            "name": "4th Avenue & Baltic Street",
+            "rank_range": [
+              3,
+              6
+            ],
+            "score": 0.5659245954759825,
+            "strengths": [
+              "transit",
+              "complements",
+              "rivals"
+            ],
+            "top5_fraction": 0.912109375,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              3,
+              6
+            ],
+            "score": 0.5450924420899865,
+            "strengths": [
+              "transit",
+              "residents",
+              "pickups"
+            ],
+            "top5_fraction": 0.876953125,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 5,
+        "ranking": [
+          42445867,
+          42445039,
+          42437580,
+          1372888616,
+          42443020,
+          42442534,
+          42523539,
+          2327276555,
+          42760441,
+          42435388,
+          42770589,
+          42533011,
+          42846259,
+          42434259,
+          42743242,
+          42890404,
+          42443492,
+          42890657,
+          42821201,
+          42508200,
+          42981040,
+          42891694,
+          42765234,
+          42824169,
+          42513084,
+          42524828,
+          42988499,
+          42979345,
+          42465104,
+          42914777,
+          42745653,
+          42967459,
+          42781346,
+          43000697,
+          42965903,
+          42516942,
+          42821744,
+          42719752,
+          42976511,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 0.9114446529080676,
+        "stability": {
+          "mean_top_set_overlap": 0.9203125,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.0425531914893617,
+          "commerce": 0.10638297872340431,
+          "complements": 0.1702127659574468,
+          "gap": 0.0851063829787234,
+          "pickups": 0.0851063829787234,
+          "residents": 0.14893617021276592,
+          "rivals": 0.1276595744680851,
+          "roads": 0.0425531914893617,
+          "transit": 0.1702127659574468,
+          "travel": 0.02127659574468085
+        }
+      },
+      "topsis_5": {
+        "existing": {
+          "mean_minutes": 2.332483401292566,
+          "outside": 959671.548298304,
+          "share": 0.8886156523192242,
+          "within": 7656184.88288262
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "rivals",
+              "gap"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              1,
+              2
+            ],
+            "score": 0.6207665979214406,
+            "strengths": [
+              "complements",
+              "transit",
+              "commerce"
+            ],
+            "top5_fraction": 0.994140625,
+            "win_fraction": 0.845703125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "commerce",
+              "gap"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.5872152583850397,
+            "strengths": [
+              "transit",
+              "pickups",
+              "complements"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.154296875
+          },
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "rivals",
+              "gap"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              2,
+              16
+            ],
+            "score": 0.5418780758314583,
+            "strengths": [
+              "transit",
+              "commerce",
+              "complements"
+            ],
+            "top5_fraction": 0.80859375,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Brooklyn",
+            "id": 1372888616,
+            "limitations": [
+              "pickups",
+              "gap"
+            ],
+            "name": "4th Avenue & Baltic Street",
+            "rank_range": [
+              3,
+              7
+            ],
+            "score": 0.5343958498164998,
+            "strengths": [
+              "transit",
+              "complements",
+              "rivals"
+            ],
+            "top5_fraction": 0.833984375,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "complements",
+              "gap"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              3,
+              9
+            ],
+            "score": 0.5154056243117584,
+            "strengths": [
+              "transit",
+              "residents",
+              "pickups"
+            ],
+            "top5_fraction": 0.732421875,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 5,
+        "ranking": [
+          42445867,
+          42445039,
+          42437580,
+          1372888616,
+          42443020,
+          42442534,
+          42760441,
+          2327276555,
+          42523539,
+          42890404,
+          42435388,
+          42770589,
+          42533011,
+          42846259,
+          42434259,
+          42513084,
+          42890657,
+          42743242,
+          42765234,
+          42443492,
+          42821201,
+          42981040,
+          42508200,
+          42891694,
+          42745653,
+          42979345,
+          42524828,
+          42988499,
+          42824169,
+          42465104,
+          42914777,
+          42967459,
+          42781346,
+          43000697,
+          42965903,
+          42516942,
+          42821744,
+          42719752,
+          42976511,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 0.8954971857410884,
+        "stability": {
+          "mean_top_set_overlap": 0.8738281250000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.0425531914893617,
+          "commerce": 0.10638297872340431,
+          "complements": 0.1702127659574468,
+          "gap": 0.0851063829787234,
+          "pickups": 0.0851063829787234,
+          "residents": 0.14893617021276592,
+          "rivals": 0.1276595744680851,
+          "roads": 0.0425531914893617,
+          "transit": 0.1702127659574468,
+          "travel": 0.02127659574468085
+        }
+      },
+      "weighted_10": {
+        "existing": {
+          "mean_minutes": 2.332483401292566,
+          "outside": 9570.161430619657,
+          "share": 0.9988892385212008,
+          "within": 8606286.269750305
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "rivals",
+              "gap"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              1,
+              1
+            ],
+            "score": 0.6685374400313908,
+            "strengths": [
+              "complements",
+              "transit",
+              "pickups"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 1.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "gap",
+              "commerce"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              2,
+              3
+            ],
+            "score": 0.6041939888562251,
+            "strengths": [
+              "transit",
+              "pickups",
+              "travel"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "rivals",
+              "gap"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              2,
+              5
+            ],
+            "score": 0.5921995155570279,
+            "strengths": [
+              "transit",
+              "commerce",
+              "roads"
+            ],
+            "top5_fraction": 0.955078125,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              3,
+              4
+            ],
+            "score": 0.580508017827813,
+            "strengths": [
+              "residents",
+              "transit",
+              "pickups"
+            ],
+            "top5_fraction": 0.994140625,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42442534,
+            "limitations": [
+              "complements",
+              "gap"
+            ],
+            "name": "Amsterdam Avenue & West 96th Street",
+            "rank_range": [
+              4,
+              5
+            ],
+            "score": 0.5555934940381763,
+            "strengths": [
+              "transit",
+              "residents",
+              "rivals"
+            ],
+            "top5_fraction": 0.951171875,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 4,
+        "ranking": [
+          42445867,
+          42445039,
+          42437580,
+          42443020,
+          42442534,
+          2327276555,
+          1372888616,
+          42770589,
+          42523539,
+          42435388,
+          42434259,
+          42760441,
+          42846259,
+          42533011,
+          42443492,
+          42890657,
+          42743242,
+          42465104,
+          42513084,
+          42890404,
+          42524828,
+          42508200,
+          42891694,
+          42824169,
+          42781346,
+          42765234,
+          42981040,
+          42745653,
+          42821201,
+          42516942,
+          42988499,
+          42979345,
+          42914777,
+          43000697,
+          42976511,
+          42821744,
+          42965903,
+          42719752,
+          42967459,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 0.8645403377110695,
+        "stability": {
+          "mean_top_set_overlap": 0.980078125,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.0425531914893617,
+          "commerce": 0.10638297872340431,
+          "complements": 0.1702127659574468,
+          "gap": 0.0851063829787234,
+          "pickups": 0.0851063829787234,
+          "residents": 0.14893617021276592,
+          "rivals": 0.1276595744680851,
+          "roads": 0.0425531914893617,
+          "transit": 0.1702127659574468,
+          "travel": 0.02127659574468085
+        }
+      }
+    },
+    "charging": {
+      "topsis_10": {
+        "existing": {
+          "mean_minutes": 7.22213107922472,
+          "outside": 2039945.8490693392,
+          "share": 0.7632335374476829,
+          "within": 6575910.582111585
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "gap",
+              "pickups"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              5
+            ],
+            "score": 0.5760303380406814,
+            "strengths": [
+              "complements",
+              "commerce",
+              "roads"
+            ],
+            "top5_fraction": 0.98828125,
+            "win_fraction": 0.70703125
+          },
+          {
+            "area": "Bronx",
+            "id": 42770589,
+            "limitations": [
+              "complements",
+              "pickups"
+            ],
+            "name": "East 183rd Street & Tiebout Avenue",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.5301871073870915,
+            "strengths": [
+              "gap",
+              "rivals",
+              "roads"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.29296875
+          },
+          {
+            "area": "Bronx",
+            "id": 42781346,
+            "limitations": [
+              "complements",
+              "pickups"
+            ],
+            "name": "Gleason Avenue & Taylor Avenue",
+            "rank_range": [
+              2,
+              6
+            ],
+            "score": 0.48299490629285935,
+            "strengths": [
+              "gap",
+              "rivals",
+              "catchment"
+            ],
+            "top5_fraction": 0.9375,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Bronx",
+            "id": 2327276555,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "East 170th Street & Wythe Place",
+            "rank_range": [
+              3,
+              5
+            ],
+            "score": 0.4693289665296074,
+            "strengths": [
+              "rivals",
+              "gap",
+              "catchment"
+            ],
+            "top5_fraction": 0.95703125,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Bronx",
+            "id": 42745653,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "Hering Avenue & Waring Avenue",
+            "rank_range": [
+              4,
+              9
+            ],
+            "score": 0.4481385830117762,
+            "strengths": [
+              "gap",
+              "rivals",
+              "roads"
+            ],
+            "top5_fraction": 0.486328125,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 5,
+        "ranking": [
+          42437580,
+          42770589,
+          42781346,
+          2327276555,
+          42745653,
+          42445867,
+          42743242,
+          42508200,
+          42760441,
+          42443020,
+          1372888616,
+          42445039,
+          42513084,
+          42443492,
+          42465104,
+          42435388,
+          42516942,
+          42719752,
+          42523539,
+          42533011,
+          42434259,
+          42442534,
+          42846259,
+          42824169,
+          42765234,
+          42890404,
+          42981040,
+          42891694,
+          42890657,
+          42988499,
+          42821744,
+          42524828,
+          42976511,
+          42821201,
+          42914777,
+          43000697,
+          42979345,
+          42996121,
+          42965903,
+          42967459
+        ],
+        "spearman_vs_topsis_10": 1.0,
+        "stability": {
+          "mean_top_set_overlap": 0.8738281250000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.10638297872340426,
+          "commerce": 0.06382978723404246,
+          "complements": 0.148936170212766,
+          "gap": 0.19148936170212763,
+          "pickups": 0.06382978723404258,
+          "residents": 0.10638297872340433,
+          "rivals": 0.08510638297872342,
+          "roads": 0.17021276595744683,
+          "transit": 0.021276595744680854,
+          "travel": 0.04255319148936172
+        }
+      },
+      "topsis_15": {
+        "existing": {
+          "mean_minutes": 7.22213107922472,
+          "outside": 312261.14665178023,
+          "share": 0.9637573874232975,
+          "within": 8303595.284529144
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "gap",
+              "pickups"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              5
+            ],
+            "score": 0.5116374164541662,
+            "strengths": [
+              "complements",
+              "commerce",
+              "roads"
+            ],
+            "top5_fraction": 0.966796875,
+            "win_fraction": 0.568359375
+          },
+          {
+            "area": "Queens",
+            "id": 42821201,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "Arverne Boulevard & Beach 57th Street",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.5021785552499014,
+            "strengths": [
+              "gap",
+              "rivals",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.431640625
+          },
+          {
+            "area": "Brooklyn",
+            "id": 42508200,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "East 76th Street & Flatlands Avenue",
+            "rank_range": [
+              2,
+              4
+            ],
+            "score": 0.4870479541633434,
+            "strengths": [
+              "gap",
+              "rivals",
+              "transit"
+            ],
+            "top5_fraction": 0.998046875,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Brooklyn",
+            "id": 42465104,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "Dorchester Road & East 19th Street",
+            "rank_range": [
+              3,
+              7
+            ],
+            "score": 0.42294531516543593,
+            "strengths": [
+              "rivals",
+              "gap",
+              "catchment"
+            ],
+            "top5_fraction": 0.890625,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Brooklyn",
+            "id": 42513084,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "Blake Avenue & Cleveland Street",
+            "rank_range": [
+              4,
+              10
+            ],
+            "score": 0.4020275800163322,
+            "strengths": [
+              "rivals",
+              "gap",
+              "roads"
+            ],
+            "top5_fraction": 0.462890625,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 1,
+        "ranking": [
+          42437580,
+          42821201,
+          42508200,
+          42465104,
+          42513084,
+          42445867,
+          42533011,
+          42770589,
+          42988499,
+          42976511,
+          42516942,
+          42443020,
+          2327276555,
+          1372888616,
+          42445039,
+          42435388,
+          42523539,
+          42760441,
+          42434259,
+          42781346,
+          42846259,
+          42824169,
+          42442534,
+          42719752,
+          42891694,
+          42443492,
+          42979345,
+          42981040,
+          42745653,
+          42821744,
+          43000697,
+          42890657,
+          42524828,
+          42890404,
+          42743242,
+          42765234,
+          42914777,
+          42996121,
+          42965903,
+          42967459
+        ],
+        "spearman_vs_topsis_10": 0.5487804878048781,
+        "stability": {
+          "mean_top_set_overlap": 0.8636718750000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.10638297872340426,
+          "commerce": 0.06382978723404246,
+          "complements": 0.148936170212766,
+          "gap": 0.19148936170212763,
+          "pickups": 0.06382978723404258,
+          "residents": 0.10638297872340433,
+          "rivals": 0.08510638297872342,
+          "roads": 0.17021276595744683,
+          "transit": 0.021276595744680854,
+          "travel": 0.04255319148936172
+        }
+      },
+      "topsis_5": {
+        "existing": {
+          "mean_minutes": 7.22213107922472,
+          "outside": 5787362.112864635,
+          "share": 0.32828939768308146,
+          "within": 2828494.318316289
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "gap",
+              "rivals"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.5974721009272539,
+            "strengths": [
+              "complements",
+              "commerce",
+              "roads"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.806640625
+          },
+          {
+            "area": "Bronx",
+            "id": 42770589,
+            "limitations": [
+              "complements",
+              "pickups"
+            ],
+            "name": "East 183rd Street & Tiebout Avenue",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.5262509979102299,
+            "strengths": [
+              "gap",
+              "rivals",
+              "roads"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.193359375
+          },
+          {
+            "area": "Bronx",
+            "id": 2327276555,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "East 170th Street & Wythe Place",
+            "rank_range": [
+              2,
+              5
+            ],
+            "score": 0.48287946410982013,
+            "strengths": [
+              "gap",
+              "rivals",
+              "residents"
+            ],
+            "top5_fraction": 0.982421875,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap",
+              "rivals"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              2,
+              25
+            ],
+            "score": 0.4672371463253669,
+            "strengths": [
+              "complements",
+              "pickups",
+              "commerce"
+            ],
+            "top5_fraction": 0.68359375,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42435388,
+            "limitations": [
+              "complements",
+              "pickups"
+            ],
+            "name": "East 115th Street & Madison Avenue",
+            "rank_range": [
+              4,
+              7
+            ],
+            "score": 0.44347525174771885,
+            "strengths": [
+              "rivals",
+              "gap",
+              "catchment"
+            ],
+            "top5_fraction": 0.58984375,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 3,
+        "ranking": [
+          42437580,
+          42770589,
+          2327276555,
+          42445867,
+          42435388,
+          42760441,
+          42533011,
+          42443020,
+          42465104,
+          42781346,
+          42846259,
+          42824169,
+          42434259,
+          42524828,
+          42445039,
+          1372888616,
+          42442534,
+          42516942,
+          42891694,
+          42513084,
+          42523539,
+          42890657,
+          42743242,
+          42443492,
+          42508200,
+          42745653,
+          42890404,
+          42765234,
+          42821744,
+          42981040,
+          42988499,
+          42719752,
+          42976511,
+          42914777,
+          43000697,
+          42979345,
+          42821201,
+          42996121,
+          42965903,
+          42967459
+        ],
+        "spearman_vs_topsis_10": 0.7532833020637899,
+        "stability": {
+          "mean_top_set_overlap": 0.8511718750000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.10638297872340426,
+          "commerce": 0.06382978723404246,
+          "complements": 0.148936170212766,
+          "gap": 0.19148936170212763,
+          "pickups": 0.06382978723404258,
+          "residents": 0.10638297872340433,
+          "rivals": 0.08510638297872342,
+          "roads": 0.17021276595744683,
+          "transit": 0.021276595744680854,
+          "travel": 0.04255319148936172
+        }
+      },
+      "weighted_10": {
+        "existing": {
+          "mean_minutes": 7.22213107922472,
+          "outside": 2039945.8490693392,
+          "share": 0.7632335374476829,
+          "within": 6575910.582111585
+        },
+        "leaders": [
+          {
+            "area": "Bronx",
+            "id": 42770589,
+            "limitations": [
+              "complements",
+              "pickups"
+            ],
+            "name": "East 183rd Street & Tiebout Avenue",
+            "rank_range": [
+              1,
+              2
+            ],
+            "score": 0.6884999068464366,
+            "strengths": [
+              "roads",
+              "gap",
+              "rivals"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.78125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "gap",
+              "pickups"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.6548931624237081,
+            "strengths": [
+              "roads",
+              "complements",
+              "commerce"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.21875
+          },
+          {
+            "area": "Bronx",
+            "id": 2327276555,
+            "limitations": [
+              "complements",
+              "pickups"
+            ],
+            "name": "East 170th Street & Wythe Place",
+            "rank_range": [
+              2,
+              3
+            ],
+            "score": 0.6351499018589793,
+            "strengths": [
+              "roads",
+              "catchment",
+              "rivals"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Bronx",
+            "id": 42781346,
+            "limitations": [
+              "complements",
+              "pickups"
+            ],
+            "name": "Gleason Avenue & Taylor Avenue",
+            "rank_range": [
+              4,
+              5
+            ],
+            "score": 0.5556056851239571,
+            "strengths": [
+              "gap",
+              "rivals",
+              "catchment"
+            ],
+            "top5_fraction": 0.962890625,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap",
+              "rivals"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              4,
+              8
+            ],
+            "score": 0.5054873215767438,
+            "strengths": [
+              "complements",
+              "pickups",
+              "travel"
+            ],
+            "top5_fraction": 0.669921875,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 4,
+        "ranking": [
+          42770589,
+          42437580,
+          2327276555,
+          42781346,
+          42445867,
+          42443020,
+          42760441,
+          42745653,
+          42523539,
+          42434259,
+          42846259,
+          42435388,
+          42442534,
+          42445039,
+          42513084,
+          42465104,
+          1372888616,
+          42743242,
+          42443492,
+          42508200,
+          42516942,
+          42533011,
+          42719752,
+          42890657,
+          42890404,
+          42891694,
+          42824169,
+          42524828,
+          42765234,
+          42981040,
+          43000697,
+          42821744,
+          42988499,
+          42914777,
+          42976511,
+          42979345,
+          42821201,
+          42965903,
+          42996121,
+          42967459
+        ],
+        "spearman_vs_topsis_10": 0.9054409005628519,
+        "stability": {
+          "mean_top_set_overlap": 0.9265625000000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.10638297872340426,
+          "commerce": 0.06382978723404246,
+          "complements": 0.148936170212766,
+          "gap": 0.19148936170212763,
+          "pickups": 0.06382978723404258,
+          "residents": 0.10638297872340433,
+          "rivals": 0.08510638297872342,
+          "roads": 0.17021276595744683,
+          "transit": 0.021276595744680854,
+          "travel": 0.04255319148936172
+        }
+      }
+    },
+    "hospital": {
+      "topsis_10": {
+        "existing": {
+          "mean_minutes": 4.616958061634779,
+          "outside": 438776.10613384657,
+          "share": 0.9490734194982743,
+          "within": 8177080.325047078
+        },
+        "leaders": [
+          {
+            "area": "Staten Island",
+            "id": 42981040,
+            "limitations": [
+              "complements",
+              "catchment"
+            ],
+            "name": "Renfrew Place & Richmond Avenue",
+            "rank_range": [
+              1,
+              1
+            ],
+            "score": 0.6462638097200454,
+            "strengths": [
+              "gap",
+              "rivals",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 1.0
+          },
+          {
+            "area": "Staten Island",
+            "id": 42976511,
+            "limitations": [
+              "transit",
+              "complements"
+            ],
+            "name": "Abingdon Avenue & Katan Avenue",
+            "rank_range": [
+              2,
+              11
+            ],
+            "score": 0.5484625098569873,
+            "strengths": [
+              "gap",
+              "rivals",
+              "roads"
+            ],
+            "top5_fraction": 0.849609375,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Staten Island",
+            "id": 42979345,
+            "limitations": [
+              "complements",
+              "catchment"
+            ],
+            "name": "Huguenot Avenue & Vineland Avenue",
+            "rank_range": [
+              2,
+              6
+            ],
+            "score": 0.529611512887692,
+            "strengths": [
+              "gap",
+              "rivals",
+              "transit"
+            ],
+            "top5_fraction": 0.927734375,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Queens",
+            "id": 42890657,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "120th Street & 94th Avenue",
+            "rank_range": [
+              3,
+              6
+            ],
+            "score": 0.495168351344155,
+            "strengths": [
+              "rivals",
+              "transit",
+              "travel"
+            ],
+            "top5_fraction": 0.916015625,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              2,
+              7
+            ],
+            "score": 0.4675234663769511,
+            "strengths": [
+              "transit",
+              "rivals",
+              "complements"
+            ],
+            "top5_fraction": 0.7421875,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 5,
+        "ranking": [
+          42981040,
+          42976511,
+          42979345,
+          42890657,
+          42445867,
+          42437580,
+          42821201,
+          42442534,
+          42890404,
+          2327276555,
+          42513084,
+          42523539,
+          42435388,
+          42434259,
+          42760441,
+          42846259,
+          1372888616,
+          42988499,
+          42508200,
+          42770589,
+          42445039,
+          42533011,
+          42967459,
+          42443492,
+          42743242,
+          42781346,
+          42524828,
+          42465104,
+          42824169,
+          43000697,
+          42891694,
+          42443020,
+          42765234,
+          42745653,
+          42821744,
+          42914777,
+          42516942,
+          42965903,
+          42719752,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 1.0,
+        "stability": {
+          "mean_top_set_overlap": 0.8871093750000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.14893617021276595,
+          "commerce": 0.021276595744680816,
+          "complements": 0.08510638297872339,
+          "gap": 0.1914893617021277,
+          "pickups": 0.021276595744680847,
+          "residents": 0.12765957446808518,
+          "rivals": 0.06382978723404253,
+          "roads": 0.12765957446808507,
+          "transit": 0.12765957446808507,
+          "travel": 0.08510638297872339
+        }
+      },
+      "topsis_15": {
+        "existing": {
+          "mean_minutes": 4.616958061634779,
+          "outside": 86592.72897610068,
+          "share": 0.9899496086468293,
+          "within": 8529263.702204823
+        },
+        "leaders": [
+          {
+            "area": "Staten Island",
+            "id": 42981040,
+            "limitations": [
+              "complements",
+              "residents"
+            ],
+            "name": "Renfrew Place & Richmond Avenue",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.6078250073447552,
+            "strengths": [
+              "gap",
+              "rivals",
+              "transit"
+            ],
+            "top5_fraction": 0.998046875,
+            "win_fraction": 0.841796875
+          },
+          {
+            "area": "Staten Island",
+            "id": 42988499,
+            "limitations": [
+              "complements",
+              "residents"
+            ],
+            "name": "Hylan Boulevard & Jacques Avenue",
+            "rank_range": [
+              2,
+              5
+            ],
+            "score": 0.5909871726257616,
+            "strengths": [
+              "gap",
+              "rivals",
+              "transit"
+            ],
+            "top5_fraction": 0.966796875,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Staten Island",
+            "id": 42979345,
+            "limitations": [
+              "complements",
+              "residents"
+            ],
+            "name": "Huguenot Avenue & Vineland Avenue",
+            "rank_range": [
+              3,
+              5
+            ],
+            "score": 0.5865126050548565,
+            "strengths": [
+              "gap",
+              "rivals",
+              "transit"
+            ],
+            "top5_fraction": 0.94921875,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Staten Island",
+            "id": 42976511,
+            "limitations": [
+              "transit",
+              "complements"
+            ],
+            "name": "Abingdon Avenue & Katan Avenue",
+            "rank_range": [
+              3,
+              19
+            ],
+            "score": 0.5537692834118196,
+            "strengths": [
+              "gap",
+              "rivals",
+              "roads"
+            ],
+            "top5_fraction": 0.646484375,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Staten Island",
+            "id": 42967459,
+            "limitations": [
+              "complements",
+              "residents"
+            ],
+            "name": "D Street & Loop Road",
+            "rank_range": [
+              4,
+              16
+            ],
+            "score": 0.5456612466864181,
+            "strengths": [
+              "gap",
+              "rivals",
+              "transit"
+            ],
+            "top5_fraction": 0.6171875,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 3,
+        "ranking": [
+          42981040,
+          42988499,
+          42979345,
+          42976511,
+          42967459,
+          42445867,
+          42821201,
+          42437580,
+          42442534,
+          42523539,
+          42760441,
+          42435388,
+          2327276555,
+          1372888616,
+          42846259,
+          42434259,
+          42445039,
+          42770589,
+          42533011,
+          42743242,
+          42443492,
+          42890404,
+          43000697,
+          42890657,
+          42508200,
+          42824169,
+          42465104,
+          42524828,
+          42513084,
+          42891694,
+          42765234,
+          42781346,
+          42443020,
+          42745653,
+          42914777,
+          42516942,
+          42965903,
+          42821744,
+          42719752,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 0.8367729831144467,
+        "stability": {
+          "mean_top_set_overlap": 0.835546875,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.14893617021276595,
+          "commerce": 0.021276595744680816,
+          "complements": 0.08510638297872339,
+          "gap": 0.1914893617021277,
+          "pickups": 0.021276595744680847,
+          "residents": 0.12765957446808518,
+          "rivals": 0.06382978723404253,
+          "roads": 0.12765957446808507,
+          "transit": 0.12765957446808507,
+          "travel": 0.08510638297872339
+        }
+      },
+      "topsis_5": {
+        "existing": {
+          "mean_minutes": 4.616958061634779,
+          "outside": 2974620.9852676373,
+          "share": 0.6547504001456622,
+          "within": 5641235.445913287
+        },
+        "leaders": [
+          {
+            "area": "Brooklyn",
+            "id": 42465104,
+            "limitations": [
+              "complements",
+              "residents"
+            ],
+            "name": "Dorchester Road & East 19th Street",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.6507182506045867,
+            "strengths": [
+              "gap",
+              "rivals",
+              "travel"
+            ],
+            "top5_fraction": 0.9921875,
+            "win_fraction": 0.83984375
+          },
+          {
+            "area": "Bronx",
+            "id": 42781346,
+            "limitations": [
+              "complements",
+              "residents"
+            ],
+            "name": "Gleason Avenue & Taylor Avenue",
+            "rank_range": [
+              2,
+              9
+            ],
+            "score": 0.6134343546605582,
+            "strengths": [
+              "gap",
+              "rivals",
+              "travel"
+            ],
+            "top5_fraction": 0.853515625,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Bronx",
+            "id": 42760441,
+            "limitations": [
+              "complements",
+              "gap"
+            ],
+            "name": "Jackson Avenue & Westchester Avenue",
+            "rank_range": [
+              2,
+              6
+            ],
+            "score": 0.5865165101732163,
+            "strengths": [
+              "transit",
+              "rivals",
+              "catchment"
+            ],
+            "top5_fraction": 0.91796875,
+            "win_fraction": 0.001953125
+          },
+          {
+            "area": "Brooklyn",
+            "id": 42513084,
+            "limitations": [
+              "complements",
+              "catchment"
+            ],
+            "name": "Blake Avenue & Cleveland Street",
+            "rank_range": [
+              3,
+              12
+            ],
+            "score": 0.5818777408871582,
+            "strengths": [
+              "rivals",
+              "gap",
+              "transit"
+            ],
+            "top5_fraction": 0.630859375,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Queens",
+            "id": 42890657,
+            "limitations": [
+              "complements",
+              "residents"
+            ],
+            "name": "120th Street & 94th Avenue",
+            "rank_range": [
+              4,
+              12
+            ],
+            "score": 0.5713365419105164,
+            "strengths": [
+              "rivals",
+              "transit",
+              "gap"
+            ],
+            "top5_fraction": 0.51953125,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 1,
+        "ranking": [
+          42465104,
+          42781346,
+          42760441,
+          42513084,
+          42890657,
+          42445867,
+          42508200,
+          42437580,
+          42846259,
+          2327276555,
+          42524828,
+          1372888616,
+          42442534,
+          42523539,
+          42890404,
+          42745653,
+          42434259,
+          42821744,
+          42435388,
+          42981040,
+          42821201,
+          42445039,
+          42765234,
+          42770589,
+          42891694,
+          42443492,
+          42824169,
+          42533011,
+          42979345,
+          42743242,
+          42914777,
+          42443020,
+          42988499,
+          43000697,
+          42516942,
+          42965903,
+          42967459,
+          42719752,
+          42976511,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 0.4375234521575986,
+        "stability": {
+          "mean_top_set_overlap": 0.7828124999999999,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.14893617021276595,
+          "commerce": 0.021276595744680816,
+          "complements": 0.08510638297872339,
+          "gap": 0.1914893617021277,
+          "pickups": 0.021276595744680847,
+          "residents": 0.12765957446808518,
+          "rivals": 0.06382978723404253,
+          "roads": 0.12765957446808507,
+          "transit": 0.12765957446808507,
+          "travel": 0.08510638297872339
+        }
+      },
+      "weighted_10": {
+        "existing": {
+          "mean_minutes": 4.616958061634779,
+          "outside": 438776.10613384657,
+          "share": 0.9490734194982743,
+          "within": 8177080.325047078
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "gap",
+              "residents"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              1
+            ],
+            "score": 0.6783196514899515,
+            "strengths": [
+              "roads",
+              "transit",
+              "travel"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 1.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap",
+              "roads"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              2,
+              3
+            ],
+            "score": 0.6469542734841554,
+            "strengths": [
+              "transit",
+              "complements",
+              "travel"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Bronx",
+            "id": 2327276555,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "East 170th Street & Wythe Place",
+            "rank_range": [
+              2,
+              3
+            ],
+            "score": 0.6255877699393245,
+            "strengths": [
+              "catchment",
+              "transit",
+              "roads"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Bronx",
+            "id": 42770589,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "East 183rd Street & Tiebout Avenue",
+            "rank_range": [
+              4,
+              6
+            ],
+            "score": 0.5850378191899032,
+            "strengths": [
+              "roads",
+              "catchment",
+              "residents"
+            ],
+            "top5_fraction": 0.869140625,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42442534,
+            "limitations": [
+              "gap",
+              "roads"
+            ],
+            "name": "Amsterdam Avenue & West 96th Street",
+            "rank_range": [
+              4,
+              7
+            ],
+            "score": 0.576638236163729,
+            "strengths": [
+              "transit",
+              "residents",
+              "catchment"
+            ],
+            "top5_fraction": 0.595703125,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 1,
+        "ranking": [
+          42437580,
+          42445867,
+          2327276555,
+          42770589,
+          42442534,
+          42523539,
+          42434259,
+          42846259,
+          42435388,
+          42443020,
+          42445039,
+          42760441,
+          1372888616,
+          42981040,
+          42890657,
+          42513084,
+          42533011,
+          42781346,
+          42443492,
+          42465104,
+          42890404,
+          42524828,
+          42824169,
+          42743242,
+          42508200,
+          42745653,
+          42891694,
+          42516942,
+          42979345,
+          42976511,
+          43000697,
+          42765234,
+          42821744,
+          42988499,
+          42821201,
+          42914777,
+          42719752,
+          42965903,
+          42967459,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 0.551219512195122,
+        "stability": {
+          "mean_top_set_overlap": 0.8929687500000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.14893617021276595,
+          "commerce": 0.021276595744680816,
+          "complements": 0.08510638297872339,
+          "gap": 0.1914893617021277,
+          "pickups": 0.021276595744680847,
+          "residents": 0.12765957446808518,
+          "rivals": 0.06382978723404253,
+          "roads": 0.12765957446808507,
+          "transit": 0.12765957446808507,
+          "travel": 0.08510638297872339
+        }
+      }
+    },
+    "hub": {
+      "topsis_10": {
+        "existing": {
+          "mean_minutes": 2.5788528896135317,
+          "outside": 22306.20629343018,
+          "share": 0.9974110285528083,
+          "within": 8593550.224887494
+        },
+        "leaders": [
+          {
+            "area": "Brooklyn",
+            "id": 42508200,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "East 76th Street & Flatlands Avenue",
+            "rank_range": [
+              1,
+              2
+            ],
+            "score": 0.5543417685652894,
+            "strengths": [
+              "gap",
+              "rivals",
+              "travel"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.73828125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "gap",
+              "pickups"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              2
+            ],
+            "score": 0.4725980169047875,
+            "strengths": [
+              "complements",
+              "commerce",
+              "catchment"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.26171875
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap",
+              "rivals"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              3,
+              3
+            ],
+            "score": 0.3980357882028707,
+            "strengths": [
+              "complements",
+              "commerce",
+              "catchment"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Brooklyn",
+            "id": 1372888616,
+            "limitations": [
+              "gap",
+              "pickups"
+            ],
+            "name": "4th Avenue & Baltic Street",
+            "rank_range": [
+              4,
+              6
+            ],
+            "score": 0.3376086701570834,
+            "strengths": [
+              "catchment",
+              "complements",
+              "travel"
+            ],
+            "top5_fraction": 0.90625,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "gap",
+              "rivals"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              4,
+              7
+            ],
+            "score": 0.3288182628647542,
+            "strengths": [
+              "catchment",
+              "residents",
+              "travel"
+            ],
+            "top5_fraction": 0.701171875,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 5,
+        "ranking": [
+          42508200,
+          42437580,
+          42445867,
+          1372888616,
+          42443020,
+          2327276555,
+          42770589,
+          42442534,
+          42434259,
+          42445039,
+          42523539,
+          42435388,
+          42760441,
+          42846259,
+          42781346,
+          42533011,
+          42465104,
+          42443492,
+          42824169,
+          42513084,
+          42524828,
+          42890657,
+          42745653,
+          42743242,
+          42967459,
+          42516942,
+          42890404,
+          42891694,
+          42981040,
+          42821744,
+          42719752,
+          42914777,
+          42765234,
+          43000697,
+          42979345,
+          42965903,
+          42988499,
+          42996121,
+          42976511,
+          42821201
+        ],
+        "spearman_vs_topsis_10": 1.0,
+        "stability": {
+          "mean_top_set_overlap": 0.9214843750000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.19148936170212766,
+          "commerce": 0.08510638297872333,
+          "complements": 0.10638297872340426,
+          "gap": 0.12765957446808507,
+          "pickups": 0.02127659574468086,
+          "residents": 0.08510638297872344,
+          "rivals": 0.04255319148936172,
+          "roads": 0.14893617021276595,
+          "transit": 0.02127659574468086,
+          "travel": 0.1702127659574469
+        }
+      },
+      "topsis_15": {
+        "existing": {
+          "mean_minutes": 2.5788528896135317,
+          "outside": 3148.990087825805,
+          "share": 0.9996345122376425,
+          "within": 8612707.441093098
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "gap",
+              "pickups"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.5459601985663145,
+            "strengths": [
+              "complements",
+              "commerce",
+              "catchment"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.732421875
+          },
+          {
+            "area": "Staten Island",
+            "id": 42981040,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "Renfrew Place & Richmond Avenue",
+            "rank_range": [
+              1,
+              5
+            ],
+            "score": 0.4886573454970279,
+            "strengths": [
+              "gap",
+              "rivals",
+              "roads"
+            ],
+            "top5_fraction": 0.998046875,
+            "win_fraction": 0.267578125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap",
+              "rivals"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              2,
+              4
+            ],
+            "score": 0.46821513234277695,
+            "strengths": [
+              "complements",
+              "commerce",
+              "catchment"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Staten Island",
+            "id": 42979345,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "Huguenot Avenue & Vineland Avenue",
+            "rank_range": [
+              2,
+              6
+            ],
+            "score": 0.4637531586620159,
+            "strengths": [
+              "gap",
+              "rivals",
+              "transit"
+            ],
+            "top5_fraction": 0.8125,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Brooklyn",
+            "id": 1372888616,
+            "limitations": [
+              "gap",
+              "pickups"
+            ],
+            "name": "4th Avenue & Baltic Street",
+            "rank_range": [
+              3,
+              5
+            ],
+            "score": 0.402739580885222,
+            "strengths": [
+              "catchment",
+              "travel",
+              "rivals"
+            ],
+            "top5_fraction": 0.98828125,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 3,
+        "ranking": [
+          42437580,
+          42981040,
+          42445867,
+          42979345,
+          1372888616,
+          42443020,
+          42770589,
+          42435388,
+          2327276555,
+          42445039,
+          42442534,
+          42523539,
+          42760441,
+          42434259,
+          42846259,
+          42824169,
+          42465104,
+          42781346,
+          42443492,
+          42533011,
+          42513084,
+          42743242,
+          42821744,
+          42890657,
+          42524828,
+          42719752,
+          42745653,
+          42891694,
+          42508200,
+          42890404,
+          42516942,
+          42914777,
+          42765234,
+          43000697,
+          42965903,
+          42988499,
+          42967459,
+          42976511,
+          42996121,
+          42821201
+        ],
+        "spearman_vs_topsis_10": 0.7307692307692308,
+        "stability": {
+          "mean_top_set_overlap": 0.9597656250000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.19148936170212766,
+          "commerce": 0.08510638297872333,
+          "complements": 0.10638297872340426,
+          "gap": 0.12765957446808507,
+          "pickups": 0.02127659574468086,
+          "residents": 0.08510638297872344,
+          "rivals": 0.04255319148936172,
+          "roads": 0.14893617021276595,
+          "transit": 0.02127659574468086,
+          "travel": 0.1702127659574469
+        }
+      },
+      "topsis_5": {
+        "existing": {
+          "mean_minutes": 2.5788528896135317,
+          "outside": 639422.0414585052,
+          "share": 0.9257854344990677,
+          "within": 7976434.389722419
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "gap",
+              "pickups"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              2
+            ],
+            "score": 0.56488453181718,
+            "strengths": [
+              "complements",
+              "commerce",
+              "catchment"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.837890625
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap",
+              "rivals"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              2,
+              4
+            ],
+            "score": 0.4989900755674271,
+            "strengths": [
+              "catchment",
+              "complements",
+              "commerce"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Brooklyn",
+            "id": 42508200,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "East 76th Street & Flatlands Avenue",
+            "rank_range": [
+              1,
+              5
+            ],
+            "score": 0.47875421785146133,
+            "strengths": [
+              "gap",
+              "rivals",
+              "travel"
+            ],
+            "top5_fraction": 0.96484375,
+            "win_fraction": 0.162109375
+          },
+          {
+            "area": "Brooklyn",
+            "id": 42513084,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "Blake Avenue & Cleveland Street",
+            "rank_range": [
+              3,
+              9
+            ],
+            "score": 0.4417077067647838,
+            "strengths": [
+              "gap",
+              "rivals",
+              "travel"
+            ],
+            "top5_fraction": 0.740234375,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "gap",
+              "rivals"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              3,
+              6
+            ],
+            "score": 0.4035452580944619,
+            "strengths": [
+              "catchment",
+              "residents",
+              "travel"
+            ],
+            "top5_fraction": 0.783203125,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 4,
+        "ranking": [
+          42437580,
+          42445867,
+          42508200,
+          42513084,
+          42443020,
+          1372888616,
+          2327276555,
+          42770589,
+          42442534,
+          42445039,
+          42846259,
+          42434259,
+          42435388,
+          42891694,
+          42523539,
+          42524828,
+          42760441,
+          42890404,
+          42824169,
+          42465104,
+          42533011,
+          42443492,
+          42743242,
+          42781346,
+          42890657,
+          43000697,
+          42516942,
+          42981040,
+          42765234,
+          42745653,
+          42914777,
+          42821744,
+          42979345,
+          42719752,
+          42967459,
+          42965903,
+          42988499,
+          42996121,
+          42976511,
+          42821201
+        ],
+        "spearman_vs_topsis_10": 0.905065666041276,
+        "stability": {
+          "mean_top_set_overlap": 0.89765625,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.19148936170212766,
+          "commerce": 0.08510638297872333,
+          "complements": 0.10638297872340426,
+          "gap": 0.12765957446808507,
+          "pickups": 0.02127659574468086,
+          "residents": 0.08510638297872344,
+          "rivals": 0.04255319148936172,
+          "roads": 0.14893617021276595,
+          "transit": 0.02127659574468086,
+          "travel": 0.1702127659574469
+        }
+      },
+      "weighted_10": {
+        "existing": {
+          "mean_minutes": 2.5788528896135317,
+          "outside": 22306.20629343018,
+          "share": 0.9974110285528083,
+          "within": 8593550.224887494
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "gap",
+              "residents"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              1
+            ],
+            "score": 0.7619265723775293,
+            "strengths": [
+              "travel",
+              "roads",
+              "complements"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 1.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap",
+              "rivals"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              2,
+              3
+            ],
+            "score": 0.6255141059722837,
+            "strengths": [
+              "travel",
+              "commerce",
+              "complements"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Bronx",
+            "id": 2327276555,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "East 170th Street & Wythe Place",
+            "rank_range": [
+              2,
+              3
+            ],
+            "score": 0.5998719475639105,
+            "strengths": [
+              "catchment",
+              "roads",
+              "travel"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Bronx",
+            "id": 42770589,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "East 183rd Street & Tiebout Avenue",
+            "rank_range": [
+              4,
+              6
+            ],
+            "score": 0.5751601230776782,
+            "strengths": [
+              "roads",
+              "catchment",
+              "travel"
+            ],
+            "top5_fraction": 0.9140625,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "gap",
+              "rivals"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              4,
+              6
+            ],
+            "score": 0.5615764194299562,
+            "strengths": [
+              "travel",
+              "residents",
+              "catchment"
+            ],
+            "top5_fraction": 0.77734375,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 3,
+        "ranking": [
+          42437580,
+          42445867,
+          2327276555,
+          42770589,
+          42443020,
+          1372888616,
+          42523539,
+          42442534,
+          42434259,
+          42846259,
+          42435388,
+          42445039,
+          42760441,
+          42508200,
+          42781346,
+          42533011,
+          42465104,
+          42513084,
+          42890657,
+          42824169,
+          42443492,
+          42524828,
+          42745653,
+          42516942,
+          42891694,
+          42890404,
+          42743242,
+          42821744,
+          42719752,
+          42765234,
+          43000697,
+          42914777,
+          42981040,
+          42988499,
+          42965903,
+          42979345,
+          42967459,
+          42976511,
+          42821201,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 0.9549718574108819,
+        "stability": {
+          "mean_top_set_overlap": 0.9382812500000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.19148936170212766,
+          "commerce": 0.08510638297872333,
+          "complements": 0.10638297872340426,
+          "gap": 0.12765957446808507,
+          "pickups": 0.02127659574468086,
+          "residents": 0.08510638297872344,
+          "rivals": 0.04255319148936172,
+          "roads": 0.14893617021276595,
+          "transit": 0.02127659574468086,
+          "travel": 0.1702127659574469
+        }
+      }
+    },
+    "pharmacy": {
+      "topsis_10": {
+        "existing": {
+          "mean_minutes": 1.9381090669675873,
+          "outside": 3517.180647108704,
+          "share": 0.9995917781737426,
+          "within": 8612339.250533815
+        },
+        "leaders": [
+          {
+            "area": "Bronx",
+            "id": 42719752,
+            "limitations": [
+              "complements",
+              "residents"
+            ],
+            "name": "Lafayette Avenue & Throgs Neck Expressway",
+            "rank_range": [
+              1,
+              1
+            ],
+            "score": 0.6253824921856608,
+            "strengths": [
+              "gap",
+              "rivals",
+              "travel"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.99609375
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              2,
+              3
+            ],
+            "score": 0.42326502095581714,
+            "strengths": [
+              "complements",
+              "transit",
+              "rivals"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.00390625
+          },
+          {
+            "area": "Bronx",
+            "id": 2327276555,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "East 170th Street & Wythe Place",
+            "rank_range": [
+              2,
+              8
+            ],
+            "score": 0.3875443967582233,
+            "strengths": [
+              "rivals",
+              "transit",
+              "residents"
+            ],
+            "top5_fraction": 0.794921875,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "gap"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              3,
+              15
+            ],
+            "score": 0.3826951946061265,
+            "strengths": [
+              "residents",
+              "rivals",
+              "transit"
+            ],
+            "top5_fraction": 0.736328125,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "gap",
+              "commerce"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              5,
+              11
+            ],
+            "score": 0.3753090992196607,
+            "strengths": [
+              "rivals",
+              "transit",
+              "complements"
+            ],
+            "top5_fraction": 0.279296875,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 5,
+        "ranking": [
+          42719752,
+          42445867,
+          2327276555,
+          42443020,
+          42445039,
+          42442534,
+          1372888616,
+          42437580,
+          42523539,
+          42434259,
+          42760441,
+          42533011,
+          42846259,
+          42743242,
+          42435388,
+          42508200,
+          42890404,
+          42821201,
+          42890657,
+          42765234,
+          42443492,
+          42891694,
+          42981040,
+          42770589,
+          42979345,
+          42513084,
+          42465104,
+          42824169,
+          42524828,
+          42745653,
+          42967459,
+          42988499,
+          43000697,
+          42781346,
+          42914777,
+          42965903,
+          42516942,
+          42821744,
+          42976511,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 1.0,
+        "stability": {
+          "mean_top_set_overlap": 0.7621093750000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.08510638297872344,
+          "commerce": 0.0638297872340426,
+          "complements": 0.14893617021276595,
+          "gap": 0.17021276595744683,
+          "pickups": 0.02127659574468086,
+          "residents": 0.17021276595744678,
+          "rivals": 0.10638297872340423,
+          "roads": 0.04255319148936172,
+          "transit": 0.14893617021276595,
+          "travel": 0.04255319148936171
+        }
+      },
+      "topsis_15": {
+        "existing": {
+          "mean_minutes": 1.9381090669675873,
+          "outside": 313.3680021725595,
+          "share": 0.9999636289201572,
+          "within": 8615543.063178752
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "rivals",
+              "residents"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              1,
+              1
+            ],
+            "score": 0.7715158005080298,
+            "strengths": [
+              "complements",
+              "transit",
+              "commerce"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 1.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              2,
+              3
+            ],
+            "score": 0.6770802045900289,
+            "strengths": [
+              "residents",
+              "transit",
+              "rivals"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              3,
+              4
+            ],
+            "score": 0.6522744847745817,
+            "strengths": [
+              "transit",
+              "rivals",
+              "pickups"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Brooklyn",
+            "id": 1372888616,
+            "limitations": [
+              "complements",
+              "residents"
+            ],
+            "name": "4th Avenue & Baltic Street",
+            "rank_range": [
+              3,
+              7
+            ],
+            "score": 0.6359574390132252,
+            "strengths": [
+              "rivals",
+              "transit",
+              "catchment"
+            ],
+            "top5_fraction": 0.8046875,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42442534,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "Amsterdam Avenue & West 96th Street",
+            "rank_range": [
+              3,
+              6
+            ],
+            "score": 0.6317844047257066,
+            "strengths": [
+              "transit",
+              "residents",
+              "rivals"
+            ],
+            "top5_fraction": 0.85546875,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 3,
+        "ranking": [
+          42445867,
+          42443020,
+          42445039,
+          1372888616,
+          42442534,
+          2327276555,
+          42523539,
+          42434259,
+          42435388,
+          42760441,
+          42533011,
+          42437580,
+          42770589,
+          42846259,
+          42743242,
+          42824169,
+          42443492,
+          42890657,
+          42465104,
+          42513084,
+          42508200,
+          42821201,
+          42890404,
+          42891694,
+          42765234,
+          42524828,
+          42981040,
+          42781346,
+          42979345,
+          42745653,
+          42988499,
+          43000697,
+          42914777,
+          42967459,
+          42965903,
+          42516942,
+          42821744,
+          42719752,
+          42976511,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 0.8082551594746717,
+        "stability": {
+          "mean_top_set_overlap": 0.9320312500000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.08510638297872344,
+          "commerce": 0.0638297872340426,
+          "complements": 0.14893617021276595,
+          "gap": 0.17021276595744683,
+          "pickups": 0.02127659574468086,
+          "residents": 0.17021276595744678,
+          "rivals": 0.10638297872340423,
+          "roads": 0.04255319148936172,
+          "transit": 0.14893617021276595,
+          "travel": 0.04255319148936171
+        }
+      },
+      "topsis_5": {
+        "existing": {
+          "mean_minutes": 1.9381090669675873,
+          "outside": 374176.21559148934,
+          "share": 0.9565712104675584,
+          "within": 8241680.215589435
+        },
+        "leaders": [
+          {
+            "area": "Brooklyn",
+            "id": 42513084,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "Blake Avenue & Cleveland Street",
+            "rank_range": [
+              1,
+              2
+            ],
+            "score": 0.6291252860917728,
+            "strengths": [
+              "gap",
+              "rivals",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.935546875
+          },
+          {
+            "area": "Queens",
+            "id": 42821201,
+            "limitations": [
+              "complements",
+              "residents"
+            ],
+            "name": "Arverne Boulevard & Beach 57th Street",
+            "rank_range": [
+              2,
+              5
+            ],
+            "score": 0.5361182196303229,
+            "strengths": [
+              "rivals",
+              "transit",
+              "gap"
+            ],
+            "top5_fraction": 0.9765625,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              1,
+              6
+            ],
+            "score": 0.49599863520691195,
+            "strengths": [
+              "complements",
+              "transit",
+              "rivals"
+            ],
+            "top5_fraction": 0.931640625,
+            "win_fraction": 0.064453125
+          },
+          {
+            "area": "Bronx",
+            "id": 2327276555,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "East 170th Street & Wythe Place",
+            "rank_range": [
+              3,
+              7
+            ],
+            "score": 0.4681803745372372,
+            "strengths": [
+              "rivals",
+              "transit",
+              "residents"
+            ],
+            "top5_fraction": 0.83203125,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "gap",
+              "commerce"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              4,
+              14
+            ],
+            "score": 0.44926890572068817,
+            "strengths": [
+              "residents",
+              "transit",
+              "rivals"
+            ],
+            "top5_fraction": 0.45703125,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 3,
+        "ranking": [
+          42513084,
+          42821201,
+          42445867,
+          2327276555,
+          42443020,
+          42719752,
+          42445039,
+          42442534,
+          1372888616,
+          42965903,
+          42523539,
+          42508200,
+          42434259,
+          42437580,
+          42979345,
+          42760441,
+          42846259,
+          42533011,
+          42435388,
+          42743242,
+          42891694,
+          42890404,
+          42890657,
+          42770589,
+          43000697,
+          42981040,
+          42443492,
+          42765234,
+          42465104,
+          42824169,
+          42524828,
+          42967459,
+          42745653,
+          42988499,
+          42781346,
+          42914777,
+          42516942,
+          42821744,
+          42976511,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 0.7998123827392122,
+        "stability": {
+          "mean_top_set_overlap": 0.8394531250000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.08510638297872344,
+          "commerce": 0.0638297872340426,
+          "complements": 0.14893617021276595,
+          "gap": 0.17021276595744683,
+          "pickups": 0.02127659574468086,
+          "residents": 0.17021276595744678,
+          "rivals": 0.10638297872340423,
+          "roads": 0.04255319148936172,
+          "transit": 0.14893617021276595,
+          "travel": 0.04255319148936171
+        }
+      },
+      "weighted_10": {
+        "existing": {
+          "mean_minutes": 1.9381090669675873,
+          "outside": 3517.180647108704,
+          "share": 0.9995917781737426,
+          "within": 8612339.250533815
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap",
+              "residents"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              1,
+              1
+            ],
+            "score": 0.6593398118440584,
+            "strengths": [
+              "complements",
+              "transit",
+              "travel"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 1.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "gap",
+              "commerce"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              2,
+              3
+            ],
+            "score": 0.6060066594697462,
+            "strengths": [
+              "residents",
+              "transit",
+              "travel"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "gap",
+              "rivals"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              2,
+              5
+            ],
+            "score": 0.5962041035037471,
+            "strengths": [
+              "transit",
+              "complements",
+              "commerce"
+            ],
+            "top5_fraction": 0.998046875,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Bronx",
+            "id": 2327276555,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "East 170th Street & Wythe Place",
+            "rank_range": [
+              3,
+              5
+            ],
+            "score": 0.5738662357253168,
+            "strengths": [
+              "transit",
+              "residents",
+              "rivals"
+            ],
+            "top5_fraction": 0.97265625,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42442534,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "Amsterdam Avenue & West 96th Street",
+            "rank_range": [
+              4,
+              5
+            ],
+            "score": 0.566697850983405,
+            "strengths": [
+              "transit",
+              "residents",
+              "catchment"
+            ],
+            "top5_fraction": 0.99609375,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 3,
+        "ranking": [
+          42445867,
+          42443020,
+          42437580,
+          2327276555,
+          42442534,
+          42445039,
+          42434259,
+          42523539,
+          1372888616,
+          42770589,
+          42435388,
+          42846259,
+          42760441,
+          42533011,
+          42443492,
+          42719752,
+          42465104,
+          42890657,
+          42743242,
+          42513084,
+          42781346,
+          42824169,
+          42524828,
+          42508200,
+          42891694,
+          42890404,
+          42765234,
+          42745653,
+          42516942,
+          42981040,
+          42821201,
+          42821744,
+          42914777,
+          43000697,
+          42988499,
+          42979345,
+          42965903,
+          42967459,
+          42976511,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 0.8459662288930584,
+        "stability": {
+          "mean_top_set_overlap": 0.993359375,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.08510638297872344,
+          "commerce": 0.0638297872340426,
+          "complements": 0.14893617021276595,
+          "gap": 0.17021276595744683,
+          "pickups": 0.02127659574468086,
+          "residents": 0.17021276595744678,
+          "rivals": 0.10638297872340423,
+          "roads": 0.04255319148936172,
+          "transit": 0.14893617021276595,
+          "travel": 0.04255319148936171
+        }
+      }
+    },
+    "restaurant": {
+      "topsis_10": {
+        "existing": {
+          "mean_minutes": 1.081693027311419,
+          "outside": 759.0561091192067,
+          "share": 0.9999119000977811,
+          "within": 8615097.375071805
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "rivals",
+              "pickups"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.6049167696944349,
+            "strengths": [
+              "complements",
+              "commerce",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.67578125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "rivals"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.5962570895965504,
+            "strengths": [
+              "complements",
+              "pickups",
+              "commerce"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.27734375
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              2,
+              4
+            ],
+            "score": 0.5300269687625289,
+            "strengths": [
+              "residents",
+              "pickups",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.033203125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              3,
+              5
+            ],
+            "score": 0.508465605375998,
+            "strengths": [
+              "pickups",
+              "transit",
+              "rivals"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.013671875
+          },
+          {
+            "area": "Brooklyn",
+            "id": 1372888616,
+            "limitations": [
+              "pickups",
+              "residents"
+            ],
+            "name": "4th Avenue & Baltic Street",
+            "rank_range": [
+              4,
+              8
+            ],
+            "score": 0.45685051264811566,
+            "strengths": [
+              "transit",
+              "rivals",
+              "catchment"
+            ],
+            "top5_fraction": 0.59375,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 5,
+        "ranking": [
+          42437580,
+          42445867,
+          42443020,
+          42445039,
+          1372888616,
+          42442534,
+          2327276555,
+          42770589,
+          42846259,
+          42533011,
+          42760441,
+          42523539,
+          42435388,
+          42434259,
+          42743242,
+          42890404,
+          42443492,
+          42890657,
+          42508200,
+          42821201,
+          42981040,
+          42765234,
+          42513084,
+          42524828,
+          42979345,
+          42465104,
+          42891694,
+          42988499,
+          42745653,
+          42914777,
+          42824169,
+          42781346,
+          42967459,
+          43000697,
+          42516942,
+          42965903,
+          42821744,
+          42719752,
+          42976511,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 1.0,
+        "stability": {
+          "mean_top_set_overlap": 0.9187500000000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.0697674418604651,
+          "commerce": 0.11627906976744189,
+          "complements": 0.1627906976744186,
+          "gap": 0.0697674418604651,
+          "pickups": 0.11627906976744189,
+          "residents": 0.1395348837209302,
+          "rivals": 0.1395348837209302,
+          "roads": 0.04651162790697672,
+          "transit": 0.11627906976744189,
+          "travel": 0.02325581395348836
+        }
+      },
+      "topsis_15": {
+        "existing": {
+          "mean_minutes": 1.081693027311419,
+          "outside": 310.51258566975594,
+          "share": 0.9999639603342801,
+          "within": 8615545.918595254
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "rivals",
+              "pickups"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.6048437659693172,
+            "strengths": [
+              "complements",
+              "commerce",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.673828125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "rivals"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.5966016410570083,
+            "strengths": [
+              "complements",
+              "pickups",
+              "commerce"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.279296875
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              2,
+              3
+            ],
+            "score": 0.5302731802729037,
+            "strengths": [
+              "residents",
+              "pickups",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.033203125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              3,
+              5
+            ],
+            "score": 0.5086163536224891,
+            "strengths": [
+              "pickups",
+              "transit",
+              "rivals"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.013671875
+          },
+          {
+            "area": "Brooklyn",
+            "id": 1372888616,
+            "limitations": [
+              "pickups",
+              "residents"
+            ],
+            "name": "4th Avenue & Baltic Street",
+            "rank_range": [
+              4,
+              7
+            ],
+            "score": 0.45764992356024053,
+            "strengths": [
+              "transit",
+              "rivals",
+              "catchment"
+            ],
+            "top5_fraction": 0.615234375,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 5,
+        "ranking": [
+          42437580,
+          42445867,
+          42443020,
+          42445039,
+          1372888616,
+          42442534,
+          2327276555,
+          42770589,
+          42846259,
+          42760441,
+          42533011,
+          42523539,
+          42435388,
+          42434259,
+          42743242,
+          42890404,
+          42443492,
+          42508200,
+          42890657,
+          42821201,
+          42765234,
+          42981040,
+          42513084,
+          42524828,
+          42979345,
+          42465104,
+          42891694,
+          42988499,
+          42745653,
+          42824169,
+          42914777,
+          42781346,
+          42967459,
+          43000697,
+          42965903,
+          42516942,
+          42821744,
+          42719752,
+          42976511,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 0.9990619136960602,
+        "stability": {
+          "mean_top_set_overlap": 0.923046875,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.0697674418604651,
+          "commerce": 0.11627906976744189,
+          "complements": 0.1627906976744186,
+          "gap": 0.0697674418604651,
+          "pickups": 0.11627906976744189,
+          "residents": 0.1395348837209302,
+          "rivals": 0.1395348837209302,
+          "roads": 0.04651162790697672,
+          "transit": 0.11627906976744189,
+          "travel": 0.02325581395348836
+        }
+      },
+      "topsis_5": {
+        "existing": {
+          "mean_minutes": 1.081693027311419,
+          "outside": 32367.98458347097,
+          "share": 0.9962432075276544,
+          "within": 8583488.446597453
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "rivals",
+              "gap"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              2
+            ],
+            "score": 0.564815265208257,
+            "strengths": [
+              "complements",
+              "commerce",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.771484375
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "rivals",
+              "gap"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              1,
+              2
+            ],
+            "score": 0.5504944118068509,
+            "strengths": [
+              "complements",
+              "pickups",
+              "commerce"
+            ],
+            "top5_fraction": 0.998046875,
+            "win_fraction": 0.19921875
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              3,
+              4
+            ],
+            "score": 0.4871211366052639,
+            "strengths": [
+              "pickups",
+              "residents",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0078125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "complements",
+              "gap"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              3,
+              5
+            ],
+            "score": 0.4730580635279718,
+            "strengths": [
+              "pickups",
+              "transit",
+              "rivals"
+            ],
+            "top5_fraction": 0.982421875,
+            "win_fraction": 0.005859375
+          },
+          {
+            "area": "Brooklyn",
+            "id": 1372888616,
+            "limitations": [
+              "pickups",
+              "gap"
+            ],
+            "name": "4th Avenue & Baltic Street",
+            "rank_range": [
+              4,
+              12
+            ],
+            "score": 0.4240234166538699,
+            "strengths": [
+              "transit",
+              "rivals",
+              "complements"
+            ],
+            "top5_fraction": 0.423828125,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 5,
+        "ranking": [
+          42437580,
+          42445867,
+          42443020,
+          42445039,
+          1372888616,
+          42821201,
+          42442534,
+          2327276555,
+          42770589,
+          42846259,
+          42760441,
+          42533011,
+          42523539,
+          42435388,
+          42890404,
+          42434259,
+          42743242,
+          42508200,
+          42443492,
+          42890657,
+          42967459,
+          42765234,
+          42981040,
+          42513084,
+          42524828,
+          42979345,
+          42465104,
+          42891694,
+          42988499,
+          42745653,
+          42914777,
+          43000697,
+          42824169,
+          42781346,
+          42965903,
+          42516942,
+          42821744,
+          42719752,
+          42996121,
+          42976511
+        ],
+        "spearman_vs_topsis_10": 0.9628517823639776,
+        "stability": {
+          "mean_top_set_overlap": 0.8808593750000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.0697674418604651,
+          "commerce": 0.11627906976744189,
+          "complements": 0.1627906976744186,
+          "gap": 0.0697674418604651,
+          "pickups": 0.11627906976744189,
+          "residents": 0.1395348837209302,
+          "rivals": 0.1395348837209302,
+          "roads": 0.04651162790697672,
+          "transit": 0.11627906976744189,
+          "travel": 0.02325581395348836
+        }
+      },
+      "weighted_10": {
+        "existing": {
+          "mean_minutes": 1.081693027311419,
+          "outside": 759.0561091192067,
+          "share": 0.9999119000977811,
+          "within": 8615097.375071805
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "rivals",
+              "pickups"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              1
+            ],
+            "score": 0.6725785523117679,
+            "strengths": [
+              "complements",
+              "commerce",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.958984375
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "rivals",
+              "gap"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              2,
+              3
+            ],
+            "score": 0.6449178258843711,
+            "strengths": [
+              "transit",
+              "pickups",
+              "commerce"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.005859375
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              2,
+              3
+            ],
+            "score": 0.6235471394947015,
+            "strengths": [
+              "residents",
+              "transit",
+              "pickups"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.03515625
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              4,
+              5
+            ],
+            "score": 0.578015140964798,
+            "strengths": [
+              "pickups",
+              "transit",
+              "travel"
+            ],
+            "top5_fraction": 0.962890625,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42442534,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "Amsterdam Avenue & West 96th Street",
+            "rank_range": [
+              4,
+              5
+            ],
+            "score": 0.5583534738830018,
+            "strengths": [
+              "transit",
+              "residents",
+              "rivals"
+            ],
+            "top5_fraction": 0.9765625,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 4,
+        "ranking": [
+          42437580,
+          42445867,
+          42443020,
+          42445039,
+          42442534,
+          2327276555,
+          42770589,
+          1372888616,
+          42523539,
+          42435388,
+          42846259,
+          42434259,
+          42760441,
+          42533011,
+          42443492,
+          42465104,
+          42890657,
+          42781346,
+          42513084,
+          42743242,
+          42524828,
+          42824169,
+          42890404,
+          42508200,
+          42891694,
+          42745653,
+          42765234,
+          42516942,
+          42981040,
+          42821201,
+          42988499,
+          42914777,
+          43000697,
+          42821744,
+          42979345,
+          42719752,
+          42965903,
+          42967459,
+          42976511,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 0.9091932457786117,
+        "stability": {
+          "mean_top_set_overlap": 0.987890625,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.0697674418604651,
+          "commerce": 0.11627906976744189,
+          "complements": 0.1627906976744186,
+          "gap": 0.0697674418604651,
+          "pickups": 0.11627906976744189,
+          "residents": 0.1395348837209302,
+          "rivals": 0.1395348837209302,
+          "roads": 0.04651162790697672,
+          "transit": 0.11627906976744189,
+          "travel": 0.02325581395348836
+        }
+      }
+    },
+    "retail": {
+      "topsis_10": {
+        "existing": {
+          "mean_minutes": 0.8940325796054159,
+          "outside": 643.5266736969352,
+          "share": 0.9999253090300614,
+          "within": 8615212.904507227
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "rivals",
+              "residents"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              1,
+              1
+            ],
+            "score": 0.7204872539541883,
+            "strengths": [
+              "complements",
+              "commerce",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 1.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "rivals",
+              "pickups"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              2,
+              3
+            ],
+            "score": 0.6454804769007357,
+            "strengths": [
+              "commerce",
+              "complements",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "commerce",
+              "complements"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              3,
+              4
+            ],
+            "score": 0.5619425815639616,
+            "strengths": [
+              "residents",
+              "transit",
+              "pickups"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "commerce",
+              "complements"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              2,
+              4
+            ],
+            "score": 0.559737659387956,
+            "strengths": [
+              "rivals",
+              "transit",
+              "pickups"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Brooklyn",
+            "id": 1372888616,
+            "limitations": [
+              "pickups",
+              "commerce"
+            ],
+            "name": "4th Avenue & Baltic Street",
+            "rank_range": [
+              5,
+              6
+            ],
+            "score": 0.5027195334557792,
+            "strengths": [
+              "transit",
+              "rivals",
+              "catchment"
+            ],
+            "top5_fraction": 0.689453125,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 5,
+        "ranking": [
+          42445867,
+          42437580,
+          42443020,
+          42445039,
+          1372888616,
+          42442534,
+          2327276555,
+          42435388,
+          42523539,
+          42434259,
+          42846259,
+          42760441,
+          42533011,
+          42770589,
+          42824169,
+          42443492,
+          42743242,
+          42508200,
+          42890657,
+          42890404,
+          42465104,
+          42891694,
+          42524828,
+          42821201,
+          42765234,
+          42781346,
+          42513084,
+          42981040,
+          42979345,
+          42745653,
+          42988499,
+          42914777,
+          42967459,
+          42516942,
+          43000697,
+          42965903,
+          42821744,
+          42719752,
+          42976511,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 1.0,
+        "stability": {
+          "mean_top_set_overlap": 0.9378906250000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.11363636363636366,
+          "commerce": 0.13636363636363624,
+          "complements": 0.13636363636363638,
+          "gap": 0.0909090909090909,
+          "pickups": 0.06818181818181819,
+          "residents": 0.13636363636363646,
+          "rivals": 0.09090909090909095,
+          "roads": 0.06818181818181819,
+          "transit": 0.11363636363636366,
+          "travel": 0.04545454545454545
+        }
+      },
+      "topsis_15": {
+        "existing": {
+          "mean_minutes": 0.8940325796054159,
+          "outside": 311.6381074786186,
+          "share": 0.99996382970051,
+          "within": 8615544.793073446
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "rivals",
+              "residents"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              1,
+              1
+            ],
+            "score": 0.7236659793375294,
+            "strengths": [
+              "complements",
+              "commerce",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 1.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "rivals",
+              "pickups"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              2,
+              3
+            ],
+            "score": 0.6454985886013088,
+            "strengths": [
+              "commerce",
+              "complements",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "commerce",
+              "complements"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              3,
+              4
+            ],
+            "score": 0.5631292105623305,
+            "strengths": [
+              "residents",
+              "transit",
+              "pickups"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "commerce",
+              "complements"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              2,
+              4
+            ],
+            "score": 0.5608457643021285,
+            "strengths": [
+              "rivals",
+              "transit",
+              "pickups"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Brooklyn",
+            "id": 1372888616,
+            "limitations": [
+              "pickups",
+              "commerce"
+            ],
+            "name": "4th Avenue & Baltic Street",
+            "rank_range": [
+              5,
+              6
+            ],
+            "score": 0.5056963426866252,
+            "strengths": [
+              "transit",
+              "rivals",
+              "catchment"
+            ],
+            "top5_fraction": 0.767578125,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 5,
+        "ranking": [
+          42445867,
+          42437580,
+          42443020,
+          42445039,
+          1372888616,
+          42442534,
+          42523539,
+          42435388,
+          2327276555,
+          42434259,
+          42846259,
+          42760441,
+          42533011,
+          42770589,
+          42824169,
+          42443492,
+          42743242,
+          42508200,
+          42890657,
+          42891694,
+          42890404,
+          42465104,
+          42524828,
+          42765234,
+          42821201,
+          42513084,
+          42781346,
+          42981040,
+          42979345,
+          42988499,
+          42745653,
+          42914777,
+          42967459,
+          43000697,
+          42516942,
+          42965903,
+          42821744,
+          42719752,
+          42976511,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 0.9979362101313323,
+        "stability": {
+          "mean_top_set_overlap": 0.9535156250000001,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.11363636363636366,
+          "commerce": 0.13636363636363624,
+          "complements": 0.13636363636363638,
+          "gap": 0.0909090909090909,
+          "pickups": 0.06818181818181819,
+          "residents": 0.13636363636363646,
+          "rivals": 0.09090909090909095,
+          "roads": 0.06818181818181819,
+          "transit": 0.11363636363636366,
+          "travel": 0.04545454545454545
+        }
+      },
+      "topsis_5": {
+        "existing": {
+          "mean_minutes": 0.8940325796054159,
+          "outside": 26544.43264055997,
+          "share": 0.9969191185052138,
+          "within": 8589311.998540364
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap",
+              "rivals"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              1,
+              1
+            ],
+            "score": 0.614049745330936,
+            "strengths": [
+              "complements",
+              "commerce",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.998046875
+          },
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "gap",
+              "rivals"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              2,
+              2
+            ],
+            "score": 0.5763507879881752,
+            "strengths": [
+              "commerce",
+              "complements",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.001953125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "gap",
+              "commerce"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              3,
+              4
+            ],
+            "score": 0.496186469574442,
+            "strengths": [
+              "rivals",
+              "transit",
+              "pickups"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "gap",
+              "commerce"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              3,
+              4
+            ],
+            "score": 0.49516354657880984,
+            "strengths": [
+              "residents",
+              "transit",
+              "rivals"
+            ],
+            "top5_fraction": 0.9921875,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42442534,
+            "limitations": [
+              "gap",
+              "commerce"
+            ],
+            "name": "Amsterdam Avenue & West 96th Street",
+            "rank_range": [
+              5,
+              7
+            ],
+            "score": 0.4454574118675956,
+            "strengths": [
+              "transit",
+              "rivals",
+              "residents"
+            ],
+            "top5_fraction": 0.349609375,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 4,
+        "ranking": [
+          42445867,
+          42437580,
+          42445039,
+          42443020,
+          42442534,
+          1372888616,
+          42967459,
+          2327276555,
+          42435388,
+          42523539,
+          42965903,
+          42846259,
+          42434259,
+          42821201,
+          42760441,
+          42533011,
+          42770589,
+          42824169,
+          42443492,
+          42743242,
+          42508200,
+          42890404,
+          42890657,
+          42891694,
+          42524828,
+          42465104,
+          42765234,
+          42513084,
+          42981040,
+          42979345,
+          42781346,
+          42988499,
+          42745653,
+          42914777,
+          43000697,
+          42516942,
+          42719752,
+          42821744,
+          42976511,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 0.851219512195122,
+        "stability": {
+          "mean_top_set_overlap": 0.8683593750000002,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.11363636363636366,
+          "commerce": 0.13636363636363624,
+          "complements": 0.13636363636363638,
+          "gap": 0.0909090909090909,
+          "pickups": 0.06818181818181819,
+          "residents": 0.13636363636363646,
+          "rivals": 0.09090909090909095,
+          "roads": 0.06818181818181819,
+          "transit": 0.11363636363636366,
+          "travel": 0.04545454545454545
+        }
+      },
+      "weighted_10": {
+        "existing": {
+          "mean_minutes": 0.8940325796054159,
+          "outside": 643.5266736969352,
+          "share": 0.9999253090300614,
+          "within": 8615212.904507227
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "rivals",
+              "gap"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              1,
+              2
+            ],
+            "score": 0.735512193924259,
+            "strengths": [
+              "complements",
+              "transit",
+              "travel"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.84765625
+          },
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "rivals",
+              "pickups"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              2
+            ],
+            "score": 0.7240620084434001,
+            "strengths": [
+              "commerce",
+              "complements",
+              "transit"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.15234375
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              3,
+              3
+            ],
+            "score": 0.6464661086980761,
+            "strengths": [
+              "residents",
+              "transit",
+              "travel"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "commerce",
+              "complements"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              4,
+              4
+            ],
+            "score": 0.6197629361996291,
+            "strengths": [
+              "transit",
+              "pickups",
+              "rivals"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42442534,
+            "limitations": [
+              "commerce",
+              "complements"
+            ],
+            "name": "Amsterdam Avenue & West 96th Street",
+            "rank_range": [
+              5,
+              6
+            ],
+            "score": 0.5913584526216229,
+            "strengths": [
+              "transit",
+              "residents",
+              "catchment"
+            ],
+            "top5_fraction": 0.94140625,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 4,
+        "ranking": [
+          42445867,
+          42437580,
+          42443020,
+          42445039,
+          42442534,
+          2327276555,
+          1372888616,
+          42770589,
+          42523539,
+          42434259,
+          42435388,
+          42846259,
+          42760441,
+          42533011,
+          42443492,
+          42465104,
+          42781346,
+          42824169,
+          42890657,
+          42513084,
+          42524828,
+          42743242,
+          42891694,
+          42890404,
+          42508200,
+          42745653,
+          42516942,
+          42765234,
+          42981040,
+          42821744,
+          42914777,
+          43000697,
+          42988499,
+          42719752,
+          42821201,
+          42979345,
+          42965903,
+          42967459,
+          42976511,
+          42996121
+        ],
+        "spearman_vs_topsis_10": 0.9377110694183867,
+        "stability": {
+          "mean_top_set_overlap": 0.98828125,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.11363636363636366,
+          "commerce": 0.13636363636363624,
+          "complements": 0.13636363636363638,
+          "gap": 0.0909090909090909,
+          "pickups": 0.06818181818181819,
+          "residents": 0.13636363636363646,
+          "rivals": 0.09090909090909095,
+          "roads": 0.06818181818181819,
+          "transit": 0.11363636363636366,
+          "travel": 0.04545454545454545
+        }
+      }
+    },
+    "warehouse": {
+      "topsis_10": {
+        "existing": {
+          "mean_minutes": 7.067616106365309,
+          "outside": 1868367.4653702853,
+          "share": 0.7831477949645687,
+          "within": 6747488.965810639
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "commerce",
+              "roads"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.665138322674288,
+            "strengths": [
+              "complements",
+              "rivals",
+              "travel"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.55078125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "complements",
+              "gap"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              4
+            ],
+            "score": 0.6571301833097797,
+            "strengths": [
+              "commerce",
+              "rivals",
+              "catchment"
+            ],
+            "top5_fraction": 0.9765625,
+            "win_fraction": 0.4296875
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              2,
+              4
+            ],
+            "score": 0.6458140255423173,
+            "strengths": [
+              "commerce",
+              "rivals",
+              "travel"
+            ],
+            "top5_fraction": 0.998046875,
+            "win_fraction": 0.01953125
+          },
+          {
+            "area": "Bronx",
+            "id": 42770589,
+            "limitations": [
+              "commerce",
+              "pickups"
+            ],
+            "name": "East 183rd Street & Tiebout Avenue",
+            "rank_range": [
+              2,
+              5
+            ],
+            "score": 0.5928283417336476,
+            "strengths": [
+              "catchment",
+              "rivals",
+              "roads"
+            ],
+            "top5_fraction": 0.955078125,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "commerce",
+              "roads"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              4,
+              6
+            ],
+            "score": 0.5735143568418012,
+            "strengths": [
+              "rivals",
+              "catchment",
+              "travel"
+            ],
+            "top5_fraction": 0.744140625,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 5,
+        "ranking": [
+          42443020,
+          42437580,
+          42445867,
+          42770589,
+          42445039,
+          42781346,
+          2327276555,
+          1372888616,
+          42442534,
+          42434259,
+          42824169,
+          42435388,
+          42890657,
+          42533011,
+          42846259,
+          42745653,
+          42523539,
+          42443492,
+          42524828,
+          42760441,
+          42465104,
+          42513084,
+          42890404,
+          42719752,
+          42516942,
+          42891694,
+          42743242,
+          42821744,
+          42508200,
+          42988499,
+          42996121,
+          42914777,
+          42981040,
+          42976511,
+          43000697,
+          42765234,
+          42821201,
+          42965903,
+          42979345,
+          42967459
+        ],
+        "spearman_vs_topsis_10": 1.0,
+        "stability": {
+          "mean_top_set_overlap": 0.934765625,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.1777777777777777,
+          "commerce": 0.08888888888888888,
+          "complements": 0.15555555555555559,
+          "gap": 0.08888888888888888,
+          "pickups": 0.022222222222222213,
+          "residents": 0.022222222222222223,
+          "rivals": 0.044444444444444425,
+          "roads": 0.1777777777777777,
+          "transit": 0.022222222222222213,
+          "travel": 0.20000000000000007
+        }
+      },
+      "topsis_15": {
+        "existing": {
+          "mean_minutes": 7.067616106365309,
+          "outside": 161518.50989089534,
+          "share": 0.9812533424644406,
+          "within": 8454337.921290029
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.5900357295171114,
+            "strengths": [
+              "commerce",
+              "rivals",
+              "catchment"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.71875
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              2,
+              3
+            ],
+            "score": 0.5734894920222922,
+            "strengths": [
+              "commerce",
+              "rivals",
+              "travel"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0078125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "gap",
+              "commerce"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.5640425867089804,
+            "strengths": [
+              "complements",
+              "rivals",
+              "catchment"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.263671875
+          },
+          {
+            "area": "Brooklyn",
+            "id": 1372888616,
+            "limitations": [
+              "gap",
+              "commerce"
+            ],
+            "name": "4th Avenue & Baltic Street",
+            "rank_range": [
+              4,
+              9
+            ],
+            "score": 0.502549334111473,
+            "strengths": [
+              "catchment",
+              "complements",
+              "travel"
+            ],
+            "top5_fraction": 0.619140625,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "gap",
+              "commerce"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              4,
+              8
+            ],
+            "score": 0.49643265494402194,
+            "strengths": [
+              "rivals",
+              "catchment",
+              "complements"
+            ],
+            "top5_fraction": 0.517578125,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 4,
+        "ranking": [
+          42437580,
+          42445867,
+          42443020,
+          1372888616,
+          42445039,
+          42824169,
+          42770589,
+          42781346,
+          42988499,
+          42442534,
+          42435388,
+          43000697,
+          42434259,
+          42533011,
+          2327276555,
+          42846259,
+          42890657,
+          42523539,
+          42524828,
+          42745653,
+          42760441,
+          42465104,
+          42976511,
+          42513084,
+          42719752,
+          42821744,
+          42443492,
+          42891694,
+          42890404,
+          42508200,
+          42981040,
+          42516942,
+          42996121,
+          42743242,
+          42914777,
+          42965903,
+          42765234,
+          42821201,
+          42967459,
+          42979345
+        ],
+        "spearman_vs_topsis_10": 0.8577861163227019,
+        "stability": {
+          "mean_top_set_overlap": 0.82734375,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.1777777777777777,
+          "commerce": 0.08888888888888888,
+          "complements": 0.15555555555555559,
+          "gap": 0.08888888888888888,
+          "pickups": 0.022222222222222213,
+          "residents": 0.022222222222222223,
+          "rivals": 0.044444444444444425,
+          "roads": 0.1777777777777777,
+          "transit": 0.022222222222222213,
+          "travel": 0.20000000000000007
+        }
+      },
+      "topsis_5": {
+        "existing": {
+          "mean_minutes": 7.067616106365309,
+          "outside": 5807860.085782487,
+          "share": 0.3259102989734431,
+          "within": 2807996.345398437
+        },
+        "leaders": [
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "commerce",
+              "roads"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.7109407548830459,
+            "strengths": [
+              "complements",
+              "catchment",
+              "rivals"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.5703125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              1,
+              2
+            ],
+            "score": 0.7022961271090419,
+            "strengths": [
+              "catchment",
+              "commerce",
+              "rivals"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.30859375
+          },
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "complements",
+              "gap"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              4
+            ],
+            "score": 0.6839742516819669,
+            "strengths": [
+              "commerce",
+              "catchment",
+              "rivals"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.12109375
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445039,
+            "limitations": [
+              "commerce",
+              "roads"
+            ],
+            "name": "9th Avenue & West 58th Street",
+            "rank_range": [
+              4,
+              5
+            ],
+            "score": 0.6020668609385492,
+            "strengths": [
+              "rivals",
+              "catchment",
+              "travel"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.0
+          },
+          {
+            "area": "Bronx",
+            "id": 42770589,
+            "limitations": [
+              "commerce",
+              "pickups"
+            ],
+            "name": "East 183rd Street & Tiebout Avenue",
+            "rank_range": [
+              4,
+              6
+            ],
+            "score": 0.5893820801544386,
+            "strengths": [
+              "catchment",
+              "rivals",
+              "roads"
+            ],
+            "top5_fraction": 0.935546875,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 5,
+        "ranking": [
+          42443020,
+          42445867,
+          42437580,
+          42445039,
+          42770589,
+          42442534,
+          1372888616,
+          2327276555,
+          42824169,
+          42846259,
+          42435388,
+          42434259,
+          42781346,
+          42890657,
+          42524828,
+          42533011,
+          42523539,
+          42465104,
+          42760441,
+          42745653,
+          42443492,
+          42891694,
+          42890404,
+          42516942,
+          42513084,
+          42988499,
+          42821744,
+          42996121,
+          42719752,
+          42981040,
+          42743242,
+          42508200,
+          42914777,
+          42976511,
+          42765234,
+          43000697,
+          42821201,
+          42965903,
+          42979345,
+          42967459
+        ],
+        "spearman_vs_topsis_10": 0.9748592870544092,
+        "stability": {
+          "mean_top_set_overlap": 0.987109375,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.1777777777777777,
+          "commerce": 0.08888888888888888,
+          "complements": 0.15555555555555559,
+          "gap": 0.08888888888888888,
+          "pickups": 0.022222222222222213,
+          "residents": 0.022222222222222223,
+          "rivals": 0.044444444444444425,
+          "roads": 0.1777777777777777,
+          "transit": 0.022222222222222213,
+          "travel": 0.20000000000000007
+        }
+      },
+      "weighted_10": {
+        "existing": {
+          "mean_minutes": 7.067616106365309,
+          "outside": 1868367.4653702853,
+          "share": 0.7831477949645687,
+          "within": 6747488.965810639
+        },
+        "leaders": [
+          {
+            "area": "Bronx",
+            "id": 42770589,
+            "limitations": [
+              "commerce",
+              "pickups"
+            ],
+            "name": "East 183rd Street & Tiebout Avenue",
+            "rank_range": [
+              1,
+              3
+            ],
+            "score": 0.7481444435621991,
+            "strengths": [
+              "roads",
+              "gap",
+              "rivals"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.447265625
+          },
+          {
+            "area": "Manhattan",
+            "id": 42437580,
+            "limitations": [
+              "complements",
+              "gap"
+            ],
+            "name": "Bowery & Hester Street",
+            "rank_range": [
+              1,
+              4
+            ],
+            "score": 0.742592738915125,
+            "strengths": [
+              "travel",
+              "roads",
+              "commerce"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.3203125
+          },
+          {
+            "area": "Manhattan",
+            "id": 42443020,
+            "limitations": [
+              "roads",
+              "commerce"
+            ],
+            "name": "2nd Avenue & East 76th Street",
+            "rank_range": [
+              1,
+              4
+            ],
+            "score": 0.7373004212252947,
+            "strengths": [
+              "travel",
+              "complements",
+              "rivals"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.2265625
+          },
+          {
+            "area": "Bronx",
+            "id": 2327276555,
+            "limitations": [
+              "complements",
+              "commerce"
+            ],
+            "name": "East 170th Street & Wythe Place",
+            "rank_range": [
+              2,
+              4
+            ],
+            "score": 0.724851019329003,
+            "strengths": [
+              "catchment",
+              "roads",
+              "gap"
+            ],
+            "top5_fraction": 1.0,
+            "win_fraction": 0.005859375
+          },
+          {
+            "area": "Manhattan",
+            "id": 42445867,
+            "limitations": [
+              "gap",
+              "complements"
+            ],
+            "name": "East 23rd Street & Madison Avenue",
+            "rank_range": [
+              5,
+              6
+            ],
+            "score": 0.6779852594343051,
+            "strengths": [
+              "travel",
+              "rivals",
+              "commerce"
+            ],
+            "top5_fraction": 0.658203125,
+            "win_fraction": 0.0
+          }
+        ],
+        "overlap_first5": 4,
+        "ranking": [
+          42770589,
+          42437580,
+          42443020,
+          2327276555,
+          42445867,
+          42781346,
+          42445039,
+          42434259,
+          42846259,
+          42442534,
+          1372888616,
+          42890657,
+          42435388,
+          42523539,
+          42824169,
+          42533011,
+          42760441,
+          42513084,
+          42745653,
+          42443492,
+          42465104,
+          42524828,
+          42516942,
+          42891694,
+          42719752,
+          42890404,
+          42508200,
+          42743242,
+          42821744,
+          42914777,
+          42981040,
+          42988499,
+          43000697,
+          42765234,
+          42976511,
+          42965903,
+          42821201,
+          42996121,
+          42979345,
+          42967459
+        ],
+        "spearman_vs_topsis_10": 0.9759849906191371,
+        "stability": {
+          "mean_top_set_overlap": 0.9316406250000002,
+          "perturbation": "Independent uniform 0.70\u20131.30 multipliers on each weight, then normalize.",
+          "samples": 512,
+          "seed": 42,
+          "tie_rule": "Smaller OSM node ID",
+          "top_k": 5
+        },
+        "weights": {
+          "catchment": 0.1777777777777777,
+          "commerce": 0.08888888888888888,
+          "complements": 0.15555555555555559,
+          "gap": 0.08888888888888888,
+          "pickups": 0.022222222222222213,
+          "residents": 0.022222222222222223,
+          "rivals": 0.044444444444444425,
+          "roads": 0.1777777777777777,
+          "transit": 0.022222222222222213,
+          "travel": 0.20000000000000007
+        }
+      }
+    }
+  }
+}

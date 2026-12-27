@@ -28,3 +28,20 @@ python -m scripts.check_access
 ## Scope of business labels
 
 The underlying © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) extract includes nodes and vertices averaged over eligible ways. OSM IDs distinguish objects even when a venue appears twice. Cafés have their own tag. Restaurants include fast food and food courts. General retail includes shops and grocery features. Warehouse buildings and industrial warehouse tags suggest land use. Logistics offices, postal locations and parcel lockers approximate delivery infrastructure. EV plugs, opening hours, catchment capacity and clinical services are unverified. Do not use the hospital screen for emergency decisions.
+
+## Weight and allocation scenarios
+
+The [screening example](../examples/restaurant.json) and [network example](../examples/hospital.json) run against the offline archive.
+
+```bash
+geomind sites screen examples/restaurant.json --output runs/shortlist.json
+geomind sites allocate examples/hospital.json --output runs/network.json
+python -m scripts.site_study
+```
+
+The same JSON goes to `POST /api/v1/sites/screen` or `/sites/allocate` under the same API prefix. The [contracts](../geomind/sites/contracts.py) define all controls. Fetch `/api/v1/sites/context` for ordered criteria, profiles and junction IDs. A borough or shortlist filter limits **candidates**. Access continues to use the full supported population. Costs in `monthly_costs` must cover every eligible junction. They are explicit user scenarios. A monthly budget limits the total cost of all selected facilities. The default screen has no commercial rent data.
+
+- Default pairwise comparisons are ratios of the profile weights. They imply a consistent ordering by construction. Supply reciprocal pairwise values from 1/9 to 9 for a custom analytic hierarchy process. Take the principal eigenvector and normalize to sum one. Reject a consistency ratio over 0.10, using [Saaty's random indices](https://rosap.ntl.bts.gov/view/dot/23402/dot_23402_DS1.pdf#page=81). Direct weight overrides also support zero priorities.
+- The weighted sum maps each benefit and cost to a favourable 0–1 scale, using 0.5 for constants. TOPSIS normalizes each column to unit vector length, applies the criterion weights and returns distance from the least favourable point divided by the sum of distances to both ideals. Higher scores are better within the same scenario. Changing the comparison set can change ranks. A criterion's exclusion delta compares the site score with the score after omitting that criterion and renormalizing. These effects need not sum to the score.
+- Independently perturb each weight by a uniform factor from 0.7 to 1.3, renormalize and repeat 512 times with seed 42. Return top-five and first-place frequencies and 5th–95th percentile ranks. These describe sensitivity to specified preferences. They have no interpretation as a probability of commercial success.
+- The network decision checks every allowed set of one to three sites among at most 40 candidates. Maximal coverage first maximizes population within the travel threshold. The p-median objective first minimizes population-weighted mean drive time. Break ties by the other objective, then total cost and ascending node IDs. Require the specified locations and budget. Sum population once per unit according to its nearest service. With existing services included, improved coverage is the change from the existing network. The standalone scenario ignores existing services. Verify the chosen objective independently and compare it with taking the same number of individually highest-ranked sites, indicating whether that alternative fits the budget.

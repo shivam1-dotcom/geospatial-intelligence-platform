@@ -304,6 +304,32 @@ def compile_streets(output: Path = Path("data/sample/osm-nyc")) -> None:
     emit({"network": build(src, output), "observations": publish(src, output)})
 
 
+@app.command("sites")
+def sites_command(
+    method: str,
+    request: Path,
+    archive: Path = Path("data/sample/osm-nyc/sites"),
+    census: Path = Path("data/sample/census"),
+    output: Path | None = None,
+) -> None:
+    """Rank candidates or optimize a portfolio from a JSON scenario. Choose screen or allocate."""
+    from geomind.io import write_json
+    from geomind.sites.contracts import Allocation, Screen
+    from geomind.sites.service import Sites
+
+    service = Sites(archive, census)
+    if method == "screen":
+        result = service.screen(Screen.model_validate_json(request.read_bytes()))
+    elif method == "allocate":
+        result = service.allocate(Allocation.model_validate_json(request.read_bytes()))
+    else:
+        raise typer.BadParameter("Choose screen or allocate")
+    if output:
+        write_json(output, result)
+    else:
+        emit(result)
+
+
 @app.command("route")
 def route_command(
     method: str,
