@@ -124,6 +124,21 @@ def osm_command(local: Path | None = None, refresh: bool = False) -> None:
     emit(download(Settings(), local, refresh))
 
 
+@data_app.command("census")
+def census_data_command(
+    refresh: bool = False,
+    mirror: Path | None = None,
+    output: Path = Path("reports/census-sources.json"),
+) -> None:
+    """Acquire seven 2018–2022 ACS tables, 2022 tracts and area water."""
+    from geomind.ingestion.census import download
+    from geomind.io import write_json
+
+    result = download(Settings(), refresh, mirror)
+    write_json(output, result)
+    emit({"id": result["id"], "output": output, **result["summary"]})
+
+
 @data_app.command("traffic")
 def traffic_command(refresh: bool = False) -> None:
     """Download and reconcile DOT link speeds and independent recorder counts."""

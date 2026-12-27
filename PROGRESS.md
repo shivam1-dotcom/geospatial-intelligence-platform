@@ -148,3 +148,7 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Connected the independent DOT archive to the [traffic map](docs/screens/traffic.png). Added clickable links and point overlays, chart and hour controls, model results, hotspots, delay response and separate volume counters. Production build and Chrome test passed including forecast selection, time changes, scenario response, export verification and recorder switching.
 
 - Added an optional, direction-checked DOT-to-OSM association, scenario-aware optimal routes and a fixed-path sensitivity threshold for unobserved streets. Verified 28 time and path pairs with two search algorithms. Nine road tests passed. [Walkthrough and caveats](docs/ROUTING.md#historical-corridor-scenarios).
+
+### Phase 13 · Site and accessibility analysis
+
+- Preflighted 2018–2022 ACS definitions, dates, rights, file sizes and tract coverage. Switched the missing-key API query to public bulk tables. Validated 20 archives including TIGER tract and area-water polygons, with the same 2,327 NYC tracts across all seven tables. [Receipts](reports/census-sources.json). Both ingestion tests passed.

@@ -40,3 +40,21 @@ Use `geomind data traffic`. [Acquisition receipts](reports/dot-sources.json) inc
 - [Automated Traffic Volume Counts](https://data.cityofnewyork.us/Transportation/Automated-Traffic-Volume-Counts/7ym2-wayt) supplied 69,283 January–June 2024 rows. The attached column dictionary defines 15-minute vehicle totals on sampled LION segments. The actual year has four digits. Coordinates are WKT points with projected magnitudes. Treat EPSG:2263 US survey feet as an interpretation, convert to WGS84 and verify bounds. The file dictionary indicates annual refresh and the catalog indicates six months. Check metadata again before refreshing. Unsampled days are unknown. These data cannot supply continuous citywide volumes.
 
 The downloader writes lossless gzip archives of the decoded response bodies with a deterministic header, validates every row width, refuses the provider row cap and preserves each receipt under the content hash. Downloading again validates the cache without external requests unless an asset is missing or `--refresh` is supplied.
+
+## Population, households and commuting
+
+`geomind data census` downloads the U.S. Census Bureau's [2018–2022 ACS five-year tables](https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/), variable dictionaries and 2022 TIGER/Line [tracts](https://www2.census.gov/geo/tiger/TIGER2022/TRACT/) and [water](https://www2.census.gov/geo/tiger/TIGER2022/AREAWATER/). The [2023 release](https://www.census.gov/programs-surveys/acs/news/updates/2023.html) predates the mobility sample. Period estimates describe five years, with sampling and nonsampling error. Attribute the U.S. Census Bureau and state the vintage and all transformations. U.S. federal statistical products are covered by [17 USC §105](https://www.copyright.gov/title17/92chap1.html#105). No Bureau endorsement is implied.
+
+The API returned a missing-key HTML page with status 200 for a tract data request. [Table-based files](https://www.census.gov/programs-surveys/acs/data/summary-file.html) and the group dictionaries worked anonymously. Seven table-specific files avoid downloading the complete 11 GB package. The [source receipts](reports/census-sources.json) record each field pair, compressed archive digest, response length, URL and date. Each national table has a GEO_ID and paired estimate and MOE columns. We require the checked widths and original file lengths to detect partial responses and silent revisions. Use the exact 1400000US prefix and five NYC county FIPS codes to keep 2,327 unique tract IDs. National counts vary by geographic level availability.
+
+| Table | Measures retained |
+|---|---|
+| [B01003](https://api.census.gov/data/2022/acs/acs5/groups/B01003.html) | Total population |
+| [B11001](https://api.census.gov/data/2022/acs/acs5/groups/B11001.html) | Total and family households |
+| [B19013](https://api.census.gov/data/2022/acs/acs5/groups/B19013.html) | Median household income, 2022 dollars |
+| [B01002](https://api.census.gov/data/2022/acs/acs5/groups/B01002.html) | Median age |
+| [B08301](https://api.census.gov/data/2022/acs/acs5/groups/B08301.html) | Workers age 16+, public transportation excluding taxis and working from home |
+| [B25064](https://api.census.gov/data/2022/acs/acs5/groups/B25064.html) | Residential median gross monthly rent in dollars. Never use it as commercial lease cost |
+| [B23025](https://api.census.gov/data/2022/acs/acs5/groups/B23025.html) | Age 16+, civilian labour force, employed and unemployed residents |
+
+Preserve [90% margins of error](https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/2018_ACS_Accuracy_Document_Worked_Examples.pdf) and count [special codes](https://www.census.gov/data/developers/data-sets/acs-1year/notes-on-acs-estimate-and-annotation-values.html) separately from valid zero estimates. The [boundary documentation](https://www.census.gov/programs-surveys/geography/technical-documentation/complete-technical-documentation/tiger-geo-line.2022.html) and downloaded files use NAD83, EPSG:4269. The state file has 5,411 tracts. Select the five study counties and project geometries to EPSG:32618 before overlay. Three NYC tracts report no land area.

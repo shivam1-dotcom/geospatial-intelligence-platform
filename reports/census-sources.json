@@ -1,0 +1,707 @@
+{
+  "files": {
+    "acs5-2022-B01002.json": {
+      "acquired_at": "2026-12-27T08:43:48.972297+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 199302,
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "acs5-2022-B01002.json",
+      "period": "2018\u20132022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "median_age": {
+          "concept": "Median Age by Sex",
+          "estimate": "B01002_001E",
+          "label": "Estimate!!Median age --!!Total:",
+          "moe": "B01002_001M"
+        }
+      },
+      "schema_version": "acs-2022-group-v1",
+      "seconds": 0.405,
+      "sha256": "c75d7b054204f804abea928ee93bacb27158dd96dd0d1cb94ed5b52dcfed5b3d",
+      "spatial_resolution": "variable dictionary",
+      "temporal_resolution": "five-year period estimate, 90% MOE",
+      "url": "https://api.census.gov/data/2022/acs/acs5/groups/B01002.json"
+    },
+    "acs5-2022-B01003.json": {
+      "acquired_at": "2026-12-27T08:43:34.802709+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 197090,
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "acs5-2022-B01003.json",
+      "period": "2018\u20132022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "population": {
+          "concept": "Total Population",
+          "estimate": "B01003_001E",
+          "label": "Estimate!!Total",
+          "moe": "B01003_001M"
+        }
+      },
+      "schema_version": "acs-2022-group-v1",
+      "seconds": 1.319,
+      "sha256": "cf45546ded77d61b7c17988ccd2ea823cf3f49078666bad40d961358ba7099e7",
+      "spatial_resolution": "variable dictionary",
+      "temporal_resolution": "five-year period estimate, 90% MOE",
+      "url": "https://api.census.gov/data/2022/acs/acs5/groups/B01003.json"
+    },
+    "acs5-2022-B08301.json": {
+      "acquired_at": "2026-12-27T08:43:52.973499+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 222648,
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "acs5-2022-B08301.json",
+      "period": "2018\u20132022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "transit_commuters": {
+          "concept": "Means of Transportation to Work",
+          "estimate": "B08301_010E",
+          "label": "Estimate!!Total:!!Public transportation (excluding taxicab):",
+          "moe": "B08301_010M"
+        },
+        "work_at_home": {
+          "concept": "Means of Transportation to Work",
+          "estimate": "B08301_021E",
+          "label": "Estimate!!Total:!!Worked from home",
+          "moe": "B08301_021M"
+        },
+        "workers": {
+          "concept": "Means of Transportation to Work",
+          "estimate": "B08301_001E",
+          "label": "Estimate!!Total:",
+          "moe": "B08301_001M"
+        }
+      },
+      "schema_version": "acs-2022-group-v1",
+      "seconds": 0.405,
+      "sha256": "4cd3de9c19f19daa349b3492f6de7bd6e322aa0752824c775f88ba6448399827",
+      "spatial_resolution": "variable dictionary",
+      "temporal_resolution": "five-year period estimate, 90% MOE",
+      "url": "https://api.census.gov/data/2022/acs/acs5/groups/B08301.json"
+    },
+    "acs5-2022-B11001.json": {
+      "acquired_at": "2026-12-27T08:43:37.921133+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 207218,
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "acs5-2022-B11001.json",
+      "period": "2018\u20132022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "family_households": {
+          "concept": "Household Type (Including Living Alone)",
+          "estimate": "B11001_002E",
+          "label": "Estimate!!Total:!!Family households:",
+          "moe": "B11001_002M"
+        },
+        "households": {
+          "concept": "Household Type (Including Living Alone)",
+          "estimate": "B11001_001E",
+          "label": "Estimate!!Total:",
+          "moe": "B11001_001M"
+        }
+      },
+      "schema_version": "acs-2022-group-v1",
+      "seconds": 0.463,
+      "sha256": "b29704cb893b93853dd46e8375efd7fc8dd08a5a2e0b4f1e1c23e82a4c15031c",
+      "spatial_resolution": "variable dictionary",
+      "temporal_resolution": "five-year period estimate, 90% MOE",
+      "url": "https://api.census.gov/data/2022/acs/acs5/groups/B11001.json"
+    },
+    "acs5-2022-B19013.json": {
+      "acquired_at": "2026-12-27T08:43:46.017608+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 197626,
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "acs5-2022-B19013.json",
+      "period": "2018\u20132022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "median_income": {
+          "concept": "Median Household Income in the Past 12 Months (in 2022 Inflation-Adjusted Dollars)",
+          "estimate": "B19013_001E",
+          "label": "Estimate!!Median household income in the past 12 months (in 2022 inflation-adjusted dollars)",
+          "moe": "B19013_001M"
+        }
+      },
+      "schema_version": "acs-2022-group-v1",
+      "seconds": 1.342,
+      "sha256": "f945800c1bdf7affc3c0caaee86d97ba139275f95e40d5dc794630b284ebdcf1",
+      "spatial_resolution": "variable dictionary",
+      "temporal_resolution": "five-year period estimate, 90% MOE",
+      "url": "https://api.census.gov/data/2022/acs/acs5/groups/B19013.json"
+    },
+    "acs5-2022-B23025.json": {
+      "acquired_at": "2026-12-27T08:44:08.174450+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 205394,
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "acs5-2022-B23025.json",
+      "period": "2018\u20132022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "age_16_plus": {
+          "concept": "Employment Status for the Population 16 Years and Over",
+          "estimate": "B23025_001E",
+          "label": "Estimate!!Total:",
+          "moe": "B23025_001M"
+        },
+        "civilian_labor_force": {
+          "concept": "Employment Status for the Population 16 Years and Over",
+          "estimate": "B23025_003E",
+          "label": "Estimate!!Total:!!In labor force:!!Civilian labor force:",
+          "moe": "B23025_003M"
+        },
+        "employed": {
+          "concept": "Employment Status for the Population 16 Years and Over",
+          "estimate": "B23025_004E",
+          "label": "Estimate!!Total:!!In labor force:!!Civilian labor force:!!Employed",
+          "moe": "B23025_004M"
+        },
+        "unemployed": {
+          "concept": "Employment Status for the Population 16 Years and Over",
+          "estimate": "B23025_005E",
+          "label": "Estimate!!Total:!!In labor force:!!Civilian labor force:!!Unemployed",
+          "moe": "B23025_005M"
+        }
+      },
+      "schema_version": "acs-2022-group-v1",
+      "seconds": 0.381,
+      "sha256": "7154f4a9c24e217bfc2e8f22b1c7f94b048e84c08ec317c50d0d4d5cd9fd053e",
+      "spatial_resolution": "variable dictionary",
+      "temporal_resolution": "five-year period estimate, 90% MOE",
+      "url": "https://api.census.gov/data/2022/acs/acs5/groups/B23025.json"
+    },
+    "acs5-2022-B25064.json": {
+      "acquired_at": "2026-12-27T08:44:04.520636+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 197362,
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "acs5-2022-B25064.json",
+      "period": "2018\u20132022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "median_gross_rent": {
+          "concept": "Median Gross Rent (Dollars)",
+          "estimate": "B25064_001E",
+          "label": "Estimate!!Median gross rent",
+          "moe": "B25064_001M"
+        }
+      },
+      "schema_version": "acs-2022-group-v1",
+      "seconds": 1.363,
+      "sha256": "798feb4a4659b6b82ab10a0602f65c5dfe76f8ccfdd40a39a3fb41bc5259b336",
+      "spatial_resolution": "variable dictionary",
+      "temporal_resolution": "five-year period estimate, 90% MOE",
+      "url": "https://api.census.gov/data/2022/acs/acs5/groups/B25064.json"
+    },
+    "acsdt5y2022-b01002.dat.gz": {
+      "acquired_at": "2026-12-27T08:43:52.555916+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 8069905,
+      "content": "Lossless original response bytes after HTTP content decoding",
+      "encoding": "gzip",
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "acsdt5y2022-b01002.dat.gz",
+      "period": "2018\u20132022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "bytes_original": 26799282,
+        "fields": [
+          "GEO_ID",
+          "B01002_E001",
+          "B01002_M001",
+          "B01002_E002",
+          "B01002_M002",
+          "B01002_E003",
+          "B01002_M003"
+        ],
+        "ids_hash": "76a332b832bfe379",
+        "nyc": 2327,
+        "rows": 546335
+      },
+      "schema_version": "acs-2022-table-v1",
+      "seconds": 3.573,
+      "sha256": "693b589b1cd9df693994a5f749aa6dc79e9a856662284311632dceab6fe983c6",
+      "spatial_resolution": "national, select NYC tracts",
+      "temporal_resolution": "five-year period estimate, 90% MOE",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b01002.dat"
+    },
+    "acsdt5y2022-b01003.dat.gz": {
+      "acquired_at": "2026-12-27T08:43:37.448060+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 5270923,
+      "content": "Lossless original response bytes after HTTP content decoding",
+      "encoding": "gzip",
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "acsdt5y2022-b01003.dat.gz",
+      "period": "2018\u20132022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "bytes_original": 18398036,
+        "fields": [
+          "GEO_ID",
+          "B01003_E001",
+          "B01003_M001"
+        ],
+        "ids_hash": "76a332b832bfe379",
+        "nyc": 2327,
+        "rows": 619340
+      },
+      "schema_version": "acs-2022-table-v1",
+      "seconds": 2.64,
+      "sha256": "ca5af8ccd76a36b0bfd0df794ee1f3cc78498248088ade0eb6f48fc0b43e4957",
+      "spatial_resolution": "national, select NYC tracts",
+      "temporal_resolution": "five-year period estimate, 90% MOE",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b01003.dat"
+    },
+    "acsdt5y2022-b08301.dat.gz": {
+      "acquired_at": "2026-12-27T08:44:03.136941+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 23657323,
+      "content": "Lossless original response bytes after HTTP content decoding",
+      "encoding": "gzip",
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "acsdt5y2022-b08301.dat.gz",
+      "period": "2018\u20132022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "bytes_original": 88508035,
+        "fields": [
+          "GEO_ID",
+          "B08301_E001",
+          "B08301_M001",
+          "B08301_E002",
+          "B08301_M002",
+          "B08301_E003",
+          "B08301_M003",
+          "B08301_E004",
+          "B08301_M004",
+          "B08301_E005",
+          "B08301_M005",
+          "B08301_E006",
+          "B08301_M006",
+          "B08301_E007",
+          "B08301_M007",
+          "B08301_E008",
+          "B08301_M008",
+          "B08301_E009",
+          "B08301_M009",
+          "B08301_E010",
+          "B08301_M010",
+          "B08301_E011",
+          "B08301_M011",
+          "B08301_E012",
+          "B08301_M012",
+          "B08301_E013",
+          "B08301_M013",
+          "B08301_E014",
+          "B08301_M014",
+          "B08301_E015",
+          "B08301_M015",
+          "B08301_E016",
+          "B08301_M016",
+          "B08301_E017",
+          "B08301_M017",
+          "B08301_E018",
+          "B08301_M018",
+          "B08301_E019",
+          "B08301_M019",
+          "B08301_E020",
+          "B08301_M020",
+          "B08301_E021",
+          "B08301_M021"
+        ],
+        "ids_hash": "76a332b832bfe379",
+        "nyc": 2327,
+        "rows": 619340
+      },
+      "schema_version": "acs-2022-table-v1",
+      "seconds": 10.148,
+      "sha256": "dae3787bed1aef7db42ebfe2500aa8100fb627273a763bb976ef88d38a0b6957",
+      "spatial_resolution": "national, select NYC tracts",
+      "temporal_resolution": "five-year period estimate, 90% MOE",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b08301.dat"
+    },
+    "acsdt5y2022-b11001.dat.gz": {
+      "acquired_at": "2026-12-27T08:43:44.660087+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 17046701,
+      "content": "Lossless original response bytes after HTTP content decoding",
+      "encoding": "gzip",
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "acsdt5y2022-b11001.dat.gz",
+      "period": "2018\u20132022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "bytes_original": 45942171,
+        "fields": [
+          "GEO_ID",
+          "B11001_E001",
+          "B11001_M001",
+          "B11001_E002",
+          "B11001_M002",
+          "B11001_E003",
+          "B11001_M003",
+          "B11001_E004",
+          "B11001_M004",
+          "B11001_E005",
+          "B11001_M005",
+          "B11001_E006",
+          "B11001_M006",
+          "B11001_E007",
+          "B11001_M007",
+          "B11001_E008",
+          "B11001_M008",
+          "B11001_E009",
+          "B11001_M009"
+        ],
+        "ids_hash": "76a332b832bfe379",
+        "nyc": 2327,
+        "rows": 546335
+      },
+      "schema_version": "acs-2022-table-v1",
+      "seconds": 6.73,
+      "sha256": "5017b5fe0b3b1b0941d6de79c997c2ef682a16929a245d85f837f34b68c0cd35",
+      "spatial_resolution": "national, select NYC tracts",
+      "temporal_resolution": "five-year period estimate, 90% MOE",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b11001.dat"
+    },
+    "acsdt5y2022-b19013.dat.gz": {
+      "acquired_at": "2026-12-27T08:43:48.556306+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 5419611,
+      "content": "Lossless original response bytes after HTTP content decoding",
+      "encoding": "gzip",
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "acsdt5y2022-b19013.dat.gz",
+      "period": "2018\u20132022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "bytes_original": 17952276,
+        "fields": [
+          "GEO_ID",
+          "B19013_E001",
+          "B19013_M001"
+        ],
+        "ids_hash": "76a332b832bfe379",
+        "nyc": 2327,
+        "rows": 546335
+      },
+      "schema_version": "acs-2022-table-v1",
+      "seconds": 2.528,
+      "sha256": "3f5375c88290f116dad62390d7e30b1b7f798bd19fff6386f0f492be0e25bc04",
+      "spatial_resolution": "national, select NYC tracts",
+      "temporal_resolution": "five-year period estimate, 90% MOE",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b19013.dat"
+    },
+    "acsdt5y2022-b23025.dat.gz": {
+      "acquired_at": "2026-12-27T08:44:16.966776+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 14229949,
+      "content": "Lossless original response bytes after HTTP content decoding",
+      "encoding": "gzip",
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "acsdt5y2022-b23025.dat.gz",
+      "period": "2018\u20132022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "bytes_original": 40150536,
+        "fields": [
+          "GEO_ID",
+          "B23025_E001",
+          "B23025_M001",
+          "B23025_E002",
+          "B23025_M002",
+          "B23025_E003",
+          "B23025_M003",
+          "B23025_E004",
+          "B23025_M004",
+          "B23025_E005",
+          "B23025_M005",
+          "B23025_E006",
+          "B23025_M006",
+          "B23025_E007",
+          "B23025_M007"
+        ],
+        "ids_hash": "76a332b832bfe379",
+        "nyc": 2327,
+        "rows": 546335
+      },
+      "schema_version": "acs-2022-table-v1",
+      "seconds": 8.779,
+      "sha256": "8de3ac29a7d7d823ddf86f4f23986185ee23039a22bf9b6483160df6036ceac8",
+      "spatial_resolution": "national, select NYC tracts",
+      "temporal_resolution": "five-year period estimate, 90% MOE",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b23025.dat"
+    },
+    "acsdt5y2022-b25064.dat.gz": {
+      "acquired_at": "2026-12-27T08:44:07.776186+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 4053898,
+      "content": "Lossless original response bytes after HTTP content decoding",
+      "encoding": "gzip",
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "acsdt5y2022-b25064.dat.gz",
+      "period": "2018\u20132022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "bytes_original": 17221201,
+        "fields": [
+          "GEO_ID",
+          "B25064_E001",
+          "B25064_M001"
+        ],
+        "ids_hash": "76a332b832bfe379",
+        "nyc": 2327,
+        "rows": 546335
+      },
+      "schema_version": "acs-2022-table-v1",
+      "seconds": 3.232,
+      "sha256": "086228054a684d9c7816d7849cc55782c2fd5c1bb43a4be0a057f63069950a31",
+      "spatial_resolution": "national, select NYC tracts",
+      "temporal_resolution": "five-year period estimate, 90% MOE",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25064.dat"
+    },
+    "tl_2022_36005_areawater.zip": {
+      "acquired_at": "2026-12-27T08:43:31.876373+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 29446,
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "tl_2022_36005_areawater.zip",
+      "period": "2022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "crs": "EPSG:4269",
+        "features": 25,
+        "fields": [
+          "ALAND",
+          "ANSICODE",
+          "AWATER",
+          "FULLNAME",
+          "HYDROID",
+          "INTPTLAT",
+          "INTPTLON",
+          "MTFCC"
+        ],
+        "geometry": "Polygon"
+      },
+      "schema_version": "tiger-2022-v1",
+      "seconds": 0.421,
+      "sha256": "a63ec877e2f3f0de70781a8ddd75533b2e469a437f4df3a3ed942247215f08cb",
+      "spatial_resolution": "area-water polygon",
+      "temporal_resolution": "vintage",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2022/AREAWATER/tl_2022_36005_areawater.zip"
+    },
+    "tl_2022_36047_areawater.zip": {
+      "acquired_at": "2026-12-27T08:43:32.244413+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 67656,
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "tl_2022_36047_areawater.zip",
+      "period": "2022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "crs": "EPSG:4269",
+        "features": 38,
+        "fields": [
+          "ALAND",
+          "ANSICODE",
+          "AWATER",
+          "FULLNAME",
+          "HYDROID",
+          "INTPTLAT",
+          "INTPTLON",
+          "MTFCC"
+        ],
+        "geometry": "Polygon"
+      },
+      "schema_version": "tiger-2022-v1",
+      "seconds": 0.361,
+      "sha256": "44826a1517e0fdb223731f3daab327812cc9590edd26bf7dbafa75e92c1f3bf7",
+      "spatial_resolution": "area-water polygon",
+      "temporal_resolution": "vintage",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2022/AREAWATER/tl_2022_36047_areawater.zip"
+    },
+    "tl_2022_36061_areawater.zip": {
+      "acquired_at": "2026-12-27T08:43:32.596444+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 37786,
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "tl_2022_36061_areawater.zip",
+      "period": "2022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "crs": "EPSG:4269",
+        "features": 13,
+        "fields": [
+          "ALAND",
+          "ANSICODE",
+          "AWATER",
+          "FULLNAME",
+          "HYDROID",
+          "INTPTLAT",
+          "INTPTLON",
+          "MTFCC"
+        ],
+        "geometry": "Polygon"
+      },
+      "schema_version": "tiger-2022-v1",
+      "seconds": 0.346,
+      "sha256": "2bf3a54dabca4786c71be2f0bae92b1c875d6a26d5bd8bf1b4b156219f379885",
+      "spatial_resolution": "area-water polygon",
+      "temporal_resolution": "vintage",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2022/AREAWATER/tl_2022_36061_areawater.zip"
+    },
+    "tl_2022_36081_areawater.zip": {
+      "acquired_at": "2026-12-27T08:43:32.967150+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 140703,
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "tl_2022_36081_areawater.zip",
+      "period": "2022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "crs": "EPSG:4269",
+        "features": 71,
+        "fields": [
+          "ALAND",
+          "ANSICODE",
+          "AWATER",
+          "FULLNAME",
+          "HYDROID",
+          "INTPTLAT",
+          "INTPTLON",
+          "MTFCC"
+        ],
+        "geometry": "Polygon"
+      },
+      "schema_version": "tiger-2022-v1",
+      "seconds": 0.364,
+      "sha256": "f2d5d6854a00c4dea37be164bc86e50f145047ad22b7091d36c1f8e23784a076",
+      "spatial_resolution": "area-water polygon",
+      "temporal_resolution": "vintage",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2022/AREAWATER/tl_2022_36081_areawater.zip"
+    },
+    "tl_2022_36085_areawater.zip": {
+      "acquired_at": "2026-12-27T08:43:33.470188+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 82106,
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "tl_2022_36085_areawater.zip",
+      "period": "2022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "crs": "EPSG:4269",
+        "features": 152,
+        "fields": [
+          "ALAND",
+          "ANSICODE",
+          "AWATER",
+          "FULLNAME",
+          "HYDROID",
+          "INTPTLAT",
+          "INTPTLON",
+          "MTFCC"
+        ],
+        "geometry": "Polygon"
+      },
+      "schema_version": "tiger-2022-v1",
+      "seconds": 0.498,
+      "sha256": "8ba85d4ac7bf10936686523a323ea8f03e4f04e4fa5f8343db6c5ee254ae29e1",
+      "spatial_resolution": "area-water polygon",
+      "temporal_resolution": "vintage",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2022/AREAWATER/tl_2022_36085_areawater.zip"
+    },
+    "tl_2022_36_tract.zip": {
+      "acquired_at": "2026-12-27T08:43:31.443152+00:00",
+      "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+      "bytes": 8816194,
+      "license": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+      "name": "tl_2022_36_tract.zip",
+      "period": "2022",
+      "provider": "U.S. Census Bureau",
+      "quality": "schema_verified",
+      "refresh": "annual",
+      "schema": {
+        "crs": "EPSG:4269",
+        "features": 5411,
+        "fields": [
+          "ALAND",
+          "AWATER",
+          "COUNTYFP",
+          "FUNCSTAT",
+          "GEOID",
+          "INTPTLAT",
+          "INTPTLON",
+          "MTFCC",
+          "NAME",
+          "NAMELSAD",
+          "STATEFP",
+          "TRACTCE"
+        ],
+        "geometry": "Polygon"
+      },
+      "schema_version": "tiger-2022-v1",
+      "seconds": 3.901,
+      "sha256": "bdcf98e684c07df194ed29af7aaa7e183bce47cda65672701714ff3820e1b568",
+      "spatial_resolution": "Census tract",
+      "temporal_resolution": "vintage",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2022/TRACT/tl_2022_36_tract.zip"
+    }
+  },
+  "id": "0447ea52c2355ef7",
+  "summary": {
+    "archives": 20,
+    "bytes": 88348841,
+    "counties": [
+      "36005",
+      "36047",
+      "36061",
+      "36081",
+      "36085"
+    ],
+    "tables": 7,
+    "tracts": 2327
+  }
+}
