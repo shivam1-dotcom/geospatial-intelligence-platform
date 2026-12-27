@@ -46,3 +46,23 @@ Use `uv run --extra research python scripts/temporal_study.py` after a complete 
 - Use expanding chronological origins at the start of March and April, with the previous months for training. Score hourly origins before the next embargo, cap each training fold at 100,000 rows and use eight seeded Optuna trials, including the reference parameter set. No May or June outcomes enter that search.
 - Estimate 5th, median and 95th quantiles separately. Preserve a count of crossings before rearrangement. Use nonnegative sorting, then a nonshrinking split-conformal correction on the May calibration period. Inspect airport coverage separately.
 - Store longer-window experiments outside the dashboard registry. A previous-day 24-hour window usually cannot be known at the specified issue time. The day baseline uses the documented persistence fallback when seasonal data are unavailable.
+
+### Citywide results on June 2024
+
+The [25 fitted comparisons](reports/tabular-full.json) use the same frozen dataset and deterministic per-seed sampling. These exploratory comparisons followed the initial reference release. Reusing June to identify another promising model does not provide an independent confirmation of its future advantage.
+
+| Seed 42, standard features | 15 min MAE | 30 min MAE | 60 min MAE | 60 min coverage |
+|---|---:|---:|---:|---:|
+| LightGBM reference | 1.184 | 1.970 | 3.448 | 89.95% |
+| XGBoost | 1.128 | 1.866 | 3.222 | 90.08% |
+| Random forest | 1.161 | 1.947 | 3.409 | 90.09% |
+| CatBoost | 1.183 | 1.999 | 3.540 | 90.16% |
+| NB2 | 1.343 | 2.341 | 4.220 | 89.81% |
+
+Averaging the daily absolute errors for seeds 42, 11 and 97 before the block bootstrap gives the following 60-minute contrasts. Negative change means that the first design makes fewer errors. Brackets indicate 95% intervals across resampled dates.
+
+- **Neighbour lags** reduced MAE by 0.0104 pickups per zone-window [−0.0175, −0.0029] compared with removing the two neighbour features. Only 22 of 30 dates improved. Seed 42 individually favored the smaller model by 0.0043. The aggregate improvement is small. The standard seed 42 model still leaves spatially structured residuals (mean zone bias Moran's I 0.310, permutation p = 0.001).
+- **Weather** increased MAE by 0.0419 [+0.0143, +0.0735]. Ten dates improved. A single grid point, measurement latency and a single test month limit generalization. This cannot determine whether issuing actual forecasts of upcoming conditions would help.
+- **Unseen geography** compares two refits at seed 42, each excluding the target borough. Local histories reduced MAE from 7.311 to 1.948 in Queens (change −5.364 [−5.563, −5.153]) and from 1.791 to 1.020 in Brooklyn (−0.771 [−0.816, −0.728]). Both improved on all 30 dates. Even warm transfer missed the nominal 90% band in both areas, with 87.35% and 86.47% empirical coverage respectively. Recalibration merits testing before transferring any pickup service.
+
+The report stores means of absolute LightGBM TreeSHAP contributions on the raw log-rate scale. Correlated histories can redistribute credit between features. No attribution establishes a causal effect.
