@@ -1,6 +1,6 @@
 # Local application stack
 
-Use a recent Docker Engine with the Compose v2 or later CLI, BuildKit and Linux containers. The locked PostGIS build targets linux/amd64. On other architectures use emulation or test a compatible PostGIS build first. Run these commands from the repository root.
+Use a recent Docker Engine with Docker Compose 2.30 or later, BuildKit and Linux containers. The locked PostGIS build targets linux/amd64. On other architectures use emulation or test a compatible PostGIS build first. Run these commands from the repository root.
 
 ```sh
 cp .env.example .env  # only on first setup, if you have no local configuration
@@ -44,3 +44,9 @@ The default stack intentionally provides a small analytical warehouse and a hist
 From the project root with the locked Python dependencies installed, run `python -m scripts.check_stack --report runs/compose-check.json`. Override `--url` and `--mlflow` for different ports. The verifier accepts only loopback HTTP origins, uses the operator file if configured, and never forwards that key to tracking. It verifies March pickup totals against the archived bins, reproduces a local XGBoost explanation, revalidates a cached frame, submits a real batch job, checks its digest and compares the predictions with the direct API. It also seeks two frames on a WebSocket and queries the tracking server.
 
 For the single-process demo built with the research extra and no PostGIS connection use `python -m scripts.check_stack --mode local --url http://127.0.0.1:8000`. In both cases the server and checkout must use the same NYC release. Rerunning the check reuses the completed job and verifies persistence.
+
+## Inspect the training evidence
+
+The [tracking start hook](https://docs.docker.com/compose/how-tos/lifecycle/) waits for the local MLflow server and mirrors both historical release packages into **NYC historical releases**. Select the two runs in the experiment view and compare `selection_model_mae`, `readiness_model_coverage` and `fit_seconds`. The time shown in the run list is the import time. Original completion time, run ID, revision and version are tags. The hardware and model parameters refer to the original fit. The importer checks the card, native file, metrics and source identity on every start. Run `docker compose exec tracking python -m infra.containers.import_runs` to repeat the verification.
+
+Setting `GEOMIND_IMPORT_HISTORY=false` disables the import. The importer has no authority to register or promote versions. For real training against this server, point `GEOMIND_MLFLOW_URI` at its loopback URL and use the [model operations workflow](../../docs/OPERATIONS.md) with a fresh journal directory. The UI and artifacts are trusted local services. Never load arbitrary models from an untrusted tracking server.

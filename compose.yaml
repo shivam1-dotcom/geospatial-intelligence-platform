@@ -179,6 +179,10 @@ services:
   tracking:
     image: geomind-tracking:local
     pull_policy: never
+    environment:
+      GEOMIND_IMPORT_HISTORY: "${GEOMIND_IMPORT_HISTORY:-true}"
+    post_start:
+      - command: ["python", "-m", "infra.containers.import_runs"]
     build:
       context: .
       target: tracking
