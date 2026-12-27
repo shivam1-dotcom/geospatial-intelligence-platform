@@ -124,6 +124,14 @@ def osm_command(local: Path | None = None, refresh: bool = False) -> None:
     emit(download(Settings(), local, refresh))
 
 
+@data_app.command("traffic")
+def traffic_command(refresh: bool = False) -> None:
+    """Download and reconcile DOT link speeds and independent recorder counts."""
+    from geomind.ingestion.dot import download
+
+    emit(download(Settings(), refresh))
+
+
 @data_app.command("weather")
 def weather_command(refresh: bool = False) -> None:
     """Acquire non-commercial historical IFS estimates from Open-Meteo for the NYC study."""

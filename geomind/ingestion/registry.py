@@ -1,5 +1,6 @@
 """Small content-addressed lake. Manifests contain public URLs only."""
 
+import gzip
 import shutil
 import tempfile
 import time
@@ -64,6 +65,7 @@ def acquire(
     refresh: bool = False,
     attempts: int = 3,
     local: Path | None = None,
+    pack_gzip: bool = False,
 ) -> dict[str, Any]:
     manifest = receipt(home, source)
     if manifest.exists() and not refresh:
@@ -86,10 +88,21 @@ def acquire(
             try:
                 with client.stream("GET", source.url) as response:
                     response.raise_for_status()
+                    size = 0
                     with tmp.open("wb") as handle:
-                        for chunk in response.iter_bytes(chunk_size=1024 * 1024):
-                            handle.write(chunk)
-                    if not tmp.stat().st_size:
+                        if pack_gzip:
+                            # Preserve exact decoded bytes. Fix the gzip envelope to make reruns stable.
+                            with gzip.GzipFile(
+                                filename="", fileobj=handle, mode="wb", mtime=0, compresslevel=3
+                            ) as archive:
+                                for chunk in response.iter_bytes(chunk_size=256 * 1024):
+                                    size += len(chunk)
+                                    archive.write(chunk)
+                        else:
+                            for chunk in response.iter_bytes(chunk_size=1024 * 1024):
+                                size += len(chunk)
+                                handle.write(chunk)
+                    if not size:
                         raise ValueError("Empty download")
                 break
             except (httpx.HTTPError, ValueError):
@@ -120,6 +133,9 @@ def acquire(
             "seconds": round(time.perf_counter() - start, 3),
             "schema": details,
         }
+        if pack_gzip:
+            result["encoding"] = "gzip"
+            result["content"] = "Lossless original response bytes after HTTP content decoding"
         write_json(raw.with_suffix(raw.suffix + ".json"), result)
         write_json(manifest, result)
     return result

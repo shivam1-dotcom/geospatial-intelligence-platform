@@ -133,3 +133,8 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Replayed every XGBoost prediction from its native UBJ file. All 2,271,268 values matched. The initial publication check caught differing Git heads during training. The training implementation fingerprints agreed, so the revised manifest preserves exact member revisions as well as the shared source ID. Verified explanation additivity on 6,144 rows. Eleven model, report and scenario tests passed.
 
 - Added the matched forecast comparison, error-difference intervals, XGBoost TreeSHAP attribution, and a separate street-name layer that follows the close-zoom route map. Production TypeScript and export succeeded. Confirmed the forecast and both route cases in Chrome and reviewed refreshed route and reach screenshots.
+
+### NYC DOT acquisition
+
+- Inspected the official catalog, field dictionaries, actual response headers, licensing and historical timestamp coverage. Verified a daily CSV fallback after a two-month grouped geometry request timed out. Reconciled 61 partitions to 2,123,513 provider-reported link observations and fetched 69,283 independent sampled volume counts. Added a frozen topology export and ran the cached workflow again.
+- Six open-data and ingestion tests passed, covering shape, type and column errors, truncated downloads, duplicate cache paths, content decoding and independent totals.
