@@ -60,3 +60,22 @@ test("run a shared policy comparison with applied parameters", async ({ page }) 
   expect(run.comparison.results).toHaveLength(5);
   expect(run.allocation.allocated.reduce((x: number, y: number) => x + y, 0)).toEqual(945);
 });
+
+test("withhold a download if the received bytes do not match the job", async ({ page }) => {
+  await page.goto("/");
+  await click(page, "Reports");
+  await click(page, "Background jobs");
+  await click(page, "Queue report");
+  const row = page.locator(".job-row.focused");
+  await expect(row).toContainText("succeeded", { timeout: 90000 });
+  let saved = false;
+  page.on("download", () => {
+    saved = true;
+  });
+  await page.route("**/api/v1/jobs/*/result", (route) =>
+    route.fulfill({ status: 200, json: { incomplete: true } }),
+  );
+  await row.getByRole("button", { name: "Download Report result" }).click();
+  await expect(page.getByText(/did not match its job receipt/)).toBeVisible();
+  expect(saved).toBe(false);
+});

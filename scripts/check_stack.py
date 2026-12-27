@@ -74,10 +74,13 @@ def task(client: httpx.Client, first: int, release: str) -> dict:
         time.sleep(0.5)
     else:
         raise TimeoutError("Worker delivery timed out")
-    job = client.get(url + "/result").raise_for_status()
+    job = client.get(url + "/result", headers={"Accept-Encoding": "identity"}).raise_for_status()
     digest = hashlib.sha256(job.content).hexdigest()
     require(record["result"]["sha256"] == digest, "Delivery digest differs")
     require(job.headers["etag"] == f'"{digest}"', "Unexpected job ETag")
+    encoded = client.get(url + "/result", headers={"Accept-Encoding": "gzip"}).raise_for_status()
+    require(encoded.content == job.content, "Decoded bytes differ from identity representation")
+    require(encoded.headers["etag"].removeprefix("W/") == f'"{digest}"', "Unexpected proxy ETag")
     delivery = job.json()
     require(delivery.pop("submitted_generation") == delivery["generation"], "Generation changed")
     direct = client.post(API + "/forecast/batch", json=body).raise_for_status().json()
@@ -86,6 +89,14 @@ def task(client: httpx.Client, first: int, release: str) -> dict:
     require(repeated.headers["location"] == url and repeated.json() == record, "Duplicate job")
     return {
         "sha256": digest,
+        "encodings": [
+            "identity",
+            *(
+                [encoded.headers["content-encoding"]]
+                if "content-encoding" in encoded.headers
+                else []
+            ),
+        ],
         "initial_status": submitted.json()["status"],
         "attempts": record["attempts"],
         "generation": delivery["generation"],

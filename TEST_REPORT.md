@@ -153,3 +153,5 @@ The isolated MLflow test ran twice against a fresh local database. It inserted b
 ### Compose recovery
 
 Six negative-path backup tests passed. On the isolated local Docker host, PostgreSQL 17 with PostGIS 3.6.4 produced a 1,731,881-byte custom archive. The backup and checks took 11.630 s. Restore to a new database and comparison took 19.092 s. [Digest report](reports/compose-restore.json) covers 47,866 daily measurements and the ordered names, boroughs, anchors and full polygon geometries of 263 zones. This exercise used the existing role definitions and compact database. The archive stays outside Git.
+
+The Compose worker produced the same SHA-256 as the SQLite worker for the first four historical issues and zones 132 and 230. The initial check incorrectly expected a strong ETag on the compressed representation. After handling the weak gzip validator, the live test verified both response bodies against the original digest and matched the direct API. One intervening attempt lost the WSL connection. Four Chrome cases then passed on the Windows production export, including refusal to save a truncated substitute.

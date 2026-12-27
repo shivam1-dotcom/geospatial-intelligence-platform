@@ -165,12 +165,15 @@ export function JobPanel({
     }
   }
   async function retrieve(row: Job) {
+    if (!row.result) return;
     setFailure("");
     setBusy(true);
     try {
       await download(
         "jobs/" + row.id + "/result",
         "GeoMind-" + row.kind + "-" + row.id.slice(0, 12) + ".json",
+        undefined,
+        row.result,
       );
     } catch (e) {
       setFailure((e as Error).message);
