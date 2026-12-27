@@ -302,6 +302,7 @@ def create_app(
         )
 
     from backend.anomalies import routes as anomaly_routes
+    from backend.catalog import routes as catalog_routes
     from backend.civic import routes as civic_routes
     from backend.copilot.api import routes as copilot_routes
     from backend.copilot.engine import Copilot
@@ -327,6 +328,7 @@ def create_app(
     api.include_router(planning_routes(data))
     api.include_router(pattern_routes(data))
     api.include_router(service_routes(data))
+    api.include_router(catalog_routes(data))
     api.include_router(hardware_routes(ROOT / "reports"))
     explainer = Explainer(data)
     copilot = Copilot.configured(data, explainer)
