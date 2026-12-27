@@ -41,3 +41,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Seven satellite input tests passed. They exercise all nine contracts, unsafe URLs, ephemeral access redaction, outward extent rounding, type and CRS validation, no interpolation, and deliberate pixel checksum mismatch. Static checks passed for the new package.
 
 - All 12 satellite tests passed together. The five grid cases cover normalized difference calculations, small denominators, a complete-spectrum mosaic, cloud expansion, missing native cells, voting, QA bit flags and a named-band polygon clip. The documented Central Park rectangle also produced a real 160 × 208 three-band EPSG:32618 raster.
+
+- Six spatial evaluation cases exercise paired date exclusion, 1.28 km separation, normalization guards, irregular overlapping windows, unavailable labels, threshold ties and tree serialization. For the fitted forest, 8,471 vectors matched the sklearn probabilities to a maximum difference of 1.67 × 10⁻¹⁵.
