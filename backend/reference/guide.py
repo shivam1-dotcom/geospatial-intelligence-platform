@@ -29,7 +29,7 @@ BODIES: dict[str, dict[str, Any]] = {
     },
     "fleet/allocate": SCENARIO,
     "simulation/run": SCENARIO,
-    "simulation/compare": {**SCENARIO, "volume_multiplier": 1.15},
+    "simulation/compare": {**SCENARIO, "volume_multiplier": 1.2},
     "copilot/chat": CHAT,
     "copilot/report": CHAT,
     "forecast/batch": BATCH,

@@ -1066,7 +1066,7 @@ def dispatch(
     presets: dict[str, dict[str, Any]] = {
         "reference": {},
         "surge": {"volume_multiplier": 1.2},
-        "heavy-rain": {"volume_multiplier": 1.15, "slowdown": 1.4},
+        "heavy-rain": {"volume_multiplier": 1.2, "slowdown": 1.4},
         "event": {"event_zone": 230, "event_extra": 1.0},
         "closure": {"closed_zones": [230]},
     }

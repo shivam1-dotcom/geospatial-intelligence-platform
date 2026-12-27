@@ -1,0 +1,58 @@
+{
+  "fleet": {
+    "reference": {
+      "index": 14660,
+      "horizon": 60,
+      "vehicles": 1500,
+      "model": "lightgbm",
+      "policy": "robust",
+      "seed": 42
+    },
+    "variants": {
+      "demand": {
+        "volume_multiplier": 1.2
+      },
+      "rain": {
+        "volume_multiplier": 1.2,
+        "slowdown": 1.4
+      },
+      "event": {
+        "event_zone": 230,
+        "event_extra": 1
+      },
+      "fewer_cars": {
+        "vehicles": 1200,
+        "reference_vehicles": 1500
+      },
+      "budget": {
+        "budget": 75
+      }
+    }
+  },
+  "route": {
+    "reference": "examples/route.json",
+    "closed": [
+      44165030
+    ]
+  },
+  "facilities": [
+    {
+      "business": "hub",
+      "p": 1,
+      "minutes": 10,
+      "delay_factor": 1.25
+    },
+    {
+      "business": "hospital",
+      "p": 3,
+      "minutes": 10,
+      "delay_factor": 1.25
+    },
+    {
+      "business": "charging",
+      "p": 2,
+      "minutes": 10,
+      "delay_factor": 1.25
+    }
+  ]
+}

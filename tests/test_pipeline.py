@@ -34,6 +34,8 @@ def test_offline_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         if args[0] == "optimize":
             assert sum(payload["allocation"]["allocated"]) == 500
         if args[0] == "simulate":
+            assert payload["parameters"]["volume_multiplier"] == 1.2
+            assert payload["parameters"]["slowdown"] == 1.4
             c = payload["comparison"]
             assert c["simulated_requests"] > c["observed_pickups"]
     assert runner.invoke(app, ["simulate", "--scenario", "invalid"]).exit_code != 0

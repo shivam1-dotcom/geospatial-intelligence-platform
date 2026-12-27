@@ -1,0 +1,1481 @@
+{
+  "dataset": "f9a0cfd4c17ed85c",
+  "facilities": {
+    "charging": {
+      "archive": "a3d101431aaef4a7",
+      "assumptions": [
+        "OSM charging points do not establish working plugs, capacity, electricity supply or current availability.",
+        "Historical screening anchors at named junctions. No parcels, commercial lease quotes, pedestrian volumes, business outcomes or zoning permissions are observed. Road-class estimates exclude access from a location to its snapped junction.",
+        "Add sites to the mapped peer network. Count residents once using their fastest drive. Ignore queues and service capacity.",
+        "Candidate boroughs restrict additions only. Compare the same supported population across the city.",
+        "In the delay test, multiply all road times in both networks by the chosen factor. Keep the sites fixed.",
+        "Monthly costs are supplied scenarios in USD. No costs are inferred from census rents."
+      ],
+      "census": "5493ba985875a8c4",
+      "direction": "inbound",
+      "eligible": 40,
+      "feasible": true,
+      "id": "e4dfc02e587840a4",
+      "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+      "mapped_peers": 69,
+      "reason": null,
+      "reference_junctions": 64,
+      "request": {
+        "areas": [],
+        "business": "charging",
+        "delay_factor": 1.25,
+        "fixed": [],
+        "minutes": 10,
+        "monthly_budget": null,
+        "monthly_costs": {},
+        "objective": "max_cover",
+        "p": 2,
+        "unit_cost": null
+      },
+      "result": {
+        "admissible_sets": 780,
+        "boroughs": {
+          "Bronx": {
+            "baseline": {
+              "mean_minutes": 10.267594559480616,
+              "outside": 829656.8276131155,
+              "share": 0.4230238364788531,
+              "within": 608282.6923662182
+            },
+            "gained": 517474.3849125934,
+            "population": 1437939.5199793337,
+            "saved_minutes_per_person": 2.1973650471105284,
+            "scenario": {
+              "mean_minutes": 8.070229512370087,
+              "outside": 312182.44270052225,
+              "share": 0.7828959852880258,
+              "within": 1125757.0772788115
+            }
+          },
+          "Brooklyn": {
+            "baseline": {
+              "mean_minutes": 7.4125911983621595,
+              "outside": 603163.4855338046,
+              "share": 0.7748816500388647,
+              "within": 2076153.7964111613
+            },
+            "gained": 348467.2595866889,
+            "population": 2679317.281944966,
+            "saved_minutes_per_person": 1.0254453666163812,
+            "scenario": {
+              "mean_minutes": 6.387145831745778,
+              "outside": 254696.22594711557,
+              "share": 0.9049398786536297,
+              "within": 2424621.0559978504
+            }
+          },
+          "Manhattan": {
+            "baseline": {
+              "mean_minutes": 3.1072128764108835,
+              "outside": 7411.4087219603825,
+              "share": 0.9954969576995223,
+              "within": 1638455.5912780396
+            },
+            "gained": 0.0,
+            "population": 1645867.0,
+            "saved_minutes_per_person": 6.415487419308974e-05,
+            "scenario": {
+              "mean_minutes": 3.1071487215366904,
+              "outside": 7411.4087219603825,
+              "share": 0.9954969576995223,
+              "within": 1638455.5912780396
+            }
+          },
+          "Queens": {
+            "baseline": {
+              "mean_minutes": 7.529820061720476,
+              "outside": 396624.06596052577,
+              "share": 0.8319756454083755,
+              "within": 1963891.270786355
+            },
+            "gained": 4.210880939783289,
+            "population": 2360515.336746881,
+            "saved_minutes_per_person": 0.01707736570271745,
+            "scenario": {
+              "mean_minutes": 7.512742696017758,
+              "outside": 396619.8550795859,
+              "share": 0.8319774292904263,
+              "within": 1963895.4816672949
+            }
+          },
+          "Staten Island": {
+            "baseline": {
+              "mean_minutes": 9.572329151387011,
+              "outside": 203090.06123993266,
+              "share": 0.5873975491506881,
+              "within": 289127.23126981047
+            },
+            "gained": 0.0,
+            "population": 492217.2925097431,
+            "saved_minutes_per_person": 0.0,
+            "scenario": {
+              "mean_minutes": 9.572329151387011,
+              "outside": 203090.06123993266,
+              "share": 0.5873975491506881,
+              "within": 289127.23126981047
+            }
+          }
+        },
+        "city": {
+          "baseline": {
+            "mean_minutes": 7.22213107922472,
+            "outside": 2039945.8490693392,
+            "share": 0.7632335374476829,
+            "within": 6575910.582111585
+          },
+          "gained": 865945.8553802221,
+          "population": 8615856.431180924,
+          "saved_minutes_per_person": 0.6903072904099883,
+          "scenario": {
+            "mean_minutes": 6.531823788814732,
+            "outside": 1173999.993689117,
+            "share": 0.863739605799327,
+            "within": 7441856.437491807
+          }
+        },
+        "delayed": {
+          "baseline": {
+            "mean_minutes": 9.027663849030903,
+            "outside": 3415756.0426692376,
+            "share": 0.603550027794386,
+            "within": 5200100.388511687
+          },
+          "gained": 655092.3028912011,
+          "population": 8615856.431180924,
+          "saved_minutes_per_person": 0.8628841130124876,
+          "scenario": {
+            "mean_minutes": 8.164779736018415,
+            "outside": 2760663.7397780363,
+            "share": 0.6795833633221708,
+            "within": 5855192.691402888
+          }
+        },
+        "monthly_cost": null,
+        "overlap": 0.0,
+        "proposed": [
+          {
+            "area": "Brooklyn",
+            "id": 42508200,
+            "name": "East 76th Street & Flatlands Avenue",
+            "point": [
+              -73.916227,
+              40.6336043
+            ],
+            "unique_gain": 348467.2595866889,
+            "zone": 39
+          },
+          {
+            "area": "Bronx",
+            "id": 42781346,
+            "name": "Gleason Avenue & Taylor Avenue",
+            "point": [
+              -73.8649862,
+              40.8300578
+            ],
+            "unique_gain": 517478.59579353314,
+            "zone": 212
+          }
+        ],
+        "sets_evaluated": 780
+      },
+      "sources": [
+        "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+        "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+        "Road and place snapshot 2024-01-01T21:21:15Z"
+      ],
+      "unsupported_people": 6610.568819076832
+    },
+    "hospital": {
+      "archive": "a3d101431aaef4a7",
+      "assumptions": [
+        "Drive access to mapped hospitals excludes capacity and capability. This is unsuitable for clinical or emergency use.",
+        "Historical screening anchors at named junctions. No parcels, commercial lease quotes, pedestrian volumes, business outcomes or zoning permissions are observed. Road-class estimates exclude access from a location to its snapped junction.",
+        "Add sites to the mapped peer network. Count residents once using their fastest drive. Ignore queues and service capacity.",
+        "Candidate boroughs restrict additions only. Compare the same supported population across the city.",
+        "In the delay test, multiply all road times in both networks by the chosen factor. Keep the sites fixed.",
+        "Monthly costs are supplied scenarios in USD. No costs are inferred from census rents."
+      ],
+      "census": "5493ba985875a8c4",
+      "direction": "inbound",
+      "eligible": 40,
+      "feasible": true,
+      "id": "410c8d147ab0db77",
+      "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+      "mapped_peers": 104,
+      "reason": null,
+      "reference_junctions": 102,
+      "request": {
+        "areas": [],
+        "business": "hospital",
+        "delay_factor": 1.25,
+        "fixed": [],
+        "minutes": 10,
+        "monthly_budget": null,
+        "monthly_costs": {},
+        "objective": "max_cover",
+        "p": 3,
+        "unit_cost": null
+      },
+      "result": {
+        "admissible_sets": 9880,
+        "boroughs": {
+          "Bronx": {
+            "baseline": {
+              "mean_minutes": 4.307211296490999,
+              "outside": 17369.41815277934,
+              "share": 0.9879206198094973,
+              "within": 1420570.1018265544
+            },
+            "gained": 0.0,
+            "population": 1437939.5199793337,
+            "saved_minutes_per_person": 0.0,
+            "scenario": {
+              "mean_minutes": 4.307211296490999,
+              "outside": 17369.41815277934,
+              "share": 0.9879206198094973,
+              "within": 1420570.1018265544
+            }
+          },
+          "Brooklyn": {
+            "baseline": {
+              "mean_minutes": 4.317434522486513,
+              "outside": 22728.863522954285,
+              "share": 0.9915169197481326,
+              "within": 2656588.4184220117
+            },
+            "gained": 10117.933075077684,
+            "population": 2679317.281944966,
+            "saved_minutes_per_person": 0.012033588820073327,
+            "scenario": {
+              "mean_minutes": 4.30540093366644,
+              "outside": 12610.930447876453,
+              "share": 0.9952932299086572,
+              "within": 2666706.3514970895
+            }
+          },
+          "Manhattan": {
+            "baseline": {
+              "mean_minutes": 2.517725058927427,
+              "outside": 0.0,
+              "share": 1.0,
+              "within": 1645867.0
+            },
+            "gained": 0.0,
+            "population": 1645867.0,
+            "saved_minutes_per_person": 0.0,
+            "scenario": {
+              "mean_minutes": 2.517725058927427,
+              "outside": 0.0,
+              "share": 1.0,
+              "within": 1645867.0
+            }
+          },
+          "Queens": {
+            "baseline": {
+              "mean_minutes": 5.545963293779119,
+              "outside": 165283.9566804734,
+              "share": 0.9299797149768755,
+              "within": 2195231.3800664074
+            },
+            "gained": 25352.544516767302,
+            "population": 2360515.336746881,
+            "saved_minutes_per_person": 0.20653877067662485,
+            "scenario": {
+              "mean_minutes": 5.339424523102494,
+              "outside": 139931.41216370603,
+              "share": 0.9407199733103403,
+              "within": 2220583.9245831748
+            }
+          },
+          "Staten Island": {
+            "baseline": {
+              "mean_minutes": 9.716419161120086,
+              "outside": 233393.8677776382,
+              "share": 0.5258316371056421,
+              "within": 258823.42473210493
+            },
+            "gained": 166472.5173481529,
+            "population": 492217.2925097431,
+            "saved_minutes_per_person": 2.910003727436612,
+            "scenario": {
+              "mean_minutes": 6.806415433683474,
+              "outside": 66921.35042948532,
+              "share": 0.864041041532159,
+              "within": 425295.9420802578
+            }
+          }
+        },
+        "city": {
+          "baseline": {
+            "mean_minutes": 4.616958061634779,
+            "outside": 438776.10613384657,
+            "share": 0.9490734194982743,
+            "within": 8177080.325047078
+          },
+          "gained": 201942.99493999788,
+          "population": 8615856.431180924,
+          "saved_minutes_per_person": 0.22657456165956535,
+          "scenario": {
+            "mean_minutes": 4.390383499975214,
+            "outside": 236833.11119384877,
+            "share": 0.972511947815571,
+            "within": 8379023.319987075
+          }
+        },
+        "delayed": {
+          "baseline": {
+            "mean_minutes": 5.7711975770434725,
+            "outside": 927764.9720173515,
+            "share": 0.8923188914035574,
+            "within": 7688091.459163573
+          },
+          "gained": 223651.26058566038,
+          "population": 8615856.431180924,
+          "saved_minutes_per_person": 0.2832182020744547,
+          "scenario": {
+            "mean_minutes": 5.487979374969018,
+            "outside": 704113.7114316914,
+            "share": 0.9182769911435046,
+            "within": 7911742.719749233
+          }
+        },
+        "monthly_cost": null,
+        "overlap": 0.0,
+        "proposed": [
+          {
+            "area": "Queens",
+            "id": 42890657,
+            "name": "120th Street & 94th Avenue",
+            "point": [
+              -73.826804,
+              40.693995
+            ],
+            "unique_gain": 35470.47759184499,
+            "zone": 197
+          },
+          {
+            "area": "Staten Island",
+            "id": 42976511,
+            "name": "Abingdon Avenue & Katan Avenue",
+            "point": [
+              -74.156721,
+              40.551982
+            ],
+            "unique_gain": 76206.26125915683,
+            "zone": 109
+          },
+          {
+            "area": "Staten Island",
+            "id": 42981040,
+            "name": "Renfrew Place & Richmond Avenue",
+            "point": [
+              -74.1473396,
+              40.6256358
+            ],
+            "unique_gain": 90266.25608899607,
+            "zone": 156
+          }
+        ],
+        "sets_evaluated": 9880
+      },
+      "sources": [
+        "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+        "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+        "Road and place snapshot 2024-01-01T21:21:15Z"
+      ],
+      "unsupported_people": 6610.568819076832
+    },
+    "hub": {
+      "archive": "a3d101431aaef4a7",
+      "assumptions": [
+        "The comparison set includes logistics offices, post offices and parcel lockers. No parcel volume, depot availability or truck access is observed.",
+        "Historical screening anchors at named junctions. No parcels, commercial lease quotes, pedestrian volumes, business outcomes or zoning permissions are observed. Road-class estimates exclude access from a location to its snapped junction.",
+        "Add sites to the mapped peer network. Count residents once using their fastest drive. Ignore queues and service capacity.",
+        "Candidate boroughs restrict additions only. Compare the same supported population across the city.",
+        "In the delay test, multiply all road times in both networks by the chosen factor. Keep the sites fixed.",
+        "Monthly costs are supplied scenarios in USD. No costs are inferred from census rents."
+      ],
+      "census": "5493ba985875a8c4",
+      "direction": "outbound",
+      "eligible": 40,
+      "feasible": true,
+      "id": "3d40249d5f01e7a3",
+      "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+      "mapped_peers": 306,
+      "reason": null,
+      "reference_junctions": 301,
+      "request": {
+        "areas": [],
+        "business": "hub",
+        "delay_factor": 1.25,
+        "fixed": [],
+        "minutes": 10,
+        "monthly_budget": null,
+        "monthly_costs": {},
+        "objective": "max_cover",
+        "p": 1,
+        "unit_cost": null
+      },
+      "result": {
+        "admissible_sets": 40,
+        "boroughs": {
+          "Bronx": {
+            "baseline": {
+              "mean_minutes": 2.680870733717834,
+              "outside": 0.0,
+              "share": 1.0,
+              "within": 1437939.5199793337
+            },
+            "gained": 0.0,
+            "population": 1437939.5199793337,
+            "saved_minutes_per_person": 0.0,
+            "scenario": {
+              "mean_minutes": 2.680870733717834,
+              "outside": 0.0,
+              "share": 1.0,
+              "within": 1437939.5199793337
+            }
+          },
+          "Brooklyn": {
+            "baseline": {
+              "mean_minutes": 2.799342401483329,
+              "outside": 11733.918911957182,
+              "share": 0.9956205564040406,
+              "within": 2667583.3630330088
+            },
+            "gained": 11495.791492504017,
+            "population": 2679317.281944966,
+            "saved_minutes_per_person": 0.13629119434820813,
+            "scenario": {
+              "mean_minutes": 2.663051207135121,
+              "outside": 238.12741945311427,
+              "share": 0.9999111238444742,
+              "within": 2679079.154525513
+            }
+          },
+          "Manhattan": {
+            "baseline": {
+              "mean_minutes": 1.4038739238952451,
+              "outside": 49.603711975272745,
+              "share": 0.9999698616522628,
+              "within": 1645817.3962880247
+            },
+            "gained": 0.0,
+            "population": 1645867.0,
+            "saved_minutes_per_person": 0.0,
+            "scenario": {
+              "mean_minutes": 1.4038739238952451,
+              "outside": 49.603711975272745,
+              "share": 0.9999698616522628,
+              "within": 1645817.3962880247
+            }
+          },
+          "Queens": {
+            "baseline": {
+              "mean_minutes": 2.7301516359944458,
+              "outside": 3795.9297539773397,
+              "share": 0.9983919063371948,
+              "within": 2356719.4069929034
+            },
+            "gained": 0.0,
+            "population": 2360515.336746881,
+            "saved_minutes_per_person": 0.0,
+            "scenario": {
+              "mean_minutes": 2.7301516359944458,
+              "outside": 3795.9297539773397,
+              "share": 0.9983919063371948,
+              "within": 2356719.4069929034
+            }
+          },
+          "Staten Island": {
+            "baseline": {
+              "mean_minutes": 4.283911321036909,
+              "outside": 6726.7539155216655,
+              "share": 0.9863337716535253,
+              "within": 485490.53859422146
+            },
+            "gained": 0.0,
+            "population": 492217.2925097431,
+            "saved_minutes_per_person": 0.0,
+            "scenario": {
+              "mean_minutes": 4.283911321036909,
+              "outside": 6726.7539155216655,
+              "share": 0.9863337716535253,
+              "within": 485490.53859422146
+            }
+          }
+        },
+        "city": {
+          "baseline": {
+            "mean_minutes": 2.5788528896135317,
+            "outside": 22306.20629343018,
+            "share": 0.9974110285528083,
+            "within": 8593550.224887494
+          },
+          "gained": 11495.791492504017,
+          "population": 8615856.431180924,
+          "saved_minutes_per_person": 0.04238317517368584,
+          "scenario": {
+            "mean_minutes": 2.536469714439846,
+            "outside": 10810.414800927043,
+            "share": 0.9987452884240499,
+            "within": 8605046.016379997
+          }
+        },
+        "delayed": {
+          "baseline": {
+            "mean_minutes": 3.223566112016917,
+            "outside": 86596.64084839821,
+            "share": 0.9899491546150881,
+            "within": 8529259.790332526
+          },
+          "gained": 42206.99575836988,
+          "population": 8615856.431180924,
+          "saved_minutes_per_person": 0.05297896896710874,
+          "scenario": {
+            "mean_minutes": 3.1705871430498083,
+            "outside": 44389.64509002864,
+            "share": 0.9948479126312526,
+            "within": 8571466.786090896
+          }
+        },
+        "monthly_cost": null,
+        "overlap": 0.0,
+        "proposed": [
+          {
+            "area": "Brooklyn",
+            "id": 42508200,
+            "name": "East 76th Street & Flatlands Avenue",
+            "point": [
+              -73.916227,
+              40.6336043
+            ],
+            "unique_gain": 11495.791492504017,
+            "zone": 39
+          }
+        ],
+        "sets_evaluated": 40
+      },
+      "sources": [
+        "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+        "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+        "Road and place snapshot 2024-01-01T21:21:15Z"
+      ],
+      "unsupported_people": 6610.568819076832
+    }
+  },
+  "fleet": {
+    "budget": {
+      "assumptions": [
+        "Synthetic available fleet, allocated by lagged arrivals unless current stock is supplied.",
+        "Travel uses projected zone anchors, a detour factor and constant speed. Closed zones cannot exchange empty vehicles.",
+        "Planning capacity is a configurable proxy. Simulation capacity follows event times, service durations and vehicle availability.",
+        "Recorded pickups seed a counterfactual request stream. Times are uniform within bins. Training-only top-16 OD shares and lognormal trip durations approximate subsequent availability. Fallback is 18 minutes within the same zone.",
+        "No queue or abandonment model. Shortfall and costs are simulated, with no claim of missed historical requests or realized savings."
+      ],
+      "id": "c52a54a3eb8b87da",
+      "parameters": {
+        "budget": 75.0,
+        "capacity": 2,
+        "closed_zones": [],
+        "current": null,
+        "detour": 1.3,
+        "duration_cv": 0.35,
+        "event_extra": 0.0,
+        "event_zone": null,
+        "horizon": 60,
+        "index": 14660,
+        "km_cost": 0.65,
+        "max_km": 8.0,
+        "maximum": null,
+        "minimum": 0,
+        "minute_cost": 0.18,
+        "model": "lightgbm",
+        "policy": "robust",
+        "reference_vehicles": null,
+        "risk": 0.35,
+        "seed": 42,
+        "shortage_cost": 12.0,
+        "slowdown": 1.0,
+        "speed_kmh": 20.0,
+        "travel_limit_min": 15.0,
+        "vehicles": 1500,
+        "volume_multiplier": 1.0
+      },
+      "policies": {
+        "forecast": {
+          "cost": 73.51,
+          "empty_km": 61.775,
+          "method": "HiGHS mixed-integer flow",
+          "moved": 27,
+          "optimality_gap": 9.849026568413646e-05,
+          "served": 6365,
+          "service_rate": 0.705967,
+          "simulated_shortfall": 2651,
+          "utilization": 0.685761,
+          "vehicles": 1500
+        },
+        "historical": {
+          "cost": 74.98,
+          "empty_km": 63.009,
+          "method": "HiGHS mixed-integer flow",
+          "moved": 28,
+          "optimality_gap": 1.0551349004736572e-05,
+          "served": 6364,
+          "service_rate": 0.705856,
+          "simulated_shortfall": 2652,
+          "utilization": 0.685165,
+          "vehicles": 1500
+        },
+        "robust": {
+          "cost": 74.77,
+          "empty_km": 62.833,
+          "method": "HiGHS mixed-integer flow",
+          "moved": 26,
+          "optimality_gap": 9.680845033808922e-05,
+          "served": 6364,
+          "service_rate": 0.705856,
+          "simulated_shortfall": 2652,
+          "utilization": 0.686159,
+          "vehicles": 1500
+        },
+        "stay": {
+          "cost": 0,
+          "empty_km": 0,
+          "method": "No repositioning",
+          "moved": 0,
+          "optimality_gap": 0.0,
+          "served": 6355,
+          "service_rate": 0.704858,
+          "simulated_shortfall": 2661,
+          "utilization": 0.684576,
+          "vehicles": 1500
+        },
+        "uniform": {
+          "cost": 74.14,
+          "empty_km": 62.306,
+          "method": "HiGHS mixed-integer flow",
+          "moved": 36,
+          "optimality_gap": 8.229085942782325e-05,
+          "served": 6316,
+          "service_rate": 0.700532,
+          "simulated_shortfall": 2700,
+          "utilization": 0.679783,
+          "vehicles": 1500
+        }
+      },
+      "recorded_pickups": 9016,
+      "run": "4a655819fdc76909",
+      "simulated_requests": 9016
+    },
+    "demand": {
+      "assumptions": [
+        "Synthetic available fleet, allocated by lagged arrivals unless current stock is supplied.",
+        "Travel uses projected zone anchors, a detour factor and constant speed. Closed zones cannot exchange empty vehicles.",
+        "Planning capacity is a configurable proxy. Simulation capacity follows event times, service durations and vehicle availability.",
+        "Recorded pickups seed a counterfactual request stream. Times are uniform within bins. Training-only top-16 OD shares and lognormal trip durations approximate subsequent availability. Fallback is 18 minutes within the same zone.",
+        "No queue or abandonment model. Shortfall and costs are simulated, with no claim of missed historical requests or realized savings."
+      ],
+      "id": "e708018d68af0722",
+      "parameters": {
+        "budget": null,
+        "capacity": 2,
+        "closed_zones": [],
+        "current": null,
+        "detour": 1.3,
+        "duration_cv": 0.35,
+        "event_extra": 0.0,
+        "event_zone": null,
+        "horizon": 60,
+        "index": 14660,
+        "km_cost": 0.65,
+        "max_km": 8.0,
+        "maximum": null,
+        "minimum": 0,
+        "minute_cost": 0.18,
+        "model": "lightgbm",
+        "policy": "robust",
+        "reference_vehicles": null,
+        "risk": 0.35,
+        "seed": 42,
+        "shortage_cost": 12.0,
+        "slowdown": 1.0,
+        "speed_kmh": 20.0,
+        "travel_limit_min": 15.0,
+        "vehicles": 1500,
+        "volume_multiplier": 1.2
+      },
+      "policies": {
+        "forecast": {
+          "cost": 164.19,
+          "empty_km": 137.974,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 44,
+          "optimality_gap": 0.0,
+          "served": 7124,
+          "service_rate": 0.658532,
+          "simulated_shortfall": 3694,
+          "utilization": 0.766651,
+          "vehicles": 1500
+        },
+        "historical": {
+          "cost": 307.97,
+          "empty_km": 258.8,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 79,
+          "optimality_gap": 0.0,
+          "served": 7138,
+          "service_rate": 0.659826,
+          "simulated_shortfall": 3680,
+          "utilization": 0.769047,
+          "vehicles": 1500
+        },
+        "robust": {
+          "cost": 82.83,
+          "empty_km": 69.608,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 28,
+          "optimality_gap": 0.0,
+          "served": 7114,
+          "service_rate": 0.657608,
+          "simulated_shortfall": 3704,
+          "utilization": 0.765547,
+          "vehicles": 1500
+        },
+        "stay": {
+          "cost": 0,
+          "empty_km": 0,
+          "method": "No repositioning",
+          "moved": 0,
+          "optimality_gap": 0.0,
+          "served": 7112,
+          "service_rate": 0.657423,
+          "simulated_shortfall": 3706,
+          "utilization": 0.764996,
+          "vehicles": 1500
+        },
+        "uniform": {
+          "cost": 1334.54,
+          "empty_km": 1121.463,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 314,
+          "optimality_gap": 0.0,
+          "served": 6404,
+          "service_rate": 0.591976,
+          "simulated_shortfall": 4414,
+          "utilization": 0.68517,
+          "vehicles": 1500
+        }
+      },
+      "recorded_pickups": 9016,
+      "run": "4a655819fdc76909",
+      "simulated_requests": 10818
+    },
+    "event": {
+      "assumptions": [
+        "Synthetic available fleet, allocated by lagged arrivals unless current stock is supplied.",
+        "Travel uses projected zone anchors, a detour factor and constant speed. Closed zones cannot exchange empty vehicles.",
+        "Planning capacity is a configurable proxy. Simulation capacity follows event times, service durations and vehicle availability.",
+        "Recorded pickups seed a counterfactual request stream. Times are uniform within bins. Training-only top-16 OD shares and lognormal trip durations approximate subsequent availability. Fallback is 18 minutes within the same zone.",
+        "No queue or abandonment model. Shortfall and costs are simulated, with no claim of missed historical requests or realized savings."
+      ],
+      "id": "8f121b3d8502da17",
+      "parameters": {
+        "budget": null,
+        "capacity": 2,
+        "closed_zones": [],
+        "current": null,
+        "detour": 1.3,
+        "duration_cv": 0.35,
+        "event_extra": 1.0,
+        "event_zone": 230,
+        "horizon": 60,
+        "index": 14660,
+        "km_cost": 0.65,
+        "max_km": 8.0,
+        "maximum": null,
+        "minimum": 0,
+        "minute_cost": 0.18,
+        "model": "lightgbm",
+        "policy": "robust",
+        "reference_vehicles": null,
+        "risk": 0.35,
+        "seed": 42,
+        "shortage_cost": 12.0,
+        "slowdown": 1.0,
+        "speed_kmh": 20.0,
+        "travel_limit_min": 15.0,
+        "vehicles": 1500,
+        "volume_multiplier": 1.0
+      },
+      "policies": {
+        "forecast": {
+          "cost": 232.93,
+          "empty_km": 195.738,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 61,
+          "optimality_gap": 0.0,
+          "served": 6568,
+          "service_rate": 0.715546,
+          "simulated_shortfall": 2611,
+          "utilization": 0.707445,
+          "vehicles": 1500
+        },
+        "historical": {
+          "cost": 326.21,
+          "empty_km": 274.124,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 88,
+          "optimality_gap": 0.0,
+          "served": 6576,
+          "service_rate": 0.716418,
+          "simulated_shortfall": 2603,
+          "utilization": 0.707534,
+          "vehicles": 1500
+        },
+        "robust": {
+          "cost": 139.2,
+          "empty_km": 116.977,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 39,
+          "optimality_gap": 0.0,
+          "served": 6578,
+          "service_rate": 0.716636,
+          "simulated_shortfall": 2601,
+          "utilization": 0.708888,
+          "vehicles": 1500
+        },
+        "stay": {
+          "cost": 0,
+          "empty_km": 0,
+          "method": "No repositioning",
+          "moved": 0,
+          "optimality_gap": 0.0,
+          "served": 6575,
+          "service_rate": 0.716309,
+          "simulated_shortfall": 2604,
+          "utilization": 0.708349,
+          "vehicles": 1500
+        },
+        "uniform": {
+          "cost": 1334.54,
+          "empty_km": 1121.463,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 314,
+          "optimality_gap": 0.0,
+          "served": 6026,
+          "service_rate": 0.656499,
+          "simulated_shortfall": 3153,
+          "utilization": 0.643789,
+          "vehicles": 1500
+        }
+      },
+      "recorded_pickups": 9016,
+      "run": "4a655819fdc76909",
+      "simulated_requests": 9179
+    },
+    "fewer_cars": {
+      "assumptions": [
+        "Synthetic available fleet, allocated by lagged arrivals unless current stock is supplied.",
+        "Travel uses projected zone anchors, a detour factor and constant speed. Closed zones cannot exchange empty vehicles.",
+        "Planning capacity is a configurable proxy. Simulation capacity follows event times, service durations and vehicle availability.",
+        "Recorded pickups seed a counterfactual request stream. Times are uniform within bins. Training-only top-16 OD shares and lognormal trip durations approximate subsequent availability. Fallback is 18 minutes within the same zone.",
+        "No queue or abandonment model. Shortfall and costs are simulated, with no claim of missed historical requests or realized savings."
+      ],
+      "id": "20642a8926f7dd21",
+      "parameters": {
+        "budget": null,
+        "capacity": 2,
+        "closed_zones": [],
+        "current": null,
+        "detour": 1.3,
+        "duration_cv": 0.35,
+        "event_extra": 0.0,
+        "event_zone": null,
+        "horizon": 60,
+        "index": 14660,
+        "km_cost": 0.65,
+        "max_km": 8.0,
+        "maximum": null,
+        "minimum": 0,
+        "minute_cost": 0.18,
+        "model": "lightgbm",
+        "policy": "robust",
+        "reference_vehicles": 1500,
+        "risk": 0.35,
+        "seed": 42,
+        "shortage_cost": 12.0,
+        "slowdown": 1.0,
+        "speed_kmh": 20.0,
+        "travel_limit_min": 15.0,
+        "vehicles": 1200,
+        "volume_multiplier": 1.0
+      },
+      "policies": {
+        "forecast": {
+          "cost": 124.4,
+          "empty_km": 104.537,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 33,
+          "optimality_gap": 0.0,
+          "served": 5690,
+          "service_rate": 0.6311,
+          "simulated_shortfall": 3326,
+          "utilization": 0.764194,
+          "vehicles": 1200
+        },
+        "historical": {
+          "cost": 212.35,
+          "empty_km": 178.446,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 54,
+          "optimality_gap": 0.0,
+          "served": 5699,
+          "service_rate": 0.632098,
+          "simulated_shortfall": 3317,
+          "utilization": 0.766292,
+          "vehicles": 1200
+        },
+        "robust": {
+          "cost": 79.75,
+          "empty_km": 67.02,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 24,
+          "optimality_gap": 0.0,
+          "served": 5687,
+          "service_rate": 0.630768,
+          "simulated_shortfall": 3329,
+          "utilization": 0.764873,
+          "vehicles": 1200
+        },
+        "stay": {
+          "cost": 0,
+          "empty_km": 0,
+          "method": "No repositioning",
+          "moved": 0,
+          "optimality_gap": 0.0,
+          "served": 5677,
+          "service_rate": 0.629658,
+          "simulated_shortfall": 3339,
+          "utilization": 0.762141,
+          "vehicles": 1200
+        },
+        "uniform": {
+          "cost": 1083.99,
+          "empty_km": 910.919,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 252,
+          "optimality_gap": 0.0,
+          "served": 5048,
+          "service_rate": 0.559894,
+          "simulated_shortfall": 3968,
+          "utilization": 0.672763,
+          "vehicles": 1200
+        }
+      },
+      "recorded_pickups": 9016,
+      "run": "4a655819fdc76909",
+      "simulated_requests": 9016
+    },
+    "rain": {
+      "assumptions": [
+        "Synthetic available fleet, allocated by lagged arrivals unless current stock is supplied.",
+        "Travel uses projected zone anchors, a detour factor and constant speed. Closed zones cannot exchange empty vehicles.",
+        "Planning capacity is a configurable proxy. Simulation capacity follows event times, service durations and vehicle availability.",
+        "Recorded pickups seed a counterfactual request stream. Times are uniform within bins. Training-only top-16 OD shares and lognormal trip durations approximate subsequent availability. Fallback is 18 minutes within the same zone.",
+        "No queue or abandonment model. Shortfall and costs are simulated, with no claim of missed historical requests or realized savings."
+      ],
+      "id": "1252becd687d3cec",
+      "parameters": {
+        "budget": null,
+        "capacity": 2,
+        "closed_zones": [],
+        "current": null,
+        "detour": 1.3,
+        "duration_cv": 0.35,
+        "event_extra": 0.0,
+        "event_zone": null,
+        "horizon": 60,
+        "index": 14660,
+        "km_cost": 0.65,
+        "max_km": 8.0,
+        "maximum": null,
+        "minimum": 0,
+        "minute_cost": 0.18,
+        "model": "lightgbm",
+        "policy": "robust",
+        "reference_vehicles": null,
+        "risk": 0.35,
+        "seed": 42,
+        "shortage_cost": 12.0,
+        "slowdown": 1.4,
+        "speed_kmh": 20.0,
+        "travel_limit_min": 15.0,
+        "vehicles": 1500,
+        "volume_multiplier": 1.2
+      },
+      "policies": {
+        "forecast": {
+          "cost": 174.94,
+          "empty_km": 124.424,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 49,
+          "optimality_gap": 0.0,
+          "served": 5819,
+          "service_rate": 0.5379,
+          "simulated_shortfall": 4999,
+          "utilization": 0.842605,
+          "vehicles": 1500
+        },
+        "historical": {
+          "cost": 221.78,
+          "empty_km": 157.741,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 65,
+          "optimality_gap": 0.0,
+          "served": 5824,
+          "service_rate": 0.538362,
+          "simulated_shortfall": 4994,
+          "utilization": 0.844347,
+          "vehicles": 1500
+        },
+        "robust": {
+          "cost": 83.89,
+          "empty_km": 59.665,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 26,
+          "optimality_gap": 0.0,
+          "served": 5813,
+          "service_rate": 0.537345,
+          "simulated_shortfall": 5005,
+          "utilization": 0.841444,
+          "vehicles": 1500
+        },
+        "stay": {
+          "cost": 0,
+          "empty_km": 0,
+          "method": "No repositioning",
+          "moved": 0,
+          "optimality_gap": 0.0,
+          "served": 5813,
+          "service_rate": 0.537345,
+          "simulated_shortfall": 5005,
+          "utilization": 0.841858,
+          "vehicles": 1500
+        },
+        "uniform": {
+          "cost": 797.06,
+          "empty_km": 566.897,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 218,
+          "optimality_gap": 0.0,
+          "served": 5380,
+          "service_rate": 0.497319,
+          "simulated_shortfall": 5438,
+          "utilization": 0.775096,
+          "vehicles": 1500
+        }
+      },
+      "recorded_pickups": 9016,
+      "run": "4a655819fdc76909",
+      "simulated_requests": 10818
+    },
+    "reference": {
+      "assumptions": [
+        "Synthetic available fleet, allocated by lagged arrivals unless current stock is supplied.",
+        "Travel uses projected zone anchors, a detour factor and constant speed. Closed zones cannot exchange empty vehicles.",
+        "Planning capacity is a configurable proxy. Simulation capacity follows event times, service durations and vehicle availability.",
+        "Recorded pickups seed a counterfactual request stream. Times are uniform within bins. Training-only top-16 OD shares and lognormal trip durations approximate subsequent availability. Fallback is 18 minutes within the same zone.",
+        "No queue or abandonment model. Shortfall and costs are simulated, with no claim of missed historical requests or realized savings."
+      ],
+      "id": "be2a71ac8e59b561",
+      "parameters": {
+        "budget": null,
+        "capacity": 2,
+        "closed_zones": [],
+        "current": null,
+        "detour": 1.3,
+        "duration_cv": 0.35,
+        "event_extra": 0.0,
+        "event_zone": null,
+        "horizon": 60,
+        "index": 14660,
+        "km_cost": 0.65,
+        "max_km": 8.0,
+        "maximum": null,
+        "minimum": 0,
+        "minute_cost": 0.18,
+        "model": "lightgbm",
+        "policy": "robust",
+        "reference_vehicles": null,
+        "risk": 0.35,
+        "seed": 42,
+        "shortage_cost": 12.0,
+        "slowdown": 1.0,
+        "speed_kmh": 20.0,
+        "travel_limit_min": 15.0,
+        "vehicles": 1500,
+        "volume_multiplier": 1.0
+      },
+      "policies": {
+        "forecast": {
+          "cost": 232.93,
+          "empty_km": 195.738,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 61,
+          "optimality_gap": 0.0,
+          "served": 6374,
+          "service_rate": 0.706965,
+          "simulated_shortfall": 2642,
+          "utilization": 0.685479,
+          "vehicles": 1500
+        },
+        "historical": {
+          "cost": 326.21,
+          "empty_km": 274.124,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 88,
+          "optimality_gap": 0.0,
+          "served": 6388,
+          "service_rate": 0.708518,
+          "simulated_shortfall": 2628,
+          "utilization": 0.686924,
+          "vehicles": 1500
+        },
+        "robust": {
+          "cost": 139.2,
+          "empty_km": 116.977,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 39,
+          "optimality_gap": 0.0,
+          "served": 6360,
+          "service_rate": 0.705413,
+          "simulated_shortfall": 2656,
+          "utilization": 0.685047,
+          "vehicles": 1500
+        },
+        "stay": {
+          "cost": 0,
+          "empty_km": 0,
+          "method": "No repositioning",
+          "moved": 0,
+          "optimality_gap": 0.0,
+          "served": 6355,
+          "service_rate": 0.704858,
+          "simulated_shortfall": 2661,
+          "utilization": 0.684576,
+          "vehicles": 1500
+        },
+        "uniform": {
+          "cost": 1334.54,
+          "empty_km": 1121.463,
+          "method": "OR-Tools minimum-cost flow",
+          "moved": 314,
+          "optimality_gap": 0.0,
+          "served": 5786,
+          "service_rate": 0.641748,
+          "simulated_shortfall": 3230,
+          "utilization": 0.617842,
+          "vehicles": 1500
+        }
+      },
+      "recorded_pickups": 9016,
+      "run": "4a655819fdc76909",
+      "simulated_requests": 9016
+    }
+  },
+  "input_id": "157be4bd356edac2",
+  "issue": "2024-06-01T18:00:00-04:00",
+  "notice": "Historical simulations. Fleet availability, travel times, request changes, costs and facility additions are assumptions. OSM-derived results retain source credits and license.",
+  "route": {
+    "closed": {
+      "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+      "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+      "metres": 1185.29,
+      "network": "a8ebee69b5407378",
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 3,
+        "end": [
+          -73.9772,
+          40.7527
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [
+            44165030
+          ],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.9857,
+          40.7484
+        ],
+        "traffic_interval": null
+      },
+      "request_id": "fc6e50ff1a62ddec",
+      "seconds": 157.447,
+      "steps": [
+        {
+          "class": "primary",
+          "metres": 47.4,
+          "name": "West 34th Street",
+          "seconds": 5.333,
+          "way": 1088325196
+        },
+        {
+          "class": "primary",
+          "metres": 106.46,
+          "name": "East 34th Street",
+          "seconds": 11.977,
+          "way": 420904659
+        },
+        {
+          "class": "primary",
+          "metres": 47.03,
+          "name": "East 34th Street",
+          "seconds": 5.29,
+          "way": 5671315
+        },
+        {
+          "class": "secondary",
+          "metres": 84.15,
+          "name": "Madison Avenue",
+          "seconds": 10.819,
+          "way": 542096279
+        },
+        {
+          "class": "secondary",
+          "metres": 79.3,
+          "name": "Madison Avenue",
+          "seconds": 10.196,
+          "way": 1201643837
+        },
+        {
+          "class": "secondary",
+          "metres": 77.78,
+          "name": "Madison Avenue",
+          "seconds": 10.0,
+          "way": 458166894
+        },
+        {
+          "class": "secondary",
+          "metres": 236.23,
+          "name": "Madison Avenue",
+          "seconds": 30.37,
+          "way": 195743182
+        },
+        {
+          "class": "residential",
+          "metres": 145.62,
+          "name": "East 40th Street",
+          "seconds": 29.123,
+          "way": 226041004
+        },
+        {
+          "class": "residential",
+          "metres": 4.35,
+          "name": "East 40th Street",
+          "seconds": 0.87,
+          "way": 771759767
+        },
+        {
+          "class": "residential",
+          "metres": 9.16,
+          "name": "East 40th Street",
+          "seconds": 1.832,
+          "way": 771759765
+        },
+        {
+          "class": "primary",
+          "metres": 7.42,
+          "name": "Park Avenue",
+          "seconds": 0.834,
+          "way": 386972970
+        },
+        {
+          "class": "primary",
+          "metres": 2.27,
+          "name": "Park Avenue",
+          "seconds": 0.255,
+          "way": 988956477
+        },
+        {
+          "class": "primary",
+          "metres": 54.9,
+          "name": "Park Avenue",
+          "seconds": 6.177,
+          "way": 872052106
+        },
+        {
+          "class": "primary",
+          "metres": 109.0,
+          "name": "Park Avenue",
+          "seconds": 12.262,
+          "way": 988956476
+        },
+        {
+          "class": "primary",
+          "metres": 67.87,
+          "name": "Park Avenue",
+          "seconds": 7.635,
+          "way": 1037772011
+        },
+        {
+          "class": "primary",
+          "metres": 92.96,
+          "name": "Park Avenue",
+          "seconds": 10.457,
+          "way": 44165033
+        },
+        {
+          "class": "service",
+          "metres": 13.39,
+          "name": "Service",
+          "seconds": 4.017,
+          "way": 1052613966
+        }
+      ]
+    },
+    "open": {
+      "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+      "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+      "metres": 1190.28,
+      "network": "a8ebee69b5407378",
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 3,
+        "end": [
+          -73.9772,
+          40.7527
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.9857,
+          40.7484
+        ],
+        "traffic_interval": null
+      },
+      "request_id": "eb9d8346585dc12e",
+      "seconds": 136.413,
+      "steps": [
+        {
+          "class": "primary",
+          "metres": 47.4,
+          "name": "West 34th Street",
+          "seconds": 5.333,
+          "way": 1088325196
+        },
+        {
+          "class": "primary",
+          "metres": 106.46,
+          "name": "East 34th Street",
+          "seconds": 11.977,
+          "way": 420904659
+        },
+        {
+          "class": "primary",
+          "metres": 47.03,
+          "name": "East 34th Street",
+          "seconds": 5.29,
+          "way": 5671315
+        },
+        {
+          "class": "primary",
+          "metres": 146.27,
+          "name": "East 34th Street",
+          "seconds": 16.455,
+          "way": 420904658
+        },
+        {
+          "class": "primary",
+          "metres": 17.9,
+          "name": "East 34th Street",
+          "seconds": 2.013,
+          "way": 384178814
+        },
+        {
+          "class": "primary",
+          "metres": 83.72,
+          "name": "Park Avenue",
+          "seconds": 9.419,
+          "way": 989793293
+        },
+        {
+          "class": "primary",
+          "metres": 359.74,
+          "name": "Park Avenue",
+          "seconds": 40.47,
+          "way": 68674961
+        },
+        {
+          "class": "primary",
+          "metres": 33.95,
+          "name": "Park Avenue",
+          "seconds": 3.819,
+          "way": 44165030
+        },
+        {
+          "class": "primary",
+          "metres": 7.42,
+          "name": "Park Avenue",
+          "seconds": 0.834,
+          "way": 386972970
+        },
+        {
+          "class": "primary",
+          "metres": 2.27,
+          "name": "Park Avenue",
+          "seconds": 0.255,
+          "way": 988956477
+        },
+        {
+          "class": "primary",
+          "metres": 54.9,
+          "name": "Park Avenue",
+          "seconds": 6.177,
+          "way": 872052106
+        },
+        {
+          "class": "primary",
+          "metres": 109.0,
+          "name": "Park Avenue",
+          "seconds": 12.262,
+          "way": 988956476
+        },
+        {
+          "class": "primary",
+          "metres": 67.87,
+          "name": "Park Avenue",
+          "seconds": 7.635,
+          "way": 1037772011
+        },
+        {
+          "class": "primary",
+          "metres": 92.96,
+          "name": "Park Avenue",
+          "seconds": 10.457,
+          "way": 44165033
+        },
+        {
+          "class": "service",
+          "metres": 13.39,
+          "name": "Service",
+          "seconds": 4.017,
+          "way": 1052613966
+        }
+      ]
+    }
+  }
+}

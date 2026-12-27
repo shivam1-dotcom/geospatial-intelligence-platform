@@ -15,7 +15,7 @@ geomind report --zone 230 --simulate --output runs/brief.json
 geomind report --request runs/brief.json --output runs/brief.html
 ```
 
-The first forecast issue in this example is June 1, 2024 at 18:00 in New York. The latest available bin ended at 17:45. Expected counts and marginal empirical bounds are keyed by TLC ID. Repeat `--zone` to select multiple areas. Without that filter, the full release returns all 263. The fleet scenario in a zone report is still citywide. The heavy rain case is a hypothetical 15% volume increase and 40% travel slowdown. Reproducing a report checks its saved identifier.
+The first forecast issue in this example is June 1, 2024 at 18:00 in New York. The latest available bin ended at 17:45. Expected counts and marginal empirical bounds are keyed by TLC ID. Repeat `--zone` to select multiple areas. Without that filter, the full release returns all 263. The fleet scenario in a zone report is still citywide. The heavy rain case is a hypothetical 20% volume increase and 40% travel slowdown. Reproducing a report checks its saved identifier.
 
 **Choose the model source deliberately.** `forecast --source release` loads the published native weights, reconstructs the as-of features and verifies the score against its saved reference before returning it. LightGBM is the default. The published Poisson model also works in the base install. For `--model xgboost` add the `research` extra. The 15-, 30- and 60-minute horizons are forward sums, so the final valid index depends on horizon.
 
