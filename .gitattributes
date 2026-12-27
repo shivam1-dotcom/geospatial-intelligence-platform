@@ -5,6 +5,7 @@
 *.webp binary
 *.woff2 binary
 *.npz binary
+*.npy binary
 *.safetensors binary
 *.ubj binary
 *.gz binary

@@ -175,6 +175,21 @@ def environment_regress(output: Path = Path("reports/spatial-error.json")) -> No
     emit(run(Settings().home, output))
 
 
+@environment_app.command("publish")
+def environment_publish(
+    target: Path = Path("data/sample/environment"),
+    census: Path = Path("data/sample/census"),
+    parks: Path = Path("data/sample/osm-nyc/parks"),
+    model: Path = Path("models/environment/pm25-spatial.json"),
+    comparison: Path = Path("reports/interpolation.json"),
+) -> None:
+    """Assemble the historical environment release from compatible completed studies."""
+    from geomind.environment.publish import publish
+
+    summary = publish(Settings().home, target, census, parks, model, comparison)
+    emit({"id": summary["id"], "files": list(summary["files"]), "tracts": summary["tracts"]})
+
+
 @satellite_app.command("download")
 def satellite_data(
     refresh: bool = False,

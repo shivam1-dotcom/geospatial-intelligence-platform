@@ -198,3 +198,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Projected two USGS terrain grids over 864,138 land cells. Tested 512 direct source reads and shifted the boundary both ways. Checked [the terrain screen](reports/terrain.json) against the 78 continuously deployed locations by dates. Weak inland ranking, strong dependence on tidal site mix and no justification for an operational warning.
 
 - Paired 300 m built and vegetated blocks, counted support for three overpasses at three quality cutoffs and [checked the 2023 regression](reports/spatial-error.json) against PySAL. A separate point-in-polygon implementation matched all 1,152 tested histograms. The two spectral indices are strongly correlated and unstable when included together.
+
+- Built the [offline environmental release](data/sample/environment) twice, both with content ID `f4290250e57f72d7`. Matched tract identifiers, full land counts and published populations before joining, and checked each observation, flag and episode inventory. The 59 environmental tests passed.

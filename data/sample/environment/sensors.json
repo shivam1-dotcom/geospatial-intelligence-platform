@@ -1,0 +1,6427 @@
+[
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 26.88946533203125,
+    "full": false,
+    "id": "BK-10th-ave-76th-st-1umos0",
+    "installed": "2024-04-18",
+    "lowest_gap_inches": 24.13,
+    "name": "BK - 76th St/10th Ave",
+    "offset": 7.877138591349244,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.014499,
+      40.623751
+    ],
+    "removed": null,
+    "score": 44.25844955444336,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 5.938889026641846,
+    "full": false,
+    "id": "BK-16th-ave-80th-st-20cdbc",
+    "installed": "2024-08-07",
+    "lowest_gap_inches": 3.46,
+    "name": "BK - 16th Ave/80th St",
+    "offset": 15.01925140827961,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.003602,
+      40.613281
+    ],
+    "removed": null,
+    "score": 75.45122528076172,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 10.299814224243164,
+    "full": false,
+    "id": "BK-19th-ave-77th-st-20cdbc",
+    "installed": "2024-08-07",
+    "lowest_gap_inches": 11.18,
+    "name": "BK - 19th Ave/77th St",
+    "offset": 14.755349018947724,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.995451,
+      40.610849
+    ],
+    "removed": null,
+    "score": 51.739784240722656,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.8025102615356445,
+    "full": false,
+    "id": "BK-2nd-ave-41st-st-20cdbc",
+    "installed": "2024-08-07",
+    "lowest_gap_inches": 34.8,
+    "name": "BK - 41st St/2nd Ave",
+    "offset": 16.6123296568948,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.011831,
+      40.654176
+    ],
+    "removed": null,
+    "score": 63.50252914428711,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 6.443008899688721,
+    "full": false,
+    "id": "BK-2nd-ave-49th-st-20cdbc",
+    "installed": "2024-08-07",
+    "lowest_gap_inches": 5.98,
+    "name": "BK - 2nd Ave/49th St",
+    "offset": 10.69984756506288,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.016307,
+      40.649779
+    ],
+    "removed": "2025-09-17",
+    "score": 70.54825592041016,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 9.210474014282227,
+    "full": false,
+    "id": "BK-2nd-ave-53rd-st-1umuc0",
+    "installed": "2024-04-18",
+    "lowest_gap_inches": 10.35,
+    "name": "BK - 2nd Ave/53rd St",
+    "offset": 15.188435672924482,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.018674,
+      40.64751
+    ],
+    "removed": null,
+    "score": 63.4772834777832,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.881258010864258,
+    "full": false,
+    "id": "BK-35th-st-3rd-ave-20cdbc",
+    "installed": "2024-08-07",
+    "lowest_gap_inches": 26.14,
+    "name": "BK - 35th St/3rd Ave",
+    "offset": 10.388690823651594,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.004967,
+      40.655606
+    ],
+    "removed": null,
+    "score": 74.6915054321289,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 21.330801010131836,
+    "full": false,
+    "id": "BK-3rd-ave-61st-st-20cdbc",
+    "installed": "2024-08-07",
+    "lowest_gap_inches": 7.91,
+    "name": "BK - 3rd Ave/61st St",
+    "offset": 1.2460026289640085,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.020726,
+      40.641339
+    ],
+    "removed": null,
+    "score": 21.667499542236328,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      1,
+      0
+    ],
+    "elevation": 8.012049674987793,
+    "full": true,
+    "id": "BK-4th-av-garfield-pl-0erv80",
+    "installed": "2021-07-15",
+    "lowest_gap_inches": 11.26,
+    "name": "BK - 4th Av/Garfield Pl",
+    "offset": 6.137558193731431,
+    "peak": [
+      16.42,
+      null
+    ],
+    "point": [
+      -73.983944,
+      40.675855
+    ],
+    "removed": null,
+    "score": 66.6556625366211,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 30.802621841430664,
+    "full": false,
+    "id": "BK-5th-ave-45th-st-1umrk0",
+    "installed": "2024-04-18",
+    "lowest_gap_inches": 29.41,
+    "name": "BK - 45th St/5th Ave",
+    "offset": 17.814056350941396,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.008333,
+      40.648417
+    ],
+    "removed": "2024-12-20",
+    "score": 17.24834442138672,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 6.583489894866943,
+    "full": false,
+    "id": "BK-83rd-st-21st-ave-20rsoo",
+    "installed": "2024-08-15",
+    "lowest_gap_inches": 9.37,
+    "name": "BK - 83rd St/21st Ave",
+    "offset": 12.694673353344228,
+    "peak": [
+      null,
+      2.36
+    ],
+    "point": [
+      -73.994148,
+      40.604882
+    ],
+    "removed": null,
+    "score": 67.4478759765625,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 3.9695546627044678,
+    "full": false,
+    "id": "BK-85th-st-24th-ave-1xv780",
+    "installed": "2024-06-20",
+    "lowest_gap_inches": 10.79,
+    "name": "BK - 85th St 24th Ave",
+    "offset": 11.77562651031792,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.988479,
+      40.599746
+    ],
+    "removed": null,
+    "score": 71.04273986816406,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.2274550199508667,
+    "full": false,
+    "id": "BK-9th-st-smith-st-0etvg0",
+    "installed": "2021-07-16",
+    "lowest_gap_inches": 13.07,
+    "name": "BK - 9th St/Smith St",
+    "offset": 10.744898996068407,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.995396,
+      40.673654
+    ],
+    "removed": "2021-12-10",
+    "score": 81.02808380126953,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      6,
+      0
+    ],
+    "elevation": 1.8609338998794556,
+    "full": true,
+    "id": "BK-9th-st-smith-st-0mlfc0",
+    "installed": "2021-12-14",
+    "lowest_gap_inches": 8.15,
+    "name": "BK - 9th St/Smith St",
+    "offset": 18.25368578322197,
+    "peak": [
+      25.35,
+      null
+    ],
+    "point": [
+      -73.994892,
+      40.673401
+    ],
+    "removed": null,
+    "score": 75.96319580078125,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.180889129638672,
+    "full": false,
+    "id": "BK-avenue-p-e-9th-st-20rub0",
+    "installed": "2024-08-15",
+    "lowest_gap_inches": 9.96,
+    "name": "BK - Avenue P/E 9th St",
+    "offset": 15.448419729206138,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.964613,
+      40.609813
+    ],
+    "removed": null,
+    "score": 57.71526336669922,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.87794303894043,
+    "full": false,
+    "id": "BK-avenue-y-e-14th-st-20ru10",
+    "installed": "2024-08-15",
+    "lowest_gap_inches": 11.85,
+    "name": "BK - Avenue Y/E 14th St",
+    "offset": 11.93893959432131,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.955668,
+      40.589699
+    ],
+    "removed": null,
+    "score": 48.073814392089844,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.6630001068115234,
+    "full": false,
+    "id": "BK-bay-49th-st-harway-ave-1xvl40",
+    "installed": "2024-06-20",
+    "lowest_gap_inches": 3.86,
+    "name": "BK - Bay 49th St/Harway Ave",
+    "offset": 8.751187382896193,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.984969,
+      40.588256
+    ],
+    "removed": null,
+    "score": 73.69451904296875,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.682989120483398,
+    "full": true,
+    "id": "BK-blake-ave-strauss-st-1dnks0",
+    "installed": "2023-05-24",
+    "lowest_gap_inches": 10.67,
+    "name": "BK - Blake Ave/Strauss St",
+    "offset": 15.780541684076631,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.915238,
+      40.664865
+    ],
+    "removed": null,
+    "score": 71.41402435302734,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      4,
+      0
+    ],
+    "elevation": 7.8532795906066895,
+    "full": true,
+    "id": "BK-carroll-st-4th-av-0ery00",
+    "installed": "2021-07-15",
+    "lowest_gap_inches": 5.67,
+    "name": "BK - Carroll St/4th Av",
+    "offset": 15.547035731836932,
+    "peak": [
+      35.94,
+      null
+    ],
+    "point": [
+      -73.984089,
+      40.676281
+    ],
+    "removed": null,
+    "score": 66.07894897460938,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 13.904855728149414,
+    "full": true,
+    "id": "BK-church-ave-e10th-st-1lbck0",
+    "installed": "2023-10-20",
+    "lowest_gap_inches": 7.2,
+    "name": "BK - Church Ave/E10th St",
+    "offset": 15.083544589057054,
+    "peak": [
+      null,
+      2.4
+    ],
+    "point": [
+      -73.970166,
+      40.64673
+    ],
+    "removed": null,
+    "score": 56.52975845336914,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 8.722009658813477,
+    "full": false,
+    "id": "BK-church-ave-e-53rd-st-215zzc",
+    "installed": "2024-08-23",
+    "lowest_gap_inches": 23.19,
+    "name": "BK - Church Ave/E 53rd St",
+    "offset": 16.656934152711894,
+    "peak": [
+      null,
+      3.74
+    ],
+    "point": [
+      -73.927731,
+      40.652239
+    ],
+    "removed": null,
+    "score": 68.34039306640625,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 6.7678751945495605,
+    "full": false,
+    "id": "BK-clarendon-rd-e-56th-st-20rvvo",
+    "installed": "2024-08-15",
+    "lowest_gap_inches": 12.01,
+    "name": "BK - Clarendon Rd/E 56th St",
+    "offset": 2.194953607597465,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.923793,
+      40.645056
+    ],
+    "removed": null,
+    "score": 59.71712875366211,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.360475540161133,
+    "full": true,
+    "id": "BK-columbia-st-bay-st-0pzkk0",
+    "installed": "2022-02-18",
+    "lowest_gap_inches": 10.83,
+    "name": "BK - Columbia St/Bay St",
+    "offset": 17.597836333486146,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.008418,
+      40.673267
+    ],
+    "removed": null,
+    "score": 77.95362854003906,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.71361780166626,
+    "full": false,
+    "id": "BK-concord-st-navy-st-1zmfzc",
+    "installed": "2024-07-24",
+    "lowest_gap_inches": 11.65,
+    "name": "BK - Concord St/Navy St",
+    "offset": 11.054422961441981,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.980408,
+      40.697836
+    ],
+    "removed": null,
+    "score": 73.01576232910156,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.6630001068115234,
+    "full": false,
+    "id": "BK-coney-island-ave-brighton-beach-ave-20cdbc",
+    "installed": "2024-08-07",
+    "lowest_gap_inches": 10.08,
+    "name": "BK - Coney Island Ave/Brighton Beach Ave",
+    "offset": 13.74486417733913,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.959509,
+      40.577475
+    ],
+    "removed": null,
+    "score": 70.40728759765625,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 21.404088973999023,
+    "full": false,
+    "id": "BK-dean-st-utica-ave-215zzc",
+    "installed": "2024-08-23",
+    "lowest_gap_inches": 5.28,
+    "name": "BK - Dean St/Utica Ave",
+    "offset": 9.9774068321704,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.930394,
+      40.675495
+    ],
+    "removed": null,
+    "score": 50.97224426269531,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 3.670365333557129,
+    "full": false,
+    "id": "BK-dewitt-ave-williams-ave-215zzc",
+    "installed": "2024-08-23",
+    "lowest_gap_inches": 8.15,
+    "name": "BK - DeWitt Ave/Williams Ave",
+    "offset": 11.607870167226208,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.895703,
+      40.656385
+    ],
+    "removed": null,
+    "score": 71.51150512695312,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      1,
+      1
+    ],
+    "elevation": 8.663551330566406,
+    "full": true,
+    "id": "BK-ditmas-ave-westminster-rd-1lbfc0",
+    "installed": "2023-10-20",
+    "lowest_gap_inches": 18.27,
+    "name": "BK - Ditmas Ave/Westminster Rd",
+    "offset": 14.670643278457721,
+    "peak": [
+      4.06,
+      5.63
+    ],
+    "point": [
+      -73.96627,
+      40.63563
+    ],
+    "removed": null,
+    "score": 70.38655090332031,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 0.10138722509145737,
+    "full": false,
+    "id": "BK-dover-st-shore-blvd-20cdbc",
+    "installed": "2024-08-07",
+    "lowest_gap_inches": 11.85,
+    "name": "BK - Dover St/Shore Blvd",
+    "offset": 7.947156145459632,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.949998,
+      40.582007
+    ],
+    "removed": null,
+    "score": 90.09254455566406,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 6.774128437042236,
+    "full": false,
+    "id": "BK-dumont-ave-hendrix-st-215zzc",
+    "installed": "2024-08-23",
+    "lowest_gap_inches": 11.42,
+    "name": "BK - Dumont Ave/Hendrix St",
+    "offset": 7.0754168487064675,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.888024,
+      40.667195
+    ],
+    "removed": null,
+    "score": 69.68362426757812,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.344029664993286,
+    "full": true,
+    "id": "BK-dwight-st-king-st-0pznc0",
+    "installed": "2022-02-18",
+    "lowest_gap_inches": 9.09,
+    "name": "BK - Dwight St/King St",
+    "offset": 4.484210549654342,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.008539,
+      40.676369
+    ],
+    "removed": null,
+    "score": 70.37918853759766,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 9.283313751220703,
+    "full": true,
+    "id": "BK-e-45th-st-rutland-rd-1dnf80",
+    "installed": "2023-05-24",
+    "lowest_gap_inches": 10.31,
+    "name": "BK - E 45th St/ Rutland Rd",
+    "offset": 16.032726017699737,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.936183,
+      40.660232
+    ],
+    "removed": null,
+    "score": 68.60900115966797,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.255060195922852,
+    "full": false,
+    "id": "BK-e-57th-st-snyder-ave-20rw0o",
+    "installed": "2024-08-15",
+    "lowest_gap_inches": 6.38,
+    "name": "BK - E 57th St/Snyder Ave",
+    "offset": 17.69045888039828,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.923201,
+      40.650585
+    ],
+    "removed": null,
+    "score": 64.06109619140625,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.77735710144043,
+    "full": false,
+    "id": "BK-farragut-rd-brooklyn-ave-20rvdc",
+    "installed": "2024-08-15",
+    "lowest_gap_inches": 11.02,
+    "name": "BK - Farragut Rd/Brooklyn Ave",
+    "offset": 11.60337942049072,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.942329,
+      40.636771
+    ],
+    "removed": null,
+    "score": 52.335174560546875,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 6.217776775360107,
+    "full": false,
+    "id": "BK-farragut-rd-rockaway-pkwy-1umj80",
+    "installed": "2024-04-18",
+    "lowest_gap_inches": 19.09,
+    "name": "BK -  Farragut Rd/ Rockaway Pkwy",
+    "offset": 6.664779842619771,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.904204,
+      40.646557
+    ],
+    "removed": null,
+    "score": 52.46128463745117,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 7.186241149902344,
+    "full": false,
+    "id": "BK-farragut-rd-rogers-ave-20rv00",
+    "installed": "2024-08-15",
+    "lowest_gap_inches": 2.64,
+    "name": "BK - Farragut Rd/Rogers Ave",
+    "offset": 13.210018794397767,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.950699,
+      40.636159
+    ],
+    "removed": null,
+    "score": 68.32573699951172,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.6406935453414917,
+    "full": false,
+    "id": "BK-flatlands-8th-st-e-108th-st-1umx40",
+    "installed": "2024-04-18",
+    "lowest_gap_inches": 22.09,
+    "name": "BK - Flatlands 8th St/E 108th St",
+    "offset": 7.135099947705087,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.884565,
+      40.640908
+    ],
+    "removed": null,
+    "score": 72.96440124511719,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.263999938964844,
+    "full": false,
+    "id": "BK-flatlands-ave-e-80th-st-1umm00",
+    "installed": "2024-04-18",
+    "lowest_gap_inches": 8.5,
+    "name": "BK - Flatlands Ave/E 80th St",
+    "offset": 8.565193182256465,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.913574,
+      40.635483
+    ],
+    "removed": null,
+    "score": 64.69095611572266,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 3.103361129760742,
+    "full": false,
+    "id": "BK-fountain-ave-flatlands-ave-215zzc",
+    "installed": "2024-08-23",
+    "lowest_gap_inches": 7.8,
+    "name": "BK - Fountain Ave/Flatlands Ave",
+    "offset": 18.842927011714963,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.867307,
+      40.660318
+    ],
+    "removed": null,
+    "score": 52.101600646972656,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 12.060517311096191,
+    "full": false,
+    "id": "BK-fulton-st-dekalb-ave-1zmfzc",
+    "installed": "2024-07-24",
+    "lowest_gap_inches": 6.73,
+    "name": "BK - Fulton St/Dekalb Ave",
+    "offset": 13.736145411890647,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.983095,
+      40.689812
+    ],
+    "removed": "2025-01-23",
+    "score": 53.140228271484375,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.7726247310638428,
+    "full": true,
+    "id": "BK-henry-st-mill-st-0pzq40",
+    "installed": "2022-02-18",
+    "lowest_gap_inches": 5.31,
+    "name": "BK - Henry St/Mill St",
+    "offset": 12.555423397037012,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.003396,
+      40.675734
+    ],
+    "removed": null,
+    "score": 82.88749694824219,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      11,
+      6
+    ],
+    "elevation": 5.842380046844482,
+    "full": true,
+    "id": "BK-hoyt-st-5th-st-007sk0",
+    "installed": "2020-10-05",
+    "lowest_gap_inches": 23.54,
+    "name": "BK - Hoyt St/5th St",
+    "offset": 14.032665598681357,
+    "peak": [
+      9.25,
+      4.65
+    ],
+    "point": [
+      -73.994591,
+      40.676672
+    ],
+    "removed": null,
+    "score": 62.9008674621582,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 11.851975440979004,
+    "full": true,
+    "id": "BK-junius-st-sutter-ave-1dnf80",
+    "installed": "2023-05-24",
+    "lowest_gap_inches": 7.95,
+    "name": "BK - Junius St/Sutter Ave",
+    "offset": 16.803333485691855,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.902616,
+      40.668498
+    ],
+    "removed": null,
+    "score": 58.92932891845703,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      1,
+      0
+    ],
+    "elevation": 4.016835689544678,
+    "full": true,
+    "id": "BK-kent-ave-wallabout-st-19r2g0",
+    "installed": "2023-03-09",
+    "lowest_gap_inches": 10.31,
+    "name": "BK - Kent Ave/Wallabout St",
+    "offset": 14.297422637236291,
+    "peak": [
+      11.73,
+      null
+    ],
+    "point": [
+      -73.960584,
+      40.699336
+    ],
+    "removed": null,
+    "score": 77.81021881103516,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      1,
+      0
+    ],
+    "elevation": 10.415555000305176,
+    "full": true,
+    "id": "BK-kingston-ave-rutland-rd-1dnqc0",
+    "installed": "2023-05-24",
+    "lowest_gap_inches": 13.35,
+    "name": "BK - Kingston Ave/Rutland Rd",
+    "offset": 16.82004439368124,
+    "peak": [
+      1.89,
+      null
+    ],
+    "point": [
+      -73.942603,
+      40.659991
+    ],
+    "removed": null,
+    "score": 70.16885375976562,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      2,
+      0
+    ],
+    "elevation": 8.594101905822754,
+    "full": true,
+    "id": "BK-knickerbocker-ave-hart-st-1e48s0",
+    "installed": "2023-06-02",
+    "lowest_gap_inches": 14.17,
+    "name": "BK - Knickerbocker Ave/ Hart St",
+    "offset": 11.633588564157503,
+    "peak": [
+      5.87,
+      null
+    ],
+    "point": [
+      -73.923025,
+      40.701545
+    ],
+    "removed": null,
+    "score": 71.63233184814453,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 11.156838417053223,
+    "full": true,
+    "id": "BK-knickerbocker-ave-palmetto-st-1mpi40",
+    "installed": "2023-11-16",
+    "lowest_gap_inches": 24.96,
+    "name": "BK - Knickerbocker Ave/Palmetto St",
+    "offset": 6.15097981163268,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.91379,
+      40.69629
+    ],
+    "removed": null,
+    "score": 65.80378723144531,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      4,
+      0
+    ],
+    "elevation": 3.667027473449707,
+    "full": true,
+    "id": "BK-lee-ave-middleton-st-19qok0",
+    "installed": "2023-03-09",
+    "lowest_gap_inches": 10.08,
+    "name": "BK - Lee Ave/Middleton St",
+    "offset": 10.668257555130724,
+    "peak": [
+      23.54,
+      null
+    ],
+    "point": [
+      -73.954629,
+      40.700775
+    ],
+    "removed": null,
+    "score": 80.66085815429688,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.9752566814422607,
+    "full": false,
+    "id": "BK-linwood-st-wortman-ave-215zzc",
+    "installed": "2024-08-23",
+    "lowest_gap_inches": 11.26,
+    "name": "BK - Linwood St/Wortman Ave",
+    "offset": 11.239151442418894,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.876004,
+      40.660735
+    ],
+    "removed": null,
+    "score": 73.93675231933594,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.171607494354248,
+    "full": true,
+    "id": "BK-lorraine-st-henry-st-0pzsw0",
+    "installed": "2022-02-18",
+    "lowest_gap_inches": 9.72,
+    "name": "BK - Lorraine St/Henry St",
+    "offset": 10.696356248865005,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.00435,
+      40.673707
+    ],
+    "removed": null,
+    "score": 81.11621856689453,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      3,
+      0
+    ],
+    "elevation": 3.6704795360565186,
+    "full": false,
+    "id": "BK-marcy-ave-flushing-ave-19qzo0",
+    "installed": "2023-03-09",
+    "lowest_gap_inches": 4.8,
+    "name": "BK - Marcy Ave/Flushing Ave",
+    "offset": 17.364743207127212,
+    "peak": [
+      12.17,
+      null
+    ],
+    "point": [
+      -73.950083,
+      40.699283
+    ],
+    "removed": "2024-12-19",
+    "score": 80.5166015625,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 3.6704795360565186,
+    "full": false,
+    "id": "BK-marcy-ave-hopkins-st-278inc",
+    "installed": "2024-12-19",
+    "lowest_gap_inches": 7.91,
+    "name": "BK - Marcy Ave/Hopkins St",
+    "offset": 14.705033934307396,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.949899,
+      40.699235
+    ],
+    "removed": null,
+    "score": 80.5166015625,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.857242584228516,
+    "full": false,
+    "id": "BK-marcy-av-ellery-st-007vc0",
+    "installed": "2020-10-05",
+    "lowest_gap_inches": 20.87,
+    "name": "BK - Marcy Ave/Ellery St",
+    "offset": 9.218111879460956,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.949837,
+      40.697974
+    ],
+    "removed": "2023-03-09",
+    "score": 69.52738189697266,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 14.127943992614746,
+    "full": false,
+    "id": "BK-marion-st-howard-ave-215zzc",
+    "installed": "2024-08-23",
+    "lowest_gap_inches": 8.78,
+    "name": "BK - Marion St/Howard Ave",
+    "offset": 18.396908341197268,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.91946,
+      40.680855
+    ],
+    "removed": null,
+    "score": 60.56149673461914,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 0.46300002932548523,
+    "full": false,
+    "id": "BK-mermaid-ave-w-27th-st-1uors0",
+    "installed": "2024-04-19",
+    "lowest_gap_inches": 6.54,
+    "name": "BK - Mermaid Ave/W 27th St",
+    "offset": 9.486465845242543,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.99307,
+      40.575683
+    ],
+    "removed": "2025-08-21",
+    "score": 79.7132568359375,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.8972067832946777,
+    "full": false,
+    "id": "BK-mermaid-ave-w-32nd-st-24qgfc",
+    "installed": "2024-10-31",
+    "lowest_gap_inches": 3.35,
+    "name": "BK - Mermaid Ave/W 32nd St",
+    "offset": 7.828356182031515,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.998369,
+      40.575179
+    ],
+    "removed": null,
+    "score": 68.7363510131836,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      3
+    ],
+    "elevation": 1.8448749780654907,
+    "full": false,
+    "id": "BK-mermaid-ave-w-32th-st-1uodw0",
+    "installed": "2024-04-19",
+    "lowest_gap_inches": 0.0,
+    "name": "BK - Mermaid Ave/W 32th St",
+    "offset": 15.826684515016371,
+    "peak": [
+      null,
+      1.22
+    ],
+    "point": [
+      -73.998473,
+      40.575
+    ],
+    "removed": "2024-10-31",
+    "score": 71.5072021484375,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 3.99002742767334,
+    "full": false,
+    "id": "BK-meserole-ave-newel-st-1tyro0",
+    "installed": "2024-04-05",
+    "lowest_gap_inches": 3.58,
+    "name": "BK - Meserole Ave/Newel St",
+    "offset": 11.11403066506782,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.949231,
+      40.728288
+    ],
+    "removed": "2025-07-24",
+    "score": 76.72386932373047,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 5.106604099273682,
+    "full": true,
+    "id": "BK-morgan-ave-johnson-ave-1e4600",
+    "installed": "2023-06-02",
+    "lowest_gap_inches": 25.24,
+    "name": "BK - Morgan Ave/Johnson Ave",
+    "offset": 4.396361527551423,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.932426,
+      40.707861
+    ],
+    "removed": null,
+    "score": 58.561607360839844,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.851632595062256,
+    "full": false,
+    "id": "BK-nautilus-ave-surf-ave-20cdbc",
+    "installed": "2024-08-07",
+    "lowest_gap_inches": 7.8,
+    "name": "BK - Nautilus Ave/Surf Ave",
+    "offset": 10.19433337503598,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.008308,
+      40.575518
+    ],
+    "removed": null,
+    "score": 66.69097900390625,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      2
+    ],
+    "elevation": 0.8012086153030396,
+    "full": false,
+    "id": "BK-neptune-ave-w-29th-st-1xvic0",
+    "installed": "2024-06-20",
+    "lowest_gap_inches": 8.66,
+    "name": "BK - Neptune Ave W 29th St",
+    "offset": 9.615444002142487,
+    "peak": [
+      null,
+      1.69
+    ],
+    "point": [
+      -73.995876,
+      40.577645
+    ],
+    "removed": null,
+    "score": 75.49325561523438,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      7
+    ],
+    "elevation": 1.6882362365722656,
+    "full": false,
+    "id": "BK-neptune-ave-w-35th-st-1xvfk0",
+    "installed": "2024-06-20",
+    "lowest_gap_inches": 7.91,
+    "name": "BK - Neptune Ave W 35th St",
+    "offset": 12.949666040044837,
+    "peak": [
+      null,
+      5.43
+    ],
+    "point": [
+      -74.001021,
+      40.577021
+    ],
+    "removed": null,
+    "score": 74.54713439941406,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 8.763999938964844,
+    "full": true,
+    "id": "BK-ocean-ave-dorchester-rd-1lbi40",
+    "installed": "2023-10-20",
+    "lowest_gap_inches": 10.43,
+    "name": "BK - Ocean Ave/Dorchester Rd",
+    "offset": 9.852844217687565,
+    "peak": [
+      null,
+      2.95
+    ],
+    "point": [
+      -73.959419,
+      40.641013
+    ],
+    "removed": null,
+    "score": 66.66577911376953,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 3.796430826187134,
+    "full": false,
+    "id": "BK-ocean-pkwy-avenue-w-20rtno",
+    "installed": "2024-08-15",
+    "lowest_gap_inches": 5.98,
+    "name": "BK - Ocean Pkwy/Avenue W",
+    "offset": 10.259887067088215,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.96431,
+      40.593196
+    ],
+    "removed": null,
+    "score": 65.16740417480469,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.8635871410369873,
+    "full": false,
+    "id": "BK-oceanview-ave-ocean-view-ave-20cdbc",
+    "installed": "2024-08-07",
+    "lowest_gap_inches": 0.0,
+    "name": "BK - Oceanview Ave/Ocean View Ave",
+    "offset": 14.540377908900444,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.964718,
+      40.579007
+    ],
+    "removed": "2024-10-31",
+    "score": 66.83706665039062,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.8176076412200928,
+    "full": false,
+    "id": "BK-oceanview-ave-ocean-view-ave-24qgzc",
+    "installed": "2024-10-31",
+    "lowest_gap_inches": 8.39,
+    "name": "BK - Ocean View Ave / Brighton 3rd St",
+    "offset": 11.817059409232462,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.965033,
+      40.579018
+    ],
+    "removed": null,
+    "score": 67.51760864257812,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.671283483505249,
+    "full": true,
+    "id": "BK-pioneer-st-conover-st-0pzvo0",
+    "installed": "2022-02-18",
+    "lowest_gap_inches": 8.66,
+    "name": "BK - Pioneer St/Conover St",
+    "offset": 4.000637148460587,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.012304,
+      40.67967
+    ],
+    "removed": null,
+    "score": 75.8252182006836,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.497598648071289,
+    "full": false,
+    "id": "BK-richardson-st-n-11th-st-1x59w1",
+    "installed": "2024-06-06",
+    "lowest_gap_inches": 10.08,
+    "name": "BK - Richardson St/N 11th St",
+    "offset": 5.460537169742777,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.952866,
+      40.718566
+    ],
+    "removed": null,
+    "score": 72.1761245727539,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.763999938964844,
+    "full": true,
+    "id": "BK-rockaway-pkwy-clarkson-ave-1dni00",
+    "installed": "2023-05-24",
+    "lowest_gap_inches": 21.73,
+    "name": "BK - Rockaway Pkwy/ Clarkson Ave",
+    "offset": 14.690205147944235,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.919967,
+      40.661124
+    ],
+    "removed": null,
+    "score": 68.78386688232422,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 5.779754161834717,
+    "full": false,
+    "id": "BK-troy-ave-farragut-rd-20rv6o",
+    "installed": "2024-08-15",
+    "lowest_gap_inches": 8.5,
+    "name": "BK - Troy Ave/Farragut Rd",
+    "offset": 6.030711886888394,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.934856,
+      40.637051
+    ],
+    "removed": null,
+    "score": 74.62682342529297,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 9.919239044189453,
+    "full": false,
+    "id": "BK-utica-ave-rutland-rd-215zzc",
+    "installed": "2024-08-23",
+    "lowest_gap_inches": 11.02,
+    "name": "BK - Utica Ave/Rutland Rd",
+    "offset": 14.8017247875285,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.931103,
+      40.660655
+    ],
+    "removed": null,
+    "score": 67.97885131835938,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.5705876350402832,
+    "full": false,
+    "id": "BK-van-brunt-st-reed-st-0pzyg0",
+    "installed": "2022-02-18",
+    "lowest_gap_inches": 64.96,
+    "name": "BK - Van Brunt St/Reed St",
+    "offset": 10.716388605862765,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.01607,
+      40.674602
+    ],
+    "removed": "2022-12-27",
+    "score": 83.43051147460938,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 5.362752914428711,
+    "full": false,
+    "id": "BK-vanderbilt-ave-flushing-ave-214o0o",
+    "installed": "2024-08-22",
+    "lowest_gap_inches": 15.98,
+    "name": "BK - Vanderbilt Ave/Flushing Ave",
+    "offset": 14.041001129225794,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.970675,
+      40.697725
+    ],
+    "removed": null,
+    "score": 69.55055236816406,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.177652359008789,
+    "full": false,
+    "id": "BK-vermont-st-stanley-ave-215zzc",
+    "installed": "2024-08-23",
+    "lowest_gap_inches": 8.03,
+    "name": "BK - Vermont St/Stanley Ave",
+    "offset": 8.782900939613112,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.888062,
+      40.657638
+    ],
+    "removed": null,
+    "score": 60.64384841918945,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      1,
+      0
+    ],
+    "elevation": 3.9614367485046387,
+    "full": true,
+    "id": "BK-wallabout-st-harrison-ave-19qrc0",
+    "installed": "2023-03-09",
+    "lowest_gap_inches": 11.54,
+    "name": "BK - Wallabout St/Harrison Ave",
+    "offset": 15.624510753948963,
+    "peak": [
+      2.64,
+      null
+    ],
+    "point": [
+      -73.948601,
+      40.701603
+    ],
+    "removed": null,
+    "score": 73.94409942626953,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      1,
+      2
+    ],
+    "elevation": 3.989100933074951,
+    "full": true,
+    "id": "BK-wallabout-st-throop-ave-19qu40",
+    "installed": "2023-03-09",
+    "lowest_gap_inches": 9.13,
+    "name": "BK - Wallabout St/Throop Ave",
+    "offset": 14.625603845749401,
+    "peak": [
+      25.08,
+      3.5
+    ],
+    "point": [
+      -73.946878,
+      40.702661
+    ],
+    "removed": null,
+    "score": 74.43437194824219,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      4,
+      1
+    ],
+    "elevation": 3.6654627323150635,
+    "full": true,
+    "id": "BK-walton-st-marcy-ave-19qww0",
+    "installed": "2023-03-09",
+    "lowest_gap_inches": 10.91,
+    "name": "BK - Walton St/Marcy Ave",
+    "offset": 10.212738120830428,
+    "peak": [
+      21.61,
+      1.69
+    ],
+    "point": [
+      -73.951335,
+      40.700821
+    ],
+    "removed": null,
+    "score": 75.33869934082031,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 5.395904541015625,
+    "full": false,
+    "id": "BK-whitty-ln-e-56th-st-20rvlo",
+    "installed": "2024-08-15",
+    "lowest_gap_inches": 16.06,
+    "name": "BK - Whitty Ln/E 56th St",
+    "offset": 14.42774876546224,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.923355,
+      40.641079
+    ],
+    "removed": "2024-12-20",
+    "score": 56.305023193359375,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      1,
+      0
+    ],
+    "elevation": 10.348498344421387,
+    "full": true,
+    "id": "BK-winthrop-st-e-94th-st-1dnt40",
+    "installed": "2023-05-24",
+    "lowest_gap_inches": 8.39,
+    "name": "BK - Winthrop St/ E 94th St",
+    "offset": 15.598624382881251,
+    "peak": [
+      2.17,
+      null
+    ],
+    "point": [
+      -73.924517,
+      40.661173
+    ],
+    "removed": null,
+    "score": 58.63957977294922,
+    "tidal": false
+  },
+  {
+    "borough": "Brooklyn",
+    "count": [
+      8,
+      6
+    ],
+    "elevation": 3.9709880352020264,
+    "full": true,
+    "id": "BK-wythe-ave-wallabout-st-19qzo0",
+    "installed": "2023-03-09",
+    "lowest_gap_inches": 5.63,
+    "name": "BK - Wythe Ave/Wallabout St",
+    "offset": 16.750210519492573,
+    "peak": [
+      4.69,
+      4.37
+    ],
+    "point": [
+      -73.958983,
+      40.699542
+    ],
+    "removed": null,
+    "score": 77.87187194824219,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 5.782995700836182,
+    "full": false,
+    "id": "BX-1st-st-avenue-a-1zby90",
+    "installed": "2024-07-18",
+    "lowest_gap_inches": 3.62,
+    "name": "BX - 1st St/Avenue A",
+    "offset": 15.606159359687057,
+    "peak": [
+      null,
+      1.85
+    ],
+    "point": [
+      -73.881043,
+      40.812851
+    ],
+    "removed": null,
+    "score": 73.4605484008789,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 5.474172115325928,
+    "full": false,
+    "id": "BX-boynton-ave-lafayette-ave-1zby7c",
+    "installed": "2024-07-18",
+    "lowest_gap_inches": 9.37,
+    "name": "BX - Boynton Ave/Lafayette Ave",
+    "offset": 11.135656485127223,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.876275,
+      40.819703
+    ],
+    "removed": null,
+    "score": 63.2680549621582,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 41.27226638793945,
+    "full": false,
+    "id": "BX-bruner-ave-barnes-ave-1vpi00",
+    "installed": "2024-05-09",
+    "lowest_gap_inches": 8.62,
+    "name": "BX - Barnes Ave/Bruner Ave",
+    "offset": 5.474132964985572,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.849858,
+      40.899255
+    ],
+    "removed": "2025-10-24",
+    "score": 49.94913864135742,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 5.0287885665893555,
+    "full": true,
+    "id": "BX-centre-st-city-island-ave-1gmzg0",
+    "installed": "2023-07-21",
+    "lowest_gap_inches": 11.42,
+    "name": "BX - Centre St/City Island Ave",
+    "offset": 18.810151848799627,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.785508,
+      40.844349
+    ],
+    "removed": null,
+    "score": 62.02070617675781,
+    "tidal": true
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      4,
+      1
+    ],
+    "elevation": 6.815764427185059,
+    "full": true,
+    "id": "BX-colgate-av-westchester-av-0pmzs0",
+    "installed": "2022-02-11",
+    "lowest_gap_inches": 6.26,
+    "name": "BX - Colgate Av/Westchester Av",
+    "offset": 11.509278962755323,
+    "peak": [
+      5.75,
+      5.16
+    ],
+    "point": [
+      -73.882075,
+      40.828553
+    ],
+    "removed": null,
+    "score": 58.99582290649414,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 12.940860748291016,
+    "full": false,
+    "id": "BX-college-ave-e-165th-st-214t90",
+    "installed": "2024-08-22",
+    "lowest_gap_inches": 18.39,
+    "name": "BX - College Ave/E 165th St",
+    "offset": 15.645336527819223,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.915682,
+      40.829109
+    ],
+    "removed": "2026-06-10",
+    "score": 55.714447021484375,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      1,
+      8
+    ],
+    "elevation": 4.91606330871582,
+    "full": true,
+    "id": "BX-cross-st-minnieford-ave-1kwos0",
+    "installed": "2023-10-12",
+    "lowest_gap_inches": 7.2,
+    "name": "BX - Cross St/Minnieford Ave",
+    "offset": 8.422197287562486,
+    "peak": [
+      2.28,
+      2.52
+    ],
+    "point": [
+      -73.788843,
+      40.853159
+    ],
+    "removed": null,
+    "score": 52.742401123046875,
+    "tidal": true
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      1,
+      0
+    ],
+    "elevation": 1.5239744186401367,
+    "full": false,
+    "id": "BX-ditmars-st-hunter-ave-1hczk0",
+    "installed": "2023-08-04",
+    "lowest_gap_inches": 11.77,
+    "name": "BX - Ditmars St/Hunter Ave 1",
+    "offset": 0.6726151631062685,
+    "peak": [
+      9.92,
+      null
+    ],
+    "point": [
+      -73.789165,
+      40.849405
+    ],
+    "removed": "2023-10-12",
+    "score": 81.91999053955078,
+    "tidal": true
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      22,
+      161
+    ],
+    "elevation": 0.7984028458595276,
+    "full": true,
+    "id": "BX-ditmars-st-hunter-ave-1kwrk0",
+    "installed": "2023-10-12",
+    "lowest_gap_inches": 0.94,
+    "name": "BX - Ditmars St/Hunter Ave 2",
+    "offset": 12.145091629065448,
+    "peak": [
+      16.26,
+      34.65
+    ],
+    "point": [
+      -73.789528,
+      40.849297
+    ],
+    "removed": null,
+    "score": 82.80060577392578,
+    "tidal": true
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 5.644975185394287,
+    "full": false,
+    "id": "BX-e-165th-st-river-ave-214rec",
+    "installed": "2024-08-22",
+    "lowest_gap_inches": 32.64,
+    "name": "BX - E 165th St/River Ave",
+    "offset": 14.206032896151159,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.924021,
+      40.832216
+    ],
+    "removed": "2025-10-24",
+    "score": 82.8756332397461,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.8271484375,
+    "full": false,
+    "id": "BX-e-165th-st-teller-ave-214ty0",
+    "installed": "2024-08-22",
+    "lowest_gap_inches": 8.5,
+    "name": "BX - E 165th St/Teller Ave",
+    "offset": 4.034091492688336,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.914039,
+      40.828463
+    ],
+    "removed": null,
+    "score": 75.50973510742188,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 3.7275631427764893,
+    "full": false,
+    "id": "BX-edgewater-rd-seneca-ave-214yhc",
+    "installed": "2024-08-22",
+    "lowest_gap_inches": 10.55,
+    "name": "BX - Edgewater Rd/Seneca Ave",
+    "offset": 14.322353533095313,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.88379,
+      40.819327
+    ],
+    "removed": null,
+    "score": 77.85480499267578,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 11.304183959960938,
+    "full": true,
+    "id": "BX-home-st-intervale-av-0pmrg0",
+    "installed": "2022-02-11",
+    "lowest_gap_inches": 21.85,
+    "name": "BX - Home St/Intervale Av",
+    "offset": 15.026846146044054,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.895037,
+      40.828263
+    ],
+    "removed": null,
+    "score": 75.27398681640625,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.428791999816895,
+    "full": false,
+    "id": "BX-longwood-ave-southern-blvd-1vpnk0",
+    "installed": "2024-05-09",
+    "lowest_gap_inches": 3.11,
+    "name": "BX - Southern Blvd/Longwood Ave",
+    "offset": 8.502859963141272,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.896467,
+      40.816353
+    ],
+    "removed": null,
+    "score": 67.0127182006836,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 13.332418441772461,
+    "full": true,
+    "id": "BX-louis-ni\u00f1\u00e9-bl-southern-bl-0pmu80",
+    "installed": "2022-02-11",
+    "lowest_gap_inches": 7.17,
+    "name": "BX - Louis Ni\u00f1\u00e9 Bl/Southern Bl",
+    "offset": 10.469130161731053,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.892104,
+      40.830719
+    ],
+    "removed": null,
+    "score": 63.96118927001953,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 22.952136993408203,
+    "full": false,
+    "id": "BX-morris-ave-e-170th-st-214qm0",
+    "installed": "2024-08-22",
+    "lowest_gap_inches": 9.72,
+    "name": "BX - Morris Ave/E 170th St",
+    "offset": 5.64843005413938,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.911451,
+      40.837699
+    ],
+    "removed": "2025-10-24",
+    "score": 57.29190444946289,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 5.734375953674316,
+    "full": false,
+    "id": "BX-morrison-ave-harrod-pl-1vpqc0",
+    "installed": "2024-05-09",
+    "lowest_gap_inches": 3.35,
+    "name": "BX - Harrod Pl/Morrison Ave",
+    "offset": 7.535651863615,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.874293,
+      40.828874
+    ],
+    "removed": null,
+    "score": 79.95369720458984,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 20.58761978149414,
+    "full": false,
+    "id": "BX-morris-park-ave-radcliff-ave-25geeo",
+    "installed": "2024-11-14",
+    "lowest_gap_inches": 12.13,
+    "name": "BX - Morris Park Ave/ Radcliff Ave",
+    "offset": 6.561599170913646,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.857227,
+      40.847977
+    ],
+    "removed": null,
+    "score": 46.93672561645508,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      2
+    ],
+    "elevation": 1.302171230316162,
+    "full": false,
+    "id": "BX-mullan-pl-pennyfield-ave-1vpks0",
+    "installed": "2024-05-09",
+    "lowest_gap_inches": 5.98,
+    "name": "BX - Schurz Ave/Mullan Pl",
+    "offset": 10.456638071966163,
+    "peak": [
+      null,
+      7.4
+    ],
+    "point": [
+      -73.807329,
+      40.815776
+    ],
+    "removed": null,
+    "score": 77.58118438720703,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 5.364999294281006,
+    "full": true,
+    "id": "BX-sheridan-bl-173rd-st-0pmx00",
+    "installed": "2022-02-11",
+    "lowest_gap_inches": 29.53,
+    "name": "BX - Sheridan Bl/173rd St",
+    "offset": 10.138778155226044,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.883273,
+      40.833601
+    ],
+    "removed": null,
+    "score": 70.25016021728516,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 5.265696048736572,
+    "full": false,
+    "id": "BX-story-ave-boynton-ave-1zby0o",
+    "installed": "2024-07-18",
+    "lowest_gap_inches": 9.25,
+    "name": "BX - Story Ave/Boynton Ave",
+    "offset": 9.054543308396635,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.876581,
+      40.821901
+    ],
+    "removed": null,
+    "score": 66.03453826904297,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 3.7088260650634766,
+    "full": false,
+    "id": "BX-tier-st-william-ave-1hd2c0",
+    "installed": "2023-08-04",
+    "lowest_gap_inches": 12.83,
+    "name": "BX - Tier St/William Ave",
+    "offset": 10.635164191239456,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.789598,
+      40.847966
+    ],
+    "removed": "2023-10-12",
+    "score": 66.51068115234375,
+    "tidal": true
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      1,
+      9
+    ],
+    "elevation": 3.7088260650634766,
+    "full": true,
+    "id": "BX-tier-st-william-ave-1kwuc0",
+    "installed": "2023-10-12",
+    "lowest_gap_inches": 3.46,
+    "name": "BX - Tier St/William Ave",
+    "offset": 6.7423163159576776,
+    "peak": [
+      4.17,
+      9.25
+    ],
+    "point": [
+      -73.789491,
+      40.848094
+    ],
+    "removed": null,
+    "score": 66.51068115234375,
+    "tidal": true
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.453099250793457,
+    "full": false,
+    "id": "BX-virginia-ave-e-177th-st-1zbxsc",
+    "installed": "2024-07-18",
+    "lowest_gap_inches": 9.49,
+    "name": "BX - Virginia Ave/E 177th St",
+    "offset": 2.1476960252111343,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.861014,
+      40.832581
+    ],
+    "removed": "2025-10-24",
+    "score": 49.949581146240234,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.455818176269531,
+    "full": false,
+    "id": "BX-w-179th-st-cedar-ave-1vpt40",
+    "installed": "2024-05-09",
+    "lowest_gap_inches": 2.87,
+    "name": "BX - Cedar Ave/W 179th St",
+    "offset": 6.063691924199263,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.917483,
+      40.855564
+    ],
+    "removed": "2026-06-10",
+    "score": 66.4850845336914,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.45766544342041,
+    "full": false,
+    "id": "BX-watson-ave-close-ave-1zbbzc",
+    "installed": "2024-07-18",
+    "lowest_gap_inches": 19.45,
+    "name": "BX - Watson Ave/Close Ave",
+    "offset": 15.946827433209394,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.882366,
+      40.825626
+    ],
+    "removed": null,
+    "score": 66.72030639648438,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.778255462646484,
+    "full": false,
+    "id": "BX-webster-ave-e-166th-st-215110",
+    "installed": "2024-08-22",
+    "lowest_gap_inches": 1.46,
+    "name": "BX - Webster Ave/E 166th St",
+    "offset": 8.946155781726015,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.911467,
+      40.829267
+    ],
+    "removed": null,
+    "score": 75.85072326660156,
+    "tidal": false
+  },
+  {
+    "borough": "Bronx",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.508481979370117,
+    "full": false,
+    "id": "BX-white-plains-rd-story-ave-1zbxz0",
+    "installed": "2024-07-18",
+    "lowest_gap_inches": 12.76,
+    "name": "BX - White Plains Rd/Story Ave",
+    "offset": 12.398084076066782,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.858637,
+      40.824326
+    ],
+    "removed": null,
+    "score": 68.16065979003906,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      2
+    ],
+    "elevation": 6.562594890594482,
+    "full": false,
+    "id": "M-10th-ave-w-211th-st-1yhnk0",
+    "installed": "2024-07-02",
+    "lowest_gap_inches": 11.02,
+    "name": "M - 10th Ave/ W 211th St",
+    "offset": 15.095734047109545,
+    "peak": [
+      null,
+      1.65
+    ],
+    "point": [
+      -73.917187,
+      40.867128
+    ],
+    "removed": null,
+    "score": 66.6685791015625,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.474308013916016,
+    "full": true,
+    "id": "M-126th-st-7th-av-0mi140",
+    "installed": "2021-12-12",
+    "lowest_gap_inches": 9.96,
+    "name": "M - 126th St/7th Av",
+    "offset": 8.345749768044131,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.948101,
+      40.80983
+    ],
+    "removed": null,
+    "score": 61.714141845703125,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.499390125274658,
+    "full": false,
+    "id": "M-avenue-c-e-5th-st-1zmfzc",
+    "installed": "2024-07-24",
+    "lowest_gap_inches": 9.37,
+    "name": "M - Avenue C/E 5th St",
+    "offset": 12.112777440611204,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.979801,
+      40.722973
+    ],
+    "removed": null,
+    "score": 61.80461120605469,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 10.899469375610352,
+    "full": false,
+    "id": "M-bennett-ave-broadway-1yhi00",
+    "installed": "2024-07-02",
+    "lowest_gap_inches": 37.44,
+    "name": "M - Bennett Ave/Broadway",
+    "offset": 19.14862739153967,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.931534,
+      40.859338
+    ],
+    "removed": null,
+    "score": 65.64737701416016,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.137690544128418,
+    "full": false,
+    "id": "M-dyckman-st-payson-ave-1yht40",
+    "installed": "2024-07-02",
+    "lowest_gap_inches": 17.68,
+    "name": "M - Dyckman St/Payson Ave",
+    "offset": 16.657392998263006,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.928972,
+      40.866835
+    ],
+    "removed": null,
+    "score": 64.93623352050781,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 3.3681445121765137,
+    "full": false,
+    "id": "M-e-108th-st-1st-ave-1vrco0",
+    "installed": "2024-05-10",
+    "lowest_gap_inches": 1.81,
+    "name": "M - E 108th St/1st Ave",
+    "offset": 12.438368751339762,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.939451,
+      40.790943
+    ],
+    "removed": null,
+    "score": 64.61082458496094,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.948376655578613,
+    "full": true,
+    "id": "M-e-108th-st-park-ave-1kwx40",
+    "installed": "2023-10-12",
+    "lowest_gap_inches": 9.57,
+    "name": "M - E 108th St/Park Ave",
+    "offset": 8.629106309141065,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.947289,
+      40.794408
+    ],
+    "removed": null,
+    "score": 69.58086395263672,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.5775346755981445,
+    "full": false,
+    "id": "M-e-111th-st-a-new-st-1yjl00",
+    "installed": "2024-07-03",
+    "lowest_gap_inches": 59.65,
+    "name": "M - E 116th St/FDR Drive",
+    "offset": 20.340140159101505,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.936903,
+      40.792351
+    ],
+    "removed": "2024-12-13",
+    "score": 69.81550598144531,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 3.6726133823394775,
+    "full": false,
+    "id": "M-e-117th-st-1st-ave-1yji80",
+    "installed": "2024-07-03",
+    "lowest_gap_inches": 15.63,
+    "name": "M - E 117th St/1st Ave",
+    "offset": 3.9131630683679526,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.935178,
+      40.796533
+    ],
+    "removed": null,
+    "score": 64.37787628173828,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 5.117408752441406,
+    "full": true,
+    "id": "M-e-122nd-st-3rd-1yjns0",
+    "installed": "2022-11-13",
+    "lowest_gap_inches": 15.16,
+    "name": "M - E 122nd St/3rd",
+    "offset": 15.051011082634172,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.937485,
+      40.801601
+    ],
+    "removed": null,
+    "score": 65.71363067626953,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.1400492191314697,
+    "full": false,
+    "id": "M-e-6th-st-fdr-drive-1vrfg0",
+    "installed": "2024-05-10",
+    "lowest_gap_inches": 7.83,
+    "name": "M - E 6th St/FDR Dr",
+    "offset": 12.144953490878459,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.975084,
+      40.721652
+    ],
+    "removed": null,
+    "score": 70.6505126953125,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.8788676261901855,
+    "full": false,
+    "id": "M-e-houston-st-baruch-dr-1zmfzc",
+    "installed": "2024-07-24",
+    "lowest_gap_inches": 7.8,
+    "name": "M - E Houston St/Baruch Dr",
+    "offset": 12.362154015265423,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.977398,
+      40.719531
+    ],
+    "removed": null,
+    "score": 67.81690979003906,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.468249320983887,
+    "full": false,
+    "id": "M-hancock-pl-morningside-ave-1yjfg0",
+    "installed": "2024-07-03",
+    "lowest_gap_inches": 9.61,
+    "name": "M - Hancock Pl/Morningside Ave",
+    "offset": 14.60738230304012,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.954405,
+      40.810956
+    ],
+    "removed": null,
+    "score": 75.1968002319336,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.522677421569824,
+    "full": false,
+    "id": "M-indian-rd-w-215th-st-1yhqc0",
+    "installed": "2024-07-02",
+    "lowest_gap_inches": 5.63,
+    "name": "M - Indian Rd/W 215th St",
+    "offset": 11.58169177811514,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.918458,
+      40.873076
+    ],
+    "removed": null,
+    "score": 70.16179656982422,
+    "tidal": true
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.089483261108398,
+    "full": false,
+    "id": "M-lafayette-st-white-st-1zmfzc",
+    "installed": "2024-07-24",
+    "lowest_gap_inches": 6.38,
+    "name": "M - Lafayette St/White St",
+    "offset": 3.991116799810834,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.001524,
+      40.717411
+    ],
+    "removed": null,
+    "score": 75.68408203125,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 5.490969657897949,
+    "full": false,
+    "id": "M-lexington-ave-e-104th-st-1yjfg0",
+    "installed": "2024-07-03",
+    "lowest_gap_inches": 8.62,
+    "name": "M - Lexington Ave/E 104th St",
+    "offset": 9.828695703790578,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.947317,
+      40.791021
+    ],
+    "removed": null,
+    "score": 79.22342681884766,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 7.467848777770996,
+    "full": false,
+    "id": "M-malcolm-x-blvd-w-118th-1yjl00",
+    "installed": "2024-07-03",
+    "lowest_gap_inches": 9.37,
+    "name": "M - Malcolm X Blvd/W 118th",
+    "offset": 12.966433066370833,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.948844,
+      40.802614
+    ],
+    "removed": "2024-12-13",
+    "score": 65.29525756835938,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.250362396240234,
+    "full": false,
+    "id": "M-morningside-av-125th-st-0mhn80",
+    "installed": "2021-12-12",
+    "lowest_gap_inches": 10.43,
+    "name": "M - Morningside Av/125th St",
+    "offset": 19.921089361626006,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.954033,
+      40.811159
+    ],
+    "removed": "2023-10-12",
+    "score": 74.13420867919922,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      2
+    ],
+    "elevation": 5.252079010009766,
+    "full": false,
+    "id": "M-nagle-ave-dyckman-st-1yhf80",
+    "installed": "2024-07-02",
+    "lowest_gap_inches": 20.43,
+    "name": "M - Nagle Ave/Dyckman St",
+    "offset": 10.39120620482928,
+    "peak": [
+      null,
+      7.2
+    ],
+    "point": [
+      -73.924982,
+      40.861746
+    ],
+    "removed": null,
+    "score": 79.86321258544922,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.968374252319336,
+    "full": false,
+    "id": "M-park-ave-tito-puente-wy-1yjco0",
+    "installed": "2024-07-03",
+    "lowest_gap_inches": 16.57,
+    "name": "M - Park Ave/ Tito Puente Wy",
+    "offset": 16.844140949035484,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.946467,
+      40.795714
+    ],
+    "removed": null,
+    "score": 71.87006378173828,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.5184940099716187,
+    "full": false,
+    "id": "M-peck-slip-front-st-1zmfzc",
+    "installed": "2024-07-24",
+    "lowest_gap_inches": 19.45,
+    "name": "M - Peck Slip/Front St",
+    "offset": 12.700831552387639,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.001697,
+      40.707833
+    ],
+    "removed": null,
+    "score": 83.2524185180664,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.598405838012695,
+    "full": false,
+    "id": "M-rivington-st-suffolk-st-1zmfzc",
+    "installed": "2024-07-24",
+    "lowest_gap_inches": 16.57,
+    "name": "M - Rivington St/Suffolk St",
+    "offset": 5.7742160401032345,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.985789,
+      40.719461
+    ],
+    "removed": null,
+    "score": 56.630043029785156,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.7582998275756836,
+    "full": false,
+    "id": "M-stanton-st-mangin-st-1vri80",
+    "installed": "2024-05-10",
+    "lowest_gap_inches": 12.01,
+    "name": "M - Mangin St/Stanton St",
+    "offset": 14.36336707102247,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.976247,
+      40.717852
+    ],
+    "removed": null,
+    "score": 76.06291198730469,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.689946174621582,
+    "full": false,
+    "id": "M-varick-st-canal-st-1zmfzc",
+    "installed": "2024-07-24",
+    "lowest_gap_inches": 11.54,
+    "name": "M - Varick St/Canal St",
+    "offset": 12.691116843056733,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.006881,
+      40.722851
+    ],
+    "removed": null,
+    "score": 74.81364440917969,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 7.639769077301025,
+    "full": false,
+    "id": "M-w-119th-st-5th-ave-1yj9w0",
+    "installed": "2022-11-13",
+    "lowest_gap_inches": 13.19,
+    "name": "M - W 119th St/5th Ave",
+    "offset": 1.0451303205444495,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.946141,
+      40.803119
+    ],
+    "removed": "2024-12-13",
+    "score": 68.54393005371094,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.939077854156494,
+    "full": false,
+    "id": "M-w-125th-st-12th-ave-1yji80",
+    "installed": "2024-07-03",
+    "lowest_gap_inches": 24.25,
+    "name": "M - W 125th St/12th Ave",
+    "offset": 13.250643005378675,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.959927,
+      40.818058
+    ],
+    "removed": null,
+    "score": 72.62579345703125,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.22791862487793,
+    "full": false,
+    "id": "M-w-143rd-st-frederick-douglass-blvd-1yhi00",
+    "installed": "2024-07-02",
+    "lowest_gap_inches": 14.29,
+    "name": "M - W 143rd St/Frederick Douglass Blvd",
+    "offset": 5.704534736889138,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.942642,
+      40.822214
+    ],
+    "removed": null,
+    "score": 76.03076171875,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.6773407459259033,
+    "full": false,
+    "id": "M-w-147th-st-malcolm-x-blvd-1yhks0",
+    "installed": "2024-07-02",
+    "lowest_gap_inches": 17.28,
+    "name": "M - W 147th St/Malcolm X Blvd",
+    "offset": 13.506483476561428,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.935526,
+      40.821781
+    ],
+    "removed": null,
+    "score": 69.65904998779297,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 30.322668075561523,
+    "full": false,
+    "id": "M-w-157th-ave-broadway-1vr9w0",
+    "installed": "2024-05-10",
+    "lowest_gap_inches": 11.14,
+    "name": "M - Broadway/W 157th St",
+    "offset": 16.019904078362792,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.945121,
+      40.834239
+    ],
+    "removed": null,
+    "score": 49.55638122558594,
+    "tidal": false
+  },
+  {
+    "borough": "Manhattan",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.945556163787842,
+    "full": false,
+    "id": "M-waverly-pl-6th-av-0mg3o0",
+    "installed": "2021-12-11",
+    "lowest_gap_inches": 12.76,
+    "name": "M - Waverly Pl/6th Av",
+    "offset": 12.223051653311241,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.000316,
+      40.733009
+    ],
+    "removed": "2022-04-01",
+    "score": 68.40910339355469,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      22,
+      37
+    ],
+    "elevation": 0.5510651469230652,
+    "full": true,
+    "id": "Q-102nd-st-160th-ave-1a5ng0",
+    "installed": "2023-03-17",
+    "lowest_gap_inches": 11.77,
+    "name": "Q - 102nd St/160th Ave",
+    "offset": 10.430476060049283,
+    "peak": [
+      8.9,
+      21.69
+    ],
+    "point": [
+      -73.831185,
+      40.658779
+    ],
+    "removed": "2026-04-03",
+    "score": 79.0387954711914,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 9.89665699005127,
+    "full": false,
+    "id": "Q-108th-ave-159th-st-0vr200",
+    "installed": "2022-06-10",
+    "lowest_gap_inches": 8.03,
+    "name": "Q - 108th Ave/159th St",
+    "offset": 4.877606662611174,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.794115,
+      40.695371
+    ],
+    "removed": "2023-09-21",
+    "score": 57.67161178588867,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 9.89665699005127,
+    "full": true,
+    "id": "Q-108th-ave-159th-st-1jtss0",
+    "installed": "2023-09-21",
+    "lowest_gap_inches": 6.73,
+    "name": "Q - 108th Ave/159th St",
+    "offset": 6.2063718724054056,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.794022,
+      40.695413
+    ],
+    "removed": null,
+    "score": 57.67161178588867,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 11.855276107788086,
+    "full": false,
+    "id": "Q-126th-st-109th-ave-21vxbc",
+    "installed": "2024-09-06",
+    "lowest_gap_inches": 9.25,
+    "name": "Q - 126th St/109th Ave",
+    "offset": 4.569564408995649,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.815949,
+      40.683977
+    ],
+    "removed": null,
+    "score": 62.899940490722656,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 13.361948013305664,
+    "full": false,
+    "id": "Q-133rd-st-97th-ave-21vxbc",
+    "installed": "2024-09-06",
+    "lowest_gap_inches": 5.08,
+    "name": "Q - 133rd St/97th Ave",
+    "offset": 12.154028435776398,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.815287,
+      40.694502
+    ],
+    "removed": null,
+    "score": 67.47673797607422,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 3.038475751876831,
+    "full": false,
+    "id": "Q-145th-road-springfield-boulevard-20pw7o",
+    "installed": "2024-08-14",
+    "lowest_gap_inches": 9.25,
+    "name": "Q - 145th Rd/Springfield Blvd",
+    "offset": 13.355429745402397,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.759328,
+      40.663945
+    ],
+    "removed": null,
+    "score": 69.40534210205078,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      1,
+      0
+    ],
+    "elevation": 2.6837377548217773,
+    "full": false,
+    "id": "Q-147-drive-259-st-1f5ig0",
+    "installed": "2023-06-22",
+    "lowest_gap_inches": 5.39,
+    "name": "Q - 147 Drive/ 259 St",
+    "offset": 9.937845544609251,
+    "peak": [
+      4.84,
+      null
+    ],
+    "point": [
+      -73.729558,
+      40.65572
+    ],
+    "removed": "2023-07-27",
+    "score": 77.14447784423828,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.5217511653900146,
+    "full": false,
+    "id": "Q-147th-ave-springfield-ln-20pvio",
+    "installed": "2024-08-14",
+    "lowest_gap_inches": 11.54,
+    "name": "Q - 147th Ave/Springfield Ln",
+    "offset": 13.324586685575493,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.759907,
+      40.659535
+    ],
+    "removed": null,
+    "score": 77.1485595703125,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.5944738388061523,
+    "full": false,
+    "id": "Q-147th-st-235th-st-1w2dw0",
+    "installed": "2024-05-16",
+    "lowest_gap_inches": 0.0,
+    "name": "Q - 232nd St/147th Ave",
+    "offset": 18.410157920470652,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.747802,
+      40.657485
+    ],
+    "removed": "2024-07-25",
+    "score": 77.62480926513672,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.4675402641296387,
+    "full": true,
+    "id": "Q-149th-ave-brookville-blvd-1f54k0",
+    "installed": "2023-06-22",
+    "lowest_gap_inches": 15.24,
+    "name": "Q - 149th Ave/ Brookville Blvd",
+    "offset": 19.434895666213475,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.746435,
+      40.65259
+    ],
+    "removed": "2025-08-21",
+    "score": 63.60293197631836,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.1011492013931274,
+    "full": false,
+    "id": "Q-155th-ave-79th-st-215zzc",
+    "installed": "2024-08-23",
+    "lowest_gap_inches": 6.5,
+    "name": "Q - 155th Ave/79th St",
+    "offset": 14.386882581291632,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.85473,
+      40.66403
+    ],
+    "removed": null,
+    "score": 70.4466781616211,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.683249473571777,
+    "full": false,
+    "id": "Q-157th-st-109th-ave-0vqz80",
+    "installed": "2022-06-10",
+    "lowest_gap_inches": 9.49,
+    "name": "Q - 157th St/109th Ave",
+    "offset": 13.718843723720017,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.794337,
+      40.693297
+    ],
+    "removed": "2023-09-21",
+    "score": 67.62504577636719,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 9.972164154052734,
+    "full": false,
+    "id": "Q-159th-st-109th-ave-0vr4s0",
+    "installed": "2022-06-10",
+    "lowest_gap_inches": 6.61,
+    "name": "Q - 159th St/109th Ave",
+    "offset": 11.451474248889092,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.793087,
+      40.69395
+    ],
+    "removed": "2023-09-21",
+    "score": 54.561275482177734,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 10.020153999328613,
+    "full": true,
+    "id": "Q-159th-st-109th-ave-1jtvk0",
+    "installed": "2023-09-21",
+    "lowest_gap_inches": 7.83,
+    "name": "Q - 159th St/109th Ave",
+    "offset": 13.890148589020516,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.792863,
+      40.69381
+    ],
+    "removed": null,
+    "score": 53.667686462402344,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      2
+    ],
+    "elevation": 10.361856460571289,
+    "full": true,
+    "id": "Q-160th-st-107th-ave-1jtyc0",
+    "installed": "2023-09-21",
+    "lowest_gap_inches": 9.49,
+    "name": "Q - 160th St/107th Ave",
+    "offset": 15.397845389366001,
+    "peak": [
+      null,
+      2.01
+    ],
+    "point": [
+      -73.794579,
+      40.69737
+    ],
+    "removed": null,
+    "score": 66.7975845336914,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 20.848466873168945,
+    "full": true,
+    "id": "Q-160th-st-72nd-ave-1lmgk0",
+    "installed": "2023-10-26",
+    "lowest_gap_inches": 19.57,
+    "name": "Q - 160th St/72nd Ave",
+    "offset": 13.795280944709338,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.808928,
+      40.728216
+    ],
+    "removed": null,
+    "score": 60.683372497558594,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 10.402894973754883,
+    "full": true,
+    "id": "Q-160th-st-brinkerhoff-ave-1ju140",
+    "installed": "2023-09-21",
+    "lowest_gap_inches": 9.49,
+    "name": "Q - 160th St/Brinkerhoff Ave",
+    "offset": 6.45262349945427,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.790908,
+      40.692628
+    ],
+    "removed": "2025-09-17",
+    "score": 42.59598922729492,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      19,
+      31
+    ],
+    "elevation": 0.18308775126934052,
+    "full": true,
+    "id": "Q-161st-ave-99th-st-1a5q80",
+    "installed": "2023-03-17",
+    "lowest_gap_inches": 22.95,
+    "name": "Q - 161st Ave/99th St",
+    "offset": 9.66397873087352,
+    "peak": [
+      6.69,
+      20.08
+    ],
+    "point": [
+      -73.833553,
+      40.656567
+    ],
+    "removed": null,
+    "score": 78.33901977539062,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.60952377319336,
+    "full": true,
+    "id": "Q-164-pl-109th-ave-1jtn80",
+    "installed": "2023-09-21",
+    "lowest_gap_inches": 4.8,
+    "name": "Q - 164 Pl/109th Ave",
+    "offset": 1.781216363399224,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.788393,
+      40.695632
+    ],
+    "removed": null,
+    "score": 65.0568618774414,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 6.069577217102051,
+    "full": true,
+    "id": "Q-169th-st-sayres-ave-1jtq00",
+    "installed": "2023-09-21",
+    "lowest_gap_inches": 8.31,
+    "name": "Q - 169th St/Sayres Ave",
+    "offset": 9.508320009858075,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.781615,
+      40.69229
+    ],
+    "removed": null,
+    "score": 66.98283386230469,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 7.927353382110596,
+    "full": false,
+    "id": "Q-169th-st-underhill-ave-21u2nc",
+    "installed": "2024-09-05",
+    "lowest_gap_inches": 10.2,
+    "name": "Q - 169th St/Underhill Ave",
+    "offset": 5.3016828223307355,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.799213,
+      40.746861
+    ],
+    "removed": null,
+    "score": 80.52874755859375,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 18.74647331237793,
+    "full": false,
+    "id": "Q-175th-st-75th-ave-21u2nc",
+    "installed": "2024-09-05",
+    "lowest_gap_inches": 8.74,
+    "name": "Q - 175th St/75th Ave",
+    "offset": 17.88132677775013,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.794784,
+      40.728269
+    ],
+    "removed": null,
+    "score": 46.30592727661133,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 6.899127006530762,
+    "full": false,
+    "id": "Q-177th-st-129th-ave-20pxgo",
+    "installed": "2024-08-14",
+    "lowest_gap_inches": 10.08,
+    "name": "Q - 177th St/129th Ave",
+    "offset": 8.531058636691924,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.765682,
+      40.680464
+    ],
+    "removed": null,
+    "score": 62.253936767578125,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.6649999618530273,
+    "full": false,
+    "id": "Q-177th-st-147th-ave-20pvr0",
+    "installed": "2024-08-14",
+    "lowest_gap_inches": 13.94,
+    "name": "Q - 177th St/147th Ave",
+    "offset": 6.730714129283072,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.768886,
+      40.660523
+    ],
+    "removed": null,
+    "score": 78.32894134521484,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 14.864999771118164,
+    "full": true,
+    "id": "Q-183rd-st-90th-ave-1lmow0",
+    "installed": "2023-10-26",
+    "lowest_gap_inches": 9.49,
+    "name": "Q - 183rd St/90th Ave",
+    "offset": 9.045188626801956,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.777904,
+      40.711128
+    ],
+    "removed": null,
+    "score": 70.35023498535156,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 14.864999771118164,
+    "full": true,
+    "id": "Q-184th-st-91st-ave-1lmro0",
+    "installed": "2023-10-26",
+    "lowest_gap_inches": 7.83,
+    "name": "Q - 184th St/91st Ave",
+    "offset": 15.529580419529191,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.776529,
+      40.710475
+    ],
+    "removed": null,
+    "score": 67.98506164550781,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      9,
+      27
+    ],
+    "elevation": 1.1787819862365723,
+    "full": true,
+    "id": "Q-1st-st-104th-st-1a5t00",
+    "installed": "2023-03-17",
+    "lowest_gap_inches": 11.89,
+    "name": "Q - 1st St/104th St",
+    "offset": 18.04074354636384,
+    "peak": [
+      11.57,
+      16.65
+    ],
+    "point": [
+      -73.828642,
+      40.655908
+    ],
+    "removed": null,
+    "score": 69.63253021240234,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.567000389099121,
+    "full": false,
+    "id": "Q-1st-st-rockaway-blvd-20pwq0",
+    "installed": "2024-09-19",
+    "lowest_gap_inches": 11.42,
+    "name": "Q - 1st St/Rockaway Blvd",
+    "offset": 10.81294290656642,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.740976,
+      40.638098
+    ],
+    "removed": null,
+    "score": 62.125511169433594,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 1.235779881477356,
+    "full": true,
+    "id": "Q-231st-st-148th-ave-1edkw0",
+    "installed": "2023-06-07",
+    "lowest_gap_inches": 6.73,
+    "name": "Q - 231st St/ 148th Ave",
+    "offset": 14.887119290915996,
+    "peak": [
+      null,
+      5.71
+    ],
+    "point": [
+      -73.751291,
+      40.655678
+    ],
+    "removed": null,
+    "score": 75.64420318603516,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 11.074263572692871,
+    "full": false,
+    "id": "Q-235th-st-129th-ave-20pwg0",
+    "installed": "2024-08-14",
+    "lowest_gap_inches": 9.72,
+    "name": "Q - 235th St/129th Ave",
+    "offset": 12.920042732458462,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.732096,
+      40.680741
+    ],
+    "removed": null,
+    "score": 42.99134063720703,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.9572396278381348,
+    "full": false,
+    "id": "Q-253rd-st-147-drive-1edno0",
+    "installed": "2023-06-07",
+    "lowest_gap_inches": 6.5,
+    "name": "Q - 253rd St/ 147 Drive",
+    "offset": 8.354502331175235,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.736616,
+      40.655806
+    ],
+    "removed": "2023-06-22",
+    "score": 77.45486450195312,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 8.17300033569336,
+    "full": false,
+    "id": "Q-30th-ave-77th-st-1vcm40",
+    "installed": "2024-05-02",
+    "lowest_gap_inches": 10.55,
+    "name": "Q - 30th Ave/77th St",
+    "offset": 14.231250358294151,
+    "peak": [
+      null,
+      2.09
+    ],
+    "point": [
+      -73.891141,
+      40.760622
+    ],
+    "removed": null,
+    "score": 70.21548461914062,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.36474609375,
+    "full": false,
+    "id": "Q-30th-ave-89th-st-1pmzc0",
+    "installed": "2024-01-12",
+    "lowest_gap_inches": 23.19,
+    "name": "Q - 30th Ave/89th St",
+    "offset": 12.75204474195078,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.879978,
+      40.761834
+    ],
+    "removed": null,
+    "score": 76.1424789428711,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.069935321807861,
+    "full": false,
+    "id": "Q-30th-pl-47th-ave-1x5co0",
+    "installed": "2024-06-06",
+    "lowest_gap_inches": 8.03,
+    "name": "Q - 30th Pl/ 47th Ave",
+    "offset": 12.07255178921449,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.936655,
+      40.74307
+    ],
+    "removed": null,
+    "score": 79.12959289550781,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 20.559051513671875,
+    "full": false,
+    "id": "Q-34th-ave-100th-st-1vcjc0",
+    "installed": "2024-05-02",
+    "lowest_gap_inches": 9.84,
+    "name": "Q - 100th St/34th Ave",
+    "offset": 17.12361030083885,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.868158,
+      40.755249
+    ],
+    "removed": null,
+    "score": 43.52317428588867,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 20.853601455688477,
+    "full": false,
+    "id": "Q-41st-ave-150th-st-1vcm40",
+    "installed": "2024-05-02",
+    "lowest_gap_inches": 10.43,
+    "name": "Q - 150th St/41st Ave",
+    "offset": 18.06822247556814,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.813991,
+      40.762516
+    ],
+    "removed": null,
+    "score": 59.1993293762207,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 21.174123764038086,
+    "full": false,
+    "id": "Q-41st-ave-78th-st-1vep40",
+    "installed": "2024-05-03",
+    "lowest_gap_inches": 9.45,
+    "name": "Q - 41st Ave/78th St",
+    "offset": 13.823560336818266,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.887337,
+      40.745681
+    ],
+    "removed": null,
+    "score": 36.49309539794922,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 14.184831619262695,
+    "full": false,
+    "id": "Q-47th-ave-102nd-st-20pwg0",
+    "installed": "2024-08-14",
+    "lowest_gap_inches": 11.54,
+    "name": "Q - 47th Ave/102nd St",
+    "offset": 18.145827609025083,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.861614,
+      40.744845
+    ],
+    "removed": null,
+    "score": 35.06202697753906,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.765000343322754,
+    "full": false,
+    "id": "Q-48th-ave-108th-st-20pto0",
+    "installed": "2024-08-14",
+    "lowest_gap_inches": 33.98,
+    "name": "Q - 48th Ave/108th St",
+    "offset": 16.02644785915783,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.856278,
+      40.746128
+    ],
+    "removed": null,
+    "score": 76.43466186523438,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.817329406738281,
+    "full": false,
+    "id": "Q-50th-ave-65th-pl-1vemc0",
+    "installed": "2024-05-03",
+    "lowest_gap_inches": 10.35,
+    "name": "Q - 50th Ave/65th Pl",
+    "offset": 16.12453243944909,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.900019,
+      40.73715
+    ],
+    "removed": null,
+    "score": 71.83985900878906,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.241856575012207,
+    "full": false,
+    "id": "Q-51st-ave-71st-st-20qac0",
+    "installed": "2024-08-14",
+    "lowest_gap_inches": 22.2,
+    "name": "Q - 51st Ave/71st St",
+    "offset": 7.371068076218366,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.893286,
+      40.735848
+    ],
+    "removed": null,
+    "score": 76.61266326904297,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 7.80873966217041,
+    "full": false,
+    "id": "Q-51st-ave-jacobus-st-20q7k0",
+    "installed": "2024-08-14",
+    "lowest_gap_inches": 10.71,
+    "name": "Q - 51st Ave/Jacobus St",
+    "offset": 10.677371141128889,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.887746,
+      40.736665
+    ],
+    "removed": null,
+    "score": 68.6191635131836,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 9.189274787902832,
+    "full": false,
+    "id": "Q-59th-ave-175th-st-21u2nc",
+    "installed": "2024-09-05",
+    "lowest_gap_inches": 9.72,
+    "name": "Q - 59th Ave/175th St",
+    "offset": 20.828131860781067,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.795243,
+      40.740155
+    ],
+    "removed": null,
+    "score": 70.25675964355469,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 10.983501434326172,
+    "full": false,
+    "id": "Q-63rd-st-laurel-hill-blvd-214qc0",
+    "installed": "2024-08-22",
+    "lowest_gap_inches": 10.55,
+    "name": "Q - 63rd St/Laurel Hill Blvd",
+    "offset": 14.603740373062802,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.902776,
+      40.738246
+    ],
+    "removed": null,
+    "score": 61.190494537353516,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 17.66097068786621,
+    "full": false,
+    "id": "Q-69th-ave-195th-ln-21u2nc",
+    "installed": "2024-09-05",
+    "lowest_gap_inches": 9.37,
+    "name": "Q - 69th Ave/195th Ln",
+    "offset": 11.957494004272277,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.778413,
+      40.736703
+    ],
+    "removed": null,
+    "score": 62.512969970703125,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 25.447105407714844,
+    "full": false,
+    "id": "Q-71st-ave-75th-st-1vcro0",
+    "installed": "2024-05-02",
+    "lowest_gap_inches": 5.98,
+    "name": "Q - 71st Ave/75th St",
+    "offset": 6.28506797097229,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.875512,
+      40.707006
+    ],
+    "removed": null,
+    "score": 50.42411422729492,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.742500305175781,
+    "full": false,
+    "id": "Q-71st-st-31st-ave-214p1c",
+    "installed": "2024-08-22",
+    "lowest_gap_inches": 10.83,
+    "name": "Q - 71st St/31st Ave",
+    "offset": 15.354190715458943,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.896246,
+      40.758415
+    ],
+    "removed": null,
+    "score": 65.78939056396484,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 20.03590202331543,
+    "full": false,
+    "id": "Q-76th-st-37th-rd-214qm0",
+    "installed": "2024-08-22",
+    "lowest_gap_inches": 8.78,
+    "name": "Q - 76th St/37th Rd",
+    "offset": 9.480240863058981,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.889395,
+      40.747519
+    ],
+    "removed": null,
+    "score": 42.59790802001953,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 30.163999557495117,
+    "full": false,
+    "id": "Q-77th-st-62nd-ave-1vcgk0",
+    "installed": "2024-05-02",
+    "lowest_gap_inches": 9.65,
+    "name": "Q - 77th St/62nd Ave",
+    "offset": 8.381269567761905,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.880904,
+      40.721687
+    ],
+    "removed": null,
+    "score": 48.299442291259766,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 0.9133761525154114,
+    "full": false,
+    "id": "Q-79th-st-151-ave-1w2go0",
+    "installed": "2024-05-16",
+    "lowest_gap_inches": 17.4,
+    "name": "Q - 79th St/151st Ave",
+    "offset": 16.836425826786694,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.855389,
+      40.667256
+    ],
+    "removed": null,
+    "score": 81.12344360351562,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 7.833173751831055,
+    "full": false,
+    "id": "Q-87th-st-astoria-blvd-1pmwk0",
+    "installed": "2024-01-12",
+    "lowest_gap_inches": 4.92,
+    "name": "Q - 87th St/Astoria Blvd",
+    "offset": 11.544449717718258,
+    "peak": [
+      null,
+      2.36
+    ],
+    "point": [
+      -73.881841,
+      40.764667
+    ],
+    "removed": null,
+    "score": 67.46771240234375,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 7.921298503875732,
+    "full": false,
+    "id": "Q-97th-pl-christie-ave-20q200",
+    "installed": "2024-08-14",
+    "lowest_gap_inches": 50.16,
+    "name": "Q - 96th St/55th Ave",
+    "offset": 12.440865361017375,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.865495,
+      40.738401
+    ],
+    "removed": "2024-10-14",
+    "score": 64.37179565429688,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.354619026184082,
+    "full": false,
+    "id": "Q-98th-st-alstyne-ave-20pz80",
+    "installed": "2024-08-14",
+    "lowest_gap_inches": 8.27,
+    "name": "Q - 98th St/Alstyne Ave",
+    "offset": 13.653002381912088,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.864458,
+      40.743128
+    ],
+    "removed": null,
+    "score": 73.0712890625,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 7.046693325042725,
+    "full": false,
+    "id": "Q-bay-24-st-cornage-ave-1w2rs0",
+    "installed": "2024-05-16",
+    "lowest_gap_inches": 8.54,
+    "name": "Q - 24th St/Bay 24th St",
+    "offset": 8.44949407338079,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.761457,
+      40.602601
+    ],
+    "removed": null,
+    "score": 46.900970458984375,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.3474080562591553,
+    "full": false,
+    "id": "Q-beach-29th-st-seagirt-ave-1w2p00",
+    "installed": "2024-05-16",
+    "lowest_gap_inches": 24.13,
+    "name": "Q - Beach 29th St/Seagirt Ave",
+    "offset": 8.553312545747247,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.761827,
+      40.594737
+    ],
+    "removed": null,
+    "score": 74.28057861328125,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      39
+    ],
+    "elevation": 1.5548397302627563,
+    "full": true,
+    "id": "Q-beach-35-st-beach-channel-dr-1oeug0",
+    "installed": "2023-12-19",
+    "lowest_gap_inches": 6.97,
+    "name": "Q - Beach 35 St/Beach Channel Dr",
+    "offset": 14.759121976571027,
+    "peak": [
+      null,
+      11.77
+    ],
+    "point": [
+      -73.767808,
+      40.596618
+    ],
+    "removed": null,
+    "score": 77.40850830078125,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.3426635265350342,
+    "full": false,
+    "id": "Q-beach-42nd-st-beach-channel-dr-1zduec",
+    "installed": "2024-07-19",
+    "lowest_gap_inches": 10.59,
+    "name": "Q - Beach 42nd St/Beach Channel Dr",
+    "offset": 16.173595414344376,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.773651,
+      40.595867
+    ],
+    "removed": null,
+    "score": 77.0455551147461,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      2
+    ],
+    "elevation": 0.28811031579971313,
+    "full": true,
+    "id": "Q-beach-43rd-st-15qgw0",
+    "installed": "2022-12-21",
+    "lowest_gap_inches": 9.72,
+    "name": "Q - Beach 43rd St",
+    "offset": 10.632685979553354,
+    "peak": [
+      null,
+      18.46
+    ],
+    "point": [
+      -73.775326,
+      40.600158
+    ],
+    "removed": null,
+    "score": 82.34038543701172,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.6302967071533203,
+    "full": false,
+    "id": "Q-beach-49th-st-rockaway-beach-blvd-1zdu7o",
+    "installed": "2024-07-19",
+    "lowest_gap_inches": 7.95,
+    "name": "Q - Beach 49th St/Rockaway Beach Blvd",
+    "offset": 10.929341617200288,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.779743,
+      40.593339
+    ],
+    "removed": null,
+    "score": 67.12019348144531,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      1,
+      0
+    ],
+    "elevation": 1.5433361530303955,
+    "full": true,
+    "id": "Q-beach-66th-st-thursby-ave-1a5vs0",
+    "installed": "2023-03-17",
+    "lowest_gap_inches": 7.44,
+    "name": "Q - Beach 66th St/Thursby Ave",
+    "offset": 2.966860075409288,
+    "peak": [
+      6.85,
+      null
+    ],
+    "point": [
+      -73.795556,
+      40.595956
+    ],
+    "removed": null,
+    "score": 74.51533508300781,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      4,
+      5
+    ],
+    "elevation": 1.2648500204086304,
+    "full": true,
+    "id": "Q-beach-72nd-st-almeda-ave-1a5hw0",
+    "installed": "2023-03-17",
+    "lowest_gap_inches": 15.51,
+    "name": "Q - Beach 72nd St/Almeda Ave",
+    "offset": 13.27894907776998,
+    "peak": [
+      12.24,
+      21.5
+    ],
+    "point": [
+      -73.800994,
+      40.596572
+    ],
+    "removed": null,
+    "score": 71.49528503417969,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      134,
+      118
+    ],
+    "elevation": 2.512566328048706,
+    "full": true,
+    "id": "Q-beach-84-st-0me680",
+    "installed": "2021-12-10",
+    "lowest_gap_inches": 8.27,
+    "name": "Q - Beach 84 St",
+    "offset": 18.057821876724017,
+    "peak": [
+      21.06,
+      32.52
+    ],
+    "point": [
+      -73.80996,
+      40.59136
+    ],
+    "removed": null,
+    "score": 54.879974365234375,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      10
+    ],
+    "elevation": 1.5205259323120117,
+    "full": false,
+    "id": "Q-beach-channel-dr-beach-38th-st-1zduho",
+    "installed": "2024-07-19",
+    "lowest_gap_inches": 6.5,
+    "name": "Q - Beach Channel Dr/Beach 38th St",
+    "offset": 11.836021545923316,
+    "peak": [
+      null,
+      6.38
+    ],
+    "point": [
+      -73.770498,
+      40.595733
+    ],
+    "removed": null,
+    "score": 74.97248077392578,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      7
+    ],
+    "elevation": 1.8482996225357056,
+    "full": false,
+    "id": "Q-beach-channel-dr-beach-48th-st-1zdub0",
+    "installed": "2024-07-19",
+    "lowest_gap_inches": 7.83,
+    "name": "Q - Beach Channel Dr/Beach 48th St",
+    "offset": 12.85770380384805,
+    "peak": [
+      null,
+      3.46
+    ],
+    "point": [
+      -73.779035,
+      40.595001
+    ],
+    "removed": null,
+    "score": 72.66201782226562,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 10.202275276184082,
+    "full": true,
+    "id": "Q-brinkerhoff-ave-157th-st-11czg0",
+    "installed": "2022-09-27",
+    "lowest_gap_inches": 11.89,
+    "name": "Q - Brinkerhoff Ave/157th St",
+    "offset": 13.631508560782128,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.792461,
+      40.691989
+    ],
+    "removed": "2025-09-17",
+    "score": 43.770084381103516,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 3.5940425395965576,
+    "full": true,
+    "id": "Q-brookville-blvd-147-ave-1i17s0",
+    "installed": "2023-08-17",
+    "lowest_gap_inches": 6.61,
+    "name": "Q - Brookville Blvd/147 Ave",
+    "offset": 11.341201867853323,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.744879,
+      40.65733
+    ],
+    "removed": null,
+    "score": 53.15594482421875,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      3
+    ],
+    "elevation": 1.1068192720413208,
+    "full": false,
+    "id": "Q-brookville-blvd-149th-ave-3-23nfdo",
+    "installed": "2024-10-10",
+    "lowest_gap_inches": 13.82,
+    "name": "Q - Brookville Blvd/ Snake Rd 3",
+    "offset": 3.9379476127030606,
+    "peak": [
+      null,
+      10.63
+    ],
+    "point": [
+      -73.74561,
+      40.649528
+    ],
+    "removed": null,
+    "score": 66.89492797851562,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      12
+    ],
+    "elevation": 1.0726923942565918,
+    "full": false,
+    "id": "Q-brookville-blvd-rockaway-blvd-1-23ndo0",
+    "installed": "2024-10-10",
+    "lowest_gap_inches": 12.24,
+    "name": "Q - Brookville Blvd/ Snake Rd 1",
+    "offset": 17.25393352588604,
+    "peak": [
+      null,
+      18.62
+    ],
+    "point": [
+      -73.74448,
+      40.6439
+    ],
+    "removed": null,
+    "score": 75.56039428710938,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 1.0422154664993286,
+    "full": false,
+    "id": "Q-brookville-blvd-rockaway-blvd-2-23nei0",
+    "installed": "2024-10-10",
+    "lowest_gap_inches": 12.83,
+    "name": "Q - Brookville Blvd/ Snake Rd 2",
+    "offset": 13.739437062152177,
+    "peak": [
+      null,
+      4.17
+    ],
+    "point": [
+      -73.7442,
+      40.6437
+    ],
+    "removed": null,
+    "score": 70.57957458496094,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      8
+    ],
+    "elevation": 1.8599488735198975,
+    "full": false,
+    "id": "Q-church-rd-e-7th-rd-1zdtxo",
+    "installed": "2024-07-19",
+    "lowest_gap_inches": 11.14,
+    "name": "Q - Church Rd/E 7th Rd",
+    "offset": 10.676763885929546,
+    "peak": [
+      null,
+      4.88
+    ],
+    "point": [
+      -73.818352,
+      40.608545
+    ],
+    "removed": "2025-08-21",
+    "score": 65.81651306152344,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      20,
+      31
+    ],
+    "elevation": 0.23489145934581757,
+    "full": true,
+    "id": "Q-davenport-ct-1-07zks0",
+    "installed": "2021-03-05",
+    "lowest_gap_inches": 6.97,
+    "name": "Q - Davenport Ct 1",
+    "offset": 11.714812866374876,
+    "peak": [
+      15.47,
+      34.69
+    ],
+    "point": [
+      -73.830559,
+      40.653387
+    ],
+    "removed": null,
+    "score": 81.068359375,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 0.23489145934581757,
+    "full": false,
+    "id": "Q-davenport-ct-2-07znk0",
+    "installed": "2021-03-05",
+    "lowest_gap_inches": 9.25,
+    "name": "Q - Davenport Ct 2",
+    "offset": 11.714812866374876,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.830559,
+      40.653387
+    ],
+    "removed": "2022-12-14",
+    "score": 81.068359375,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.279210329055786,
+    "full": false,
+    "id": "Q-deerfield-rd-beach-28th-st-1zdul0",
+    "installed": "2024-07-19",
+    "lowest_gap_inches": 9.37,
+    "name": "Q - Deerfield Rd/Beach 28th St",
+    "offset": 12.044301810553362,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.761458,
+      40.597343
+    ],
+    "removed": null,
+    "score": 79.43221282958984,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.664999961853027,
+    "full": false,
+    "id": "Q-hendrickson-pl-166th-st-1x5fg0",
+    "installed": "2024-06-06",
+    "lowest_gap_inches": 11.73,
+    "name": "Q - Hendrickson Pl/166th St",
+    "offset": 18.141046294195586,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.788862,
+      40.698449
+    ],
+    "removed": null,
+    "score": 76.29412841796875,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 20.79098129272461,
+    "full": false,
+    "id": "Q-hillside-ave-127th-st-21vxbc",
+    "installed": "2024-09-06",
+    "lowest_gap_inches": 9.25,
+    "name": "Q - Hillside Ave/127th St",
+    "offset": 19.37776425449298,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.824329,
+      40.703141
+    ],
+    "removed": null,
+    "score": 47.78416061401367,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 14.666016578674316,
+    "full": false,
+    "id": "Q-hobart-st-31st-ave-214plc",
+    "installed": "2024-08-22",
+    "lowest_gap_inches": 21.61,
+    "name": "Q - Hobart St/31st Ave",
+    "offset": 6.333531038352117,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.908146,
+      40.757299
+    ],
+    "removed": null,
+    "score": 61.660743713378906,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 13.683521270751953,
+    "full": false,
+    "id": "Q-holly-ave-union-st-1vcow0",
+    "installed": "2024-05-02",
+    "lowest_gap_inches": 3.58,
+    "name": "Q - Holly Ave/Union St",
+    "offset": 15.045734560618158,
+    "peak": [
+      null,
+      3.11
+    ],
+    "point": [
+      -73.817921,
+      40.751463
+    ],
+    "removed": null,
+    "score": 44.52873229980469,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 4.190247058868408,
+    "full": true,
+    "id": "Q-kissena-blvd-rose-ave-1mpkw0",
+    "installed": "2023-11-16",
+    "lowest_gap_inches": 5.39,
+    "name": "Q - Kissena Blvd/ Rose Ave",
+    "offset": 10.616244443261262,
+    "peak": [
+      null,
+      6.06
+    ],
+    "point": [
+      -73.814241,
+      40.746096
+    ],
+    "removed": null,
+    "score": 73.03508758544922,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 7.664999961853027,
+    "full": false,
+    "id": "Q-lewis-ave-101st-st-21u2nc",
+    "installed": "2024-09-05",
+    "lowest_gap_inches": 15.47,
+    "name": "Q - Lewis Ave/101st St",
+    "offset": 6.3039458517191145,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.859311,
+      40.740431
+    ],
+    "removed": null,
+    "score": 77.50152587890625,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 5.1400957107543945,
+    "full": false,
+    "id": "Q-maurice-ave-queens-midtown-expy-1vejk0",
+    "installed": "2024-05-03",
+    "lowest_gap_inches": 11.3,
+    "name": "Q - Maurice Ave/Queens Midtown Expressway",
+    "offset": 12.676356154597556,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.90663,
+      40.727627
+    ],
+    "removed": null,
+    "score": 67.15113830566406,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 29.766542434692383,
+    "full": false,
+    "id": "Q-mowbray-dr-austin-st-21vxbc",
+    "installed": "2024-09-06",
+    "lowest_gap_inches": 6.22,
+    "name": "Q - Mowbray Dr/Austin St",
+    "offset": 12.304885915363412,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.83033,
+      40.709929
+    ],
+    "removed": null,
+    "score": 60.69244384765625,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 36.30206298828125,
+    "full": false,
+    "id": "Q-park-lane-park-lane-south-21u2nc",
+    "installed": "2024-09-05",
+    "lowest_gap_inches": 17.56,
+    "name": "Q - Park Ln/Park Lane South",
+    "offset": 8.913742573088033,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.837171,
+      40.707823
+    ],
+    "removed": null,
+    "score": 50.06041717529297,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 3.981879949569702,
+    "full": true,
+    "id": "Q-peck-ave-153rd-st-1lmug0",
+    "installed": "2023-10-26",
+    "lowest_gap_inches": 7.32,
+    "name": "Q - Peck Ave/153rd st",
+    "offset": 7.787967127059804,
+    "peak": [
+      null,
+      4.8
+    ],
+    "point": [
+      -73.814417,
+      40.745617
+    ],
+    "removed": null,
+    "score": 72.40498352050781,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 24.711153030395508,
+    "full": false,
+    "id": "Q-penelope-ave-83rd-pl-1vcug0",
+    "installed": "2024-05-02",
+    "lowest_gap_inches": 5.08,
+    "name": "Q - 83rd Pl/Penelope Ave",
+    "offset": 4.7736391561526865,
+    "peak": [
+      null,
+      2.4
+    ],
+    "point": [
+      -73.870753,
+      40.721347
+    ],
+    "removed": null,
+    "score": 52.946441650390625,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 7.715452671051025,
+    "full": false,
+    "id": "Q-queens-boulevard-broadway-20q4s0",
+    "installed": "2024-08-14",
+    "lowest_gap_inches": 10.12,
+    "name": "Q - Queens Blvd/Broadway",
+    "offset": 13.568400105722612,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.877074,
+      40.73671
+    ],
+    "removed": null,
+    "score": 73.37787628173828,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 16.937734603881836,
+    "full": false,
+    "id": "Q-roosevelt-ave-63rd-st-214pvc",
+    "installed": "2024-08-22",
+    "lowest_gap_inches": 40.12,
+    "name": "Q - Roosevelt Ave/63rd St",
+    "offset": 8.51572210928828,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.901113,
+      40.745686
+    ],
+    "removed": null,
+    "score": 47.960289001464844,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      28,
+      40
+    ],
+    "elevation": 0.10735339671373367,
+    "full": true,
+    "id": "Q-russell-st-1-07zqc0",
+    "installed": "2021-03-05",
+    "lowest_gap_inches": 6.1,
+    "name": "Q - Russell St 1",
+    "offset": 20.90267581556848,
+    "peak": [
+      12.28,
+      17.09
+    ],
+    "point": [
+      -73.831566,
+      40.654312
+    ],
+    "removed": null,
+    "score": 83.64848327636719,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      13,
+      0
+    ],
+    "elevation": 0.10735339671373367,
+    "full": false,
+    "id": "Q-russell-st-2-07zt40",
+    "installed": "2021-03-05",
+    "lowest_gap_inches": 30.87,
+    "name": "Q - Russell St 2",
+    "offset": 8.191732738159866,
+    "peak": [
+      12.56,
+      null
+    ],
+    "point": [
+      -73.831736,
+      40.654254
+    ],
+    "removed": "2024-02-15",
+    "score": 83.64848327636719,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 9.979393005371094,
+    "full": false,
+    "id": "Q-saint-james-ave-broadway-214qw0",
+    "installed": "2024-08-22",
+    "lowest_gap_inches": 11.54,
+    "name": "Q - Saint James Ave/Broadway",
+    "offset": 4.115828338114689,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.878522,
+      40.740064
+    ],
+    "removed": null,
+    "score": 55.85910415649414,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 7.707417011260986,
+    "full": false,
+    "id": "Q-sunbury-road-177th-place-20pwtc",
+    "installed": "2024-08-14",
+    "lowest_gap_inches": 8.5,
+    "name": "Q - 120th Ave/177th Pl",
+    "offset": 10.595825872158066,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.767066,
+      40.685102
+    ],
+    "removed": null,
+    "score": 65.8549575805664,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 7.112618923187256,
+    "full": false,
+    "id": "Q-sunbury-road-merrick-boulevard-20px3c",
+    "installed": "2024-08-14",
+    "lowest_gap_inches": 15.0,
+    "name": "Q - Sunbury Rd/Merrick Blvd",
+    "offset": 12.640965015769941,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.768533,
+      40.683301
+    ],
+    "removed": null,
+    "score": 66.39279174804688,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 11.46500015258789,
+    "full": true,
+    "id": "Q-utopia-pkwy-67th-ave-1lmjc0",
+    "installed": "2023-10-26",
+    "lowest_gap_inches": 7.32,
+    "name": "Q - Utopia Pkwy/ 67th Ave",
+    "offset": 13.814514777387892,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.793391,
+      40.734467
+    ],
+    "removed": null,
+    "score": 71.25835418701172,
+    "tidal": false
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.221999168395996,
+    "full": false,
+    "id": "Q-w-16th-rd-cross-bay-blvd-1zdu4c",
+    "installed": "2024-07-19",
+    "lowest_gap_inches": 8.9,
+    "name": "Q - W 16th Rd/Cross Bay Blvd",
+    "offset": 12.886952033283489,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.820453,
+      40.601616
+    ],
+    "removed": null,
+    "score": 69.0799789428711,
+    "tidal": true
+  },
+  {
+    "borough": "Queens",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 11.16510009765625,
+    "full": false,
+    "id": "Q-woodside-ave-37th-rd-1veb80",
+    "installed": "2024-05-03",
+    "lowest_gap_inches": 9.61,
+    "name": "Q - 37th Rd/Woodside Ave",
+    "offset": 16.20443987855655,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -73.909431,
+      40.751047
+    ],
+    "removed": null,
+    "score": 68.20460510253906,
+    "tidal": false
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      6,
+      8
+    ],
+    "elevation": 0.6748254299163818,
+    "full": true,
+    "id": "SI-baden-pl-mapleton-ave-1dejs0",
+    "installed": "2023-05-19",
+    "lowest_gap_inches": 10.43,
+    "name": "SI - Baden Pl/ Mapleton Ave",
+    "offset": 11.052173974027907,
+    "peak": [
+      5.75,
+      3.23
+    ],
+    "point": [
+      -74.090386,
+      40.573189
+    ],
+    "removed": null,
+    "score": 83.46286010742188,
+    "tidal": true
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 4.974124908447266,
+    "full": false,
+    "id": "SI-barlow-ave-abingdon-ave-20e7zc",
+    "installed": "2024-08-08",
+    "lowest_gap_inches": 8.5,
+    "name": "SI - Barlow Ave/Abingdon Ave",
+    "offset": 9.963929047425172,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.159673,
+      40.558332
+    ],
+    "removed": null,
+    "score": 80.87466430664062,
+    "tidal": false
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      2,
+      11
+    ],
+    "elevation": 1.337519645690918,
+    "full": true,
+    "id": "SI-bedford-ave-kiswick-st-1j3pw0",
+    "installed": "2023-09-07",
+    "lowest_gap_inches": 9.13,
+    "name": "SI - Bedford Ave/Kiswick St",
+    "offset": 17.48344788578842,
+    "peak": [
+      7.4,
+      8.11
+    ],
+    "point": [
+      -74.095266,
+      40.575318
+    ],
+    "removed": null,
+    "score": 79.34139251708984,
+    "tidal": true
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      1,
+      0
+    ],
+    "elevation": 1.7408756017684937,
+    "full": true,
+    "id": "SI-boundary-ave-hull-ave-1debg0",
+    "installed": "2023-05-19",
+    "lowest_gap_inches": 12.13,
+    "name": "SI - Boundary Ave/ Hull Ave",
+    "offset": 15.652483859707665,
+    "peak": [
+      1.02,
+      null
+    ],
+    "point": [
+      -74.098358,
+      40.580028
+    ],
+    "removed": null,
+    "score": 73.69596862792969,
+    "tidal": false
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 5.2497639656066895,
+    "full": false,
+    "id": "SI-catherine-ct-jewett-ave-1wu5w0",
+    "installed": "2024-05-31",
+    "lowest_gap_inches": 24.02,
+    "name": "SI - Catherine Ct/Jewett Ave",
+    "offset": 12.085988445224013,
+    "peak": [
+      null,
+      3.07
+    ],
+    "point": [
+      -74.130524,
+      40.631311
+    ],
+    "removed": null,
+    "score": 69.41580200195312,
+    "tidal": false
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 47.89215087890625,
+    "full": false,
+    "id": "SI-chapin-ave-dalemere-rd-1uzko0",
+    "installed": "2024-04-25",
+    "lowest_gap_inches": 4.33,
+    "name": "SI - Chapin Ave/Dalemere Rd",
+    "offset": 11.270548293794084,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.101773,
+      40.597499
+    ],
+    "removed": null,
+    "score": 42.82442092895508,
+    "tidal": false
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.047416687011719,
+    "full": false,
+    "id": "SI-dawson-court-dawson-circle-20e7zc",
+    "installed": "2024-08-08",
+    "lowest_gap_inches": 3.35,
+    "name": "SI - Dawson Ct/Dawson Cir",
+    "offset": 9.822552549681468,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.166162,
+      40.604898
+    ],
+    "removed": null,
+    "score": 66.95008850097656,
+    "tidal": false
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 22.803260803222656,
+    "full": false,
+    "id": "SI-fabian-st-sneden-ave-20e7zc",
+    "installed": "2024-08-08",
+    "lowest_gap_inches": 5.28,
+    "name": "SI - Fabian St/Sneden Ave",
+    "offset": 13.010353531920925,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.174256,
+      40.54111
+    ],
+    "removed": null,
+    "score": 54.525909423828125,
+    "tidal": false
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 10.9325590133667,
+    "full": false,
+    "id": "SI-genesee-ave-richmond-ave-20e7zc",
+    "installed": "2024-08-08",
+    "lowest_gap_inches": 21.02,
+    "name": "SI - Genesee Ave/Richmond Ave",
+    "offset": 15.384222832260258,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.168147,
+      40.552834
+    ],
+    "removed": null,
+    "score": 63.03306579589844,
+    "tidal": false
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      8,
+      14
+    ],
+    "elevation": 0.7431377172470093,
+    "full": true,
+    "id": "SI-grimsby-st-mapleton-ave-1de5w0",
+    "installed": "2023-05-19",
+    "lowest_gap_inches": 7.68,
+    "name": "SI - Grimsby St/ Mapleton Ave",
+    "offset": 16.655485475072354,
+    "peak": [
+      8.46,
+      8.66
+    ],
+    "point": [
+      -74.093448,
+      40.574836
+    ],
+    "removed": null,
+    "score": 79.21485900878906,
+    "tidal": true
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      8
+    ],
+    "elevation": 1.1777477264404297,
+    "full": false,
+    "id": "SI-haven-ave-adam-ave-1qijg0",
+    "installed": "2024-01-29",
+    "lowest_gap_inches": 7.44,
+    "name": "SI - Haven Ave/ Adam Ave",
+    "offset": 2.978059434677304,
+    "peak": [
+      null,
+      5.28
+    ],
+    "point": [
+      -74.098201,
+      40.579297
+    ],
+    "removed": null,
+    "score": 79.50890350341797,
+    "tidal": false
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.1999443769454956,
+    "full": true,
+    "id": "SI-hylan-blvd-jefferson-blvd-1nhfo0",
+    "installed": "2023-12-01",
+    "lowest_gap_inches": 11.42,
+    "name": "SI - Hylan Blvd/ Jefferson Blvd",
+    "offset": 11.842571923275063,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.098494,
+      40.581063
+    ],
+    "removed": null,
+    "score": 87.72676086425781,
+    "tidal": true
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 3.6537466049194336,
+    "full": true,
+    "id": "SI-jewett-ave-castleton-ave-0xwr80",
+    "installed": "2022-07-22",
+    "lowest_gap_inches": 9.25,
+    "name": "SI - Jewett Ave/Castleton Ave",
+    "offset": 14.071511111395452,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.129583,
+      40.633346
+    ],
+    "removed": null,
+    "score": 76.4905014038086,
+    "tidal": false
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 17.36068344116211,
+    "full": false,
+    "id": "SI-lenevar-ave--drumgoole-rd-w-1wubg0",
+    "installed": "2024-05-31",
+    "lowest_gap_inches": 18.74,
+    "name": "SI - Lenevar Ave & Drumgoole Rd W",
+    "offset": 12.282189353723581,
+    "peak": [
+      null,
+      2.01
+    ],
+    "point": [
+      -74.206958,
+      40.531504
+    ],
+    "removed": null,
+    "score": 51.955833435058594,
+    "tidal": false
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 8.549732208251953,
+    "full": true,
+    "id": "SI-lyon-pl-devens-st-0xwzk0",
+    "installed": "2022-07-22",
+    "lowest_gap_inches": 32.8,
+    "name": "SI - Lyon Pl/Devens St",
+    "offset": 11.768153188282755,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.147436,
+      40.619373
+    ],
+    "removed": null,
+    "score": 66.56195068359375,
+    "tidal": false
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 1.3642297983169556,
+    "full": true,
+    "id": "SI-mclaughlin-st-agnes-pl-1aigk0",
+    "installed": "2023-03-24",
+    "lowest_gap_inches": 14.06,
+    "name": "SI - McLaughlin St/Agnes Pl",
+    "offset": 15.642535799758504,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.072692,
+      40.589132
+    ],
+    "removed": null,
+    "score": 80.13751220703125,
+    "tidal": true
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      1,
+      2
+    ],
+    "elevation": 0.8636652827262878,
+    "full": true,
+    "id": "SI-olympia-blvd-mapleton-ave-1dee80",
+    "installed": "2023-05-19",
+    "lowest_gap_inches": 11.65,
+    "name": "SI - Olympia Blvd/ Mapleton Ave",
+    "offset": 11.93412145326922,
+    "peak": [
+      2.56,
+      2.17
+    ],
+    "point": [
+      -74.091884,
+      40.573983
+    ],
+    "removed": null,
+    "score": 79.96353912353516,
+    "tidal": true
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.4221127033233643,
+    "full": true,
+    "id": "SI-olympia-slater-blvd-1j3so0",
+    "installed": "2023-09-07",
+    "lowest_gap_inches": 6.61,
+    "name": "SI - Olympia/ Slater Blvd",
+    "offset": 14.47547164126691,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.08697,
+      40.579374
+    ],
+    "removed": null,
+    "score": 60.78995895385742,
+    "tidal": true
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      15,
+      12
+    ],
+    "elevation": 0.6383255124092102,
+    "full": true,
+    "id": "SI-quincy-ave-iona-st-1deh00",
+    "installed": "2023-05-19",
+    "lowest_gap_inches": 3.7,
+    "name": "SI - Quincy Ave/Iona St",
+    "offset": 12.319297069183987,
+    "peak": [
+      5.59,
+      4.09
+    ],
+    "point": [
+      -74.084275,
+      40.576402
+    ],
+    "removed": null,
+    "score": 86.67283630371094,
+    "tidal": true
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      1
+    ],
+    "elevation": 1.9866626262664795,
+    "full": true,
+    "id": "SI-rector-st-richmond-terr-1aijc0",
+    "installed": "2023-03-24",
+    "lowest_gap_inches": 9.02,
+    "name": "SI - Rector St/Richmond Terr",
+    "offset": 11.940707752612806,
+    "peak": [
+      null,
+      3.82
+    ],
+    "point": [
+      -74.127786,
+      40.637113
+    ],
+    "removed": null,
+    "score": 85.5077896118164,
+    "tidal": true
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      6
+    ],
+    "elevation": 1.7236413955688477,
+    "full": false,
+    "id": "SI-ridgewood-ave-arthur-kill-rd-20e7zc",
+    "installed": "2024-08-08",
+    "lowest_gap_inches": 8.9,
+    "name": "SI - Ridgewood Ave/Arthur Kill Rd",
+    "offset": 10.375539248202246,
+    "peak": [
+      null,
+      4.84
+    ],
+    "point": [
+      -74.166351,
+      40.560325
+    ],
+    "removed": null,
+    "score": 81.07577514648438,
+    "tidal": true
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 2.2191035747528076,
+    "full": false,
+    "id": "SI-sanilac-st-lincoln-ave-1z07zc",
+    "installed": "2024-07-12",
+    "lowest_gap_inches": 6.97,
+    "name": "SI - Sanilac St/Lincoln Ave",
+    "offset": 15.871582230561744,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.10159,
+      40.57558
+    ],
+    "removed": null,
+    "score": 76.5581283569336,
+    "tidal": false
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 3.050017833709717,
+    "full": true,
+    "id": "SI-seaview-ave-hylan-blvd-1aiug0",
+    "installed": "2023-03-24",
+    "lowest_gap_inches": 21.14,
+    "name": "SI - Seaview Ave/Hylan Blvd",
+    "offset": 9.230727300501705,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.09168,
+      40.586602
+    ],
+    "removed": null,
+    "score": 75.71161651611328,
+    "tidal": true
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 9.98184871673584,
+    "full": false,
+    "id": "SI-sweetbrook-rd--ridgewood-ave-1wue80",
+    "installed": "2024-05-31",
+    "lowest_gap_inches": 48.39,
+    "name": "SI - Sweetbrook Rd & Ridgewood Ave",
+    "offset": 11.02354518401657,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.164706,
+      40.555541
+    ],
+    "removed": null,
+    "score": 60.807472229003906,
+    "tidal": false
+  },
+  {
+    "borough": "Staten Island",
+    "count": [
+      0,
+      0
+    ],
+    "elevation": 10.832722663879395,
+    "full": true,
+    "id": "SI-willow-rd-e-nina-ave-0xx2c0",
+    "installed": "2022-07-22",
+    "lowest_gap_inches": 10.71,
+    "name": "SI - Willow Rd E/Nina Ave",
+    "offset": 10.243034787333796,
+    "peak": [
+      null,
+      null
+    ],
+    "point": [
+      -74.151058,
+      40.61133
+    ],
+    "removed": null,
+    "score": 65.94415283203125,
+    "tidal": false
+  }
+]
