@@ -465,6 +465,17 @@ def population_command(output: Path = Path("reports/population.json")) -> None:
     emit({k: v for k, v in result.items() if k != "annotations"})
 
 
+@data_app.command("civic")
+def civic_command(refresh: bool = False) -> None:
+    """Verify historical NYC reports and separate point-in-time public inventories."""
+    from geomind.ingestion.civic import download
+
+    manifest = download(Settings(), refresh)
+    emit(
+        {"receipt": manifest["id"], "rows": {k: v["total"] for k, v in manifest["assets"].items()}}
+    )
+
+
 @data_app.command("traffic")
 def traffic_command(refresh: bool = False) -> None:
     """Download and reconcile DOT link speeds and independent recorder counts."""
