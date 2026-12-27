@@ -1,0 +1,664 @@
+{
+  "bytes": 176804738,
+  "files": 16,
+  "id": "0911ded75fc5dc55",
+  "sources": [
+    {
+      "acquired_at": "2026-12-27T10:05:56.330460+00:00",
+      "attribution": "US Environmental Protection Agency, Air Quality System Data Mart",
+      "bytes": 9919616,
+      "license": "Public domain, US EPA AQS",
+      "name": "daily_88101_2023.zip",
+      "period": "Calendar 2023",
+      "provider": "US EPA",
+      "quality": "schema_verified",
+      "refresh": "Annual archive with revisions",
+      "schema": {
+        "dates": [
+          "2023-01-01",
+          "2023-12-31"
+        ],
+        "fields": [
+          "State Code",
+          "County Code",
+          "Site Num",
+          "Parameter Code",
+          "POC",
+          "Latitude",
+          "Longitude",
+          "Datum",
+          "Parameter Name",
+          "Sample Duration",
+          "Pollutant Standard",
+          "Date Local",
+          "Units of Measure",
+          "Event Type",
+          "Observation Count",
+          "Observation Percent",
+          "Arithmetic Mean",
+          "1st Max Value",
+          "1st Max Hour",
+          "AQI",
+          "Method Code",
+          "Method Name",
+          "Local Site Name",
+          "Address",
+          "State Name",
+          "County Name",
+          "City Name",
+          "CBSA Name",
+          "Date of Last Change"
+        ],
+        "parameter": "88101",
+        "rows": 847162
+      },
+      "schema_version": "epa-88101-daily-v1",
+      "seconds": 4.547,
+      "sha256": "4b40502e8147419643a1120c666c4aa952633094f21f65475844172bcc78833b",
+      "spatial_resolution": "Monitor and sampling method at one site",
+      "temporal_resolution": "Daily, local",
+      "url": "https://aqs.epa.gov/aqsweb/airdata/daily_88101_2023.zip"
+    },
+    {
+      "acquired_at": "2026-12-27T10:05:59.629477+00:00",
+      "attribution": "US Environmental Protection Agency, Air Quality System Data Mart",
+      "bytes": 8405604,
+      "license": "Public domain, US EPA AQS",
+      "name": "daily_88101_2024.zip",
+      "period": "Calendar 2024",
+      "provider": "US EPA",
+      "quality": "schema_verified",
+      "refresh": "Annual archive with revisions",
+      "schema": {
+        "dates": [
+          "2024-01-01",
+          "2024-12-31"
+        ],
+        "fields": [
+          "State Code",
+          "County Code",
+          "Site Num",
+          "Parameter Code",
+          "POC",
+          "Latitude",
+          "Longitude",
+          "Datum",
+          "Parameter Name",
+          "Sample Duration",
+          "Pollutant Standard",
+          "Date Local",
+          "Units of Measure",
+          "Event Type",
+          "Observation Count",
+          "Observation Percent",
+          "Arithmetic Mean",
+          "1st Max Value",
+          "1st Max Hour",
+          "AQI",
+          "Method Code",
+          "Method Name",
+          "Local Site Name",
+          "Address",
+          "State Name",
+          "County Name",
+          "City Name",
+          "CBSA Name",
+          "Date of Last Change"
+        ],
+        "parameter": "88101",
+        "rows": 740924
+      },
+      "schema_version": "epa-88101-daily-v1",
+      "seconds": 3.293,
+      "sha256": "409c2d884935bd0a4099d640b7c526ecb0af1d3aac049697e34c2f9f69dbe91d",
+      "spatial_resolution": "Monitor and sampling method at one site",
+      "temporal_resolution": "Daily, local",
+      "url": "https://aqs.epa.gov/aqsweb/airdata/daily_88101_2024.zip"
+    },
+    {
+      "acquired_at": "2026-12-27T10:05:59.728008+00:00",
+      "attribution": "GHCN-Daily, NOAA NCEI, via NOAA Open Data Dissemination",
+      "bytes": 11441526,
+      "license": "CC0 1.0 via NODD https://registry.opendata.aws/noaa-ghcn/",
+      "name": "ghcnd-stations.txt",
+      "period": "Station metadata at acquisition",
+      "provider": "NOAA NCEI",
+      "quality": "schema_verified",
+      "refresh": "Daily archive with revisions",
+      "schema": {
+        "stations": {
+          "USW00014732": {
+            "elevation_m": 3.0,
+            "name": "LAGUARDIA AP",
+            "point": [
+              -73.8803,
+              40.7794
+            ],
+            "state": "NY"
+          },
+          "USW00014734": {
+            "elevation_m": 1.8,
+            "name": "NEWARK LIBERTY INTL AP",
+            "point": [
+              -74.1692,
+              40.6828
+            ],
+            "state": "NJ"
+          },
+          "USW00094728": {
+            "elevation_m": 42.7,
+            "name": "NY CITY CNTRL PARK",
+            "point": [
+              -73.9692,
+              40.7789
+            ],
+            "state": "NY"
+          },
+          "USW00094741": {
+            "elevation_m": 0.9,
+            "name": "TETERBORO AP",
+            "point": [
+              -74.0561,
+              40.8589
+            ],
+            "state": "NJ"
+          },
+          "USW00094789": {
+            "elevation_m": 2.7,
+            "name": "JFK INTL AP",
+            "point": [
+              -73.7639,
+              40.6392
+            ],
+            "state": "NY"
+          }
+        }
+      },
+      "schema_version": "ghcnd-fixed-width-v1",
+      "seconds": 0.091,
+      "sha256": "c0269123866a93632092b211a78aa8263a48ebcf8636e361b80351d1b6822056",
+      "spatial_resolution": "Weather station point",
+      "temporal_resolution": "Station inventory",
+      "url": "https://noaa-ghcn-pds.s3.amazonaws.com/ghcnd-stations.txt"
+    },
+    {
+      "acquired_at": "2026-12-27T10:06:00.160799+00:00",
+      "attribution": "GHCN-Daily, NOAA NCEI, via NOAA Open Data Dissemination",
+      "bytes": 13896166,
+      "license": "CC0 1.0 via NODD https://registry.opendata.aws/noaa-ghcn/",
+      "name": "USW00014732.csv",
+      "period": "2023-01-01 through 2024-12-31 selected from full station file",
+      "provider": "NOAA NCEI",
+      "quality": "schema_verified",
+      "refresh": "Daily archive with revisions",
+      "schema": {
+        "dates": [
+          "19391007",
+          "20261211"
+        ],
+        "fields": [
+          "ID",
+          "DATE",
+          "ELEMENT",
+          "DATA_VALUE",
+          "M_FLAG",
+          "Q_FLAG",
+          "S_FLAG",
+          "OBS_TIME"
+        ],
+        "rows": 399611,
+        "selected_prcp": 731
+      },
+      "schema_version": "ghcnd-nodd-csv-v1",
+      "seconds": 0.428,
+      "sha256": "6803518518aaca44e3c379169f4e366a5cffcdae93a4888c628c554a7158e716",
+      "spatial_resolution": "Weather station point",
+      "temporal_resolution": "Daily",
+      "url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv/by_station/USW00014732.csv"
+    },
+    {
+      "acquired_at": "2026-12-27T10:06:00.803606+00:00",
+      "attribution": "GHCN-Daily, NOAA NCEI, via NOAA Open Data Dissemination",
+      "bytes": 19104497,
+      "license": "CC0 1.0 via NODD https://registry.opendata.aws/noaa-ghcn/",
+      "name": "USW00014734.csv",
+      "period": "2023-01-01 through 2024-12-31 selected from full station file",
+      "provider": "NOAA NCEI",
+      "quality": "schema_verified",
+      "refresh": "Daily archive with revisions",
+      "schema": {
+        "dates": [
+          "18430501",
+          "20261211"
+        ],
+        "fields": [
+          "ID",
+          "DATE",
+          "ELEMENT",
+          "DATA_VALUE",
+          "M_FLAG",
+          "Q_FLAG",
+          "S_FLAG",
+          "OBS_TIME"
+        ],
+        "rows": 551545,
+        "selected_prcp": 731
+      },
+      "schema_version": "ghcnd-nodd-csv-v1",
+      "seconds": 0.636,
+      "sha256": "fcc2cefe84f944f2415ec12f60b1533bd6f53d70475fa3b04578fc8e3ce06516",
+      "spatial_resolution": "Weather station point",
+      "temporal_resolution": "Daily",
+      "url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv/by_station/USW00014734.csv"
+    },
+    {
+      "acquired_at": "2026-12-27T10:06:01.475477+00:00",
+      "attribution": "GHCN-Daily, NOAA NCEI, via NOAA Open Data Dissemination",
+      "bytes": 16288361,
+      "license": "CC0 1.0 via NODD https://registry.opendata.aws/noaa-ghcn/",
+      "name": "USW00094728.csv",
+      "period": "2023-01-01 through 2024-12-31 selected from full station file",
+      "provider": "NOAA NCEI",
+      "quality": "schema_verified",
+      "refresh": "Daily archive with revisions",
+      "schema": {
+        "dates": [
+          "18690101",
+          "20261211"
+        ],
+        "fields": [
+          "ID",
+          "DATE",
+          "ELEMENT",
+          "DATA_VALUE",
+          "M_FLAG",
+          "Q_FLAG",
+          "S_FLAG",
+          "OBS_TIME"
+        ],
+        "rows": 466034,
+        "selected_prcp": 731
+      },
+      "schema_version": "ghcnd-nodd-csv-v1",
+      "seconds": 0.664,
+      "sha256": "336d5e3b4e5d50afce4378b5f3ffe66009c543d62cb0c1ebe41b819a298b8a2e",
+      "spatial_resolution": "Weather station point",
+      "temporal_resolution": "Daily",
+      "url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv/by_station/USW00094728.csv"
+    },
+    {
+      "acquired_at": "2026-12-27T10:06:01.725710+00:00",
+      "attribution": "GHCN-Daily, NOAA NCEI, via NOAA Open Data Dissemination",
+      "bytes": 4687153,
+      "license": "CC0 1.0 via NODD https://registry.opendata.aws/noaa-ghcn/",
+      "name": "USW00094741.csv",
+      "period": "2023-01-01 through 2024-12-31 selected from full station file",
+      "provider": "NOAA NCEI",
+      "quality": "schema_verified",
+      "refresh": "Daily archive with revisions",
+      "schema": {
+        "dates": [
+          "19690813",
+          "20261212"
+        ],
+        "fields": [
+          "ID",
+          "DATE",
+          "ELEMENT",
+          "DATA_VALUE",
+          "M_FLAG",
+          "Q_FLAG",
+          "S_FLAG",
+          "OBS_TIME"
+        ],
+        "rows": 136063,
+        "selected_prcp": 729
+      },
+      "schema_version": "ghcnd-nodd-csv-v1",
+      "seconds": 0.24,
+      "sha256": "ea4e50faac9a6c0543411b7f9378538b431867bf25e4a9dff850eb73c6d45589",
+      "spatial_resolution": "Weather station point",
+      "temporal_resolution": "Daily",
+      "url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv/by_station/USW00094741.csv"
+    },
+    {
+      "acquired_at": "2026-12-27T10:06:02.301334+00:00",
+      "attribution": "GHCN-Daily, NOAA NCEI, via NOAA Open Data Dissemination",
+      "bytes": 12652903,
+      "license": "CC0 1.0 via NODD https://registry.opendata.aws/noaa-ghcn/",
+      "name": "USW00094789.csv",
+      "period": "2023-01-01 through 2024-12-31 selected from full station file",
+      "provider": "NOAA NCEI",
+      "quality": "schema_verified",
+      "refresh": "Daily archive with revisions",
+      "schema": {
+        "dates": [
+          "19480717",
+          "20261211"
+        ],
+        "fields": [
+          "ID",
+          "DATE",
+          "ELEMENT",
+          "DATA_VALUE",
+          "M_FLAG",
+          "Q_FLAG",
+          "S_FLAG",
+          "OBS_TIME"
+        ],
+        "rows": 362876,
+        "selected_prcp": 731
+      },
+      "schema_version": "ghcnd-nodd-csv-v1",
+      "seconds": 0.565,
+      "sha256": "4ea4c60b29a7727a86e215f601b9941cf99a470716bfd61a3b519f475aab2ef9",
+      "spatial_resolution": "Weather station point",
+      "temporal_resolution": "Daily",
+      "url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv/by_station/USW00094789.csv"
+    },
+    {
+      "acquired_at": "2026-12-27T10:06:02.344985+00:00",
+      "attribution": "US Geological Survey 3D Elevation Program, describe modifications",
+      "bytes": 12278,
+      "license": "US public domain with USGS standard disclaimer",
+      "name": "USGS_1_n41w074_20230227.xml",
+      "period": "Historical tile published 20230227",
+      "provider": "USGS",
+      "quality": "schema_verified",
+      "refresh": "Fixed historical edition",
+      "schema": {
+        "accconst": "None.  Any downloading and use of these data signifies a user's agreement to comprehension and compliance of the USGS Standard Disclaimer.  Insure all portions of metadata are read and clearly understood before using these data in order to protect both user and USGS interests.",
+        "altdatum": "North American Vertical Datum of 1988",
+        "altunits": "meters",
+        "begdate": "19310101",
+        "enddate": "20200925",
+        "horizdn": "North American Datum of 1983",
+        "pubdate": "20230227",
+        "title": "USGS 1 Arc Second n41w074 20230227",
+        "useconst": "There is no guarantee or warranty concerning the accuracy of the data.  Users should be aware that temporal changes may have occurred since these data were collected and that some parts of these data may no longer represent actual surface conditions.  Users should not use these data for critical applications without a full awareness of their limitations.  Acknowledgement of the originating agencies would be appreciated in products derived from these data.  Any user who modifies the data is obligated to describe the types of modifications they perform.  User specifically agrees not to misrepresent the data, nor to imply that changes made were approved or endorsed by the USGS.  Please refer to https://www.usgs.gov/privacy.html for the USGS disclaimer."
+      },
+      "schema_version": "3dep-1arc-xml-v1",
+      "seconds": 0.037,
+      "sha256": "195859fc8389e08d57f4fef64fb0f3c9c04f7e995fcc8a3637d1a9c888c79b13",
+      "spatial_resolution": "One arc second, NAD83, NAVD88 metres",
+      "temporal_resolution": "Multi-vintage mosaic",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n41w074/USGS_1_n41w074_20230227.xml"
+    },
+    {
+      "acquired_at": "2026-12-27T10:06:04.437987+00:00",
+      "attribution": "US Geological Survey 3D Elevation Program, describe modifications",
+      "bytes": 20449339,
+      "license": "US public domain with USGS standard disclaimer",
+      "name": "USGS_1_n41w074_20230227.tif",
+      "period": "Historical tile published 20230227",
+      "provider": "USGS",
+      "quality": "schema_verified",
+      "refresh": "Fixed historical edition",
+      "schema": {
+        "bounds": [
+          -74.00166666718229,
+          39.99833333341752,
+          -72.99833333291633,
+          41.00166666678416
+        ],
+        "crs": "EPSG:4269",
+        "dtype": "float32",
+        "nodata": -999999.0,
+        "resolution": [
+          0.00027777777803598015,
+          0.000277777777786999
+        ],
+        "shape": [
+          3612,
+          3612
+        ]
+      },
+      "schema_version": "3dep-1arc-tif-v1",
+      "seconds": 2.086,
+      "sha256": "3087ef73062562d4247300c76ad4e606c7712a8ba400fcc2409d1e5b173e6c0d",
+      "spatial_resolution": "One arc second, NAD83, NAVD88 metres",
+      "temporal_resolution": "Multi-vintage mosaic",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n41w074/USGS_1_n41w074_20230227.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T10:06:04.466599+00:00",
+      "attribution": "US Geological Survey 3D Elevation Program, describe modifications",
+      "bytes": 11665,
+      "license": "US public domain with USGS standard disclaimer",
+      "name": "USGS_1_n41w075_20221115.xml",
+      "period": "Historical tile published 20221115",
+      "provider": "USGS",
+      "quality": "schema_verified",
+      "refresh": "Fixed historical edition",
+      "schema": {
+        "accconst": "None.  Any downloading and use of these data signifies a user's agreement to comprehension and compliance of the USGS Standard Disclaimer.  Insure all portions of metadata are read and clearly understood before using these data in order to protect both user and USGS interests.",
+        "altdatum": "North American Vertical Datum of 1988",
+        "altunits": "meters",
+        "begdate": "20170415",
+        "enddate": "20180427",
+        "horizdn": "North American Datum of 1983",
+        "pubdate": "20221115",
+        "title": "USGS 1 Arc Second n41w075 20221115",
+        "useconst": "There is no guarantee or warranty concerning the accuracy of the data.  Users should be aware that temporal changes may have occurred since these data were collected and that some parts of these data may no longer represent actual surface conditions.  Users should not use these data for critical applications without a full awareness of their limitations.  Acknowledgement of the originating agencies would be appreciated in products derived from these data.  Any user who modifies the data is obligated to describe the types of modifications they perform.  User specifically agrees not to misrepresent the data, nor to imply that changes made were approved or endorsed by the USGS.  Please refer to https://www.usgs.gov/privacy.html for the USGS disclaimer."
+      },
+      "schema_version": "3dep-1arc-xml-v1",
+      "seconds": 0.025,
+      "sha256": "a0cabf167742d6f88ee01f075380107bcc66377b571d0b73cb9412ee09c9bf32",
+      "spatial_resolution": "One arc second, NAD83, NAVD88 metres",
+      "temporal_resolution": "Multi-vintage mosaic",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n41w075/USGS_1_n41w075_20221115.xml"
+    },
+    {
+      "acquired_at": "2026-12-27T10:06:04.888574+00:00",
+      "attribution": "US Geological Survey 3D Elevation Program, describe modifications",
+      "bytes": 59806932,
+      "license": "US public domain with USGS standard disclaimer",
+      "name": "USGS_1_n41w075_20221115.tif",
+      "period": "Historical tile published 20221115",
+      "provider": "USGS",
+      "quality": "schema_verified",
+      "refresh": "Fixed historical edition",
+      "schema": {
+        "bounds": [
+          -75.00166666698243,
+          39.99833333341752,
+          -73.99833333361579,
+          41.00166666678416
+        ],
+        "crs": "EPSG:4269",
+        "dtype": "float32",
+        "nodata": -999999.0,
+        "resolution": [
+          0.000277777777786999,
+          0.000277777777786999
+        ],
+        "shape": [
+          3612,
+          3612
+        ]
+      },
+      "schema_version": "3dep-1arc-tif-v1",
+      "seconds": 0.418,
+      "sha256": "967c52742c8c6813cef8aeefdcc1196aef41850fe084ab0760a9a86cf8579900",
+      "spatial_resolution": "One arc second, NAD83, NAVD88 metres",
+      "temporal_resolution": "Multi-vintage mosaic",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n41w075/USGS_1_n41w075_20221115.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T10:06:06.265067+00:00",
+      "attribution": "FloodNet (New York University and The City University of New York), NYC DEP",
+      "bytes": 37700,
+      "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+      "name": "flood-locations-catalog.json",
+      "period": "Current metadata for historical archive",
+      "provider": "FloodNet (New York University and The City University of New York), NYC DEP",
+      "quality": "schema_verified",
+      "refresh": "Before refresh",
+      "schema": {
+        "dataset": "kb2e-tjy3",
+        "fields": {
+          ":@computed_region_92fq_4b7q": "number",
+          ":@computed_region_f5dn_yrer": "number",
+          ":@computed_region_sbqj_enih": "number",
+          ":@computed_region_yeji_bk3q": "number",
+          "borough": "text",
+          "census_tract": "text",
+          "community_board": "number",
+          "council_district": "text",
+          "date_installed": "calendar_date",
+          "date_removed": "calendar_date",
+          "latitude": "number",
+          "location": "point",
+          "longitude": "number",
+          "lowest_point_height_delta_inches": "number",
+          "nta": "text",
+          "sensor_id": "text",
+          "sensor_name": "text",
+          "street_name": "text",
+          "tidally_influenced": "text",
+          "zipcode": "text"
+        },
+        "metadata": {
+          "Data Collection": {
+            "Data Collection": "FloodNet NYC"
+          },
+          "Dataset Information": {
+            "Agency": "Department of Environmental Protection (DEP)"
+          },
+          "Update": {
+            "Automation": "Yes",
+            "Data Change Frequency": "As Needed",
+            "Date Made Public": "3/3/2026",
+            "Update Frequency": "Every 2 weeks"
+          }
+        },
+        "metadata_license": null,
+        "source_update": 1797343232,
+        "title": "FloodNet: Sensor Deployment Metadata"
+      },
+      "schema_version": "soda-metadata-v1",
+      "seconds": 1.371,
+      "sha256": "afab6902aa830675ecf486d16c9abd9abf08d66280659783c743c53a3b6bdf96",
+      "spatial_resolution": "Dataset schema",
+      "temporal_resolution": "Catalog entry",
+      "url": "https://data.cityofnewyork.us/api/views/kb2e-tjy3.json"
+    },
+    {
+      "acquired_at": "2026-12-27T10:06:06.650006+00:00",
+      "attribution": "FloodNet (New York University and The City University of New York), NYC DEP, NYC Open Data",
+      "bytes": 11305,
+      "content": "Lossless original response bytes after HTTP content decoding",
+      "encoding": "gzip",
+      "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+      "name": "flood-locations.csv.gz",
+      "period": "Installed through 2024",
+      "provider": "FloodNet (New York University and The City University of New York), NYC DEP",
+      "quality": "schema_verified",
+      "refresh": "Biweekly",
+      "schema": {
+        "cap": 100000,
+        "fields": [
+          "sensor_id",
+          "sensor_name",
+          "latitude",
+          "longitude",
+          "date_installed",
+          "date_removed",
+          "tidally_influenced",
+          "lowest_point_height_delta_inches",
+          "borough"
+        ],
+        "rows": 257
+      },
+      "schema_version": "floodnet-nyc-v1",
+      "seconds": 0.381,
+      "sha256": "f1b7a1a6d9b096cc40291d4acf90591621a74e88b7c74187746f275c3ccf2e40",
+      "spatial_resolution": "Street sensor point",
+      "temporal_resolution": "Deployment",
+      "url": "https://data.cityofnewyork.us/resource/kb2e-tjy3.csv?%24select=sensor_id%2Csensor_name%2Clatitude%2Clongitude%2Cdate_installed%2Cdate_removed%2Ctidally_influenced%2Clowest_point_height_delta_inches%2Cborough&%24where=date_installed+%3C+%272025-01-01T00%3A00%3A00%27&%24order=sensor_id&%24limit=100000"
+    },
+    {
+      "acquired_at": "2026-12-27T10:06:06.972369+00:00",
+      "attribution": "FloodNet (New York University and The City University of New York), NYC DEP",
+      "bytes": 52376,
+      "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+      "name": "flood-events-catalog.json",
+      "period": "Current metadata for historical archive",
+      "provider": "FloodNet (New York University and The City University of New York), NYC DEP",
+      "quality": "schema_verified",
+      "refresh": "Before refresh",
+      "schema": {
+        "dataset": "aq7i-eu5q",
+        "fields": {
+          "drain_time_mins": "number",
+          "duration_above_12_inches_mins": "number",
+          "duration_above_24_inches_mins": "number",
+          "duration_above_4_inches_mins": "number",
+          "duration_mins": "number",
+          "flood_end_time": "calendar_date",
+          "flood_profile_depth_inches": "text",
+          "flood_profile_time_secs": "text",
+          "flood_start_time": "calendar_date",
+          "max_depth_inches": "number",
+          "onset_time_mins": "number",
+          "sensor_id": "text",
+          "sensor_name": "text"
+        },
+        "metadata": {
+          "Data Collection": {
+            "Data Collection": "FloodNet NYC"
+          },
+          "Dataset Information": {
+            "Agency": "Department of Environmental Protection (DEP)"
+          },
+          "Update": {
+            "Automation": "Yes",
+            "Data Change Frequency": "As Needed",
+            "Date Made Public": "3/3/2026",
+            "Update Frequency": "Every 2 weeks"
+          }
+        },
+        "metadata_license": null,
+        "source_update": 1797343224,
+        "title": "FloodNet: Street Flooding Events Measured by FloodNet Sensors"
+      },
+      "schema_version": "soda-metadata-v1",
+      "seconds": 0.319,
+      "sha256": "51db08acab7f1510f07366b42ce35edfda8df42d2b61590080e148731f1c293c",
+      "spatial_resolution": "Dataset schema",
+      "temporal_resolution": "Catalog entry",
+      "url": "https://data.cityofnewyork.us/api/views/aq7i-eu5q.json"
+    },
+    {
+      "acquired_at": "2026-12-27T10:06:08.197325+00:00",
+      "attribution": "FloodNet (New York University and The City University of New York), NYC DEP, NYC Open Data",
+      "bytes": 27317,
+      "content": "Lossless original response bytes after HTTP content decoding",
+      "encoding": "gzip",
+      "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+      "name": "flood-events.csv.gz",
+      "period": "2023-01-01 through 2024-12-31 GMT",
+      "provider": "FloodNet (New York University and The City University of New York), NYC DEP",
+      "quality": "schema_verified",
+      "refresh": "Biweekly",
+      "schema": {
+        "cap": 100000,
+        "fields": [
+          "sensor_id",
+          "flood_start_time",
+          "flood_end_time",
+          "max_depth_inches",
+          "duration_mins",
+          "duration_above_4_inches_mins"
+        ],
+        "rows": 1024
+      },
+      "schema_version": "floodnet-nyc-v1",
+      "seconds": 1.218,
+      "sha256": "6cd2f4ccba450c77576d4decacd63e5b08dbd21c3b39e2941f4922ac42b5e91a",
+      "spatial_resolution": "Street sensor point",
+      "temporal_resolution": "One water event",
+      "url": "https://data.cityofnewyork.us/resource/aq7i-eu5q.csv?%24select=sensor_id%2Cflood_start_time%2Cflood_end_time%2Cmax_depth_inches%2Cduration_mins%2Cduration_above_4_inches_mins&%24where=flood_start_time+%3E%3D+%272023-01-01T00%3A00%3A00%27+AND+flood_start_time+%3C+%272025-01-01T00%3A00%3A00%27&%24order=flood_start_time%2Csensor_id&%24limit=100000"
+    }
+  ]
+}

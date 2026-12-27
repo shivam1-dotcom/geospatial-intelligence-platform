@@ -178,3 +178,9 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Completed the Siamese fit, verified both selected weights by replaying held-out predictions, and exported [regional review areas](reports/imagery.json). The class difference baseline led on change F1. Net built direction remains unresolved. A coordinate audit caught approximate reprojection errors in the browser images. The replacement exact centre lookup passed [all four checks](reports/atlas-check.json). The 30-layer API runs without GDAL or Torch.
 
 - Completed [Satellite](docs/IMAGERY.md#compare-the-dates). Compared historical scenes with the keyboard and pointer, inspected maps and matched the exported cell to the service response. Moved a date badge clear of zoom controls after inspecting the desktop capture. Added a network retry and verified the error recovery in Chrome.
+
+## Phase 15 · Urban environment
+
+- Verified both yearly AirData tables, inspected daily observations and cross-checked NOAA station files, sampled historical USGS elevation grids, and verified the municipal FloodNet exports against the official data dictionary. Recorded public access, vintages, source restrictions and the study protocol. Found 1,024 episodes at 68 of 257 deployed sensors in the historical selection. The tables contain no continuous uptime record.
+
+- Ran `geomind environment download` with the preflight federal files and live municipal queries. Validated [16 files](reports/environment-sources.json), 176,804,738 bytes. Cross-checked NOAA records and retained the two unreported days as genuine gaps.

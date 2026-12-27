@@ -49,3 +49,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Regional imagery · 30 tests passed covering catalog contracts, masks and ratios, spatial separation, five architectures, reload and symmetry, regional comparisons, raster encoding, nearest-cell inspection, hash verification and HTTP caching. The [independent coordinate audit](reports/atlas-check.json) found zero disagreements after correcting the display transform. Static checks passed for 105 Python service and library files.
 
 - Satellite browser workflow · Production build succeeded. The initial desktop run began before the API accepted connections. Both tests passed against the ready server. Both passed again with an injected first-image failure, retry, divider manipulation, date placement assertion, cell export, model and change review, mobile date switching and overflow checks.
+
+- Environment ingestion · Five tests passed for the ZIP, fixed-width, CSV, DEM and source query contracts. Ruff and mypy passed. Local verification used the already downloaded national files via `--mirror`, plus fresh FloodNet metadata and extracts over HTTPS.

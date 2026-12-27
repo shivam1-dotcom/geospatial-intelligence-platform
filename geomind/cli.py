@@ -74,6 +74,22 @@ satellite_app = typer.Typer(
     help="Georeferenced optical and thermal imagery studies.", no_args_is_help=True
 )
 app.add_typer(satellite_app, name="satellite")
+environment_app = typer.Typer(
+    help="Historical air, rain, terrain and exposure studies.", no_args_is_help=True
+)
+app.add_typer(environment_app, name="environment")
+
+
+@environment_app.command("download")
+def environment_data(
+    refresh: bool = False,
+    mirror: Path | None = None,
+    output: Path = Path("reports/environment-sources.json"),
+) -> None:
+    """Verify and store EPA, NOAA, USGS and FloodNet study files."""
+    from geomind.environment.sources import download
+
+    emit(download(Settings(), output, refresh, mirror))
 
 
 @satellite_app.command("download")
