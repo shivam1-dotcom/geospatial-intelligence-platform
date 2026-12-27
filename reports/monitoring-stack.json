@@ -1,0 +1,37 @@
+{
+  "grafana": {
+    "finite_series": {
+      "Collector reachability (A)": 2,
+      "Historical frame cache (A)": 2,
+      "Replay sessions (A)": 1,
+      "Requests per second by response code (A)": 3,
+      "Resident process memory (A)": 2,
+      "Slowest API handlers at p95 (A)": 5,
+      "Time since a completed worker cycle (A)": 1,
+      "Worker attempts in the last five minutes (A)": 1
+    },
+    "panels": 8,
+    "uid": "geomind-health",
+    "version": "13.4.1"
+  },
+  "jaeger": {
+    "operation": "GET /api/v1/health",
+    "request_matches": true,
+    "service": "geomind-api"
+  },
+  "prometheus": {
+    "alerts": [
+      "GeoMindFailedJobs",
+      "GeoMindServerErrors",
+      "GeoMindUnreachable",
+      "GeoMindWorkerStalled"
+    ],
+    "jobs": [
+      "geomind-api",
+      "geomind-worker"
+    ],
+    "poll_age_s": 15.16,
+    "queries": 8
+  },
+  "utc": "2026-12-27T17:25:07.559005+00:00"
+}

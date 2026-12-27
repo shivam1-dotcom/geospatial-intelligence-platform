@@ -32,3 +32,7 @@ docker compose --profile prometheus run --rm --no-deps --entrypoint /bin/promtoo
 ```
 
 Stop the optional services with `docker compose --profile monitoring stop prometheus grafana tracing`. Unset the trace endpoint and recreate the API when reverting to the core profile.
+
+## Recorded verification
+
+[Local evidence](../../reports/monitoring-stack.json) includes the number of series with finite values from each expression sent through Grafana's provisioned proxy. The verifier also checks titles, expressions and data source identifiers against the dashboard in this tree. A count of zero means no finite value at that instant. Request and job rates need sufficient activity and scrapes. Only aggregate counts are retained. No raw traces, credentials or user requests appear in this file.

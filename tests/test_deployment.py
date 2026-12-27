@@ -88,3 +88,23 @@ def test_tracking_check_sets_positive_limits_and_validates_all_imports():
         del runs[1:]
         with pytest.raises(RuntimeError, match="missing"):
             experiments(api)
+
+
+@pytest.mark.parametrize("count", [0, 2])
+def test_tracking_check_requires_exactly_one_release_experiment(count):
+    from scripts.check_stack import experiments
+
+    def answer(request):
+        if request.url.path == "/health":
+            return httpx.Response(200)
+        records = [{"name": "Default", "experiment_id": "0"}]
+        records.extend(
+            {"name": "NYC historical releases", "experiment_id": str(i + 1)} for i in range(count)
+        )
+        return httpx.Response(200, json={"experiments": records})
+
+    with httpx.Client(
+        base_url="http://localhost:5001", transport=httpx.MockTransport(answer)
+    ) as client:
+        with pytest.raises(RuntimeError, match="experiment missing or duplicated"):
+            experiments(client)

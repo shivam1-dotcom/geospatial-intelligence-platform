@@ -135,6 +135,16 @@ def validate(client: httpx.Client, compose: bool) -> dict:
     require("javascript" in script.headers["content-type"], "Wrong MapLibre MIME type")
     spec = client.get("/openapi.json").raise_for_status().json()
     require(API + "/jobs" in spec["paths"], "OpenAPI routes missing")
+    hardware = client.get(API + "/experiments/acceleration").raise_for_status().json()
+    original = client.get(API + "/experiments/acceleration/receipt").raise_for_status()
+    require(
+        hardware["audit"]["receipt"]
+        == hashlib.sha256(original.content).hexdigest()
+        == checksum(Path("reports/acceleration.json"))
+        and hardware["bytes"] == len(original.content)
+        and all(p["eligible"] == (p["median_ratio"] is not None) for p in hardware["comparisons"]),
+        "Hardware evidence mismatch",
+    )
     meta = read_json(DATA / "snapshot.json")
     health = client.get(API + "/health").raise_for_status()
     require(health.json()["status"] == "ok" and health.headers["x-request-id"], "API unhealthy")
@@ -183,6 +193,7 @@ def validate(client: httpx.Client, compose: bool) -> dict:
     return dict(
         dataset=meta["dataset"],
         api_paths=len(spec["paths"]),
+        acceleration=hardware["audit"]["receipt"],
         services=actual,
         sql_engine=cp["analytics"],
         zone_230_march_pickups=count,
@@ -203,31 +214,31 @@ def experiments(client: httpx.Client) -> dict:
     require(records, "Tracking experiment list missing")
     result = {"experiments_returned": len(records)}
     ids = [x["experiment_id"] for x in records if x["name"] == "NYC historical releases"]
-    if ids:
-        query = {"experiment_ids": ids, "max_results": 100}
-        runs = (
-            client.post("/api/2.0/mlflow/runs/search", json=query)
-            .raise_for_status()
-            .json()
-            .get("runs", [])
-        )
-        versions = read_json(Path("models/operations/catalog.json"))["state"]["versions"]
-        matches = set()
-        for run in runs:
-            tags = {t["key"]: t["value"] for t in run["data"].get("tags", [])}
-            if tags.get("origin") != "historical import" or run["info"]["status"] != "FINISHED":
-                continue
-            for version in versions:
-                if tags.get("release") == version["id"]:
-                    require(version["id"] not in matches, "Duplicate imported run")
-                    require(
-                        tags["source_run"] == version["run_id"]
-                        and tags["source_revision"] == version["revision"],
-                        "Tracking provenance mismatch",
-                    )
-                    matches.add(version["id"])
-        require(len(matches) == len(versions), "Historical runs missing")
-        result["verified_imports"] = len(matches)
+    require(len(ids) == 1, "Historical experiment missing or duplicated")
+    query = {"experiment_ids": ids, "max_results": 100}
+    runs = (
+        client.post("/api/2.0/mlflow/runs/search", json=query)
+        .raise_for_status()
+        .json()
+        .get("runs", [])
+    )
+    versions = read_json(Path("models/operations/catalog.json"))["state"]["versions"]
+    matches = set()
+    for run in runs:
+        tags = {t["key"]: t["value"] for t in run["data"].get("tags", [])}
+        if tags.get("origin") != "historical import" or run["info"]["status"] != "FINISHED":
+            continue
+        for version in versions:
+            if tags.get("release") == version["id"]:
+                require(version["id"] not in matches, "Duplicate imported run")
+                require(
+                    tags["source_run"] == version["run_id"]
+                    and tags["source_revision"] == version["revision"],
+                    "Tracking provenance mismatch",
+                )
+                matches.add(version["id"])
+    require(len(matches) == len(versions), "Historical runs missing")
+    result["verified_imports"] = len(matches)
     return result
 
 

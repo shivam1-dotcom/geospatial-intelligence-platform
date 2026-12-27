@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import re
 import time
 from datetime import UTC, datetime
@@ -67,6 +68,25 @@ def collector(origin: str) -> dict:
         )
 
 
+def panels(client: httpx.Client, expected: list[dict], live: list[dict]) -> dict[str, int]:
+    """Match the deployed series definitions and query through Grafana's own datasource."""
+
+    def series(items: list[dict]) -> list[tuple]:
+        return [
+            (p["id"], p["title"], t["refId"], t["expr"], t["datasource"]["uid"])
+            for p in items
+            for t in p["targets"]
+        ]
+
+    require(series(expected) == series(live) and len(expected) == len(live), "Dashboard differs")
+    observed = {}
+    for _, title, ref, expression, uid in series(expected):
+        require(uid == "geomind-local", "Unexpected dashboard source")
+        rows = query(client, expression, "/api/datasources/proxy/uid/geomind-local")
+        observed[title + " (" + ref + ")"] = sum(math.isfinite(float(r["value"][1])) for r in rows)
+    return observed
+
+
 def grafana(origin: str) -> dict:
     spec = read_json(DASHBOARD)
     with httpx.Client(base_url=local(origin), timeout=25, trust_env=False) as client:
@@ -75,13 +95,15 @@ def grafana(origin: str) -> dict:
         state = (
             client.get("/api/dashboards/uid/" + spec["uid"]).raise_for_status().json()["dashboard"]
         )
-        require(
-            [p["title"] for p in state["panels"]] == [p["title"] for p in spec["panels"]],
-            "Dashboard differs",
-        )
+        counts = panels(client, spec["panels"], state["panels"])
         rows = query(client, 'up{job="geomind-api"}', "/api/datasources/proxy/uid/geomind-local")
         require(rows and rows[0]["value"][1] == "1", "Dashboard query failed")
-        return dict(uid=spec["uid"], version=status["version"], panels=len(state["panels"]))
+        return dict(
+            uid=spec["uid"],
+            version=status["version"],
+            panels=len(state["panels"]),
+            finite_series=counts,
+        )
 
 
 def tracing(origin: str, dashboard: str) -> dict:

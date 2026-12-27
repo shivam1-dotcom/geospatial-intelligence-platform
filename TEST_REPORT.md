@@ -175,3 +175,7 @@ All six [Kubernetes objects](infra/kubernetes/README.md) rendered with kubectl 1
 ### Scenario checks
 
 The facility comparison suite and existing site checks passed 12 tests. The production web build then passed 11 Playwright checks across expansion, fleet, site and routing suites in 46.8 s. The first phone run surfaced a real contention response and an ambiguous alert locator. The repeat includes an explicit test injecting HTTP 429 on the read-only solver route to reproduce retry timing. It verifies cancellation on a changed service type and checks the resulting live export. Other checks include an infeasible EV budget, coverage across tracts, one required hub, an actual OSM way closure, travel-time change, both path geometries and reference fleet conservation.
+
+### Container integration
+
+The [default local stack](reports/compose-smoke.json) ran with seven healthy services and three successful initialization tasks. [Restore verification](reports/compose-restore.json) used a separate database. The [monitoring profile](reports/monitoring-stack.json) was exercised separately with tracing enabled. All eight provisioned panel queries had at least one finite result in the last verification. The four Prometheus alerts also passed rule tests with fixture series. These checks do not provision infrastructure or deliver alerts outside the local cluster.
