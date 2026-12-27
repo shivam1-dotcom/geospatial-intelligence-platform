@@ -261,13 +261,51 @@ def train_command(
     rounds: int = typer.Option(120, min=2, max=1000),
     spatial: bool = True,
     force: bool = False,
+    weather: bool = False,
+    epochs: int = typer.Option(6, min=1, max=300),
+    max_times: int = typer.Option(1536, min=1, max=50000),
+    width: int = typer.Option(16, min=4, max=128),
+    batch: int = typer.Option(16, min=1, max=128),
+    device: str = "cpu",
+    seed: int = 42,
 ) -> None:
-    """Compare causal baselines, Poisson regression and LightGBM. Default horizons 15/30/60."""
+    """Train LightGBM and baselines, or stgcn, gcn, gat, dcrnn, tcn, lstm, gru, tft or nbeats."""
     from geomind.config import HORIZONS
     from geomind.forecasting.train import train
 
     if model != "lightgbm":
-        raise typer.BadParameter("Choose lightgbm to run the reference comparison")
+        if horizon is not None:
+            raise typer.BadParameter("Neural models fit all three horizons together")
+        try:
+            from geomind.research.train import Options
+            from geomind.research.train import train as train_neural
+        except ModuleNotFoundError as exc:
+            raise typer.BadParameter("Run uv sync --extra deep to enable neural models") from exc
+        opt = Options(
+            model=model,
+            width=width,
+            connected=spatial,
+            weather=weather,
+            seed=seed,
+            epochs=epochs,
+            max_times=max_times,
+            batch=batch,
+            device=device,
+        )
+        experiment = train_neural(settings(profile), opt, force)
+        emit(
+            {
+                "id": experiment["id"],
+                "duration_s": experiment["duration_s"],
+                "selected_epoch": experiment["learning"]["selected_epoch"],
+                "scores": {h: row["test"] for h, row in experiment["horizons"].items()},
+            }
+        )
+        return
+    if weather or device != "cpu" or seed != 42:
+        raise typer.BadParameter(
+            "The frozen LightGBM reference uses seed 42 on CPU without weather."
+        )
     run = train(
         settings(profile),
         (horizon,) if horizon is not None else HORIZONS,

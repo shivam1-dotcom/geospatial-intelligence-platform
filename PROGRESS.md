@@ -83,3 +83,8 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 ### Historical weather input
 
 - Verified a 4,680-hour ECMWF IFS archive from Open-Meteo, including 712 nonzero rain hours and 91 nonzero snow hours. Checked UTC, units, range, coordinates and continuity. Two tests passed for the real join and delayed spring transition. A lagged observation proxy cannot certify an original issue vintage.
+
+### Neural implementation
+
+- Added a separate causal dataset and PyTorch/PyG model library. Tested all nine variants for finite nonnegative predictions, backpropagation and safe weight round trips. Changing a neighbour affected the connected model and left the disconnected control invariant.
+- A three-epoch real January pilot with delayed weather selected epoch two on validation. Added a frozen full-study protocol to compare graph connectivity and lagged weather independently. The new model family does not replace the reference forecast archive.
