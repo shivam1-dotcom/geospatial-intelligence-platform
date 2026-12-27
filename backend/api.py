@@ -272,6 +272,7 @@ def create_app(
             headers={"Content-Disposition": 'attachment; filename="geomind-zones.csv"'},
         )
 
+    from backend.environment import routes as environment_routes
     from backend.planning import routes as planning_routes
     from backend.reports import routes as report_routes
     from backend.satellite import routes as satellite_routes
@@ -282,9 +283,14 @@ def create_app(
     api.include_router(planning_routes(data))
     api.include_router(report_routes(data))
     traffic = Path(os.getenv("GEOMIND_TRAFFIC", str(ROOT / "data/sample/traffic")))
+    streets = Path(os.getenv("GEOMIND_STREETS", str(ROOT / "data/sample/osm-nyc")))
+    census = Path(os.getenv("GEOMIND_CENSUS", str(ROOT / "data/sample/census")))
+    api.include_router(street_routes(streets, traffic))
     api.include_router(
-        street_routes(
-            Path(os.getenv("GEOMIND_STREETS", str(ROOT / "data/sample/osm-nyc"))), traffic
+        environment_routes(
+            Path(os.getenv("GEOMIND_ENVIRONMENT", str(ROOT / "data/sample/environment"))),
+            census,
+            Path(os.getenv("GEOMIND_PARKS", str(streets / "parks"))),
         )
     )
     api.include_router(traffic_routes(traffic))
@@ -294,7 +300,7 @@ def create_app(
     api.include_router(
         site_routes(
             Path(os.getenv("GEOMIND_SITES", str(ROOT / "data/sample/osm-nyc/sites"))),
-            Path(os.getenv("GEOMIND_CENSUS", str(ROOT / "data/sample/census"))),
+            census,
         )
     )
     app.include_router(api)

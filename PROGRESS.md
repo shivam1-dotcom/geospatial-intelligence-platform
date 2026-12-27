@@ -200,3 +200,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Paired 300 m built and vegetated blocks, counted support for three overpasses at three quality cutoffs and [checked the 2023 regression](reports/spatial-error.json) against PySAL. A separate point-in-polygon implementation matched all 1,152 tested histograms. The two spectral indices are strongly correlated and unstable when included together.
 
 - Built the [offline environmental release](data/sample/environment) twice, both with content ID `f4290250e57f72d7`. Matched tract identifiers, full land counts and published populations before joining, and checked each observation, flag and episode inventory. The 59 environmental tests passed.
+
+- Published five read-only [environmental queries](docs/ENVIRONMENT.md#query-a-release), linked station histories, sensor episodes and park geometry. Reconciled all nine heat and quality combinations, borough partitions and every recorded water event.

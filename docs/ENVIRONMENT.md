@@ -147,3 +147,26 @@ Use standardized predictors, a symmetrized nearest-neighbour graph with row norm
 ## Publish a portable study
 
 After all of the above steps, run `geomind environment publish`. The default [release directory](../data/sample/environment) includes an array dictionary and content manifest. Use `--target` to build an alternate release. The publisher requires the matching standard [census](../data/sample/census) and [park](../data/sample/osm-nyc/parks) bundles. It checks the per-tract GEOID order, population, land cell totals, forecast support, gauge trace flags, monitored hours and sensor counts before exposing a manifest. Retain these three bundles together.
+
+## Query a release
+
+Start `geomind serve`. Paths below use the `/api/v1/environment` prefix. The read-only study accepts a viewer key when access controls are enabled. Override the package locations with `GEOMIND_ENVIRONMENT`, `GEOMIND_CENSUS` and `GEOMIND_PARKS` if required.
+
+```sh
+curl http://127.0.0.1:8000/api/v1/environment/context
+curl -H 'Content-Type: application/json' -d '{"layer":"heat","year":2023,"borough":"Brooklyn","qa":4,"cutoff_c":35,"offset_c":2}' http://127.0.0.1:8000/api/v1/environment/study
+```
+
+| POST study layer | Controls | Interpretation |
+|---|---|---|
+| heat | year 2018, 2023, 2024 · qa 3, 4, 5 · cutoff_c 20 to 50 · offset_c −5 to 5 | 0.5°C steps. The shift affects only the scenario counts. The matched contrast always describes the regional image. Filtered residuals exist for 2023 at 4 K only. |
+| air | day in 2023–24 · method selected, nearest, idw_1, idw_2, idw_3 or ordinary_kriging | Station observations, independent next-day hindcasts and same-day interpolated PM2.5. Mask out unsupported tract reference points. The kriging covariance uses all of 2023 and is retrospective. |
+| rain | day in 2023–25 | Individual gauge totals, flags, forecasts and ≥1 mm wet probabilities. No tract interpolation of these sparse local totals. |
+| terrain | threshold in multiples of 5 · cohort full_2024, 2024 or 2023 · sites all, tidal or non_tidal | Cells meeting the terrain cutoff. Maximum absolute sensitivity of tract mean to alternate tile joins. Deployment and episode filters affect markers only. The validation table always covers citywide full-2024 sites with the selected tidal designation. |
+| parks | radius_m 300, 500, 800, 1000, 1500 · residential_only true or false | The optional sensitivity mask distributes residents on land outside mapped parks. It does not identify residential buildings. |
+
+For all but rain, pass a `borough` name or use the NYC default. Match the `geoid` array and `census` version to the map at `/api/v1/census/tracts`. Outside the selection all tract fields are null. Air measurements always include regional monitors as the interpolation uses sites across borders. A null exposure count on an unobserved tract is distinct from zero observed residents above a threshold.
+
+- GET `/series?layer=rain&station=USW00014732&day=2025-10-30&days=31` includes the end day. Use a station ID from a study on the same date. Target dates select the observation and forecast product. Series truncate at archive boundaries.
+- GET `/episodes?sensor=Q-beach-84-st-0me680&year=2023` lists recorded events by start year, with GMT stamps and duration.
+- GET `/parks` supplies the ODbL map geometry with credit to [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).

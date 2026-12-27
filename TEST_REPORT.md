@@ -65,3 +65,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Terrain · Four tests passed for missing-cell arithmetic, conservation, ties, high/low score direction, shoreline distances, GeoTIFF metadata and AUC. Recomputed 512 direct source interpolations. Maximum storage and lookup error was below 0.000004 m. [Receipt](reports/terrain-check.json).
 
 - 52 environmental tests passed, including cloud and water masks, aligned blocks, maximum pair distance, sparse versus dense log determinants and agreement with PySAL. [Independent heat checks](reports/heat-check.json) sampled 128 tracts using explicit cell centre containment. All 1,152 distributions matched. Maximum absolute mean error over 811 nonempty cases was below 0.000002°C. Ruff and mypy passed.
+
+- 82 targeted environment and API tests passed. Coverage includes authenticated viewer queries, offline availability, missing predictions, all temperature and timing variants, land masks and traceable event counts. Four dependency deprecation warnings, no failure. Ruff and mypy passed.
