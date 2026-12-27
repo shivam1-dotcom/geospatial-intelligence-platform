@@ -279,3 +279,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Added the as-of HTTP API and authenticated WebSocket with pause, resume, speed changes, fractional progress, seek, reconnect, per-session clocks, command bounds and Prometheus counters. The combined API and stream suite passed 32 checks. The broker-specific test was already verified in the separate 24-test run.
 
 - Published the [interactive replay](docs/STREAMING.md#try-it-in-the-dashboard), with forecast and release windows, individual prediction bounds, a visibly simulated shuttle, delayed rain, link coverage and exports. Desktop and phone Chromium tests passed. The production client can run the release player with the checked-in bundle alone.
+
+- Verified Spark 3.5.8, Temurin 17.0.21.1 and the Sedona 1.9.1 shaded SQL extension in local two-thread mode. All 263 WGS84 representative points were covered by their exact polygons. Prepared the independent GEOS assignment baseline for 69,665 OSM elements, retaining 3,184 unmatched records. Both source and edge-case tests passed.
