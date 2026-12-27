@@ -39,6 +39,17 @@ def routes(runner: Runner) -> APIRouter:
         """Discover supported background computations without exposing paths or credentials."""
         cfg = runner.options
         data = runner.data
+        if cfg.job_mode == "disabled":
+            return dict(
+                can_manage=False,
+                forecast=None,
+                dataset=data.meta["dataset"],
+                snapshot=runner.snapshot_id,
+                mode=cfg.job_mode,
+                queue=None,
+                storage=None,
+                tasks=[],
+            )
         try:
             contract = runner.forecast_contract()
         except (OSError, KeyError, ImportError, ValueError):
@@ -66,6 +77,9 @@ def routes(runner: Runner) -> APIRouter:
                 },
             ],
         )
+
+    if runner.options.job_mode == "disabled":
+        return api
 
     @api.post("/jobs", status_code=202, response_model=Summary)
     def submit(body: Request, response: Response) -> Summary:

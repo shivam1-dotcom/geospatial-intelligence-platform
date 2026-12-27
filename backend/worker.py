@@ -26,9 +26,12 @@ def main() -> None:
 
     logging.basicConfig(format="%(message)s", level=logging.WARNING)
     logging.getLogger("geomind").setLevel(logging.INFO)
+    settings = JobSettings()
+    if settings.job_mode == "disabled":
+        raise SystemExit("Background execution is disabled in this deployment")
     data = Snapshot(Path(os.getenv("GEOMIND_BUNDLE", "data/sample/nyc")))
     worker = Runner(
-        JobSettings(),
+        settings,
         Explainer(data),
         Path(os.getenv("GEOMIND_DEPLOYMENT_DIR", "models/operations")),
     )

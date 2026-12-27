@@ -24,8 +24,8 @@ export type Analysis = {
 type Kind = "report" | "forecast" | "simulation";
 type Pipeline = {
   can_manage: boolean;
-  queue: string;
-  storage: string;
+  queue: string | null;
+  storage: string | null;
   mode: string;
   forecast: { first: number; last: number; horizon: number; generation: number } | null;
 };
@@ -116,6 +116,12 @@ export function JobPanel({
       </p>
     );
   if (!cfg) return <p role="status">Checking the job service…</p>;
+  if (cfg.mode === "disabled")
+    return (
+      <p>
+        This deployment has no background queue. Choose Download now to export the current analysis.
+      </p>
+    );
   if (!cfg.can_manage)
     return (
       <p>

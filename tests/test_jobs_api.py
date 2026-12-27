@@ -202,3 +202,23 @@ def test_redis_worker_s3_delivery(setup, monkeypatch):
             assert direct["frames"] == delivery["frames"][section : section + 32]
         assert not (setup / "artifacts").exists()
         assert api.post("/api/v1/jobs", json=task).json() == record
+
+
+def test_stateless_deployment_does_not_publish_queue_routes_or_persist_jobs(setup, monkeypatch):
+    monkeypatch.setenv("GEOMIND_JOB_MODE", "disabled")
+    with staff() as api:
+        first = api.app.state.data.meta["test_start"]
+        cfg = api.get("/api/v1/pipelines").json()
+        assert not cfg["can_manage"] and not cfg["tasks"]
+        assert cfg["mode"] == "disabled" and cfg["queue"] is None and cfg["storage"] is None
+        assert "/api/v1/jobs" not in api.get("/openapi.json").json()["paths"]
+        assert api.get("/api/v1/jobs").status_code == 404
+        assert api.post(
+            "/api/v1/jobs", json={"kind": "report", "analysis": {"index": first}}
+        ).status_code in (404, 405)
+        assert api.post("/api/v1/reports/generate", json={"index": first}).status_code == 200
+        assert api.post("/api/v1/forecast/batch", json={"issues": [first]}).status_code == 200
+        assert api.app.state.jobs.thread is None
+        with pytest.raises(RuntimeError, match="Queue disabled"):
+            _ = api.app.state.jobs.queue
+    assert not list(setup.iterdir())

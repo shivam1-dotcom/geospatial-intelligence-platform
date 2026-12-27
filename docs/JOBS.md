@@ -36,3 +36,7 @@ Select **Reports → Background jobs**. A report includes the current selection 
 [Job history](screens/jobs.png) polls active rows while the panel is open. You can navigate away and return later. Use refresh for work submitted by other operators. The date in each row is the job creation time in your browser's time zone. The forecast period above is in New York time. The download button shows the file size and exposes the full digest in its tooltip.
 
 The dashboard verifies the decoded byte count and SHA-256 over the entire body against the job receipt before saving a result. This needs a secure browser context such as localhost or HTTPS. nginx can compress JSON during transfer, adding a weak `W/` prefix to its validator. For a strong file ETag request `Accept-Encoding: identity`. The receipt digest always covers the decoded JSON bytes.
+
+## Stateless instances
+
+Set `GEOMIND_JOB_MODE=disabled` when serving from ephemeral containers without durable shared infrastructure. Queue routes are absent from OpenAPI, the service creates no local database or background thread, and `/api/v1/pipelines` reports no queue. Direct forecasts, simulations, reports and exports remain available subject to the caller's role. To enable deferred execution with replicas, use an external worker and shared Redis and object storage.

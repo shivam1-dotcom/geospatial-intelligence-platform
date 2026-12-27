@@ -30,7 +30,7 @@ LEASE = Gauge("geomind_worker_lease_seconds", "Duration of an analytical job lea
 class JobSettings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="GEOMIND_", env_file=".env", extra="ignore")
     job_dir: Path = Path("runs/jobs")
-    job_mode: Literal["local", "external"] = "local"
+    job_mode: Literal["local", "external", "disabled"] = "local"
     job_namespace: str = Field(default="nyc", pattern=r"^[a-zA-Z0-9_-]{1,64}$")
     redis_url: SecretStr | None = None
     s3_bucket: str | None = None
@@ -87,6 +87,8 @@ class Runner:
     @cached_property
     def queue(self) -> Queue:
         cfg = self.options
+        if cfg.job_mode == "disabled":
+            raise RuntimeError("Queue disabled in this deployment")
         store: Store
         if cfg.redis_url:
             store = RedisStore(cfg.redis_url.get_secret_value(), cfg.job_namespace)
@@ -240,6 +242,8 @@ class Runner:
             self.wake.set()
 
     def resume(self) -> None:
+        if self.options.job_mode == "disabled":
+            return
         if self.options.redis_url or (self.options.job_dir / "queue.sqlite").exists():
             self.notify()
 
