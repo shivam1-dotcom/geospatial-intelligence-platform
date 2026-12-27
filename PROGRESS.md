@@ -366,3 +366,8 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Published [Explorer layers](docs/EXPLORER.md#in-the-console) for custom time windows, occupied H3 cells, zoomable place clusters, projected heatmaps and four Census measures. Checked nine browser interactions on desktop and phone layouts. The first screenshot exposed over-shaded streets in the place detail. Opening a cell now dims the surrounding grid, marks the selected element and keeps its source link visible.
 
 - Inspected all [12 monthly TLC comparison footers](reports/service-preflight.json) before the extended scan. Downloaded and verified all six Green files. Added a [bounded remote reader](geomind/ingestion/ranged.py) that reuses the local schema check and verifies status, offsets, ETags, length and SHA-256. Its real January Green scan reproduced the archived file digest and all 56,551 rows. Passed eleven ingestion and lake tests, including partial content, retries, source change and multi-group reconstruction.
+
+### Cross-service pickup audit · monthly partitions
+
+- Added resumable, source-pinned Yellow, Green and high-volume for-hire vehicle pickup counts. The reader verifies offline inputs or the entire remote object before publishing a partition. Cached counts have their own checksum, row reconciliation and source checks.
+- Nine focused tests passed for range semantics, nulls, unknown zones, date boundaries, repeated hours, the spring gap, retained coincident pickups and corrupted files. The real January–June Yellow and Green inputs passed monthly reconciliation. The full high-volume scan is in progress.
