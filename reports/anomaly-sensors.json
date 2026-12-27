@@ -1,0 +1,92 @@
+{
+  "id": "36e7ac4040f8a564",
+  "layers": {
+    "pm25": {
+      "calibration": "January 2023 to June 2024 \u00b7 absolute signed-log departure from the station median",
+      "cells": 2392,
+      "down": 4,
+      "id": "f4290250e57f72d7",
+      "interval": 1440,
+      "limited_sites": 0,
+      "median_history": 512.0,
+      "minimum_history": 163,
+      "model": "lightgbm_l1",
+      "notice": "Historical local monitor days. No regulatory or individual health interpretation.",
+      "quality": {
+        "failed": 0,
+        "invalid": 0,
+        "late": 0,
+        "missing": 20,
+        "ok": 2372,
+        "repeated": 0,
+        "unsupported": 0
+      },
+      "review_rate": 0.003372681281618887,
+      "sites": 13,
+      "source": "US EPA AQS",
+      "start": "2024-07-01",
+      "steps": 184,
+      "threshold": 5,
+      "unit": "\u00b5g/m\u00b3",
+      "up": 4
+    },
+    "precip_mm": {
+      "calibration": "January 2023 to June 2024 \u00b7 absolute signed-log departure from the station median",
+      "cells": 920,
+      "down": 0,
+      "id": "f4290250e57f72d7",
+      "interval": 1440,
+      "limited_sites": 0,
+      "median_history": 547.0,
+      "minimum_history": 545,
+      "model": "lightgbm_l1",
+      "notice": "Historical gauge totals, including frozen water equivalent. Reporting clocks vary. No hazard threshold.",
+      "quality": {
+        "failed": 0,
+        "invalid": 0,
+        "late": 0,
+        "missing": 0,
+        "ok": 920,
+        "repeated": 0,
+        "unsupported": 0
+      },
+      "review_rate": 0.004347826086956522,
+      "sites": 5,
+      "source": "NOAA NCEI GHCN-Daily",
+      "start": "2024-07-01",
+      "steps": 184,
+      "threshold": 10,
+      "unit": "mm",
+      "up": 4
+    },
+    "travel": {
+      "calibration": "June 1\u201314, 2024 \u00b7 absolute robust deviation from the May link and clock median",
+      "cells": 116736,
+      "down": 0,
+      "id": "6cf36c93fc5fe26c",
+      "interval": 15,
+      "limited_sites": 0,
+      "median_history": 1343.0,
+      "minimum_history": 1073,
+      "model": "xgb_neighbors",
+      "notice": "An exact pair repeated for eight quarters deserves a check. Rounding and unchanged traffic can also produce runs. The archive contains no confirmed equipment status or arrival time.",
+      "quality": {
+        "failed": 0,
+        "invalid": 0,
+        "late": 0,
+        "missing": 1740,
+        "ok": 114996,
+        "repeated": 0,
+        "unsupported": 0
+      },
+      "review_rate": 0.012078680997599917,
+      "sites": 76,
+      "source": "NYC DOT via NYC Open Data",
+      "start": "2024-06-15T00:00:00-04:00",
+      "steps": 1536,
+      "threshold": 30,
+      "unit": "s",
+      "up": 1389
+    }
+  }
+}

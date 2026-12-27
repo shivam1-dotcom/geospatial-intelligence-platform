@@ -82,3 +82,17 @@ The baseline changed the meaning of a decline. July 4 accounted for 28% of the r
 A [separate analysis](../reports/anomaly-workload.json) matched workloads using July scores **after observing July**, making it a retrospective comparison. At 1,636 reviews the conditional rule detected 59.8% of the injected doublings versus 47.8% with spatial contrast. Both reached this budget without splitting a tie. The difference was +12.0 percentage points (95% paired day bootstrap range +9.3 to +14.6). In a broader sample of 2,048 cells with at least eight pickups, the difference was +9.8 points (+8.1 to +11.7). Other budgets can require fractional weighting of tied cases. The script publishes both boundaries and the weighting. These ranges condition on the fitted models, July thresholds and available dates.
 
 For a team looking for isolated changes with access to the entire closed panel, the conditional rule deserves a monitored trial. Keep a separate citywide and delivery check. A simultaneous shock can move the reference along with the observation. Verify alert value against an independently adjudicated queue before relying on either method for operations.
+
+## Sensor reviews
+
+After the [traffic study](ROUTING.md) and [environment release](ENVIRONMENT.md) run `geomind anomalies sensors`. Each site or link has its own historical reference and empirical rank. Both the 1% upper-tail rule and the minimum physical change must hold. At least 100 comparisons are required. [Protocol](../EXPERIMENTS.md#traffic-and-environment-review-protocol) · [Results](../reports/anomaly-sensors.json)
+
+| Source | Review period in 2024 | Minimum change | Scored | Gaps | Above / below |
+|---|---|---:|---:|---:|---:|
+| DOT travel time | June 15–30 | 30 s | 114,996 | 1,740 | 1,389 / 0 |
+| EPA PM2.5 | July–December | 5 µg/m³ | 2,372 | 20 | 4 / 4 |
+| NOAA precipitation | July–December | 10 mm | 920 | 0 | 4 / 0 |
+
+For traffic compare actual travel times with the typical May quarter for the link, distinguishing weekends. For daily monitors compare signed log-transformed readings to the station median. A zero rainfall day is common. Unusually low particle readings also warrant a review of instrument noise. A missing value in the analysis can result from earlier validation filters.
+
+An unchanged speed and travel time pair over eight consecutive quarters raises a possible telemetry issue from the eighth reading. There were no such runs meeting that test in the evaluation period. A provider failure needs independent evidence. Measuring ingestion delay requires a receipt timestamp and a documented allowance. These archives supply neither. The [quality rules](../geomind/anomalies/quality.py) keep such cases separate from the physical measurement. No threshold here is a health, emergency or traffic safety guideline.

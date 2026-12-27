@@ -71,3 +71,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - The initial browser run reproduced a direct chart click selecting the last hovered day. Chart selection now derives the index from the event position. Added arrow, Home, End and Enter keyboard navigation. Rebuilt and ran `e2e/environment.spec.ts` and `e2e/traffic.spec.ts` in Chrome. All four passed, including the 390 px mobile layout, transient HTTP failure, exact export comparison and a calendar boundary.
 
 - Nine pickup anomaly tests passed with PyTorch installed. Checked exact held-out reload on 128 observations and numerical consistency across inference batches. The separate replay on 2,048 sampled real June quarters matched ranks exactly using saved scores. Recomputed scores had maximum absolute difference 4.77 × 10⁻⁷. Ruff and mypy passed.
+
+- 20 anomaly tests passed after a fresh sensor publication, including UTC elapsed time through the spring clock jump, repeated paired readings, sparse histories, unavailable telemetry, invalid measurements, bounded workloads, tie weighting and exact July replay. The sensor content ID remained `36e7ac4040f8a564`. Ruff and mypy passed.

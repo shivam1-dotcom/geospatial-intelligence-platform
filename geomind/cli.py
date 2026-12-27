@@ -133,6 +133,19 @@ def anomalies_july(
     emit(run(settings("full"), model_dir, reference, conditional, target, output))
 
 
+@anomalies_app.command("sensors")
+def anomalies_sensors(
+    roads: Path = Path("data/sample/traffic"),
+    environment: Path = Path("data/sample/environment"),
+    target: Path = Path("data/sample/anomalies/sensors"),
+    report: Path = Path("reports/anomaly-sensors.json"),
+) -> None:
+    """Distinguish rare site readings from missing or questionable telemetry."""
+    from geomind.anomalies.sensors import publish
+
+    emit(publish(Settings().home, roads, environment, target, report))
+
+
 @environment_app.command("download")
 def environment_data(
     refresh: bool = False,
