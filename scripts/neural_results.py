@@ -25,7 +25,7 @@ def name(options: dict) -> str:
     return key
 
 
-def compute(cfg: Settings, study: Path) -> dict:
+def compute(cfg: Settings, study: Path, tabular: bool = False) -> dict:
     manifest = read_json(study)
     root = study.parent
     graph, info = read(cfg)
@@ -100,6 +100,40 @@ def compute(cfg: Settings, study: Path) -> dict:
                 "test": meta["test"],
                 "edge_mix": record["edge_mix"],
             }
+        if tabular and (h == 60 or cfg.profile == "full"):
+            report = read_json(Path("reports") / f"tabular-{cfg.profile}.json")
+            for record in report["results"]:
+                spec = record["config"]["spec"]
+                if (
+                    spec["minutes"] != h
+                    or spec["method"] != "xgboost"
+                    or spec["variant"] != "standard"
+                    or spec["seed"] != 42
+                ):
+                    continue
+                path = cfg.home / "comparisons" / cfg.profile / record["id"] / "predictions.npz"
+                if (
+                    record["config"]["dataset"] != panel.dataset
+                    or checksum(path) != record["files"][path.name]
+                ):
+                    raise ValueError("Tabular artifact mismatch")
+                with np.load(path) as archive:
+                    rt = archive["t"]
+                    if not np.array_equal(rt[: len(t)], t) or not np.array_equal(
+                        archive["zone_keys"], np.arange(len(graph.ids))
+                    ):
+                        raise ValueError("Align boosting and graph windows before comparison")
+                    p = archive["prediction"][: len(t)]
+                groups["xgboost"].append(daily(dates, y, p))
+                detail["xgboost"] = {
+                    "run": record["id"],
+                    "test": losses(
+                        y.ravel(), p.ravel(), intervals=Intervals(**record["calibration"])
+                    ),
+                    "residual": residual_moran(p - y, graph.queen),
+                }
+            if len(groups["xgboost"]) != 1:
+                raise ValueError("Complete the tabular study before adding paired XGBoost scores")
         avg = {key: pool(group) for key, group in groups.items()}
         comparisons = [
             ("stgcn_graph", "lightgbm"),
@@ -111,6 +145,8 @@ def compute(cfg: Settings, study: Path) -> dict:
             ("stgcn_graph", "gru"),
             ("stgcn_graph", "tcn"),
         ]
+        if "xgboost" in avg:
+            comparisons.extend([("stgcn_graph", "xgboost"), ("xgboost", "lightgbm")])
         results[k] = {
             "n": int(y.size),
             "mae": {key: v.mae for key, v in avg.items()},
@@ -139,7 +175,10 @@ def compute(cfg: Settings, study: Path) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=("full", "dev"), default="full")
+    parser.add_argument(
+        "--tabular", action="store_true", help="Also align the completed XGBoost study"
+    )
     args = parser.parse_args()
     cfg = Settings(profile=args.profile)
-    result = compute(cfg, cfg.home / "research" / cfg.profile / "study.json")
+    result = compute(cfg, cfg.home / "research" / cfg.profile / "study.json", args.tabular)
     print(result["horizons"]["60"]["mae"])

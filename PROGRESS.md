@@ -127,3 +127,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Second statewide scan completed in 369.6 s, with four identical hashes and successful cleanup. Published the attributed, separately licensed database. All four search implementations agreed on 16 real-network objectives. Independent checks accepted three of four assignment proposals in the eight-stop example. [Evidence](BENCHMARKS.md).
 
 - Added map picking, route and alternative comparison, closures, per-way delays, closest facilities, H3 reach, stop configuration, capacity and time controls, advanced requests and JSON export. Production build and all seven Chrome tests passed, including a phone viewport and infeasible assignment. Captured [routing](docs/screens/routes.png) and [reach](docs/screens/reach.png) from the running app.
+
+- Completed 14 full and 12 development neural fits. Matched timestamps and zones against reference and XGBoost predictions. Graph structure helped without weather, while delayed weather worsened both primary models. Graph MAE fell below LightGBM and remained higher than XGBoost at every horizon. [Evidence and paired intervals](EXPERIMENTS.md).

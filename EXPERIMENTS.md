@@ -82,3 +82,35 @@ The report stores means of absolute LightGBM TreeSHAP contributions on the raw l
 - Quantiles crossed before rearrangement on 1.12% of held-out rows. The calibration correction was zero. Width averaged 15.789, with airport coverage 87.15%. Wider aggregate bands still left airport gaps.
 - Three-hour LightGBM improved on the previous week MAE of 10.612. At 24 hours the simpler Poisson model led in May, yet LightGBM achieved 52.473 on June data. Retain the prespecified May selection to illustrate this rank reversal. Many rolling 24-hour windows overlap and cannot count as independent replicates.
 - The [forward search](reports/extended-rolling.json) chose 96 leaves, 180 minimum examples per leaf, learning rate 0.11350 and 160 rounds with March–April mean MAE 3.241, against 3.352 for the reference settings. Selection used these two folds. This score is optimistic as an estimate of generalization. No dashboard model changes result from tuning.
+
+## Matched graph study
+
+Run `uv run --extra deep python scripts/neural_study.py --profile full` after constructing the graph and weather panel. Run the tabular study, then `uv run python scripts/neural_results.py --profile full --tabular`. Repeat with `dev` for the development architectures. The paired evaluation reads checksummed predictions and verifies the common run, full zone ordering and actual timestamp indices.
+
+Each June comparison has exactly 2,877 issues and 263 zones, or 756,651 examples per horizon. Restrict all model heads to the joint window. Scores here can therefore differ from single-head replay. The graph and identity rows average absolute errors over three separately fitted seeds. The other estimators each have a single fit. See the [reproducible daily contrasts](reports/neural-full.json) and [individual fits](reports/neural-full.csv).
+
+| Model | 15 min MAE | 30 min MAE | 60 min MAE |
+|---|---:|---:|---:|
+| Previous week | 1.561 | 2.606 | 4.435 |
+| LightGBM | 1.184 | 1.970 | 3.448 |
+| XGBoost | 1.128 | 1.866 | 3.222 |
+| STGCN on four static and one dynamic support | 1.150 | 1.903 | 3.315 |
+| Same architecture with self edges | 1.171 | 1.950 | 3.417 |
+| STGCN plus delayed weather | 1.184 | 1.971 | 3.455 |
+| Self edges plus delayed weather | 1.178 | 1.965 | 3.448 |
+| Temporal convolution | 1.172 | 1.954 | 3.427 |
+| GRU | 1.197 | 2.026 | 3.585 |
+
+For next-hour demand, subtract the second estimator's MAE from the first. The same three-day paired block method applies to all rows.
+
+| Contrast | Difference | 95% interval | Dates favoring first |
+|---|---:|---:|---:|
+| Graph minus self only | −0.102 | [−0.132, −0.070] | 29/30 |
+| Graph minus LightGBM | −0.132 | [−0.192, −0.074] | 24/30 |
+| Graph minus XGBoost | +0.093 | [+0.045, +0.147] | 7/30 |
+| Graph with weather minus graph | +0.140 | [+0.092, +0.185] | 6/30 |
+| Graph with weather minus self with weather | +0.007 | [−0.042, +0.054] | 14/30 |
+
+Connectivity helped in the primary no-weather comparison. The evidence with delayed weather is inconclusive. XGBoost outperformed the graph here. The two families have different inductive biases, training sample designs and budgets. The graph has recurrent history and shared multi-horizon supervision. The tabular booster is fitted separately per horizon. This study cannot establish a general ranking of the model families. Repeated use of the June sample also limits conclusions about the future.
+
+The [12 January fits](reports/neural-dev.csv) add compact LSTM, fusion transformer, N-BEATS, GCN, GAT and DCRNN designs. They scored 12.075, 11.806, 11.239, 11.317, 11.267 and 11.839 MAE respectively at 60 minutes. On this small subset (38,802 common windows) the graph minus XGBoost difference of +0.205 had a wide [−0.469, +0.955] interval. Treat these as architecture checks. [All daily statistics](reports/neural-dev.json).
