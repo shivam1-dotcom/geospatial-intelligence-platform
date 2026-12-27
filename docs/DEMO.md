@@ -2,6 +2,36 @@
 
 Start `uv run geomind demo` and open http://127.0.0.1:8000. Use the bundled full study. Expand the navigation with the two arrows to see page names.
 
+## Run the guided demonstration
+
+The [browser script](../frontend/scripts/tour.mjs) drives the actual local app. It searches Times Square, compares a held-out prediction with the recorded count, plans 1,500 cars, removes 20% of the fleet, evaluates the five policies and downloads the HTML and JSON. The [caption layer](../frontend/scripts/stage.html) frames the dashboard without substituting responses. Counts and intervals come from the running release.
+
+Run this rehearsal from the repository root. Start the demo in the first terminal. Run the remaining commands in a second terminal once it is ready. The isolated browser expects a local, unauthenticated loopback demo. The destination must be new to avoid overwriting another run.
+
+```sh
+uv run --no-sync geomind demo --port 8317
+```
+
+```sh
+cd frontend
+npx --no-install playwright install chromium
+node scripts/tour.mjs --check --out runs/rehearsal
+cd ..
+uv run --no-sync geomind report --request runs/rehearsal/GeoMind-Scenario.json --output runs/rebuilt.html
+```
+
+`--out` is relative to the repository root. The rehearsal checks total vehicle conservation, the request count, all five served counts, the issue and scenario IDs and a shared report identifier. Add `--stills` to save the key moments. Use `GEOMIND_BROWSER=chrome` for installed Chrome or `GEOMIND_URL=http://127.0.0.1:8000` for the default port.
+
+### Record an MP4
+
+For a captioned 1600 × 900 recording, install FFmpeg with an H.264 encoder on the path or set `GEOMIND_FFMPEG` to its executable. From the repository root run the full tour without `--check`.
+
+```sh
+node frontend/scripts/tour.mjs --out runs/recording
+```
+
+The [recorder](../frontend/scripts/recording.mjs) captures the rendered Chromium tab only. The output is silent. A table of captions, browser version, duration, issue, scenario ID and report ID accompanies the video in `tour.json`. Compare the values with the [decision cases](CASES.md). Keep the difference between a simulated stress test and a real operating outcome clear.
+
 ## Minute 1 • Set the decision
 
 Return to Overview. The default issue is June 1 at 18:00 New York time. The next hour contains 9,016 recorded pickups across 263 zones. Move the time handle one step, then back. Pause before making a decision. These public monthly files support a retrospective exercise.

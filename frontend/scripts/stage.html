@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>GeoMind AI / A fleet decision in New York</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #090f1a;
+      color: #f7fbff;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    iframe {
+      display: block;
+      width: 100%;
+      height: calc(100% - 92px);
+      border: none;
+    }
+    footer {
+      height: 92px;
+      display: flex;
+      align-items: center;
+      padding: 0 35px;
+      gap: 25px;
+      border-top: 1px solid #36556c;
+      background: #0c1624;
+    }
+    #step,
+    .tag {
+      font:
+        700 16px/1.3 Consolas,
+        monospace;
+      color: #63ede3;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    #step {
+      min-width: 220px;
+    }
+    #caption {
+      font-size: 24px;
+      line-height: 1.32;
+      border-left: 1px solid #466079;
+      padding-left: 25px;
+      flex: 1;
+      text-wrap: balance;
+    }
+    footer img {
+      width: 37px;
+    }
+    footer {
+      transition: opacity 0.35s ease;
+    }
+    body:has(aside:not([hidden])) footer {
+      opacity: 0;
+    }
+    aside {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(0deg, #09111c 10.3%, transparent 32%),
+        linear-gradient(90deg, #09111c 0%, #09111cf5 32%, #0a121fd9 47%, #0a121f45 80%);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 0 7%;
+      transition: opacity 0.42s ease;
+    }
+    aside[hidden] {
+      display: flex;
+      opacity: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 33px;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      margin-bottom: 72px;
+    }
+    .brand img {
+      width: 46px;
+    }
+    h1 {
+      font-size: 83px;
+      line-height: 1.04;
+      letter-spacing: -3.7px;
+      margin: 22px 0 34px;
+      max-width: 950px;
+      white-space: pre-line;
+    }
+    #description {
+      max-width: 705px;
+      font-size: 27px;
+      color: #c5d3e4;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+    #pointer {
+      opacity: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border: 3px solid white;
+      border-radius: 100%;
+      width: 23px;
+      height: 23px;
+      background: #08bdb7;
+      box-shadow:
+        0 0 0 8px #20ecea36,
+        0 0 10px #172339;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition:
+        opacity 0.15s,
+        left 0.38s ease,
+        top 0.38s ease;
+    }
+    #pointer.hit {
+      box-shadow:
+        0 0 0 16px #20ecea70,
+        0 0 12px #0b1a2c;
+    }
+  </style>
+  <iframe title="GeoMind workspace" src="/"></iframe>
+  <footer>
+    <img src="/mark.svg" alt="" />
+    <div id="step">01 / Overview</div>
+    <div id="caption">The citywide pickup map uses NYC TLC Yellow Taxi records from 2024.</div>
+  </footer>
+  <div id="pointer"></div>
+  <aside>
+    <div class="brand"><img src="/mark.svg" alt="" /> GeoMind AI</div>
+    <div class="tag">New York City &nbsp; / &nbsp; June 1, 2024</div>
+    <h1>Where should 1,500<br />cars wait?</h1>
+    <div id="description">
+      One hour of recorded pickups. Five dispatch strategies. A historical simulation with a
+      reproducible report.
+    </div>
+  </aside>
+</html>

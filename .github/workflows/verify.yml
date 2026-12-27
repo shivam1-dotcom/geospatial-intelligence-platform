@@ -96,6 +96,7 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl -fsS --retry 25 --retry-delay 2 --retry-connrefused "$GEOMIND_URL/api/v1/health"
           python -m scripts.check_stack --mode local --url "$GEOMIND_URL" --report runs/ci/local.json
+          node frontend/scripts/tour.mjs --check --out runs/ci/tour
           cd frontend
           npm test -- --reporter=list,junit --trace=off --timeout=120000
       - name: Retain test results
