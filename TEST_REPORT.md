@@ -143,3 +143,7 @@ The recovery trial used a 1,728,098-byte custom `pg_dump` archive, an empty data
 ### Reports and background work
 
 Five Chrome checks passed in 31.6 s against the Windows production export and the SQLite worker. The [job cases](frontend/e2e/jobs.spec.ts) verify repeat downloads without duplicate jobs, 12 forecasts on a 390 × 844 viewport and conservation of 945 vehicles across a submitted allocation. All three artifact types passed digest verification. Both existing Fleet cases also passed. The TypeScript check passed after adding the new tests.
+
+### Deployment checks
+
+The first live loopback check on the Windows export covered 66 OpenAPI paths by discovery, then exercised selected operations. It reproduced 122,966 March pickups in zone 230 from raw release bins across the DST change, confirmed zero XGBoost prediction discrepancy, received a private 304, advanced two socket frames, checked four forecast issues across two zones and verified the SHA-256 of the queued result. The second submission returned the first record. Eleven script tests and two credential bootstrap tests passed. These results only cover the local SQLite/DuckDB mode.

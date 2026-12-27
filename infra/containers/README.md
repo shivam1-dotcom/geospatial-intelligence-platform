@@ -38,3 +38,9 @@ docker compose -f compose.yaml -f infra/containers/auth.yaml up --build
 Sign in using an access key in the dashboard. The browser keeps it in session storage. For HTTP use an Authorization header with the Bearer scheme. For replay supply the token in the opening WebSocket message. Only health and static content remain public. MLflow has its own port and is outside this API policy. In a shared environment use TLS, an identity provider, isolated networks, managed credentials, external backups and separate least-privilege bucket identities.
 
 The default stack intentionally provides a small analytical warehouse and a historical model registry. Detailed raw trips, retraining, and optional research jobs and their separate locks are described in the [project guide](../../README.md).
+
+## Check a deployment
+
+From the project root with the locked Python dependencies installed, run `python -m scripts.check_stack --report runs/compose-check.json`. Override `--url` and `--mlflow` for different ports. The verifier accepts only loopback HTTP origins, uses the operator file if configured, and never forwards that key to tracking. It verifies March pickup totals against the archived bins, reproduces a local XGBoost explanation, revalidates a cached frame, submits a real batch job, checks its digest and compares the predictions with the direct API. It also seeks two frames on a WebSocket and queries the tracking server.
+
+For the single-process demo built with the research extra and no PostGIS connection use `python -m scripts.check_stack --mode local --url http://127.0.0.1:8000`. In both cases the server and checkout must use the same NYC release. Rerunning the check reuses the completed job and verifies persistence.
