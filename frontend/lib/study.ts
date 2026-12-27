@@ -6,8 +6,9 @@ type Result<T> = { key: string; data?: T; error?: string };
 /** Discard stale responses, including the previous result before the effect runs. */
 export function useStudy<T>(path: string | null, payload?: unknown, delay = 0) {
   const [value, set] = useState<Result<T>>({ key: "" });
+  const [attempt, retry] = useState(0);
   const body = JSON.stringify(payload);
-  const key = path ? path + (body ?? "") : null;
+  const key = path ? attempt + "|" + path + (body ?? "") : null;
   useEffect(() => {
     if (!path || !key) return;
     const ctrl = new AbortController();
@@ -27,6 +28,7 @@ export function useStudy<T>(path: string | null, payload?: unknown, delay = 0) {
     };
   }, [path, key, body, delay]);
   return {
+    retry: () => retry((n) => n + 1),
     data: value.key === key ? value.data : undefined,
     error: value.key === key ? value.error : undefined,
     loading: !!key && value.key !== key,

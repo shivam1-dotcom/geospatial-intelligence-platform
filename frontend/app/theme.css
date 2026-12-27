@@ -2580,3 +2580,157 @@ button.domain-pin:not(:disabled):hover {
     height: 38px;
   }
 }
+
+/* Historical environmental studies */
+.env-panel .domain-tabs {
+  margin: 16px 0 8px;
+  gap: 2px;
+}
+.env-panel .domain-tabs button {
+  font-size: 11.5px;
+  padding: 0 5px;
+}
+.env-panel .site-pair .study-field {
+  margin: 9px 0 8px;
+}
+.env-panel .site-pair .study-field select {
+  padding-left: 8px;
+  padding-right: 3px;
+  font-size: 12px;
+}
+.env-panel details {
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  margin-top: 12px;
+  padding: 11px 0 4px;
+  line-height: 1.6;
+}
+.env-panel summary {
+  cursor: pointer;
+  color: #c9dae8;
+  font-weight: 550;
+}
+.env-panel p strong,
+.env-selection strong {
+  font-weight: 560;
+  color: var(--ink);
+}
+.env-sliders,
+.env-check,
+.env-date,
+.env-days,
+.env-selection {
+  font-size: 12px;
+  color: #b3c7da;
+}
+.env-sliders {
+  margin: 9px 0 2px;
+}
+.env-sliders label {
+  font-variant-numeric: tabular-nums;
+}
+.env-check {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  line-height: 1.4;
+  margin: 8px 0 10px;
+}
+.env-check input {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+.env-cases {
+  margin: 12px 0 14px;
+  display: grid;
+  gap: 12px;
+}
+.env-cases .row {
+  font-size: 12px;
+  color: #c6d5e4;
+  margin-bottom: 5px;
+}
+.env-cases b {
+  color: var(--ink);
+  font: 500 12px var(--mono);
+}
+.env-cases > div > div:last-child {
+  height: 6px;
+  border-radius: 6px;
+  background: #203146;
+  overflow: hidden;
+}
+.env-cases i {
+  display: block;
+  height: 100%;
+  background: #42ceb9;
+  border-radius: 6px;
+}
+.env-cases > div + div i {
+  background: #ffb460;
+}
+.env-insight {
+  padding: 12px 14px;
+  margin: 15px 0;
+  background: #19293a;
+  border-radius: 10px;
+  border-left: 3px solid #f4ad62;
+}
+.env-insight h3,
+.env-insight p {
+  margin: 0;
+}
+.env-insight p {
+  margin-top: 5px;
+}
+.env-date {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  gap: 6px;
+  margin: 16px 0 8px;
+}
+.env-date input {
+  width: 100%;
+  min-width: 0;
+  color-scheme: dark;
+  font: 500 13px var(--mono);
+  text-align: center;
+}
+.env-date button {
+  background: #203042;
+  border-radius: 6px;
+}
+.env-table {
+  max-height: 200px;
+  overflow: auto;
+}
+.env-table table {
+  margin: 2px 0;
+}
+.env-panel .env-selection {
+  padding: 9px 12px;
+  border: 1px solid #2d4959;
+  background: #122b39;
+  border-radius: 7px;
+  margin-top: 12px;
+}
+.env-panel .text-action {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.env-panel .stat-strip strong {
+  font-size: 18px;
+}
+.env-panel .env-days {
+  margin: 10px 0;
+}
+@media (max-width: 480px) {
+  .env-panel .site-pair {
+    gap: 6px;
+  }
+  .env-panel .domain-tabs button {
+    min-height: 36px;
+  }
+}

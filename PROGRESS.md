@@ -202,3 +202,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Built the [offline environmental release](data/sample/environment) twice, both with content ID `f4290250e57f72d7`. Matched tract identifiers, full land counts and published populations before joining, and checked each observation, flag and episode inventory. The 59 environmental tests passed.
 
 - Published five read-only [environmental queries](docs/ENVIRONMENT.md#query-a-release), linked station histories, sensor episodes and park geometry. Reconciled all nine heat and quality combinations, borough partitions and every recorded water event.
+
+- Released the Environment view with linked map and tract inspection, heat scenarios, PM2.5 coverage and interpolation, gauge history and weather outlooks, terrain validation, sensor episodes and [park polygons](docs/screens/parks.png). Inspected [the heat screen](docs/screens/environment.png) and verified four desktop and phone tests in Chrome.

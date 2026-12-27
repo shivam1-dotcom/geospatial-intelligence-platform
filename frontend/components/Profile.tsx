@@ -25,6 +25,11 @@ export function Profile({
   const max = Math.max(1, ...all),
     min = Math.min(0, ...all);
   const x = (i: number) => (n === 1 ? 150 : 4 + (292 * i) / (n - 1));
+  const indexAt = (svg: SVGSVGElement, clientX: number) => {
+    const rect = svg.getBoundingClientRect();
+    const xPos = ((clientX - rect.left) * 300) / Math.max(1, rect.width);
+    return Math.max(0, Math.min(n - 1, Math.round(((xPos - 4) / 292) * (n - 1))));
+  };
   const y = (v: number) => 87 - (80 * (v - min)) / (max - min);
   const path = (s: Values) =>
     s
@@ -51,13 +56,23 @@ export function Profile({
         viewBox="0 0 300 92"
         role="img"
         aria-label={aria}
+        tabIndex={0}
+        aria-keyshortcuts={
+          seek ? "ArrowLeft ArrowRight Home End Enter" : "ArrowLeft ArrowRight Home End"
+        }
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") inspect(Math.max(0, at - 1));
+          else if (e.key === "ArrowRight") inspect(Math.min(n - 1, at + 1));
+          else if (e.key === "Home") inspect(0);
+          else if (e.key === "End") inspect(n - 1);
+          else if (e.key === "Enter" && seek) seek(at);
+          else return;
+          e.preventDefault();
+        }}
         style={{ cursor: seek ? "pointer" : "crosshair" }}
         onPointerLeave={() => inspect(null)}
-        onPointerMove={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          inspect(Math.round(((e.clientX - rect.left) / rect.width) * (n - 1)));
-        }}
-        onClick={seek ? () => seek(at) : undefined}
+        onPointerMove={(e) => inspect(indexAt(e.currentTarget, e.clientX))}
+        onClick={seek ? (e) => seek(indexAt(e.currentTarget, e.clientX)) : undefined}
       >
         {[7, 47, 87].map((pos) => (
           <path key={pos} d={"M3 " + pos + "h294"} stroke="#304355" strokeDasharray="2 4" />

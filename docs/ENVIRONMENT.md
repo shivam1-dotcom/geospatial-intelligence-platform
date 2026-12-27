@@ -170,3 +170,11 @@ For all but rain, pass a `borough` name or use the NYC default. Match the `geoid
 - GET `/series?layer=rain&station=USW00014732&day=2025-10-30&days=31` includes the end day. Use a station ID from a study on the same date. Target dates select the observation and forecast product. Series truncate at archive boundaries.
 - GET `/episodes?sensor=Q-beach-84-st-0me680&year=2023` lists recorded events by start year, with GMT stamps and duration.
 - GET `/parks` supplies the ODbL map geometry with credit to [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+## Dashboard walkthrough
+
+Open **Environment → Heat**, then move Shift to +2°C and switch between baseline and scenario counts. The denominator and quality cap appear above the comparison. Select **Thermal coverage** to see where the image is incomplete. Select **Air** to compare a day with nine reporting locations (June 7, 2023) to one with thirteen (July 5, 2024). Under **Rain**, August 6, 2024 illustrates a large station-only forecast miss. October 30, 2025 uses the separate archived-forecast study. Click a prior day on the history chart or use arrows and Enter. **Flood** includes sensor episode tables. **Parks** can display the actual park polygons above the estimated proximity layer.
+
+![Heat study with adjustable threshold and shift](screens/environment.png)
+
+![Green space proximity and mapped park areas](screens/parks.png)

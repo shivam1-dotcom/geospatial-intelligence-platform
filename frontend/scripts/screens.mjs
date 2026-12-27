@@ -55,5 +55,14 @@ try {
  await page.getByRole("slider",{name:"Image divider"}).waitFor();
  await save("indices");
  }
+ if(requested("environment")){
+   await click("Environment");
+   await page.getByTestId("heat-comparison").waitFor();
+   await page.locator(".region-field").waitFor();
+   await save("environment");
+   await click("Parks");
+   await page.locator(".domain-key").getByText("Park area").waitFor();
+   await save("parks");
+ }
  await page.close();
 } finally {await browser.close();}
