@@ -50,3 +50,18 @@ For the single-process demo built with the research extra and no PostGIS connect
 The [tracking start hook](https://docs.docker.com/compose/how-tos/lifecycle/) waits for the local MLflow server and mirrors both historical release packages into **NYC historical releases**. Select the two runs in the experiment view and compare `selection_model_mae`, `readiness_model_coverage` and `fit_seconds`. The time shown in the run list is the import time. Original completion time, run ID, revision and version are tags. The hardware and model parameters refer to the original fit. The importer checks the card, native file, metrics and source identity on every start. Run `docker compose exec tracking python -m infra.containers.import_runs` to repeat the verification.
 
 Setting `GEOMIND_IMPORT_HISTORY=false` disables the import. The importer has no authority to register or promote versions. For real training against this server, point `GEOMIND_MLFLOW_URI` at its loopback URL and use the [model operations workflow](../../docs/OPERATIONS.md) with a fresh journal directory. The UI and artifacts are trusted local services. Never load arbitrary models from an untrusted tracking server.
+
+## Back up and rehearse recovery
+
+For the Compose project, pause warehouse loads and migrations. From the checkout use Python 3.12+ with the Docker CLI on PATH. Select a **new** directory on a protected volume. Examples use an ignored local directory. Use the same Compose project and configuration for each step, including `COMPOSE_FILE` if using an overlay.
+
+```sh
+python -m scripts.warehouse_backup backup runs/backups/first
+python -m scripts.warehouse_backup verify runs/backups/first
+```
+
+The [backup tool](../../scripts/warehouse_backup.py) runs [pg_dump](https://www.postgresql.org/docs/17/app-pgdump.html) inside the warehouse and streams the custom archive to the host. It fingerprints the restricted daily and zone views before and after backup, including ordered geometry bytes. Keep the archive and manifest together. An incomplete directory without a manifest cannot be verified. Store a separate authenticated copy of the manifest. A checksum alone cannot prove who supplied a backup.
+
+**Verify only trusted archives.** Restoring a database executes SQL as the restore role. The verifier checks file format, byte length and SHA-256, creates a new database using template0, and runs [pg_restore](https://www.postgresql.org/docs/17/app-pgrestore.html) in one transaction. It never replaces the live database. It assumes the same PostgreSQL roles and compatible PostGIS extension files. It checks both analytical views again as `geomind_reader`. The restored database remains for inspection. A full cluster recovery also needs a secure backup or reprovisioning of roles and credentials. Validate application tests against the restored instance before redirecting traffic and retain the old deployment for rollback.
+
+Plan recovery according to your own recovery-point and recovery-time objectives. This archive covers PostgreSQL only. To preserve the whole local deployment, drain running work, stop all services, and use the Docker host's volume backup facility for a consistent set of `postgres`, `queue`, `objects` and `tracking` volumes. Escrow the corresponding four credential volumes separately and keep the release revision and image digests. Use encrypted storage and limit backup access. Restore to an isolated, compatible project with **matched** state and key volumes before first boot. Verify the reader, a previously completed job's digest and MLflow artifacts before accepting new work. A new database alone cannot recover job payloads or tracking data.

@@ -149,3 +149,7 @@ Five Chrome checks passed in 31.6 s against the Windows production export and th
 The first live loopback check on the Windows export covered 66 OpenAPI paths by discovery, then exercised selected operations. It reproduced 122,966 March pickups in zone 230 from raw release bins across the DST change, confirmed zero XGBoost prediction discrepancy, received a private 304, advanced two socket frames, checked four forecast issues across two zones and verified the SHA-256 of the queued result. The second submission returned the first record. Eleven script tests and two credential bootstrap tests passed. These results only cover the local SQLite/DuckDB mode.
 
 The isolated MLflow test ran twice against a fresh local database. It inserted both release packages on the first import and retrieved and checked the same two on the second. Simulating a modified source revision caused the subsequent import to fail closed. Two tests passed in 85.05 s including startup. The Compose hook is checked separately.
+
+### Compose recovery
+
+Six negative-path backup tests passed. On the isolated local Docker host, PostgreSQL 17 with PostGIS 3.6.4 produced a 1,731,881-byte custom archive. The backup and checks took 11.630 s. Restore to a new database and comparison took 19.092 s. [Digest report](reports/compose-restore.json) covers 47,866 daily measurements and the ordered names, boroughs, anchors and full polygon geometries of 263 zones. This exercise used the existing role definitions and compact database. The archive stays outside Git.

@@ -1,0 +1,35 @@
+{
+  "recovery": {
+    "analytics": {
+      "days": {
+        "rows": 47866,
+        "sha256": "06558b147774f156b18d51e81e1748d7a430a570ed0604e97ddc63cf6c65e07a"
+      },
+      "zones": {
+        "rows": 263,
+        "sha256": "5bc4fc93c8def1bd7b20e7efb26f52ec3497b818005ffa907447f83eaaf47725"
+      }
+    },
+    "database": "geomind_verify_202412",
+    "seconds": 19.092,
+    "sha256": "4aa8a71d6774f4f39c8179ea748e85966dafc0f9b20c3bdcb9588454d73ac22e",
+    "verified_utc": "2026-12-27T15:49:31.470803+00:00"
+  },
+  "source": {
+    "analytics": {
+      "days": {
+        "rows": 47866,
+        "sha256": "06558b147774f156b18d51e81e1748d7a430a570ed0604e97ddc63cf6c65e07a"
+      },
+      "zones": {
+        "rows": 263,
+        "sha256": "5bc4fc93c8def1bd7b20e7efb26f52ec3497b818005ffa907447f83eaaf47725"
+      }
+    },
+    "bytes": 1731881,
+    "completed_utc": "2026-12-27T15:49:11.858137+00:00",
+    "format": "geomind-pgdump-v1",
+    "seconds": 11.63,
+    "sha256": "4aa8a71d6774f4f39c8179ea748e85966dafc0f9b20c3bdcb9588454d73ac22e"
+  }
+}
