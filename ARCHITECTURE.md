@@ -49,3 +49,7 @@ flowchart LR
 The DuckDB working set defaults to two threads and a 512 MB engine limit. Monthly silver files isolate reprocessing. An hour lookup transforms valid New York times to UTC. Gold derives profiles from the complete citywide coverage probe, then applies the requested geography. A panel manifest tracks input and output hashes, configuration and row counts. The local command uses a single writer. Stop writers before replacing inputs used by an active training run.
 
 [PostGIS](database/README.md) is optional and loaded from verified files through a single transaction. Monthly UTC partitions on event facts allow partition pruning. DuckDB Spatial provides an independent geometry verification. The offline flow needs neither a database server nor network-installed extensions.
+
+## Spatial methods
+
+Calculations use UTM 18N around NYC. Network approximations use within-zone representative points. Each weights matrix has no diagonal and rows sum to one except zero-degree islands. Global Moran and Geary tests and local Moran use row-standardized weights. Gi* uses binary neighbours including self. Local p values use unconditional permutations across all zones with a fixed seed and separate Benjamini-Hochberg correction by statistic. Islands receive no local significance. Neighbour sensitivity and area aggregation matter for interpretation. A change in areal boundaries changes the estimand (MAUP).

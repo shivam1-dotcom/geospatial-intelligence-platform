@@ -165,5 +165,21 @@ def spatial_check_command(profile: str | None = None, install: bool = False) -> 
     emit(spatial_check(settings(profile), install))
 
 
+@spatial_app.command("explore")
+def explore_command(
+    profile: str | None = None, permutations: int = typer.Option(999, min=9, max=9999)
+) -> None:
+    """Summarize temporal profiles and compare three spatial weighting schemes."""
+    from geomind.geospatial.explore import explore
+
+    result = explore(settings(profile), permutations)
+    emit(
+        {
+            k: {name: v for name, v in d.items() if name != "local"}
+            for k, d in result["spatial"].items()
+        }
+    )
+
+
 if __name__ == "__main__":
     app()

@@ -23,3 +23,9 @@
 - Added 2 transactional PostGIS migrations with advisory locks and drift checks, load and reconciliation commands, spatial indexes, query examples, ER diagram and backup guidance.
 - On PostgreSQL 17.12 / PostGIS 3.7, applied both migrations, verified an empty second migration and repeated the dev load (172,608 cells, 2,840,334 pickups). The Times Square point query returned zone 230. DuckDB Spatial independently checked 263 valid zones and 20,254,960 pickups on full.
 - Development query plan scanned the January partition by its ts/zone_id index. The first example execution measured 2.709 ms for a four-bin aggregate. This individual EXPLAIN execution is not a latency distribution.
+
+## Phase 4 • Spatial analysis
+
+- Implemented projected overlays, Voronoi and square grids, point lookup, nearest geometry, inverse-distance interpolation, H3 resolution comparison, density and clustering. H3 refuses taxi zone rows.
+- Ran `geomind spatial explore --profile full` on log1p zone totals. Global Moran's I was 0.763 for five nearest neighbours, 0.761 for queen contiguity, 0.742 for 4 km inverse-distance edges. Each two-sided randomization p value was 0.001 across 999 permutations. See [spatial estimates](reports/spatial.json).
+- Twelve automated checks passed and the optional database test was gated during the full load. Ruff and mypy passed.
