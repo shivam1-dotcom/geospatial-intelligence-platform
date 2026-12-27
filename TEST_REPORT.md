@@ -223,3 +223,9 @@ The park integration tests read synthetic OSM and GeoParquet inputs and publishe
 ### Source register
 
 All 19 Python checks passed with a complete reconstruction of the 232-receipt register. The [hosted API run](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/runs/52159970117) passed 808 tests, skipped 13, deselected eight, reported 94.86% backend coverage and passed 50 browser tests before the new UI was added. The local production UI then passed all ten catalog, jobs and mobility tests. Both new catalog checks passed again after a CSS adjustment. The phone test measures clearance between icon and text at 375 pixels.
+
+### Location evidence, preferences and load tests
+
+The 37-case location, civic and container group passed, including raw-source reproduction, changed labels, mismatched source versions, changed validation selection and a reconstructed paired interval. Ruff and mypy passed with 216 backend and data modules. Replacing a test double missing the zone index with the bundled snapshot verified that a missing research file leaves the civic map usable.
+
+The first 11-case Chrome run caught an order-sensitive comparison of saved preferences. After comparing the six actual settings, all 11 passed in 41.6 seconds. It covers a blocked storage API, corrupt defaults, sign-out, separate bookmark confirmation, the settings reset, map rendering, H3 comparisons and sensitivity, study export, filters and the source register. The three load contract tests passed. A separate [Locust run](BENCHMARKS.md#concurrent-local-http-workload) completed all 2,600 requests without status, cache or digest failures. The client emitted two geventhttpclient deprecation warnings.

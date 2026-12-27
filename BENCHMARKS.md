@@ -188,3 +188,17 @@ The [three-level comparison](docs/EXPLORER.md#h3-comparison) used all 69,665 his
 ### Bounded storage trial for high-volume for-hire data
 
 One sequential run of the January to June 2024 HVFHV files on Windows read 120,864,668 records. The six [source receipts](data/sample/nyc/services/manifest.json) sum to 383.443 seconds of scan time including network I/O, parsing and incremental SHA-256. The largest contiguous span was 26,380,678 bytes. Peak process working set, sampled via psutil's lifetime peak after each partition, reached 422.37 MiB during a single process that also handled Yellow and Green. Total HVFHV object size was 2,902,282,811 bytes, excluding duplicate reads of the footer. The compressed three-service counts take 2,816,365 bytes. This is a single network-dependent feasibility measurement. Cached validation and publication time are separate.
+
+## Concurrent local HTTP workload
+
+The [four-path trial](pipelines/load/README.md) ran on Windows 11, an Intel Core i5-12450H with 12 logical processors and 8,241,954,816 bytes of memory. The server was a single local FastAPI process running Python 3.13.4, the packaged 263-zone study and its 20,254,960 recorded pickups. The client used Locust 2.48.0 in a separate process on the same host. The dedicated server allowed 10,000 requests per minute and disabled job execution. No production rate setting changed.
+
+| Users | Requests | Requests/s | Summary P95 | Polygon P95 | Civic P95 | Register P95 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 200 | 15.97 | 6.556 ms | 8.450 ms | 11.777 ms | 7.986 ms |
+| 4 | 800 | 62.81 | 11.574 ms | 23.006 ms | 19.057 ms | 17.274 ms |
+| 8 | 1,600 | 106.29 | 18.095 ms | 26.603 ms | 34.317 ms | 27.149 ms |
+
+Every user made 50 requests per path with a 50 ms pause between requests. Three preflight calls per path were excluded. Each measured response had to match the digest of a semantically verified reference. All 2,600 succeeded, including 650 warm frame cache hits. The cached summary and intersection targets held at all three loads. Nearest-rank P95 was recomputed from the [individual observations](reports/locust.json) along with P99, cache counts and workload code hashes.
+
+The client kept persistent sessions. Each level ran once, in ascending order. Measured rates include the pause and client-side checks. They do not identify a saturation limit. Requests used an identical Manhattan polygon, replay issue, collision month and register filter. A changing-query workload, encrypted transport, shared external storage, different hardware or a real network can have a different latency profile.
