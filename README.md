@@ -147,21 +147,20 @@ The local forecast command uses a fitted booster and a matching gold panel. For 
 ## How it fits together
 
 ```mermaid
-flowchart LR
-  A[Official trips and polygons] --> B[Verified source files]
-  B --> C[Audited Parquet and GeoParquet]
-  C --> D[Zone and time panel]
-  D --> E[Baselines and gradient boosting]
-  D --> F[(Optional PostGIS)]
-  E --> G[Forecast archive]
-  D --> H[Recorded observations]
-  G --> I[Constrained allocation]
-  H --> J[Paired event replay]
-  I --> J
+flowchart TB
+  A[TLC trip records] --> C[Validate and aggregate by zone and time]
+  B[Taxi zone polygons] --> C
+  C --> D[(DuckDB and GeoParquet)]
+  C -.-> E[(Optional PostGIS)]
+  D --> F[Train and calibrate forecasts]
+  D --> G[Recorded pickups]
+  F --> H[Allocate vehicles]
+  G --> J[Compare policies in replay]
+  H --> J
   G --> K[FastAPI]
-  H --> K
+  F --> K
   J --> K
-  K --> L[Map, scenarios and reports]
+  K --> L[Maps and scenario reports]
 ```
 
 - [Data engineering](geomind/lake) uses DuckDB, PyArrow and GeoParquet. The optional [warehouse](database) includes PostGIS migrations and spatial queries.
