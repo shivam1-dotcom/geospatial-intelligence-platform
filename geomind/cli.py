@@ -312,5 +312,67 @@ def forecast_command(
     emit(predict_issue(cfg, index, horizon, run_id))
 
 
+def dispatch(
+    bundle: Path,
+    index: int | None,
+    vehicles: int,
+    horizon: int,
+    policy: str,
+    scenario: str,
+    sim: bool,
+    seed: int,
+) -> None:
+    from backend.planning import evaluate
+    from backend.snapshot import Snapshot
+    from geomind.fleet.contracts import Scenario
+
+    data = Snapshot(bundle)
+    presets: dict[str, dict[str, Any]] = {
+        "reference": {},
+        "surge": {"volume_multiplier": 1.2},
+        "heavy-rain": {"volume_multiplier": 1.15, "slowdown": 1.4},
+        "event": {"event_zone": 230, "event_extra": 1.0},
+        "closure": {"closed_zones": [230]},
+    }
+    if scenario not in presets:
+        raise typer.BadParameter("Choose reference, surge, heavy-rain, event or closure")
+    body = Scenario.model_validate(
+        {
+            "index": data.meta["default_index"] if index is None else index,
+            "vehicles": vehicles,
+            "horizon": horizon,
+            "policy": policy,
+            "seed": seed,
+            **presets[scenario],
+        }
+    )
+    emit(evaluate(data, body, simulation=sim))
+
+
+@app.command()
+def optimize(
+    vehicles: int = 1500,
+    index: int | None = None,
+    horizon: int = 60,
+    policy: str = "robust",
+    bundle: Path = Path("data/sample/nyc"),
+) -> None:
+    """Compute integral dispatch decisions for a held-out issue."""
+    dispatch(bundle, index, vehicles, horizon, policy, "reference", False, 42)
+
+
+@app.command()
+def simulate(
+    scenario: str = "reference",
+    vehicles: int = 1500,
+    index: int | None = None,
+    horizon: int = 60,
+    seed: int = 42,
+    bundle: Path = Path("data/sample/nyc"),
+) -> None:
+    """Compare five allocation strategies on the same synthetic event stream."""
+    dispatch(bundle, index, vehicles, horizon, "robust", scenario, True, seed)
+
+
 if __name__ == "__main__":
     app()

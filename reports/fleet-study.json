@@ -1,0 +1,171 @@
+{
+  "dataset": "f9a0cfd4c17ed85c",
+  "days": 30,
+  "local_hours": [
+    8,
+    12,
+    18,
+    22
+  ],
+  "pairs": 360,
+  "results": {
+    "forecast": {
+      "cost": 453.88017,
+      "empty_km": 381.41181,
+      "moved": 153.88333,
+      "requests": 6349.61667,
+      "served": 4674.97222,
+      "service_rate": 0.75303,
+      "simulated_shortfall": 1674.64444,
+      "solver_ms": 10.021,
+      "utilization": 0.50856,
+      "vs_forecast": {
+        "mean_served_delta": 0.0,
+        "paired_day_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "vs_stay": {
+        "mean_served_delta": 76.42499999999998,
+        "paired_day_bootstrap_95": [
+          66.90833333333343,
+          85.9057638888888
+        ]
+      }
+    },
+    "historical": {
+      "cost": 472.66792,
+      "empty_km": 397.2001,
+      "moved": 159.725,
+      "requests": 6349.61667,
+      "served": 4667.93611,
+      "service_rate": 0.75061,
+      "simulated_shortfall": 1681.68056,
+      "solver_ms": 10.16983,
+      "utilization": 0.5073,
+      "vs_forecast": {
+        "mean_served_delta": -7.036111111111086,
+        "paired_day_bootstrap_95": [
+          -18.33055555555545,
+          4.2950694444443975
+        ]
+      },
+      "vs_stay": {
+        "mean_served_delta": 69.3888888888889,
+        "paired_day_bootstrap_95": [
+          56.23298611111111,
+          82.94999999999999
+        ]
+      }
+    },
+    "robust": {
+      "cost": 342.24867,
+      "empty_km": 287.60368,
+      "moved": 123.08333,
+      "requests": 6349.61667,
+      "served": 4657.45278,
+      "service_rate": 0.75046,
+      "simulated_shortfall": 1692.16389,
+      "solver_ms": 9.708,
+      "utilization": 0.5066,
+      "vs_forecast": {
+        "mean_served_delta": -17.51944444444433,
+        "paired_day_bootstrap_95": [
+          -21.56111111111098,
+          -13.432916666666612
+        ]
+      },
+      "vs_stay": {
+        "mean_served_delta": 58.90555555555566,
+        "paired_day_bootstrap_95": [
+          51.977569444444555,
+          66.3169444444446
+        ]
+      }
+    },
+    "stay": {
+      "cost": 0.0,
+      "empty_km": 0.0,
+      "moved": 0.0,
+      "requests": 6349.61667,
+      "served": 4598.54722,
+      "service_rate": 0.73747,
+      "simulated_shortfall": 1751.06944,
+      "solver_ms": 0.0,
+      "utilization": 0.49922,
+      "vs_forecast": {
+        "mean_served_delta": -76.42499999999998,
+        "paired_day_bootstrap_95": [
+          -85.9057638888888,
+          -66.90833333333343
+        ]
+      },
+      "vs_stay": {
+        "mean_served_delta": 0.0,
+        "paired_day_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "uniform": {
+      "cost": 1569.19825,
+      "empty_km": 1318.65399,
+      "moved": 373.00833,
+      "requests": 6349.61667,
+      "served": 4240.24444,
+      "service_rate": 0.68274,
+      "simulated_shortfall": 2109.37222,
+      "solver_ms": 13.31033,
+      "utilization": 0.45441,
+      "vs_forecast": {
+        "mean_served_delta": -434.7277777777779,
+        "paired_day_bootstrap_95": [
+          -471.5705555555556,
+          -397.2594444444445
+        ]
+      },
+      "vs_stay": {
+        "mean_served_delta": -358.30277777777786,
+        "paired_day_bootstrap_95": [
+          -390.51736111111137,
+          -326.12222222222226
+        ]
+      }
+    }
+  },
+  "run": "4a655819fdc76909",
+  "seeds": [
+    11,
+    42,
+    97
+  ],
+  "template": {
+    "budget": null,
+    "capacity": 2,
+    "closed_zones": [],
+    "current": null,
+    "detour": 1.3,
+    "duration_cv": 0.35,
+    "event_extra": 0.0,
+    "event_zone": null,
+    "horizon": 60,
+    "index": 17460,
+    "km_cost": 0.65,
+    "max_km": 8,
+    "maximum": null,
+    "minimum": 0,
+    "minute_cost": 0.18,
+    "model": null,
+    "policy": "robust",
+    "risk": 0.35,
+    "seed": 42,
+    "shortage_cost": 12,
+    "slowdown": 1.0,
+    "speed_kmh": 20,
+    "travel_limit_min": 15,
+    "vehicles": 1500,
+    "volume_multiplier": 1.0
+  }
+}

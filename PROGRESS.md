@@ -55,3 +55,8 @@
 
 - Implemented a separable pickup shortfall objective as integer network flow and a mixed-integer budget alternative. Rejected invalid requests and infeasible coverage, price and travel combinations.
 - Four optimizer tests passed including 30 seeded random cases, explicit cost, no movement and coverage checks. Every accepted matrix conserves the original car count at each origin.
+
+## Phase 10 • Historical scoring and stress scenarios
+
+- Implemented issue-time fleet planning, shared event streams and five comparison strategies. Configurable events, coverage, empty movement caps, operating budget, trip duration variation and closures are available via HTTP and CLI.
+- Eight combined solver and scenario tests passed, including bounds, causal mutation, reproducibility and exact vehicle release. Executed 1,800 policy replays on the checked-in NYC snapshot. The [paired results](reports/fleet-study.json) favor point forecasts over staying put in this simulation. The interval comparison with historical allocation is inconclusive.

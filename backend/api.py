@@ -272,6 +272,9 @@ def create_app(
             headers={"Content-Disposition": 'attachment; filename="geomind-zones.csv"'},
         )
 
+    from backend.planning import routes as planning_routes
+
+    api.include_router(planning_routes(data))
     app.include_router(api)
     web = static or ROOT / "frontend" / "out"
     if (web / "index.html").is_file():

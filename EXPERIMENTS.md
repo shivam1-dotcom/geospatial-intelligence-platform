@@ -5,3 +5,17 @@ Preregistered main comparison uses January–April training, May validation and 
 Reference run command: `geomind train --profile full`. Model options frozen before scoring include 120 Poisson LightGBM rounds, 48 leaves, learning rate 0.085, row cap 400,000 per horizon, seed 42 and two CPU threads. The comparison set is previous available 15-minute rate, previous day, previous week, historical zone-time average, Poisson regression and LightGBM. Test results cannot change selection.
 
 The full [machine-readable run](reports/forecast-run.json) and [model card](MODEL_CARD.md) provide counts, definitions, uncertainty, subgroup results and selected parameters. Checks recompute all 18 MAEs from held-out arrays. Forecasting is a historical as-if stream. A 15-minute delay is a design assumption, not TLC publication latency.
+
+## Paired fleet experiment
+
+Run `uv run python scripts/fleet_study.py` from the project root. [Rows](reports/fleet-paired.csv) and [study configuration](reports/fleet-study.json) are versioned. In each of 30 June dates at 08, 12, 18 and 22 local time, predict one hour and reset a synthetic fleet of 1,500 cars from lagged arrivals. Generate a common stream from observed pickup volumes and training OD summaries for each seed (11, 42, 97). Only the scorer sees realized counts. Means below weight all 360 scenarios equally. A 5,000-draw percentile bootstrap resamples dates, keeping each day's times and seeds together.
+
+| Policy | Requests served | Empty km | Modeled cost ($) | Served vs stay, 95% paired interval |
+|---|---:|---:|---:|---:|
+| Fixed stock | 4598.55 | 0 | 0 | Reference |
+| Uniform target | 4240.24 | 1318.65 | 1569.20 | −390.52 to −326.12 |
+| Zone-time mean | 4667.94 | 397.20 | 472.67 | 56.23 to 82.95 |
+| Point forecast | 4674.97 | 381.41 | 453.88 | 66.91 to 85.91 |
+| Risk adjusted | 4657.45 | 287.60 | 342.25 | 51.98 to 66.32 |
+
+The average gain for the point forecast over the historical target is 7.04, with a paired interval from −4.30 to 18.33. This does not establish superiority. Relative to staying put, each extra modeled service costs about $5.94 in repositioning under the assumed rates. This excludes driver compensation, revenue, additional loaded travel and welfare effects. The conclusion depends on lagged starting supply, no queue, truncated destination support, duration model and linear travel approximations. The bootstrap captures variation among these dates, not external validity, temporal dependence across dates or a causal intervention effect.
