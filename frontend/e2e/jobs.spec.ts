@@ -79,3 +79,35 @@ test("withhold a download if the received bytes do not match the job", async ({ 
   await expect(page.getByText(/did not match its receipt/)).toBeVisible();
   expect(saved).toBe(false);
 });
+
+test("keep an accepted job if history is throttled, retry only reads", async ({ page }) => {
+  await page.goto("/");
+  await click(page, "Reports");
+  await click(page, "Background jobs");
+  await expect(page.getByRole("button", { name: "Queue report" })).toBeEnabled();
+  await expect(page.getByText("Checking jobs…")).toHaveCount(0);
+  let submissions = 0;
+  let throttledAt = 0;
+  let refreshedAt = 0;
+  await page.route("**/api/v1/jobs*", async (route) => {
+    if (route.request().method() === "POST") submissions++;
+    else if (submissions && !throttledAt) {
+      throttledAt = Date.now();
+      await route.fulfill({
+        status: 429,
+        headers: { "Retry-After": "2" },
+        json: { detail: "Rate limit reached" },
+      });
+      return;
+    } else if (throttledAt && !refreshedAt) refreshedAt = Date.now();
+    await route.continue();
+  });
+  await click(page, "Queue report");
+  const alert = page.getByRole("alert").filter({ hasText: "Refreshing job status" });
+  await expect(alert).toContainText("in 2 seconds");
+  await expect(page.locator(".job-row.focused")).toHaveCount(1);
+  await expect(alert).toHaveCount(0);
+  expect(refreshedAt - throttledAt).toBeGreaterThanOrEqual(1950);
+  expect(submissions).toBe(1);
+  await expect(page.locator(".job-row.focused")).toContainText("succeeded", { timeout: 90000 });
+});

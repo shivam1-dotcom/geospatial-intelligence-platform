@@ -9,7 +9,7 @@ import {
   RefreshCw,
   X,
 } from "lucide-react";
-import { api, download, fmt, type Context, timeStamp } from "@/lib/data";
+import { api, download, fmt, type Context, ServiceError, timeStamp } from "@/lib/data";
 import type { Plan } from "@/lib/fleet";
 import { useStudy } from "@/lib/study";
 
@@ -97,7 +97,22 @@ export function JobPanel({
         if ((current && active(current)) || list.slice(0, pageSize).some(active))
           timer = window.setTimeout(poll, 2200);
       } catch (e) {
-        if (!controller.signal.aborted) setQueueError((e as Error).message);
+        if (controller.signal.aborted) return;
+        if (e instanceof ServiceError && [429, 503].includes(e.status)) {
+          const seconds =
+            Number.isFinite(e.retryAfter) && e.retryAfter > 0 ? Math.ceil(e.retryAfter) : 10;
+          if (seconds <= 3600) {
+            setQueueError(
+              e.message +
+                ". Refreshing job status in " +
+                seconds +
+                (seconds === 1 ? " second." : " seconds."),
+            );
+            timer = window.setTimeout(poll, seconds * 1000);
+            return;
+          }
+        }
+        setQueueError((e as Error).message);
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
@@ -161,6 +176,10 @@ export function JobPanel({
               }
             : { kind, scenario: analysis.scenario };
       const record = await api<Job>(path, path === "jobs" ? payload : {});
+      // The write succeeded even if the next history read is throttled.
+      // Show its receipt immediately and retry reads only.
+      setPinned(record);
+      if (offset) setRows([]);
       setOffset(0);
       setFocus(record.id);
       reload();
@@ -293,11 +312,14 @@ export function JobPanel({
       )}
       {loading ? (
         <p>Checking jobs…</p>
-      ) : !rows.length && !queueError ? (
+      ) : !rows.length && !pinned && !queueError ? (
         <p>No jobs on this page.</p>
       ) : null}
       <div role="status" aria-live="polite">
-        {[...(pinned ? [pinned] : []), ...rows.slice(0, pageSize)].map((row) => (
+        {[
+          ...(pinned ? [pinned] : []),
+          ...rows.slice(0, pageSize).filter((row) => row.id !== pinned?.id),
+        ].map((row) => (
           <article
             key={row.id}
             className={"job-row" + (focus === row.id ? " focused" : "")}

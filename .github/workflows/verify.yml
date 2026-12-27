@@ -82,6 +82,9 @@ jobs:
       - name: Verify HTTP, WebSocket, reports, jobs and browser flows
         env:
           GEOMIND_URL: http://127.0.0.1:8317
+          # Every fresh browser context shares one loopback address. The real
+          # production limit is exercised separately by the API and socket tests.
+          GEOMIND_REQUESTS_MINUTE: "2000"
           PLAYWRIGHT_JUNIT_OUTPUT_FILE: ../runs/ci/browser.xml
         run: |
           python -m geomind.cli serve --port 8317 > "$RUNNER_TEMP/geomind.log" 2>&1 &
