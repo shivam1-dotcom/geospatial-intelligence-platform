@@ -7,3 +7,5 @@ Completed taxi records omit unserved requests and vehicle availability. Monthly 
 The imagery study covers a regional square crossing administrative boundaries. The annual reference is model-derived from related imagery. Seasonal and radiometric differences, mixed pixels, shadows, clouds and imperfect reference maps can all produce apparent changes. Never infer construction permits, turnover or individual objects below image support. Surface temperature and ambient air temperature are different quantities.
 
 - The [cover models](models/satellite) agree reasonably well with related annual maps on homogeneous classes. The change detectors miss most reference transitions. Predicted and reference net built area move in opposite directions on identical support. Treat the review clusters as hypotheses only.
+
+- Prior-day environmental records assume source availability. Test PM2.5 MAE did not improve on persistence and only 64% of wet days were inside the station-only precipitation intervals. [Results and assumptions](docs/ENVIRONMENT.md#one-published-day-ahead).

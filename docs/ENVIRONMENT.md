@@ -41,3 +41,19 @@ Rank correlation of pair semivariance with distance on the full 2023 fit was 0.2
 | Ordinary kriging | 1.588 | 1.164 | 1.262 |
 
 Units are µg/m³. All 4,636 test site-days use the same cases. The last column restricts the test to 1,720 cases inside the remaining station hull, within 12 km of one station and 25 km of at least four. The displayed field uses these same geometry constraints. The higher test skill of power 2 is a finding for future trials. Selecting it with these test data would bias performance estimates.
+
+## One published day ahead
+
+Run `geomind environment forecast`. The [next-day study](../reports/environment-forecast.json) uses a full calendar at each station. Shift observations before dropping rows. Train on 2023 station-days with available lag one and target, select by MAE on January through March 2024, calibrate on April through June and evaluate July through December. Issue forecasts when the previous observation is present even if the outcome will be missing. The paired comparison requires an observed outcome.
+
+Use lags of 1, 2, 3, 7 and 14 days, prior means, maxima and coverage over 3, 7 and 28 days, prior regional means, annual phase, weekday and location. Ridge and logistic regression use training medians and scales. LightGBM uses 64 deterministic rounds up to nine leaves per tree. Compare against persistence, a seven-day mean and, for precipitation, a dry guess. Calibrate a symmetric 90% interval with the finite-sample absolute residual order statistic pooled by target. Bound precipitation below by zero. The wet-day classifier scores the probability of ≥1 mm using the mean squared probability error (Brier score). This threshold is a study convention.
+
+| July–December 2024 | PM2.5, µg/m³ | Precipitation, mm |
+|---|---:|---:|
+| Paired site-days | 2,363 | 920 |
+| Persistence MAE | 2.729 | 4.200 |
+| Selected LightGBM MAE | 2.760 | 2.787 |
+| Best test MAE, descriptive | 2.631 ridge | 2.699 always dry |
+| Pooled interval coverage | 84.98% | 90.98% |
+
+The selected monitor-only models have little decision value. The PM2.5 change relative to persistence is inconclusive. Precipitation MAE is 10.29 mm on wet days, when the interval covers only 63.91%. Wet-day Brier score was 0.1874 versus 0.1879 for a fixed training rate. Treat the estimates as a historical benchmark. Daily values assume a previous-day reporting schedule that these revised archives cannot establish.

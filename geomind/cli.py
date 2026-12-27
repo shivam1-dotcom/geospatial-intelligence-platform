@@ -114,6 +114,17 @@ def environment_interpolate(
     emit(run(Settings().home, model_dir, output))
 
 
+@environment_app.command("forecast")
+def environment_forecast(
+    model_dir: Path = Path("models/environment"),
+    output: Path = Path("reports/environment-forecast.json"),
+) -> None:
+    """Compare historical day-ahead station forecasts on fixed chronological splits."""
+    from geomind.environment.forecast import run
+
+    emit(run(Settings().home, model_dir, output))
+
+
 @satellite_app.command("download")
 def satellite_data(
     refresh: bool = False,

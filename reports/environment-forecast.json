@@ -1,0 +1,405 @@
+{
+  "archive": "3fcb875e55ebd707",
+  "boundary_dates": [
+    "2024-01-01",
+    "2024-04-01",
+    "2024-07-01"
+  ],
+  "daily_sha256": "37bf1622476c8a5d9ce4d2587079837d4c5c85b49979d1418cd3e6eaa87ba0f6",
+  "scope": "Next published day using observations through the preceding day. Historical availability is assumed. Separate pooled calibration by target. No live feed or original release vintages.",
+  "seconds": 1.804440899999463,
+  "stations": {
+    "pm25": [
+      {
+        "id": "340030010",
+        "name": "Fort Lee Near Road",
+        "point": [
+          -73.96618,
+          40.85355
+        ]
+      },
+      {
+        "id": "340170008",
+        "name": "Union City High School",
+        "point": [
+          -74.036218,
+          40.770908
+        ]
+      },
+      {
+        "id": "340171003",
+        "name": "Jersey City Firehouse",
+        "point": [
+          -74.052293,
+          40.725413
+        ]
+      },
+      {
+        "id": "340230011",
+        "name": "Rutgers University",
+        "point": [
+          -74.429439,
+          40.462182
+        ]
+      },
+      {
+        "id": "340310005",
+        "name": "Paterson",
+        "point": [
+          -74.168092,
+          40.918381
+        ]
+      },
+      {
+        "id": "340390004",
+        "name": "Elizabeth Lab",
+        "point": [
+          -74.208365,
+          40.64144
+        ]
+      },
+      {
+        "id": "340392003",
+        "name": "Rahway",
+        "point": [
+          -74.276174,
+          40.603943
+        ]
+      },
+      {
+        "id": "360050110",
+        "name": "IS 52",
+        "point": [
+          -73.902,
+          40.816
+        ]
+      },
+      {
+        "id": "360050112",
+        "name": "IS 74",
+        "point": [
+          -73.88553,
+          40.81551
+        ]
+      },
+      {
+        "id": "360470052",
+        "name": "PS 314",
+        "point": [
+          -74.01871,
+          40.64182
+        ]
+      },
+      {
+        "id": "360470118",
+        "name": "PS 274",
+        "point": [
+          -73.92769,
+          40.69454
+        ]
+      },
+      {
+        "id": "360810124",
+        "name": "QUEENS COLLEGE 2",
+        "point": [
+          -73.82153,
+          40.73614
+        ]
+      },
+      {
+        "id": "360810125",
+        "name": "Queens College Near Road",
+        "point": [
+          -73.817694,
+          40.739264
+        ]
+      }
+    ],
+    "precip_mm": [
+      {
+        "id": "USW00014732",
+        "name": "LAGUARDIA AP",
+        "point": [
+          -73.8803,
+          40.7794
+        ]
+      },
+      {
+        "id": "USW00014734",
+        "name": "NEWARK LIBERTY INTL AP",
+        "point": [
+          -74.1692,
+          40.6828
+        ]
+      },
+      {
+        "id": "USW00094728",
+        "name": "NY CITY CNTRL PARK",
+        "point": [
+          -73.9692,
+          40.7789
+        ]
+      },
+      {
+        "id": "USW00094741",
+        "name": "TETERBORO AP",
+        "point": [
+          -74.0561,
+          40.8589
+        ]
+      },
+      {
+        "id": "USW00094789",
+        "name": "JFK INTL AP",
+        "point": [
+          -73.7639,
+          40.6392
+        ]
+      }
+    ]
+  },
+  "targets": {
+    "pm25": {
+      "interval": {
+        "coverage": 0.8497672450275074,
+        "mean_width": 9.200793040562438,
+        "n": 2363,
+        "radius": 4.600396520281219,
+        "target": 0.9
+      },
+      "observed_test": 2372,
+      "occurrence": {},
+      "replay": "exact",
+      "selected": "lightgbm_l1",
+      "selected_minus_persistence": {
+        "block_days": 14,
+        "estimate": 0.031005677413598626,
+        "q025_q975": [
+          -0.2901116480260378,
+          0.39835219134865935
+        ],
+        "replicates": 1000,
+        "seed": 42
+      },
+      "selection_scores": {
+        "lightgbm_l1": {
+          "bias": 0.22829568931390637,
+          "mae": 2.960396245091082,
+          "n": 1086,
+          "p90_absolute_error": 6.39510751298062,
+          "rmse": 3.978725801103612
+        },
+        "persistence": {
+          "bias": 0.015435755064456748,
+          "mae": 3.4502610755064453,
+          "n": 1086,
+          "p90_absolute_error": 7.8020835,
+          "rmse": 4.7041972893795805
+        },
+        "ridge": {
+          "bias": 0.9201560943180305,
+          "mae": 3.4770249225475056,
+          "n": 1086,
+          "p90_absolute_error": 7.26468048241914,
+          "rmse": 4.547514385406065
+        },
+        "week_mean": {
+          "bias": 0.03985957840480628,
+          "mae": 3.4772678505437167,
+          "n": 1086,
+          "p90_absolute_error": 6.960595285714286,
+          "rmse": 4.595954337860375
+        }
+      },
+      "support": {
+        "calibrate": 1156,
+        "select": 1086,
+        "test": 2363,
+        "train": 3575
+      },
+      "test": {
+        "lightgbm_l1": {
+          "bias": 0.6557254296152082,
+          "mae": 2.759959129381436,
+          "n": 2363,
+          "p90_absolute_error": 5.322280533616448,
+          "rmse": 3.6652134152861593
+        },
+        "persistence": {
+          "bias": -0.0032581028353787854,
+          "mae": 2.7289534519678376,
+          "n": 2363,
+          "p90_absolute_error": 5.808333000000001,
+          "rmse": 4.0371834054194675
+        },
+        "ridge": {
+          "bias": 0.6262791024466962,
+          "mae": 2.630562464836731,
+          "n": 2363,
+          "p90_absolute_error": 5.0149028480430635,
+          "rmse": 3.739790874085499
+        },
+        "week_mean": {
+          "bias": -0.050314737287144584,
+          "mae": 3.3537326735042217,
+          "n": 2363,
+          "p90_absolute_error": 7.113095457142861,
+          "rmse": 4.596479089782263
+        }
+      },
+      "weight_sha256": "4e2ec6939cee0d0fd1f6d77308a1c040027bab9c46d56963d42c60ccb1651a3d"
+    },
+    "precip_mm": {
+      "interval": {
+        "coverage": 0.9097826086956522,
+        "mean_width": 8.219671705785125,
+        "n": 920,
+        "radius": 7.9,
+        "target": 0.9
+      },
+      "observed_test": 920,
+      "occurrence": {
+        "reliability": [
+          {
+            "bin_from": 0.0,
+            "n": 133,
+            "observed": 0.24060150375939848,
+            "probability": 0.17632347263597228
+          },
+          {
+            "bin_from": 0.2,
+            "n": 640,
+            "observed": 0.221875,
+            "probability": 0.277187882820921
+          },
+          {
+            "bin_from": 0.4,
+            "n": 134,
+            "observed": 0.3805970149253731,
+            "probability": 0.4681748754490207
+          },
+          {
+            "bin_from": 0.6,
+            "n": 13,
+            "observed": 0.38461538461538464,
+            "probability": 0.6434978782892331
+          }
+        ],
+        "selected": "lightgbm_binary",
+        "test": {
+          "base_rate": 0.18789298259232665,
+          "lightgbm_binary": 0.1874095512888642,
+          "logistic": 0.19985892707018627,
+          "prior_day": 0.25217391304347825
+        },
+        "test_wet_fraction": 0.25,
+        "threshold_mm": 1.0,
+        "validation": {
+          "base_rate": 0.2124282490879456,
+          "lightgbm_binary": 0.1954090360399005,
+          "logistic": 0.2171392097633032,
+          "prior_day": 0.36043956043956044
+        }
+      },
+      "replay": "exact",
+      "selected": "lightgbm_l1",
+      "selected_minus_persistence": {
+        "block_days": 14,
+        "estimate": -1.4129005907192387,
+        "q025_q975": [
+          -2.3090017700138796,
+          -0.5717216930359974
+        ],
+        "replicates": 1000,
+        "seed": 42
+      },
+      "selection_scores": {
+        "dry": {
+          "bias": -4.665934065934066,
+          "mae": 4.665934065934066,
+          "n": 455,
+          "p90_absolute_error": 13.7,
+          "rmse": 13.40133501632506
+        },
+        "lightgbm_l1": {
+          "bias": -4.195924111603898,
+          "mae": 4.660598884184102,
+          "n": 455,
+          "p90_absolute_error": 13.302439834874814,
+          "rmse": 13.170901960042357
+        },
+        "persistence": {
+          "bias": -0.00219780219780219,
+          "mae": 8.321318681318681,
+          "n": 455,
+          "p90_absolute_error": 28.7,
+          "rmse": 18.26852695000549
+        },
+        "ridge": {
+          "bias": -1.4462170311904872,
+          "mae": 6.050173952896712,
+          "n": 455,
+          "p90_absolute_error": 13.626925066311639,
+          "rmse": 12.931709788920795
+        },
+        "week_mean": {
+          "bias": 0.1446153846153845,
+          "mae": 7.355102040816326,
+          "n": 455,
+          "p90_absolute_error": 14.528571428571437,
+          "rmse": 13.49071701636384
+        }
+      },
+      "support": {
+        "calibrate": 455,
+        "select": 455,
+        "test": 920,
+        "train": 1816
+      },
+      "test": {
+        "dry": {
+          "bias": -2.6990217391304347,
+          "mae": 2.6990217391304347,
+          "n": 920,
+          "p90_absolute_error": 7.6,
+          "rmse": 8.54969424828341
+        },
+        "lightgbm_l1": {
+          "bias": -2.379350033345312,
+          "mae": 2.7869907136285876,
+          "n": 920,
+          "p90_absolute_error": 7.1,
+          "rmse": 8.443823324287086
+        },
+        "persistence": {
+          "bias": -0.0292391304347826,
+          "mae": 4.199891304347826,
+          "n": 920,
+          "p90_absolute_error": 14.2,
+          "rmse": 10.994225262856624
+        },
+        "ridge": {
+          "bias": 2.155487567058752,
+          "mae": 5.673950584233845,
+          "n": 920,
+          "p90_absolute_error": 7.756756908508258,
+          "rmse": 8.564307477629841
+        },
+        "week_mean": {
+          "bias": -0.07697204968944082,
+          "mae": 4.01361801242236,
+          "n": 920,
+          "p90_absolute_error": 9.812857142857144,
+          "rmse": 8.548096128776093
+        }
+      },
+      "weight_sha256": "598e715202b6a286ec501b4f952052cefbcbe524e64716b4337a1f45871a2d81",
+      "wet_interval": {
+        "coverage": 0.6391304347826087,
+        "mean_width": 8.325183648428892,
+        "n": 230
+      },
+      "wet_mae": 10.289494793911858
+    }
+  }
+}
