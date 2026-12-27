@@ -54,6 +54,21 @@ export type Experiment = {
   parameters: Record<string, number>;
 };
 export type ModelBook = {
+  challengers?: Record<
+    string,
+    {
+      id: string;
+      graph: string;
+      revision: string;
+      duration_s: number;
+      parameters: number;
+      learning: { training_issues: number; selected_epoch: number };
+      options: { width: number; dropout: number; epochs: number };
+      mix: number[];
+      start: number;
+      stop: number;
+    }
+  >;
   id: string;
   duration_s: number;
   revision: string;
@@ -68,6 +83,7 @@ export const modelNames: Record<string, string> = {
   average: "Zone-time mean",
   poisson: "Poisson GLM",
   lightgbm: "LightGBM",
+  stgcn: "Graph · STGCN",
 };
 export type Context = {
   models?: ModelBook | null;

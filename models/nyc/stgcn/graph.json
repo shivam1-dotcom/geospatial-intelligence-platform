@@ -1,0 +1,40 @@
+{
+  "cross_zone_trips": 12294229,
+  "cutoff_utc_exclusive": "2024-05-01T03:45:00Z",
+  "dataset": "f9a0cfd4c17ed85c",
+  "id": "63be074ff24858e4",
+  "last_dropoff": "2024-05-01T03:44:58Z",
+  "nodes": 263,
+  "partitions": [
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04"
+  ],
+  "periodicity": "Weekday and weekend, four six-hour local time bands. Inbound message direction.",
+  "relations": {
+    "distance": {
+      "edges": 2063,
+      "island_rows": 1
+    },
+    "inbound": {
+      "edges": 2059,
+      "island_rows": 4
+    },
+    "outbound": {
+      "edges": 2021,
+      "island_rows": 4
+    },
+    "periodic": {
+      "edges": 15964,
+      "island_rows": 45
+    },
+    "queen": {
+      "edges": 1296,
+      "island_rows": 6
+    }
+  },
+  "sha256": "841606083419fe3d35676874e72f8ff99aff7dd59869cc2bdf396cecd685f1d8",
+  "top_k": 8,
+  "version": 1
+}

@@ -36,3 +36,7 @@ The forecast value determines a fixed calibration stratum, split at 0.5, 2, 5, 1
 ## Reproduce
 
 Run `geomind data download --profile full`, `geomind data process --profile full` and `geomind train --profile full`. Inspect `geomind evaluate --profile full`. A single native booster can be scored with `geomind forecast --profile full --index 14660 --horizon 60`. `pytest tests/test_replay.py` verifies published MAEs directly from bundled arrays. The online parity check requires the corresponding local training files.
+
+## Additional model family
+
+The [joint graph forecaster](models/nyc/stgcn/README.md) is independently versioned. Its dashboard option leaves the original selection untouched. Its separate 60-minute June MAE was 3.356 with 89.98% marginal coverage. Direct short-horizon comparisons require the common issue support in [experiments](EXPERIMENTS.md).

@@ -97,3 +97,8 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Added block-paired feature and geographic comparisons, calibrated uncertainty, bias maps via Moran statistics, and LightGBM log-scale TreeSHAP contribution checks against raw predictions.
 
 - The first dev benchmark export converted NumPy sufficient statistics to strings, blocking resampling. Replaced both writers with explicit numeric list export, and added a JSON round-trip regression check. Rebuild the daily tables from unrounded model predictions.
+
+### Citywide graph replay
+
+- Published the prespecified no-weather graph-only seed 42 model (10,744 parameters) and its 756,651 held-out observations per horizon. [Model card](models/nyc/stgcn/README.md). June 60-minute MAE was 3.356 and mean error −1.005. Reference selection stays fixed.
+- Added a separate model run identity for reports and allocation records, bounds checks for the last partial horizons and an optional dashboard archive. Ten replay, plan and report checks passed. TypeScript passed. The reference deployment still needs no deep-learning runtime.

@@ -23,5 +23,10 @@ test("model, interval and issue time stay linked", async ({ page, request }) => 
   await page.getByText("Jump to test period").click();
   await page.getByRole("button", { name: "Models", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Model comparison" })).toBeVisible();
-  await expect(page.locator(".comparison-table tbody tr")).toHaveCount(6);
+  await expect(page.locator(".comparison-table tbody tr")).toHaveCount(7);
+  await page.getByLabel("Model", { exact: true }).selectOption("stgcn");
+  await expect(page.getByRole("heading", { name: "Graph support weights" })).toBeVisible();
+  await expect(page.locator(".insights")).toContainText(meta.models.challengers.stgcn.id);
+  await page.getByRole("button", { name: "Forecast", exact: true }).click();
+  await expect(page.locator(".insights")).toContainText("Research model");
 });

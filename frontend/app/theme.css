@@ -1837,6 +1837,12 @@ dd {
     flex-shrink: 0;
   }
 }
-.section .full{margin-top:14px}
-.section .full+p{margin-top:10px}
-.options + .primary.full{margin-top:18px}
+.section .full {
+  margin-top: 14px;
+}
+.section .full + p {
+  margin-top: 10px;
+}
+.options + .primary.full {
+  margin-top: 18px;
+}

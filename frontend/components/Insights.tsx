@@ -33,6 +33,7 @@ import { Chart } from "./Chart";
 import type { Plan } from "@/lib/fleet";
 
 export type AnalysisProps = {
+  requestedModel?: string;
   plan?: Plan;
   pending?: boolean;
   study: Snapshot;
@@ -191,7 +192,7 @@ export function Insights(props: AnalysisProps) {
         {
           index: frame.index,
           horizon: frame.horizon,
-          model: frame.model,
+          model: frame.model || props.requestedModel || null,
           ids: selected,
           scenario: props.plan?.parameters,
           simulate: !!props.plan?.comparison,

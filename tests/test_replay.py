@@ -18,16 +18,18 @@ def test_forecast_replay_matches_experiment() -> None:
         info = s.forecasts.info
         assert info
         record = info["horizons"][str(h)]
-        assert record["champion"] == min(
-            record["validation"], key=lambda k: record["validation"][k]["mae"]
-        )
+        original = [key for key in record["validation"] if key not in s.forecasts.challengers]
+        assert len(original) == 6
+        assert record["champion"] == min(original, key=lambda k: record["validation"][k]["mae"])
         start = s.forecasts.start
         n = h // 15
         truth = np.lib.stride_tricks.sliding_window_view(s.pickups[start:], n, axis=0).sum(axis=-1)
         for model, row in record["test"].items():
             p = s.forecasts.matrix(h, model)[: len(truth)]
             assert np.isfinite(p).sum() == row["n"]
-            assert np.abs(p.astype(float) - truth).mean() == pytest.approx(row["mae"], abs=1e-6)
+            assert np.nanmean(np.abs(p.astype(float) - truth)) == pytest.approx(
+                row["mae"], abs=1e-6
+            )
             point, lo, hi = s.forecasts.at(start, h, model)
             assert (lo >= 0).all() and (lo <= point).all() and (point <= hi).all()
 
@@ -61,3 +63,31 @@ def test_online_prediction_matches_snapshot() -> None:
     assert np.allclose(
         list(online["counts"].values()), s.forecasts.at(i, 60, "lightgbm")[0], rtol=1e-6
     )
+
+
+def test_graph_has_a_distinct_origin_and_no_partial_tail() -> None:
+    with TestClient(create_app(BUNDLE, Access())) as client:
+        data = client.app.state.data
+        c = data.forecasts.challengers["stgcn"]
+        i = data.meta["default_index"]
+        req = {"index": i, "model": "stgcn", "horizon": 60}
+        r = client.get("/api/v1/forecast/demand", params=req)
+        assert r.status_code == 200 and r.json()["model"] == "stgcn"
+        assert (
+            client.get(
+                "/api/v1/forecast/demand",
+                params={"index": c["stop"], "model": "stgcn", "horizon": 15},
+            ).status_code
+            == 404
+        )
+        assert (
+            client.get(
+                "/api/v1/forecast/demand",
+                params={"index": c["stop"], "model": "lightgbm", "horizon": 15},
+            ).status_code
+            == 200
+        )
+        brief = client.post("/api/v1/reports/generate", json=req | {"scenario": req}).json()
+        assert brief["model_run"] == brief["citywide_fleet"]["run"] == c["id"]
+        assert brief["model_revision"] == c["revision"]
+        assert brief["holdout_metrics"] == c["horizons"]["60"]["test"]

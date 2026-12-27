@@ -36,9 +36,7 @@ def inputs(data: Snapshot, s: Scenario) -> Inputs:
 def evaluate(data: Snapshot, s: Scenario, *, simulation: bool = False) -> dict:
     x = inputs(data, s)
     selected = plan(x, s, s.policy)
-    info = data.forecasts.info
-    if info is None:
-        raise ValueError("No model")
+    info = data.forecasts.run(s.model)
     params = s.model_dump(mode="json")
     key = fingerprint([data.meta["dataset"], info["id"], params])
     result = {

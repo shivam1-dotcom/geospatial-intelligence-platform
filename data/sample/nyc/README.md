@@ -7,3 +7,5 @@ Filtered mapped pickups and usable arrivals, aggregated into UTC 15-minute count
 The offline backdrop derives from [Census Bureau TIGER/Line roads](https://www.census.gov/cgi-bin/geo/shapefiles/index.php?layergroup=Roads&year=2024) and 2024 county cartographic boundaries. Regional crop, classes and simplifications are in geomind/ingestion/cartography.py. See cartography.json for dates and attribution. Base lines are decorative geography without traffic, legal direction or speed. Geographic labels are editorial map annotations.
 
 Regenerate from a prepared full profile with `geomind publish --profile full --basemap --output data/replay`. Use a new destination to preserve the reference snapshot.
+
+The optional graph challenger has its own manifest and compressed archive. `challenger.json` describes the 2,877 common June issues. Each of the three arrays in `replay-stgcn.npz` is issue-major with columns in snapshot zone order. Graph output is withheld at issues without a full 60-minute window, even for its shorter heads. The archive is distinct from the original six-model selection.

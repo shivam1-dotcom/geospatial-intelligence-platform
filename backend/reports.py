@@ -28,7 +28,7 @@ def build(data: Snapshot, spec: Analysis) -> dict:
     frame = data.frame(spec.index, spec.horizon, spec.model)
     indices = data.keys(spec.ids)
     model = frame["model"]
-    info = data.forecasts.info if model else None
+    info = data.forecasts.run(model) if model else None
     rows = [
         {
             **{k: data.zones[i][k] for k in ("zone_id", "borough", "name")},
@@ -58,7 +58,9 @@ def build(data: Snapshot, spec: Analysis) -> dict:
         "model": model,
         "model_run": info["id"] if info else None,
         "model_revision": info["revision"] if info else None,
-        "holdout_metrics": info["horizons"][str(spec.horizon)]["test"][model] if info else None,
+        "holdout_metrics": data.forecasts.info["horizons"][str(spec.horizon)]["test"][model]
+        if info and data.forecasts.info
+        else None,
         "summary": {
             "zones": len(rows),
             "pickups": actual,

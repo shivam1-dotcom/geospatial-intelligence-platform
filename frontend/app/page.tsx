@@ -282,7 +282,7 @@ function Workspace({ study }: { study: Snapshot }) {
           "&horizon=" +
           frame.horizon +
           ids +
-          (frame.model ? "&model=" + frame.model : ""),
+          (frame.model || model ? "&model=" + encodeURIComponent(frame.model || model) : ""),
         "GeoMind-" + frame.issue.slice(0, 10) + "-" + frame.index + ".csv",
       ).catch((e) => setFailure(e.message));
   };
@@ -572,6 +572,7 @@ function Workspace({ study }: { study: Snapshot }) {
                   nums,
                   seek,
                   save,
+                  requestedModel: model,
                   plan,
                   pending,
                 }}

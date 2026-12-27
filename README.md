@@ -42,6 +42,8 @@ MAE counts pickups per zone and issue. Fit on January–April, select and calibr
 
 In [360 paired scenarios](reports/fleet-study.json) with 1,500 synthetic vehicles, the point forecast strategy served 76.4 more simulated requests per hour than keeping the starting stock in place. The average repositioning cost was $453.88 under assumed rates. Its 7.0 service advantage over the historical-average strategy was inconclusive. [Read the assumptions and paired intervals](EXPERIMENTS.md).
 
+The [STGCN graph model](models/nyc/stgcn/README.md) is selectable on the same map. Its seed-42 run scored 3.356 MAE at 60 minutes and underpredicted pickups by 1.005 on average. The original LightGBM reference remains fixed. The graph model has separate weights, calibration and time support.
+
 **Interpretation matters.** Public TLC files record realized trips and arrive after the fact. The replay emulates timely access. Fleet stock, destinations in the simulator, request times within bins, unmet service and costs are modeled. These experiments cannot establish actual unmet demand, live traffic, operational savings or a causal impact.
 
 ## Rebuild the data

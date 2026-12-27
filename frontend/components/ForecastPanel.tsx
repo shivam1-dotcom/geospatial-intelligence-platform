@@ -47,6 +47,7 @@ export function ForecastPanel({
     actual = sum(frame.actual, keys);
   const single = zones.length === 1 ? zones[0] : null;
   const choice = frame.model || model || experiment.champion;
+  const challenger = run.challengers?.[choice];
   const scores = experiment.test[choice];
   const gain = Object.entries(experiment.gain)
     .sort((a, b) => b[1] - a[1])
@@ -99,6 +100,12 @@ export function ForecastPanel({
         <div className="row form-line">
           Horizon <Horizon value={horizon} change={changeHorizon} />
         </div>
+        {challenger && (
+          <p className="caution">
+            Research model · {fmt(challenger.parameters)} parameters. Joint 15, 30 and 60 minute
+            forecasts use a common issue window.
+          </p>
+        )}
         {!lab &&
           (frame.forecast ? (
             <>
@@ -137,8 +144,11 @@ export function ForecastPanel({
           ) : (
             <>
               <p>
-                Forecasts are available from {meta.period.test}. Earlier dates show historical
-                observations.
+                {challenger && frame.index >= challenger.stop
+                  ? "The graph study ends at the final complete 60-minute window. Select an earlier issue or another model."
+                  : "Forecasts are available from " +
+                    meta.period.test +
+                    ". Earlier dates show historical observations."}
               </p>
               <button className="text-link" onClick={() => seek(meta.default_index)}>
                 Jump to test period
@@ -216,14 +226,52 @@ export function ForecastPanel({
               </tbody>
             </table>
             <p>
-              The highlighted model had the lowest validation MAE. Test outcomes played no role in
-              selection.
+              The highlighted model won the original six-model validation.{" "}
+              {run.challengers?.stgcn &&
+                "STGCN is a later research comparison. Its shorter horizons exclude the final three and two issue times."}{" "}
+              Test outcomes are reserved for evaluation.
             </p>
           </>
         )}
       </section>
       {lab && (
         <>
+          {challenger && (
+            <section className="section">
+              <h3>Graph support weights</h3>
+              <p>
+                Learned mixture of neighboring signals. These shares describe the network, not
+                causal effects.
+              </p>
+              {["Boundaries", "Distance", "Outbound", "Inbound", "Time band"].map((label, i) => (
+                <div className="importance" key={label}>
+                  <span>{label}</span>
+                  <i
+                    style={{ width: (100 * challenger.mix[i]) / Math.max(...challenger.mix) + "%" }}
+                  />
+                  <b>{fmt(100 * challenger.mix[i], 1)}%</b>
+                </div>
+              ))}
+              <dl>
+                <dt>Graph run</dt>
+                <dd>{challenger.id}</dd>
+                <dt>Connectivity</dt>
+                <dd>{challenger.graph}</dd>
+                <dt>Training issues</dt>
+                <dd>{fmt(challenger.learning.training_issues)}</dd>
+                <dt>Selected epoch</dt>
+                <dd>
+                  {challenger.learning.selected_epoch} / {challenger.options.epochs}
+                </dd>
+                <dt>Hidden width</dt>
+                <dd>{challenger.options.width}</dd>
+                <dt>Dropout</dt>
+                <dd>{challenger.options.dropout}</dd>
+                <dt>Run duration</dt>
+                <dd>{fmt(challenger.duration_s, 1)} s</dd>
+              </dl>
+            </section>
+          )}
           <section className="section">
             <h3>LightGBM feature gain</h3>
             <p>
@@ -239,7 +287,7 @@ export function ForecastPanel({
             ))}
           </section>
           <section className="section">
-            <h3>Run details</h3>
+            <h3>Reference run details</h3>
             <dl>
               <dt>Run</dt>
               <dd>{run.id}</dd>
