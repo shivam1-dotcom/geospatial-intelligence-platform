@@ -404,3 +404,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Verified [the 100-file analytical sample](docs/FILES.md). Reconciled the Yellow hourly series and both complete movement counts with the primary panel, including tests of all valid forward-window lengths. Eight dictionary tests passed. [The guide](DATA_DICTIONARY.md) covers source fields, units, geography, missing values, forecast alignment, and downstream simulations.
 
 - Rendered the [build, service, decision sequence and service isolation diagrams](ARCHITECTURE.md) in local Chrome. Replaced the single wide chain with four smaller diagrams and cross-referenced the actual schema and release checks.
+
+- Documented 84 HTTP operations in the OpenAPI schema, including minimum access and working NYC requests. Checked all 84 through FastAPI with the documented roles. The three dynamic job URLs used an isolated submission, cancellation, retry, worker execution and real result. The first test caught three missing descriptions. All seven targeted checks passed after correction, with the optional trace exporter skipped in the base environment.

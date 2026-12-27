@@ -14,6 +14,7 @@ from prometheus_client import Counter, Histogram
 from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from backend.reference.guide import annotate
 from backend.telemetry import Telemetry
 
 logger = logging.getLogger("geomind.http")
@@ -77,6 +78,7 @@ def _document(app: FastAPI, access: Access) -> None:
             secured.append({})
         result["security"] = secured
         result["paths"]["/api/v1/health"]["get"]["security"] = []
+        annotate(result, requires_operator)
         return result
 
     app.openapi = schema  # type: ignore[method-assign]
@@ -92,6 +94,14 @@ VIEWER_ACTIONS = frozenset(
         "/api/v1/copilot/report",
     }
 )
+
+
+def requires_operator(path: str, method: str) -> bool:
+    return (
+        path == "/metrics"
+        or path.startswith("/api/v1/jobs")
+        or (method != "GET" and path not in VIEWER_ACTIONS)
+    )
 
 
 def install(app: FastAPI, access: Access) -> None:
@@ -110,11 +120,7 @@ def install(app: FastAPI, access: Access) -> None:
                 401,
                 headers={"WWW-Authenticate": "Bearer"},
             )
-        if role == "viewer" and (
-            path == "/metrics"
-            or path.startswith("/api/v1/jobs")
-            or (request.method != "GET" and path not in VIEWER_ACTIONS)
-        ):
+        if role == "viewer" and requires_operator(path, request.method):
             return JSONResponse({"detail": "Operator access required", "request_id": trace}, 403)
         request.state.role = role
         ip = request.client.host if request.client else "local"
