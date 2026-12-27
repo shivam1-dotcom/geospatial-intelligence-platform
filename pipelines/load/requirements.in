@@ -1,0 +1,2 @@
+# Run in a separate client environment. Gevent monkey patches the test process.
+locust>=2.38,<3
