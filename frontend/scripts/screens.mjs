@@ -43,6 +43,20 @@ try {
    await top();await save("people");
    await click("Zones");await click("Reset map");
  }
+ if(requested("civic")){
+   await click("Map explorer");await click("Civic");
+   const top=()=>page.locator(".insights").evaluate(el=>el.scrollTo(0,0));
+   await page.getByTestId("city-totals").getByText("42,688").waitFor();
+   await top();await save("collisions");
+   await page.getByLabel("City layer").selectOption("permits");
+   await page.getByTestId("city-totals").getByText("18,019").first().waitFor();
+   await top();await save("permits");
+   await page.getByLabel("City layer").selectOption("facilities");
+   await page.getByLabel("Facility group").selectOption("HEALTH CARE");
+   await page.getByTestId("city-date").waitFor();
+   await top();await save("facilities");
+   await click("Zones");
+ }
  if(requested("services")){
    await click("Mobility");await click("Services");
    await page.getByTestId("service-totals").waitFor();

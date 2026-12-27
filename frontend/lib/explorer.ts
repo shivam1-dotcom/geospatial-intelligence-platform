@@ -2,7 +2,7 @@ import type { Point } from "./map";
 import { fmt, timeStamp, type Context, type Zone } from "./data";
 import { bounds, type Region } from "./overlay";
 
-export const views = ["Zones", "Range", "Places", "People"] as const;
+export const views = ["Zones", "Range", "Places", "People", "Civic"] as const;
 export type ExplorerTab = (typeof views)[number];
 export type CountKey = "pickups" | "arrivals";
 export type Row = {

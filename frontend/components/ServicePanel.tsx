@@ -5,7 +5,6 @@ import { ArrowUpRight, ChartPie, Download, Plane, RotateCcw } from "lucide-react
 import { download, fmt, type Snapshot } from "@/lib/data";
 import { anchor, monthLabel } from "@/lib/mobility";
 import { bounds, type MapControls } from "@/lib/overlay";
-import { HOME } from "@/lib/map";
 import { useStudy } from "@/lib/study";
 import {
   accent,
@@ -185,10 +184,7 @@ export default function ServicePanel({ study, selected, select, clock, show, foc
       const box = bounds(selected.map((id) => anchor(zones.get(id)!)));
       focus({ ...box, zoom: Math.min(box.zoom, 12) });
     } else {
-      focus({
-        ...HOME,
-        zoom: Math.max(9, Math.min(10.45, bounds([...zones.values()].map(anchor)).zoom + 0.5)),
-      });
+      focus(bounds([...zones.values()].map(anchor)));
     }
   }, [focus, selected, single, zones]);
   const clear = () => {

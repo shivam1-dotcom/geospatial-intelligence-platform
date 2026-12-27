@@ -42,3 +42,17 @@ pytest -q tests/test_civic_ingest.py tests/test_civic_build.py tests/test_civic_
 Live acquisition uses the [NYC Open Data public access policy](https://cityofnewyork.github.io/opendatatsm/publicpolicies.html), the City’s per-dataset metadata endpoint, fixed CSV projections, and [grouped month counts](https://dev.socrata.com/docs/functions/date_extract_m.html). The first command stores compressed CSVs, controls and metadata under the content-addressed data root. Subsequent runs verify that local snapshot by default. Use `--refresh` to acquire a new revision deliberately. This can change the study, including the historical reports. Preserve the original data root and receipt for exact reconstruction.
 
 Only aggregate counts and public source receipts ship with the demo. The build verifies the complete geography and all 15 source tables before loading. It keeps missing, invalid, placeholder and out-of-bound coordinates separate. It fails on schema drift, unrecognized boroughs, changing IDs, inconsistent control totals, or negative injury counts. Keep the prepared `civic` folder beside its matching snapshot. An incompatible release returns HTTP 503 on these routes alone.
+
+## Explore the maps
+
+Open **Map explorer → Civic** and choose a layer. Try a month or category and select a location on the map or in the ranking. A zone click selects the entire containing borough when the source only supports borough totals. The borough markers are labels. The shading groups the existing taxi polygons by their borough field, so it is an illustrative footprint rather than an administrative survey.
+
+![Preliminary NYPD crash report coverage by pickup zone](screens/collisions.png)
+
+Switch to **Event permits** and compare the two count units. A February permit with another start in March counts in both monthly bars, but only once across the full period.
+
+![Distinct event IDs and separate start records with borough-level labels](screens/permits.png)
+
+Switch to **Facilities and programs → HEALTH CARE** for a different source vintage. **Export analysis** saves the selected metric, coverage and contextual values. **City source receipts** saves the full quality audit.
+
+![Health care facilities or programs in the 2026 update](screens/facilities.png)

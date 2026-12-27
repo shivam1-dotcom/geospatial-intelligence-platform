@@ -19,6 +19,7 @@ import {
 import { Selection, Opacity, Notice, type ExplorerProps } from "./ExploreTools";
 import { PlacePanel } from "./PlacePanel";
 import { PeoplePanel } from "./PeoplePanel";
+import { CivicPanel } from "./CivicPanel";
 
 function RangePanel({ study, zones, index, selected, select, show, focus }: ExplorerProps) {
   const { meta, geo } = study;
@@ -230,5 +231,6 @@ export default function ExplorerPanel({
 }: ExplorerProps & { tab: Exclude<ExplorerTab, "Zones"> }) {
   if (tab === "Places") return <PlacePanel {...props} />;
   if (tab === "People") return <PeoplePanel {...props} />;
+  if (tab === "Civic") return <CivicPanel {...props} />;
   return <RangePanel {...props} />;
 }

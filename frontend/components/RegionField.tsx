@@ -70,6 +70,7 @@ export function RegionField({ map, field }: { map: Engine; field: Region[] }) {
       c.globalAlpha = item.opacity ?? 0.7;
       c.fillStyle = item.color;
       c.fill(g.path, "evenodd");
+      if (item.outline === false) continue;
       c.globalAlpha = 0.6;
       c.stroke(g.path);
     }

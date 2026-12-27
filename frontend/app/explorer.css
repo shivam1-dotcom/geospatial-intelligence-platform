@@ -1,8 +1,9 @@
 .domain-tabs.explore-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
-.explore-tabs button {
+.domain-tabs.explore-tabs button {
+  min-width: 0;
   padding: 0 3px;
 }
 .explore-panel .study-field input:not([type="range"]) {
@@ -181,4 +182,48 @@
   .explore-panel .study-field input:not([type="range"]) {
     height: 43px;
   }
+}
+
+.civic-scope {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #76e5d9;
+  margin: 14px 0 2px;
+}
+.civic-scope span {
+  color: #b8c4da;
+  text-align: right;
+}
+.civic-scope.inventory {
+  color: var(--amber);
+}
+.civic-panel .mob-totals {
+  margin-top: 8px;
+  align-items: start;
+}
+.civic-panel .study-field select {
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.civic-panel .study-field {
+  grid-template-columns: minmax(0, 1fr);
+}
+.civic-panel .mob-scope span {
+  overflow-wrap: anywhere;
+}
+.civic-panel .mob-scope button {
+  white-space: nowrap;
+}
+.civic-link {
+  color: var(--cyan);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.civic-link:hover {
+  text-decoration: underline;
 }

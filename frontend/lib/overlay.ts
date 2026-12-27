@@ -29,6 +29,7 @@ export type Dot = {
 export type Region = {
   geometry: Polygon | MultiPolygon;
   color: string;
+  outline?: boolean;
   opacity?: number;
   title?: string;
   pick?: () => void;
