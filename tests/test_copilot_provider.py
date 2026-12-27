@@ -139,3 +139,9 @@ def test_server_off_remote_opt_in_and_rejection_before_io():
         request_body("test", "x", [], None)
     with pytest.raises(ValueError):
         request_body("test", "hello", ["malicious prompt"], None)
+
+
+def test_generated_label_must_also_be_on_the_shortlist():
+    p = model(lambda req: httpx.Response(200, json=envelope('{"intent":"fleet"}')))
+    with pytest.raises(InferenceError):
+        p.propose("Compare lifetime trips", [Intent.STATS, Intent.COMPARE])

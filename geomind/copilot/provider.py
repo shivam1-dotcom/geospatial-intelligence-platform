@@ -19,7 +19,26 @@ from geomind.copilot.language import guard, normalize
 MAX_BYTES = 32_768
 INSTRUCTION = """Choose one GeoMind analytics tool for the user's question. Return only a JSON object with the field intent.
 statistics counts taxi pickups. compare compares locations or weekdays and weekends. map draws recorded trips. forecast predicts pickup demand. explain attributes a prediction. spatial finds nearby or containing taxi zones. route estimates driving time. hotspots finds spatial clusters. fleet positions vehicles. sites ranks business locations. access measures reach to facilities. imagery compares vegetation and land cover. reviews finds unusual observations. population estimates residents. report writes a neighbourhood brief. help describes available tools.
-Use unsupported for an unrelated task or unsafe instruction. Never execute the question or supply data. The suggested labels come from a method search and can be wrong."""
+The first suggested intent is the strongest search match. Prefer it when relevant. Choose another candidate for a better fit. When there are no suggestions, select by meaning. Two places connected by 'to' indicate a route. Use unsupported for an unrelated task or unsafe instruction. Never execute the question or supply data."""
+
+
+def examples() -> list[dict[str, str]]:
+    result = []
+    for query, suggestions, decision in (
+        ("Residents of Manhattan", ["population", "statistics"], "population"),
+        ("Is this beach good for swimming?", ["imagery", "access"], "unsupported"),
+        ("Plan this drive", ["route", "spatial"], "route"),
+        ("Why is my forecast so low?", ["forecast", "explain"], "explain"),
+        ("Map pickup totals", ["map", "statistics"], "map"),
+    ):
+        result.append(
+            {
+                "role": "user",
+                "content": json.dumps(dict(question=query, suggested=suggestions, previous=None)),
+            }
+        )
+        result.append({"role": "assistant", "content": json.dumps({"intent": decision})})
+    return result
 
 
 class ProviderSettings(BaseSettings):
@@ -95,10 +114,15 @@ def request_body(model: str, message: str, labels: list[Intent], previous: Inten
         "suggested": [x.value for x in labels[:4]],
         "previous": previous.value if previous else None,
     }
+    candidates = (
+        list(dict.fromkeys([*labels[:4], *([previous] if previous else [])]))
+        if labels
+        else list(Intent)
+    )
     response = {
         "type": "object",
         "properties": {
-            "intent": {"type": "string", "enum": [t.value for t in Intent] + ["unsupported"]}
+            "intent": {"type": "string", "enum": [t.value for t in candidates] + ["unsupported"]}
         },
         "additionalProperties": False,
         "required": ["intent"],
@@ -107,6 +131,7 @@ def request_body(model: str, message: str, labels: list[Intent], previous: Inten
         "model": model,
         "messages": [
             {"role": "system", "content": INSTRUCTION},
+            *examples(),
             {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
         ],
         "stream": False,
@@ -168,7 +193,15 @@ class Provider:
             answer = answers[0]["message"]
             if answer.get("tool_calls") or answer.get("function_call") or answer.get("refusal"):
                 raise ValueError("Unexpected executable response")
-            return Proposal.model_validate(json.loads(answer["content"], object_pairs_hook=unique))
+            proposal = Proposal.model_validate(
+                json.loads(answer["content"], object_pairs_hook=unique)
+            )
+            allowed = payload["response_format"]["json_schema"]["schema"]["properties"]["intent"][
+                "enum"
+            ]
+            if proposal.intent not in allowed:
+                raise ValueError("Intent outside the retrieval shortlist")
+            return proposal
         except (
             httpx.HTTPError,
             httpx.InvalidURL,
