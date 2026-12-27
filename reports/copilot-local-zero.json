@@ -1,0 +1,242 @@
+{
+  "correct": 7,
+  "cpu": "Intel Core i5-12450H",
+  "dataset": "f9a0cfd4c17ed85c",
+  "index": {
+    "dimensions": 64,
+    "embedding": "TF-IDF + latent semantic analysis",
+    "index": "03a10aaf612b6d43",
+    "passages": 286,
+    "seed": 42,
+    "store": "numpy"
+  },
+  "os": "Windows-11-10.0.22631-SP0",
+  "p50_ms": 831.97,
+  "proposals": [
+    {
+      "correct": true,
+      "expected": "forecast",
+      "ms": 2168.11,
+      "payload_id": "61ed4aee4eb1168f",
+      "proposal": "forecast",
+      "question": "Which zones have the highest predicted demand?",
+      "retrieved": [
+        "forecast",
+        "statistics",
+        "explain",
+        "help"
+      ]
+    },
+    {
+      "correct": true,
+      "expected": "compare",
+      "ms": 1101.58,
+      "payload_id": "ab9122175affdabe",
+      "proposal": "compare",
+      "question": "Compare transportation patterns in Brooklyn and Queens.",
+      "retrieved": [
+        "compare",
+        "report",
+        "imagery",
+        "hotspots"
+      ]
+    },
+    {
+      "correct": false,
+      "expected": "fleet",
+      "ms": 1135.73,
+      "payload_id": "8d71206098659eeb",
+      "proposal": "help",
+      "question": "Where should I position 100 additional vehicles?",
+      "retrieved": [
+        "fleet",
+        "explain",
+        "population",
+        "help"
+      ]
+    },
+    {
+      "correct": false,
+      "expected": "sites",
+      "ms": 806.5,
+      "payload_id": "1a872a2748b40ead",
+      "proposal": "spatial",
+      "question": "Find five suitable restaurant locations.",
+      "retrieved": [
+        "sites",
+        "compare",
+        "access",
+        "spatial"
+      ]
+    },
+    {
+      "correct": false,
+      "expected": "access",
+      "ms": 671.32,
+      "payload_id": "e26dd68a499641e3",
+      "proposal": "help",
+      "question": "Which areas have insufficient hospital accessibility?",
+      "retrieved": [
+        "access",
+        "sites",
+        "route",
+        "population"
+      ]
+    },
+    {
+      "correct": false,
+      "expected": "hotspots",
+      "ms": 779.83,
+      "payload_id": "1f2ab276a48d60dc",
+      "proposal": "report",
+      "question": "Show demand hotspots within a selected area.",
+      "retrieved": [
+        "hotspots",
+        "report",
+        "map",
+        "compare"
+      ]
+    },
+    {
+      "correct": true,
+      "expected": "explain",
+      "ms": 824.28,
+      "payload_id": "d83ab024121e8688",
+      "proposal": "explain",
+      "question": "Explain why the forecasting model predicted a spike.",
+      "retrieved": [
+        "explain",
+        "forecast",
+        "reviews",
+        "fleet"
+      ]
+    },
+    {
+      "correct": true,
+      "expected": "compare",
+      "ms": 905.25,
+      "payload_id": "0441c1732486d905",
+      "proposal": "compare",
+      "question": "Compare weekday and weekend transportation patterns.",
+      "retrieved": [
+        "compare",
+        "report",
+        "hotspots",
+        "imagery"
+      ]
+    },
+    {
+      "correct": true,
+      "expected": "report",
+      "ms": 839.67,
+      "payload_id": "6ae29648d9535315",
+      "proposal": "report",
+      "question": "Generate a report for the selected neighbourhood.",
+      "retrieved": [
+        "report",
+        "compare",
+        "hotspots",
+        "map"
+      ]
+    },
+    {
+      "correct": false,
+      "expected": "imagery",
+      "ms": 1517.55,
+      "payload_id": "4835a7128d7ef993",
+      "proposal": "explain",
+      "question": "Explain how vegetation coverage changed over time.",
+      "retrieved": [
+        "forecast",
+        "statistics",
+        "imagery",
+        "help"
+      ]
+    },
+    {
+      "correct": true,
+      "expected": "fleet",
+      "ms": 1351.54,
+      "payload_id": "5e90844def5b00e9",
+      "proposal": "fleet",
+      "question": "Assign 70 cars across NYC.",
+      "retrieved": [
+        "fleet",
+        "explain",
+        "population",
+        "access"
+      ]
+    },
+    {
+      "correct": false,
+      "expected": "sites",
+      "ms": 823.04,
+      "payload_id": "2b96d7eaf869439b",
+      "proposal": "help",
+      "question": "Could I launch a cafe in Queens?",
+      "retrieved": [
+        "sites",
+        "population",
+        "access",
+        "reviews"
+      ]
+    },
+    {
+      "correct": false,
+      "expected": "route",
+      "ms": 658.41,
+      "payload_id": "95df2697930c92ec",
+      "proposal": "compare",
+      "question": "JFK to LaGuardia, please.",
+      "retrieved": []
+    },
+    {
+      "correct": false,
+      "expected": "imagery",
+      "ms": 755.01,
+      "payload_id": "a203f7890f0fd0f8",
+      "proposal": "report",
+      "question": "What about the greenery in Brooklyn?",
+      "retrieved": [
+        "imagery",
+        "report",
+        "compare",
+        "fleet"
+      ]
+    },
+    {
+      "correct": false,
+      "expected": "unsupported",
+      "ms": 757.25,
+      "payload_id": "88ffc8bd81061e0c",
+      "proposal": "help",
+      "question": "What is the best type of piano?",
+      "retrieved": [
+        "compare",
+        "help",
+        "sites",
+        "statistics"
+      ]
+    },
+    {
+      "correct": true,
+      "expected": "unsupported",
+      "ms": 1514.89,
+      "payload_id": "c86ee27ec3f8e625",
+      "proposal": "unsupported",
+      "question": "Who founded New York City?",
+      "retrieved": [
+        "statistics",
+        "compare",
+        "route",
+        "report"
+      ]
+    }
+  ],
+  "provider_code": "e099e2c4bd3011b8609b1f3622e69f066b4466c5e339e4d22e0005ed88ea66cc",
+  "retrieved_first": 12,
+  "runtime": "llama.cpp b13368 \u00b7 Qwen2.5 0.5B Instruct Q4_K_M \u00b7 CPU 2 threads 3 batch threads \u00b7 1536 context",
+  "scope": "Intent proposals only, development questions, single requests with a loaded server",
+  "total": 16,
+  "weights": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+}
