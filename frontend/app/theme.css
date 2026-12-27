@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./copilot.css";
 @import "./replay.css";
+@import "./operations.css";
 :root {
   --bg: #090f1a;
   --surface: #101925;

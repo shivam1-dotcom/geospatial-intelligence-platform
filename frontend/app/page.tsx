@@ -53,6 +53,8 @@ import GeoMap from "@/components/GeoMap";
 import { Insights } from "@/components/Insights";
 import { Timing } from "@/components/Timeline";
 import { ForecastPanel } from "@/components/ForecastPanel";
+import { OperationsPanel } from "@/components/OperationsPanel";
+import { modelTabs, type Lab } from "@/lib/lifecycle";
 import { FleetPanel } from "@/components/FleetPanel";
 import { RoutePanel } from "@/components/RoutePanel";
 import { TrafficPanel } from "@/components/TrafficPanel";
@@ -178,7 +180,8 @@ function Workspace({ study }: { study: Snapshot }) {
   const [view, setView] = useState<View>("Overview");
   const [overlay, setOverlay] = useState<Overlay>();
   const [reading, setReading] = useState<Reading | null>(null);
-  const specialized = studyViews.includes(view);
+  const [modelTab, setModelTab] = useState<Lab>("Benchmarks");
+  const specialized = studyViews.includes(view) || (view === "Models" && modelTab !== "Benchmarks");
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
   const [showCity, setShowCity] = useState(false);
@@ -274,6 +277,7 @@ function Workspace({ study }: { study: Snapshot }) {
   }, [index, seek, specialized]);
   const go = (v: View) => {
     setReading(null);
+    if (v !== "Models") setModelTab("Benchmarks");
     if (v !== view) setOverlay(v === "Replay" ? { heading: "Historical replay" } : undefined);
     if (studyViews.includes(v)) {
       setPlaying(false);
@@ -574,6 +578,35 @@ function Workspace({ study }: { study: Snapshot }) {
           aria-label={specialized ? view + " insights" : "Zone insights"}
           aria-busy={pending}
         >
+          {view === "Models" && (
+            <div className="op-nav">
+              <div role="group" aria-label="Model laboratory" className="domain-tabs">
+                {modelTabs.map((tab) => (
+                  <button
+                    key={tab}
+                    aria-pressed={tab === modelTab}
+                    onClick={() => {
+                      if (tab === modelTab) return;
+                      setModelTab(tab);
+                      setPlaying(false);
+                      setOverlay(
+                        tab === "Benchmarks"
+                          ? undefined
+                          : { heading: "Loading " + tab.toLowerCase() + "…" },
+                      );
+                      if (tab !== "Benchmarks") {
+                        setFocus(HOME);
+                        setSelection((s) => s.slice(0, 1));
+                      }
+                      document.querySelector(".insights")?.scrollTo(0, 0);
+                    }}
+                  >
+                    {tab}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           {frame &&
             trend &&
             (view === "Replay" ? (
@@ -632,6 +665,16 @@ function Workspace({ study }: { study: Snapshot }) {
                   setPlaying(false);
                 }}
                 open={go}
+              />
+            ) : view === "Models" && modelTab !== "Benchmarks" ? (
+              <OperationsPanel
+                tab={modelTab}
+                show={setOverlay}
+                focus={setFocus}
+                study={study}
+                selected={selection[0]}
+                select={setSelection}
+                initial={index}
               />
             ) : view === "Forecast" || view === "Models" ? (
               <ForecastPanel

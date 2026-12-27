@@ -19,6 +19,17 @@ try {
  };
  const only=process.argv.slice(2);
  const requested=(name)=>!only.length||only.includes(name);
+ if(requested("monitoring")){
+   await click("Models");await click("Monitoring");
+   await page.getByTestId("operational-kpis").waitFor();
+   await page.locator(".region-field").waitFor();
+   await save("monitoring");
+   await click("Registry");
+   await page.getByTestId("native-served").waitFor({timeout:60000});
+   await page.getByRole("combobox",{name:"Inspect a taxi zone"}).selectOption("132");
+   await save("registry");
+   await click("Benchmarks");
+ }
  if(requested("routes")){
  await click("Routes");
  await click("Find routes");

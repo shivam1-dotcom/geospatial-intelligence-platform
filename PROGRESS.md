@@ -297,3 +297,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - The real [60-minute rehearsal](models/operations/README.md) logged both fits in MLflow 3.19, registered native artifacts, validated fresh scores four times and verified both aliases after activation, promotion, rollback and restoration. A complete Parquet export and 25,511 one-issue outputs agreed with the original point forecasts and both bounds. Added a [full parity check](scripts/check_rollout.py) and a fixed drift comparison protocol.
 
 - Connected the local catalog to the read-only forecast routes. A diagnostic run confirmed all three API scenarios with the locked tracking environment and a separate test reconciled zone aggregates to citywide losses. Added the weekly spatial breakdown for a fresh monitoring run.
+
+- Completed Phase 18 with the [registry](docs/screens/registry.png) and [monitoring map](docs/screens/monitoring.png). Both Chrome tests passed again after adjusting the map to follow the selected zone. The full-data rerun matched every earlier metric and added five spatial slices with 263 zones each.

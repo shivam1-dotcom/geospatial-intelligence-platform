@@ -28,6 +28,7 @@ Open [the local dashboard](http://127.0.0.1:8000) or [the API explorer](http://1
 | 4 | Open **Simulator** and reduce the fleet by 20% | Compare the unshocked reference to the scenario, then inspect the five policies under common simulated requests. |
 | 5 | In **Reports**, download the brief and JSON | A content ID links the selected data, run, scenario and evidence. The header also exports CSV. |
 | 6 | In **Copilot**, ask “Compare pickups in Brooklyn and Queens in February”, then “And for March?” | Check the area, time period and query bindings. Save the matching printable brief and JSON. |
+| 7 | In **Models → Registry**, select a previous release, then open **Monitoring** and inspect LaGuardia | Recompute a native forecast. Explore weekly errors and the citywide coverage gap. [Operations guide](docs/OPERATIONS.md) |
 
 [Copilot guide](docs/COPILOT.md) · [First evaluation and error analysis](BENCHMARKS.md#geomind-copilot) · [Phone view](docs/screens/copilot-mobile.png)
 

@@ -22,7 +22,8 @@ Use [release gates](ROADMAP.md) for scope, [progress](PROGRESS.md) for the imple
 | Conversational analytics | [Copilot](docs/COPILOT.md) over 16 typed actions, bounded read-only SQL, optional PostGIS and Qdrant, local Qwen trial, interactive evidence, [frozen and development scores](BENCHMARKS.md#geomind-copilot) |
 | Event processing | [Replay](docs/STREAMING.md) over HTTP and WebSockets, SQLite and Kafka recovery, two full-day reconciliations, desktop and phone checks |
 | Independent data pipelines | [Spark and Sedona](pipelines/spark/README.md), [incremental dbt](pipelines/dbt/README.md) and [Airflow release audit](pipelines/airflow/README.md) executed locally |
-| Model operations and deployment | In progress following the first end-to-end workflow |
+| Model operations | [MLflow rehearsal](models/operations/README.md) and [serving checks](reports/rollout-parity.json) complete. [Zone-level monitoring](docs/screens/monitoring.png) and [native replay](docs/screens/registry.png) tested on the local service |
+| Deployment and hardware | In progress following the first end-to-end workflow |
 
 The mobility demo is local and historical. Fleet outcomes are simulations. No live or cloud deployment is implied by these checks.
 
