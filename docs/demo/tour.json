@@ -1,0 +1,53 @@
+{
+  "report": "942e1a01141f78e8",
+  "scenario": "20642a8926f7dd21",
+  "issue": "2024-06-01T18:00:00-04:00",
+  "browser": "159.0.8154.113",
+  "seconds": 68.05,
+  "chapters": [
+    {
+      "step": "01 / Citywide",
+      "description": "At 6 pm in New York, the following hour has 9,016 recorded pickups across 263 taxi zones."
+    },
+    {
+      "step": "02 / Zoom in",
+      "description": "Search for Times Square. The timeline, map and local counts follow the selection."
+    },
+    {
+      "step": "03 / Forecast",
+      "description": "The model can use pickups reported by 5:45 pm. Compare its next-hour estimate with what happened."
+    },
+    {
+      "step": "03 / Forecast",
+      "description": "LightGBM predicted 212.2 pickups. The actual count of 163 lies inside its 90% interval of 140.6 to 283.8."
+    },
+    {
+      "step": "04 / Dispatch",
+      "description": "Return to the whole city. The starting stock of 1,500 available cars is simulated from earlier arrivals."
+    },
+    {
+      "step": "04 / Dispatch",
+      "description": "39 cars move between zones. The amber links show transfers. The plan accounts for all 1,500 cars."
+    },
+    {
+      "step": "05 / Stress test",
+      "description": "What happens with 20% fewer available drivers? Keep the observed pickup volume fixed."
+    },
+    {
+      "step": "06 / Outcome",
+      "description": "With 1,200 cars the selected rule serves 5,687 simulated trips, down from 6,360 in the reference hour."
+    },
+    {
+      "step": "06 / Outcome",
+      "description": "Each strategy sees the same generated requests. Compare services, empty distance and modeled relocation cost."
+    },
+    {
+      "step": "07 / Evidence",
+      "description": "Save both the machine-readable scenario and its printable analytical brief. A shared report ID ties them together."
+    },
+    {
+      "step": "07 / Evidence",
+      "description": "Both files carry report ID 942e1a01141f78e8. Reopen the JSON to reproduce this comparison."
+    }
+  ]
+}

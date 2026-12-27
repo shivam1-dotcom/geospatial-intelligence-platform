@@ -1,6 +1,8 @@
 # A six-minute mobility walkthrough
 
-Start `uv run geomind demo` and open http://127.0.0.1:8000. Use the bundled full study. Expand the navigation with the two arrows to see page names.
+[Watch the 68-second cut](demo/GeoMind-Walkthrough.mp4?raw=true) or read the [captions](demo/tour.json). The recording uses the default installation at revision `bf5af30`. The downloaded [JSON](demo/GeoMind-Scenario.json) reproduces the [HTML brief](demo/GeoMind-Scenario.html) byte for byte on the recording machine. Both carry report ID `942e1a01141f78e8`.
+
+For the longer session, start `uv run --no-sync geomind demo` after setup and open http://127.0.0.1:8000. Use the bundled full study. Expand the navigation with the two arrows to see page names.
 
 ## Run the guided demonstration
 

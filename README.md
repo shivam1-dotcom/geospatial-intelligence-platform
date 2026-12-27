@@ -6,7 +6,7 @@
 
 GeoMind turns public New York City data into a map you can question. Pick a time and place, inspect what a model knew at that moment, then compare five ways of positioning vehicles. The same workbench lets you close a street, test a new facility, inspect satellite imagery and export the evidence behind a recommendation.
 
-[Run locally](#run-the-demo) · [Six-minute walkthrough](docs/DEMO.md) · [Nine decision cases](docs/CASES.md) · [Executive brief](docs/reports/GeoMind-Executive.pdf) · [Technical paper](docs/reports/GeoMind-Technical.pdf) · [Verification](TEST_REPORT.md)
+[Watch the 68-second demo](docs/demo/GeoMind-Walkthrough.mp4?raw=true) · [Run locally](#run-the-demo) · [Presenter’s guide](docs/DEMO.md) · [Nine decision cases](docs/CASES.md) · [Executive brief](docs/reports/GeoMind-Executive.pdf) · [Technical paper](docs/reports/GeoMind-Technical.pdf) · [Verification](TEST_REPORT.md)
 
 ![Interactive pickup map at 18:00 on June 1 with a linked timeline, counts and the busiest taxi zones](docs/screens/overview.png)
 
@@ -56,6 +56,16 @@ Open the [dashboard](http://127.0.0.1:8080), [API reference](http://127.0.0.1:80
 | Inspect the prediction | Test the plan |
 |---|---|
 | [![Forecast surface and observed counts for Times Square](docs/screens/forecast.png)](docs/screens/forecast.png) | [![Fleet simulation with a common request stream](docs/screens/simulator.png)](docs/screens/simulator.png) |
+
+### Reproduce the recording
+
+During this one-hour simulation, the risk-adjusted policy serves 6,360 trips with 1,500 available vehicles. It serves 5,687 after a 20% fleet reduction. Both scenarios use the same generated requests. Open the downloaded [printable brief](docs/demo/GeoMind-Scenario.html) or rebuild it from the [browser export](docs/demo/GeoMind-Scenario.json) after installing the Python environment.
+
+```sh
+uv run --no-sync geomind report --request docs/demo/GeoMind-Scenario.json --output runs/reproduced.html
+```
+
+Check for report ID `942e1a01141f78e8`. The [caption transcript](docs/demo/tour.json) documents the recording.
 
 ### Work from the terminal
 
