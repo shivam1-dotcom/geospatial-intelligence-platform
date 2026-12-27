@@ -136,6 +136,7 @@ services:
 
   api:
     <<: *application
+    stop_grace_period: 1m
     build:
       context: .
       target: application
