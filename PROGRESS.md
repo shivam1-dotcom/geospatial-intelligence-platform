@@ -222,3 +222,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Added [site-level review and quality flags](data/sample/anomalies/sensors) across 76 road links, 13 air monitors and five gauges. All 1,760 missing entries are excluded from the physical review queue.
 
 - Added a viewer-safe [historical review API](docs/ANOMALIES.md#read-the-offline-archives). Reconciled per-location and daily review counts against each method and measured the same-time peer values against the original June observations.
+
+- Bound the overview's prior-hour review list to the same availability lag used in forecasting. Checked exact inclusion at the start and end of the replay, the default selection and the June 14 evening example. Normalized rounded negative zeros for exact browser export equivalence. All 16 API tests passed.

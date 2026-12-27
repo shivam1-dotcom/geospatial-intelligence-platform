@@ -14,13 +14,14 @@ Order = Literal["rare", "change", "first", "latest"]
 
 
 def number(x: float, digits: int = 3) -> float | None:
-    return round(float(x), digits) if isfinite(x) else None
+    # Web JSON exports canonicalize signed zeros, including log10(1).
+    return (round(float(x), digits) or 0.0) if isfinite(x) else None
 
 
 def rarity(tail: float) -> float | None:
     if not isfinite(tail):
         return None
-    return round(min(100, -log10(tail) * 100 / 3), 2)
+    return number(min(100, -log10(tail) * 100 / 3), 2)
 
 
 def reading(layer: Layer, m: Method, i: int, j: int) -> dict:

@@ -147,3 +147,42 @@ def test_missing_and_incompatible_sources_fail_without_exposing_paths(client, tm
     (tmp_path / "demand/manifest.json").write_text("{}")
     r = TestClient(fresh).get("/anomalies/context")
     assert r.status_code == 503 and str(tmp_path) not in r.text
+
+
+def test_recent_uses_only_reported_quarters_and_replays_exactly(client):
+    snap = client.app.state.data
+    start = snap.meta["test_start"]
+    lag = snap.meta["period"]["availability_lag_bins"]
+    with np.load(ROOT / "anomalies/demand/signals.npz", allow_pickle=False) as a:
+        signs = a["direction"]
+    for issue in (
+        0,
+        start + lag,
+        start + lag + 1,
+        start + 1325 + lag,
+        snap.meta["default_index"],
+        len(snap.pickups) - 1,
+    ):
+        r = client.get(URL + "/recent", params={"issue": issue}).json()
+        stop = issue - lag - start
+        if stop <= 0:
+            assert not r["available"]
+            continue
+        i = max(0, stop - 4)
+        assert r["through"] == snap.stamp(issue - lag)
+        assert r["intervals"] == stop - i and r["from"] == snap.stamp(start + i)
+        assert len(r["items"]) == np.count_nonzero(signs[i:stop])
+        for entry in r["items"]:
+            assert i <= entry["index"] < stop
+            assert entry["time"] == snap.stamp(start + entry["index"])
+            assert entry["direction"] == signs[entry["index"], snap.lookup[int(entry["site"])]]
+    assert client.get(URL + "/recent", params={"issue": len(snap.pickups)}).status_code == 422
+
+
+def test_common_tail_round_trips_without_a_negative_zero():
+    from math import copysign
+
+    from geomind.anomalies.investigate import number, rarity
+
+    for value in (number(-0.00001), rarity(1)):
+        assert value == 0 and copysign(1, value) == 1

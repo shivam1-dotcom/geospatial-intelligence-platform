@@ -112,3 +112,7 @@ curl 'http://127.0.0.1:8000/api/v1/anomalies?layer=travel&kind=quality'
 - Context lists available methods and column identifiers by layer. Pass site identifiers as strings to preserve leading zeros.
 - The queue accepts inclusive local dates, one site, kind, ordering, offset and limit (maximum 200). The per-day and per-location counts span **all** matching pages. The location index identifies its first match under that ordering. Totals for increases, declines and quality gaps respect the chosen dates and site before applying the kind filter.
 - Detail returns every location in the same interval and every method at that location. It also gives the full local day for quarter-hour data or 31 surrounding daily measurements, clipped to the study. These timelines include later intervals for retrospective review. Inspect the flags calculated at each interval to avoid rounding effects.
+
+### As of a replay time
+
+`GET /api/v1/anomalies/recent?issue=14660` uses the mobility **index**, unlike the per-archive indices returned in each match. With a one-bin availability delay it excludes the current and immediately preceding 15-minute quarters. The window is the last four available quarters, shortened at the opening of June. It returns an explicit unavailable state before the first complete observation has cleared that delay. Each match links to a separate retrospective investigation. The extra history displayed during an investigation is never an input to an earlier forecast.
