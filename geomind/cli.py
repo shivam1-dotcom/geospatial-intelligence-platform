@@ -968,18 +968,84 @@ def forecast_command(
     profile: str | None = None,
     city: str = "nyc",
     run_id: str | None = None,
+    source: str = typer.Option(
+        "auto", help="release, fit or auto. An explicit profile or run selects a local fit."
+    ),
+    model: str = typer.Option(
+        "lightgbm", help="The release also supports poisson and xgboost (research extra)."
+    ),
+    zone: list[int] | None = typer.Option(
+        None, help="Repeat for specific TLC IDs in the requested order."
+    ),
 ) -> None:
-    """Score an issue online with the saved LightGBM booster and causal features."""
-    from geomind.export_run import predict_issue
+    """Recompute held-out counts from published weights or a locally fitted model."""
+    from geomind.terminal import score_fit, score_release
 
     if city != "nyc":
         raise typer.BadParameter("NYC is the available study")
+    if horizon not in (15, 30, 60):
+        raise typer.BadParameter("Choose 15, 30 or 60 minutes")
+    if source not in ("auto", "release", "fit"):
+        raise typer.BadParameter("Choose auto, release or fit")
+    if model not in ("lightgbm", "poisson", "xgboost"):
+        raise typer.BadParameter("Use lightgbm, poisson or xgboost")
+    if profile is not None and profile not in ("dev", "full"):
+        raise typer.BadParameter("Use dev or full for a locally trained model")
+    requested = profile is not None or run_id is not None
+    if source == "release" and requested:
+        raise typer.BadParameter("Remove the local profile and run ID when using release weights")
     cfg = settings(profile)
-    if index is None:
-        from geomind.lake.clock import bins
+    latest = cfg.home / "models" / cfg.profile / "latest.json"
+    if source == "auto":
+        source = "fit" if requested or (model == "lightgbm" and latest.is_file()) else "release"
+    if source == "fit" and model != "lightgbm":
+        raise typer.BadParameter(
+            "Local forecast fits use lightgbm. Use --source release for other native models."
+        )
+    try:
+        result = (
+            score_fit(cfg, index, horizon, run_id, zone)
+            if source == "fit"
+            else score_release(index, horizon, zone, model)
+        )
+    except FileNotFoundError as exc:
+        hint = (
+            "Train the requested profile or use --source release."
+            if source == "fit"
+            else "Check the packaged release files."
+        )
+        raise typer.BadParameter(hint) from exc
+    except ImportError as exc:
+        if exc.name != "xgboost":
+            raise
+        raise typer.BadParameter("Install the research extra for XGBoost.") from exc
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    emit(result)
 
-        index = len(bins(cfg.study.start, cfg.study.test)) + 72
-    emit(predict_issue(cfg, index, horizon, run_id))
+
+@app.command("replay")
+def replay_command(
+    index: int | None = typer.Option(None, min=0),
+    steps: int = typer.Option(4, min=1, max=672, help="Number of quarter-hour issues."),
+    speed: int | None = typer.Option(
+        None, help="1, 10, 60 or 360 times the historical clock. Omit to run without delays."
+    ),
+    horizon: int = 15,
+    zone: list[int] | None = typer.Option(
+        None, help="Filter taxi observations, reviews and forecasts by TLC zone."
+    ),
+    model: str | None = None,
+    bundle: Path = Path("data/sample/nyc"),
+) -> None:
+    """Stream historical as-of frames to standard output as JSON Lines, without a broker."""
+    from geomind.terminal import replay
+
+    try:
+        for frame in replay(bundle, index, steps, speed, horizon, model, zone):
+            typer.echo(json.dumps(frame, allow_nan=False, separators=(",", ":")))
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
 
 
 def dispatch(
