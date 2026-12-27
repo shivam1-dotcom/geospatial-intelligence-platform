@@ -1,6 +1,7 @@
 import { FlaskConical, TrendingUp, X } from "lucide-react";
 import { clock, fmt, modelNames, sum, labels, type Metric } from "@/lib/data";
 import { Chart } from "./Chart";
+import { LocalExplanation } from "./LocalExplanation";
 import { Horizon, Rank, type AnalysisProps } from "./Insights";
 
 type ForecastProps = Omit<AnalysisProps, "go" | "save" | "nums"> & {
@@ -183,6 +184,13 @@ export function ForecastPanel({
           </p>
         </section>
       )}
+      {!lab &&
+        frame.forecast &&
+        single &&
+        frame.model &&
+        ["lightgbm", "xgboost", "poisson"].includes(frame.model) && (
+          <LocalExplanation frame={frame} zone={single} />
+        )}
       {!lab && frame.forecast && !single && (
         <section className="section">
           <Rank label="Top forecast zones" nums={frame.forecast} zones={zones} choose={choose} />

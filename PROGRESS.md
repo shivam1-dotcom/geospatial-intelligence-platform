@@ -238,3 +238,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Implemented [seven bounded query operations](docs/COPILOT.md). All 19 paired tests reconciled on DuckDB and PostGIS including 12 spatial lookups and the March DST boundary. The full-precision geometry removed the measured anchor discrepancy.
 
 - Added [verified local contributions](MODEL_CARD.md#local-forecast-explanations) for the Poisson GLM, LightGBM and XGBoost. Regenerated all 6,813,804 native estimates from the release. Every value matched at stored precision and 9,216 sampled explanations passed the additivity check. The endpoint accepts the selected zone, model, issue and horizon.
+
+- Integrated the local explanation with **Forecast**. Select one zone, request the decomposition and expand or download the full signed list. Four forecast and mobility browser scenarios passed, including a switch between explanation methods.

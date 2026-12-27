@@ -34,3 +34,33 @@ test("model, interval and issue time stay linked", async ({ page, request }) => 
   await page.getByRole("button", { name: "Forecast", exact: true }).click();
   await expect(page.locator(".insights")).toContainText("Research model");
 });
+
+test("a selected zone exposes checked local drivers with an export", async ({ page, request }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Forecast", exact: true }).click();
+  await page.getByLabel("Search zones").fill("Times Sq");
+  await page.locator(".results button").first().click();
+  await page.getByLabel("Model", { exact: true }).selectOption("lightgbm");
+  await page.getByRole("button", { name: "Explain this estimate" }).click();
+  const panel = page.getByTestId("local-drivers");
+  await expect(panel).toContainText("Exact TreeSHAP", { timeout: 45000 });
+  await expect(panel.locator("li")).toHaveCount(6);
+  await panel.getByRole("button", { name: /All .* terms/ }).click();
+  await expect(panel.locator("li")).toHaveCount(28);
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download explanation" }).click();
+  const x = JSON.parse(
+    Buffer.concat(await (await (await download).createReadStream()).toArray()).toString(),
+  );
+  const r = await request.get(
+    "/api/v1/forecast/demand?index=" + x.index + "&model=lightgbm&horizon=60",
+  );
+  expect(x.zone_id).toBe(230);
+  expect(x.estimate).toBeCloseTo((await r.json()).forecast[229], 2);
+  const log =
+    x.base_log_mean +
+    x.terms.reduce((s: number, t: { log_contribution: number }) => s + t.log_contribution, 0);
+  expect(Math.exp(log)).toBeCloseTo(x.estimate, 4);
+  await page.getByLabel("Model", { exact: true }).selectOption("poisson");
+  await expect(panel).toContainText("Standardized log-linear terms");
+});
