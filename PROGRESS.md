@@ -252,3 +252,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Built native-grid [zonal imagery summaries](docs/IMAGERY.md#what-changed-inside-the-taxi-zones). Every 2018–2023 model and reference transition reconciles with the regional study. Three tests passed including regeneration and an independent cell-centre audit. Only 224 zones have some comparable labels and the vegetation estimates disagree in sign over their matched area.
 
 - Integrated imagery and retrospective pickup reviews. Twenty-one checks passed, including June and July queue reconciliation with the existing application, travel-independent pickup selection, matched spectral means and refusal outside the scene. The review API and the conversation can share one verified detector catalog.
+
+- Indexed 23 method notes plus 263 zone records with a fitted 64-dimensional latent semantic model. Seventeen checks passed. All six NumPy and Qdrant comparisons had identical top three results and score differences below 1e-5. An altered passage was excluded before fitting. [Retrieval details](docs/COPILOT.md#retrieval).

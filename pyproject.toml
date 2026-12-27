@@ -55,6 +55,9 @@ raster = [
     "affine>=3,<4",
     "rasterio>=1.4.4,<1.6",
 ]
+copilot = [
+    "qdrant-client>=1.15.1,<2",
+]
 
 [project.scripts]
 geomind = "geomind.cli:app"
