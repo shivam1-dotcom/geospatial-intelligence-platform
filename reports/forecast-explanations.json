@@ -1,0 +1,377 @@
+{
+  "dataset": "f9a0cfd4c17ed85c",
+  "horizons": {
+    "15": {
+      "explanations_per_model": 1024,
+      "models": {
+        "lightgbm": {
+          "file": "90da16512f1789fd09e1e1f3d6db9d8c3362af61182ac1ea1754ffe90cd25c03",
+          "float32_equal": 757440,
+          "local": {
+            "max_prediction_error": 6.489321549452143e-06,
+            "max_sum_error": 2.398081733190338e-14
+          },
+          "max_float32_error": 0.0,
+          "mean_absolute_log_contribution": {
+            "airport_km": 0.018841267969779616,
+            "area_km2": 0.010559372379595897,
+            "cos_clock": 0.10367091948321072,
+            "cos_week": 0.00014891388834402923,
+            "day": 0.1003595053513762,
+            "ema": 0.8730092474561073,
+            "holiday": 2.2623219242937353e-05,
+            "lag15": 0.039150419980156184,
+            "last30": 0.4109339392059725,
+            "last60": 0.2831391855418455,
+            "max60": 0.003816731796532059,
+            "mean60": 0.03424757931002569,
+            "min60": 0.004367875762611715,
+            "momentum": 0.00015040002422566192,
+            "month": 0.00010299811926831691,
+            "neighbor_lag": 0.0914916197260817,
+            "neighbor_trend": 0.010595436956551265,
+            "peak": 0.0,
+            "sin_clock": 0.03150796612395076,
+            "sin_week": 0.0015056709176412646,
+            "slot": 0.04100184603187485,
+            "std60": 0.00014746850724656926,
+            "week": 0.15242054239717212,
+            "weekday": 0.00592077236205413,
+            "weekend": 0.0003592547510193577,
+            "x_km": 0.03941084029614789,
+            "y_km": 0.020077974032024992,
+            "zone": 0.003324790486073331
+          },
+          "method": "Exact TreeSHAP",
+          "run": "4a655819fdc76909"
+        },
+        "poisson": {
+          "file": "e483b6cb3104edc6e249da2578de71e40d85d7f6ad6850e89bcb11ca85a3ee6e",
+          "float32_equal": 757440,
+          "local": {
+            "max_prediction_error": 5.473955383195062e-06,
+            "max_sum_error": 0.0
+          },
+          "max_float32_error": 0.0,
+          "mean_absolute_log_contribution": {
+            "airport_km": 0.06864189596101766,
+            "area_km2": 0.0670225147147421,
+            "cos_clock": 0.02281866783503754,
+            "cos_week": 0.01318527151134976,
+            "day": 0.14907866235783207,
+            "ema": 0.15434823588362018,
+            "holiday": 0.0011087833973266721,
+            "lag15": 0.11840357685562425,
+            "last60": 0.813176723340284,
+            "neighbor_lag": 0.08318288226366113,
+            "peak": 0.019423004061145173,
+            "sin_clock": 0.058540241818880276,
+            "sin_week": 0.008282821088523365,
+            "week": 0.2528748801059778,
+            "weekend": 0.0046260833725882316
+          },
+          "method": "Standardized log-linear terms",
+          "run": "4a655819fdc76909"
+        },
+        "xgboost": {
+          "file": "899bac76c713597225f28bbf2bcf82ce1955e89c8abd0a40717a49570110668c",
+          "float32_equal": 757440,
+          "local": {
+            "max_prediction_error": 0.0,
+            "max_sum_error": 4.052140866406262e-06
+          },
+          "max_float32_error": 0.0,
+          "mean_absolute_log_contribution": {
+            "airport_km": 0.06743272393941879,
+            "area_km2": 0.05275365710258484,
+            "cos_clock": 0.1024068146944046,
+            "cos_week": 0.002393954200670123,
+            "day": 0.21109351515769958,
+            "ema": 1.2452596426010132,
+            "holiday": 0.001754985423758626,
+            "lag15": 0.11517632752656937,
+            "last30": 1.2324721813201904,
+            "last60": 0.8151752948760986,
+            "max60": 0.032459091395139694,
+            "mean60": 0.01333036832511425,
+            "min60": 0.029431186616420746,
+            "momentum": 0.0017833547899499536,
+            "month": 0.014668223448097706,
+            "neighbor_lag": 0.07965784519910812,
+            "neighbor_trend": 0.0212838277220726,
+            "peak": 0.0011293285060673952,
+            "sin_clock": 0.040268659591674805,
+            "sin_week": 0.007357398513704538,
+            "slot": 0.06453388184309006,
+            "std60": 0.004742010962218046,
+            "week": 0.25819066166877747,
+            "weekday": 0.015325129963457584,
+            "weekend": 0.0030791370663791895,
+            "x_km": 0.1355208158493042,
+            "y_km": 0.0958128347992897,
+            "zone": 0.023871345445513725
+          },
+          "method": "Exact TreeSHAP",
+          "run": "9dd6f4252cbe97c7"
+        }
+      },
+      "n_per_model": 757440,
+      "seed": 57,
+      "zones_in_sample": 254
+    },
+    "30": {
+      "explanations_per_model": 1024,
+      "models": {
+        "lightgbm": {
+          "file": "e4a4754adab402effbf859b307d0911b71fe22cb37fd3770196c01119aa2dd0b",
+          "float32_equal": 757177,
+          "local": {
+            "max_prediction_error": 7.10733004893882e-06,
+            "max_sum_error": 1.2434497875801753e-14
+          },
+          "max_float32_error": 0.0,
+          "mean_absolute_log_contribution": {
+            "airport_km": 0.012696780522803966,
+            "area_km2": 0.006669053058887931,
+            "cos_clock": 0.0678047241500712,
+            "cos_week": 0.0007659362353107896,
+            "day": 0.17012980729659924,
+            "ema": 0.8271776274876511,
+            "holiday": 0.00020730842181873217,
+            "lag15": 0.019756095041086715,
+            "last30": 0.08728891693018576,
+            "last60": 0.16378786694851205,
+            "max60": 0.008560145588334298,
+            "mean60": 0.009287993741163715,
+            "min60": 0.0056562080023018525,
+            "momentum": 0.00014319628899322448,
+            "month": 0.0005334459816033701,
+            "neighbor_lag": 0.06356157705487941,
+            "neighbor_trend": 0.009432758518201152,
+            "peak": 2.578113539295227e-05,
+            "sin_clock": 0.029340335110286237,
+            "sin_week": 0.0014138416507796315,
+            "slot": 0.04324571656732161,
+            "std60": 0.0002637321137415533,
+            "week": 0.5466636087082888,
+            "weekday": 0.005174728950737394,
+            "weekend": 0.000251727536663562,
+            "x_km": 0.03484574022247947,
+            "y_km": 0.01711736651858867,
+            "zone": 0.0023132609674767885
+          },
+          "method": "Exact TreeSHAP",
+          "run": "4a655819fdc76909"
+        },
+        "poisson": {
+          "file": "3c74783af137b9aad94214db1bf1b421cb30a11ec00aa4c66fc8f9419296aec5",
+          "float32_equal": 757177,
+          "local": {
+            "max_prediction_error": 1.3534404217807605e-05,
+            "max_sum_error": 0.0
+          },
+          "max_float32_error": 0.0,
+          "mean_absolute_log_contribution": {
+            "airport_km": 0.05478040619160312,
+            "area_km2": 0.05104186629713568,
+            "cos_clock": 0.004545774395597703,
+            "cos_week": 0.010864888485665285,
+            "day": 0.21523947682504285,
+            "ema": 0.29986140387597066,
+            "holiday": 0.0029744061580048694,
+            "lag15": 0.07574103701531765,
+            "last60": 0.853623931758914,
+            "neighbor_lag": 0.05867265367081598,
+            "peak": 0.012117969766168597,
+            "sin_clock": 0.048968988550073735,
+            "sin_week": 0.0020680992631641974,
+            "week": 0.39831838238168255,
+            "weekend": 0.0034767908368853796
+          },
+          "method": "Standardized log-linear terms",
+          "run": "4a655819fdc76909"
+        },
+        "xgboost": {
+          "file": "d3930c3cf06e5790ac72217b200c106ecb20569a3fd357bbc2862bfd8ccb477e",
+          "float32_equal": 757177,
+          "local": {
+            "max_prediction_error": 0.0,
+            "max_sum_error": 4.508714482653886e-06
+          },
+          "max_float32_error": 0.0,
+          "mean_absolute_log_contribution": {
+            "airport_km": 0.04524105042219162,
+            "area_km2": 0.04135097935795784,
+            "cos_clock": 0.08694835007190704,
+            "cos_week": 0.0034536407329142094,
+            "day": 0.2873263657093048,
+            "ema": 1.2214062213897705,
+            "holiday": 0.0025149728171527386,
+            "lag15": 0.11721908301115036,
+            "last30": 0.2719998061656952,
+            "last60": 0.5854946970939636,
+            "max60": 0.03143001347780228,
+            "mean60": 0.033475689589977264,
+            "min60": 0.00873393565416336,
+            "momentum": 0.0013091916916891932,
+            "month": 0.01267264038324356,
+            "neighbor_lag": 0.059581365436315536,
+            "neighbor_trend": 0.018266649916768074,
+            "peak": 0.0007759661530144513,
+            "sin_clock": 0.04196551442146301,
+            "sin_week": 0.006574716418981552,
+            "slot": 0.06110920011997223,
+            "std60": 0.02971567027270794,
+            "week": 1.479112148284912,
+            "weekday": 0.018263086676597595,
+            "weekend": 0.0021297151688486338,
+            "x_km": 0.1204998791217804,
+            "y_km": 0.094368115067482,
+            "zone": 0.020778551697731018
+          },
+          "method": "Exact TreeSHAP",
+          "run": "9dd6f4252cbe97c7"
+        }
+      },
+      "n_per_model": 757177,
+      "seed": 72,
+      "zones_in_sample": 258
+    },
+    "60": {
+      "explanations_per_model": 1024,
+      "models": {
+        "lightgbm": {
+          "file": "946cc85421d649a4c0c334c5187561bb91c93c3429873f81b530a8682b47c5f5",
+          "float32_equal": 756651,
+          "local": {
+            "max_prediction_error": 3.0008769840605964e-05,
+            "max_sum_error": 2.4868995751603507e-14
+          },
+          "max_float32_error": 0.0,
+          "mean_absolute_log_contribution": {
+            "airport_km": 0.008474901154173297,
+            "area_km2": 0.0064156444961349845,
+            "cos_clock": 0.06261195830489477,
+            "cos_week": 0.0009334469013179218,
+            "day": 0.24851687898696168,
+            "ema": 0.6265341473660679,
+            "holiday": 0.0006672953459843967,
+            "lag15": 0.049159355062994424,
+            "last30": 0.050968094244189105,
+            "last60": 0.04748118102683648,
+            "max60": 0.006865936548294856,
+            "mean60": 0.0030068496697532223,
+            "min60": 0.004985324099891346,
+            "momentum": 0.00019158411135524015,
+            "month": 0.0005029726374414133,
+            "neighbor_lag": 0.048693633511652214,
+            "neighbor_trend": 0.0068838445403428565,
+            "peak": 4.887476798612131e-05,
+            "sin_clock": 0.027795607594038298,
+            "sin_week": 0.002464165613447221,
+            "slot": 0.03019483352912726,
+            "std60": 0.00013036947669727212,
+            "week": 0.8040868363024376,
+            "weekday": 0.002847312288453816,
+            "weekend": 0.00015185296702658891,
+            "x_km": 0.022729208906021935,
+            "y_km": 0.007966332823803823,
+            "zone": 0.0007394700581081829
+          },
+          "method": "Exact TreeSHAP",
+          "run": "4a655819fdc76909"
+        },
+        "poisson": {
+          "file": "1ba021bed285bdf1b7971eb5c91934d68564db5c77d410ff4f75515043ab40d1",
+          "float32_equal": 756651,
+          "local": {
+            "max_prediction_error": 1.119266613613945e-05,
+            "max_sum_error": 0.0
+          },
+          "max_float32_error": 0.0,
+          "mean_absolute_log_contribution": {
+            "airport_km": 0.04296194092280871,
+            "area_km2": 0.039788232031727516,
+            "cos_clock": 0.007651616635313775,
+            "cos_week": 0.011543405256082929,
+            "day": 0.2784191559072096,
+            "ema": 0.3843390768982988,
+            "holiday": 0.0056780350696116425,
+            "lag15": 0.06490951192970612,
+            "last60": 0.7951739226303891,
+            "neighbor_lag": 0.03851717324009295,
+            "peak": 0.0036967671799016254,
+            "sin_clock": 0.04315203866234685,
+            "sin_week": 0.00507490922450418,
+            "week": 0.6126438641714809,
+            "weekend": 0.005218395374049557
+          },
+          "method": "Standardized log-linear terms",
+          "run": "4a655819fdc76909"
+        },
+        "xgboost": {
+          "file": "da22d82e49f31961f826d20fb2ccfdb102ef8b699d41adb2cff31b4612a33d57",
+          "float32_equal": 756651,
+          "local": {
+            "max_prediction_error": 0.0,
+            "max_sum_error": 3.5493703762767836e-06
+          },
+          "max_float32_error": 0.0,
+          "mean_absolute_log_contribution": {
+            "airport_km": 0.061397451907396317,
+            "area_km2": 0.04736047983169556,
+            "cos_clock": 0.07783687114715576,
+            "cos_week": 0.0029116275254637003,
+            "day": 0.89238440990448,
+            "ema": 0.644395649433136,
+            "holiday": 0.0042205145582556725,
+            "lag15": 0.12866093218326569,
+            "last30": 0.26573461294174194,
+            "last60": 0.12012077122926712,
+            "max60": 0.047123055905103683,
+            "mean60": 0.005749054718762636,
+            "min60": 0.021189365535974503,
+            "momentum": 0.0008472787449136376,
+            "month": 0.01190844178199768,
+            "neighbor_lag": 0.054416727274656296,
+            "neighbor_trend": 0.012261918745934963,
+            "peak": 0.0014480702811852098,
+            "sin_clock": 0.04817560315132141,
+            "sin_week": 0.007661427836865187,
+            "slot": 0.057479266077280045,
+            "std60": 0.002996413502842188,
+            "week": 1.9473354816436768,
+            "weekday": 0.015512168407440186,
+            "weekend": 0.002156579867005348,
+            "x_km": 0.1212371289730072,
+            "y_km": 0.07956051826477051,
+            "zone": 0.022046763449907303
+          },
+          "method": "Exact TreeSHAP",
+          "run": "9dd6f4252cbe97c7"
+        }
+      },
+      "n_per_model": 756651,
+      "seed": 102,
+      "zones_in_sample": 258
+    }
+  },
+  "host": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "notice": "Exact contribution method for native tree ensembles and signed coefficient terms for the GLM. Checked after recomputing predictors from the release. Uncertainty intervals come from separate historical calibration.",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "release": "582b84e0d9b96b7423630e3531c162a44a459df55206e9df0accb973d9addd9a",
+  "seconds": 26.253,
+  "sources": {
+    "backend/explain.py": "4ed5be4a7506d316d57532dead6adaf7389f15369104b1f6c3e9973092f17e21",
+    "geomind/forecasting/features.py": "0ab82be1608903ed513de36b041b0da7928b173af73a412ed2fb84bc9a346b72",
+    "geomind/interpretation.py": "954f3e489e40daee9bfb6d97aa1514ff62de812dcd3108e6c45bf33dad438118"
+  },
+  "threads": 2,
+  "version": {
+    "geopandas": "1.2.1",
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "pyproj": "3.8.0",
+    "xgboost": "3.5.0"
+  }
+}

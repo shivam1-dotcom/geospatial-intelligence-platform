@@ -275,6 +275,8 @@ def create_app(
 
     from backend.anomalies import routes as anomaly_routes
     from backend.environment import routes as environment_routes
+    from backend.explain import Explainer
+    from backend.explain import routes as explanation_routes
     from backend.planning import routes as planning_routes
     from backend.reports import routes as report_routes
     from backend.satellite import routes as satellite_routes
@@ -283,6 +285,8 @@ def create_app(
     from backend.traffic import routes as traffic_routes
 
     api.include_router(planning_routes(data))
+    explainer = Explainer(data)
+    api.include_router(explanation_routes(explainer))
     api.include_router(report_routes(data))
     traffic = Path(os.getenv("GEOMIND_TRAFFIC", str(ROOT / "data/sample/traffic")))
     streets = Path(os.getenv("GEOMIND_STREETS", str(ROOT / "data/sample/osm-nyc")))

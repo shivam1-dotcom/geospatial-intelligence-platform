@@ -42,3 +42,13 @@ Run `geomind data download --profile full`, `geomind data process --profile full
 The [joint graph forecaster](models/nyc/stgcn/README.md) is independently versioned. Its dashboard option leaves the original selection untouched. Its separate 60-minute June MAE was 3.356 with 89.98% marginal coverage. Direct short-horizon comparisons require the common issue support in [experiments](EXPERIMENTS.md).
 
 The later [XGBoost series](models/nyc/xgboost/README.md) ships native files, full-horizon replay and feature attribution checks. Next-hour June MAE was 3.222. The nominal 90% intervals covered 78.80% of airport windows. The research comparison leaves the initial reference decision unchanged. The [matched evaluation](EXPERIMENTS.md) restricts all strategies to the same 2,877 issue times for all three horizons.
+
+## Local forecast explanations
+
+Select a single zone and LightGBM, Poisson GLM or XGBoost during the published June test. The API accepts `GET /api/v1/forecast/explain?index=14660&zone_id=230&horizon=60&model=lightgbm`. The supplied XGBoost weights require `--extra research` to explain. Normal replay reads the prediction archive without the model package.
+
+The [service](backend/explain.py) regenerates the original input row from the released observations, training calendar and full-precision geography. The count lags end at the reporting cutoff. A one-day and one-week lag use the matching local time. The service checks the fitted file hash, design order, native score and prediction archive before returning [signed contributions](geomind/interpretation.py).
+
+For the GLM each term is a standardized transformed feature times its learned coefficient. The intercept supplies the base. For the tree models the native TreeSHAP algorithm gives feature contributions and a model-specific base. In both cases use `exp(base_log_mean + sum(log_contribution))` to recover the mean. A +0.1 contribution changes the multiplicative factor by exp(0.1). Summing on the pickup scale is incorrect. The displayed prior-week baseline is an independent comparison. Many features encode related information, and credit can shift between them. A positive sign describes a fitted association. It cannot establish a local event, trend cause or business intervention effect.
+
+[Full verification](reports/forecast-explanations.json) · Reproduce with `uv sync --locked --extra research` then `python -m scripts.check_explanations`. Every June estimate from the three models and three horizons reproduced its stored float32 value. Each of nine fixed samples used 1,024 rows. The largest additive discrepancy was 0.00000451 log units. For interpretation, retain the separate empirical prediction interval and the airport coverage caveat.
