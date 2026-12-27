@@ -7,6 +7,7 @@ import { originQuery, viewOf } from "@/lib/explorer";
 import { monthLabel } from "@/lib/mobility";
 import { useStudy } from "@/lib/study";
 import { Notice, Opacity, Selection, type ExplorerProps } from "./ExploreTools";
+import { LocationScale } from "./LocationScale";
 
 const isBorough = (layer: CivicKey) => layer === "permits" || layer === "blockfaces";
 const groupTitle: Record<CivicKey, string> = {
@@ -214,6 +215,7 @@ export function CivicPanel({ study, zones, selected, select, show, focus }: Expl
       </section>
       {data && (
         <>
+          {layer === "crashes" && <LocationScale />}
           <section className="section">
             <div className="eyebrow">{areas ? "BOROUGH TOTALS" : "ZONE TOTALS"}</div>
             <h3>{data.measures[data.measure]}</h3>

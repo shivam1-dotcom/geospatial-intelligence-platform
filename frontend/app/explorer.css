@@ -227,3 +227,84 @@
 .civic-link:hover {
   text-decoration: underline;
 }
+
+.scale-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 540;
+  text-align: left;
+}
+.scale-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.scale-study .eyebrow {
+  margin: 22px 0 8px;
+}
+.scale-study .scale-choice,
+.scale-study .scale-interval {
+  margin: 14px 0;
+  padding: 13px 14px;
+  background: var(--elevated);
+  border-radius: 7px;
+  font-size: 12px;
+}
+.scale-choice div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.scale-choice strong {
+  color: var(--cyan);
+  font-size: 18px;
+  line-height: 1.3;
+}
+.scale-choice span,
+.scale-interval span {
+  color: #b1c4d6;
+  font-size: 11px;
+}
+.scale-interval strong {
+  display: block;
+  font: 20px var(--mono);
+  margin: 6px 0;
+}
+.scale-study .scale-interval p {
+  margin-bottom: 0;
+}
+.scale-chart [role="row"] {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.6fr 1fr 1fr 1.1fr;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font: 11.5px var(--mono);
+}
+.scale-chart [role="columnheader"] {
+  color: var(--muted);
+  font:
+    11px "Inter Variable",
+    sans-serif;
+}
+.scale-chart [role="row"] span:not(:first-child) {
+  text-align: right;
+}
+.scale-chart [role="row"] i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: #5787aa;
+  height: 2px;
+}
+.scale-chart .best,
+.section .scale-conclusion {
+  color: var(--cyan);
+}
+.scale-chart [role="row"].best i {
+  background: var(--cyan);
+}

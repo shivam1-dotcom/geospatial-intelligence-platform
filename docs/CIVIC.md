@@ -56,3 +56,11 @@ Switch to **Event permits** and compare the two count units. A February permit w
 Switch to **Facilities and programs → HEALTH CARE** for a different source vintage. **Export analysis** saves the selected metric, coverage and contextual values. **City source receipts** saves the full quality audit.
 
 ![Health care facilities or programs in the 2026 update](screens/facilities.png)
+
+## Compare spatial resolutions
+
+Under **Map explorer → Civic → Reported collisions**, open **Compare spatial resolutions**. The [study panel](screens/location-scale.png) always uses the same citywide June holdout. Changing the month or drawing a selection changes the map only. The January to March fit at 10% smoothing is the primary run. Switch to a shorter training window or a different smoothing fraction to see how the ranking changes. The May selection remains fixed.
+
+The distribution assigns probabilities to a common set of eligible locations. H3 9 had the lowest average June log loss for the primary run. H3 10 put more of the later reports in its top tenth of cells, but many of its cells had no training data. See the [protocol, paired intervals and limitations](../EXPERIMENTS.md#experiment-4--spatial-resolution-of-a-location-model). The [model card](../models/location-scale/README.md) describes the equal allocation among eligible children and why the estimates cannot support personal risk claims.
+
+`GET /api/v1/map/civic/scale-study` returns the aggregate results, cell-set checksum and sufficient daily counts and contrast sums to audit the primary interval. No report coordinates are returned. A missing or incompatible study returns 503 and the map remains available.
