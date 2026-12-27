@@ -154,3 +154,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Preflighted 2018–2022 ACS definitions, dates, rights, file sizes and tract coverage. Switched the missing-key API query to public bulk tables. Validated 20 archives including TIGER tract and area-water polygons, with the same 2,327 NYC tracts across all seven tables. [Receipts](reports/census-sources.json). Both ingestion tests passed.
 
 - Joined 2,327 tracts, retained raw uncertainty codes and checked employment and commuting identities. Subtracted area water and constructed a sparse crosswalk to 263 TLC zones. Reconciled 99.81% assigned and the remainder outside the overlap. [Audit](reports/population.json).
+
+- Selected 40 named intersections from 44,755 eligible junctions and published 88 turn-aware access surfaces. The first build exited under host memory pressure. A second caught an early cleanup error and the corrected run completed in 17.67 seconds. [All 24 independent route comparisons](reports/access-check.json) matched within 0.00003 s and three grid and graph tests passed.

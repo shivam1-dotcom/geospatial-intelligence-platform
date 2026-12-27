@@ -29,3 +29,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Nine road integration tests passed, including the seven-probe direction check, unsupported labels, missing intervals, closed edges, upper cap, tie equation and isolation of per-request costs. The four Chrome routing and traffic cases exercised directions, restrictions, reach, tour, phone input, historical presets, scenario clearing and export.
 
 - Two ACS acquisition and four interpolation tests passed. They include premature EOF, duplicate GEO_ID, label pairs, invalid annotation codes, water-only areas, weighted margins, incompatible projections, overlapping and incomplete reporting regions.
+
+- Tested directed service surfaces against all-pairs Dijkstra on the restricted street fixture and verified population conservation at three grid spacings. Checked 24 additional sampled real paths using independent bidirectional search. [Results](reports/access-check.json).

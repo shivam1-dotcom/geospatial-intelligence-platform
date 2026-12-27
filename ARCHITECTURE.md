@@ -105,3 +105,5 @@ The traffic UI reads verified link, recorder and replay files on demand. An opti
 ### Census support
 
 The five-year source tables and group definitions are registered separately. Silver stores raw boundaries and paired estimates and margins in GeoParquet. Gold stores land-only geometry, one row per tract–zone intersection with the area weight, and additive zone estimates. Sampling uncertainty and spatial allocation assumptions are distinct. Neither operation moves taxi pickups off their native zones.
+
+The [site pipeline](docs/SITES.md) keeps separately attributed Census and street archives, linked by a content fingerprint. The directed inbound and outbound cost matrices share one 400 m tract-fragment support. Runtime decisions can change weights, thresholds or eligible sites without recomputing the road graph.

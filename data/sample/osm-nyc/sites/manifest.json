@@ -1,0 +1,83 @@
+{
+  "acs": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+  "as_of": "2024-01-01T21:21:15Z",
+  "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+  "candidates": 40,
+  "census": "5493ba985875a8c4",
+  "files": {
+    "access.npz": "acb64b4ff5d4e661e49b5aad892b37a60007fef6daeedd12148ad85f93d1e675",
+    "candidates.json": "ea95b48f8e1dbc2f5cec6b83fd1675839a89897cf7ce626426d7eecf38a88f8b",
+    "nearby.json.gz": "9198be7cd78d32784bf6a14e4eb97bb54225627717cef576b9c984dc37196b0d"
+  },
+  "id": "f1439e86a16b2d35",
+  "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+  "max_centre_offset_m": 247.0,
+  "mobility": {
+    "dataset": "f9a0cfd4c17ed85c",
+    "days": 182,
+    "sha256": "4e436ef5d8424f135b578b0b5e5ce4b73a77da83032bad96b51404778a710f66"
+  },
+  "named_intersections": 44755,
+  "network": "a8ebee69b5407378",
+  "notice": "Historical screening anchors at named junctions. No parcels, commercial lease quotes, pedestrian volumes, business outcomes or zoning permissions are observed. Road-class estimates exclude access from a location to its snapped junction.",
+  "peer_counts": {
+    "cafe": {
+      "junctions": 1783,
+      "mapped": 2137,
+      "within_snap": 2134
+    },
+    "charging": {
+      "junctions": 64,
+      "mapped": 69,
+      "within_snap": 69
+    },
+    "hospital": {
+      "junctions": 102,
+      "mapped": 104,
+      "within_snap": 104
+    },
+    "hub": {
+      "junctions": 301,
+      "mapped": 306,
+      "within_snap": 306
+    },
+    "pharmacy": {
+      "junctions": 945,
+      "mapped": 999,
+      "within_snap": 999
+    },
+    "restaurant": {
+      "junctions": 5680,
+      "mapped": 10360,
+      "within_snap": 10347
+    },
+    "retail": {
+      "junctions": 8441,
+      "mapped": 19736,
+      "within_snap": 19730
+    },
+    "warehouse": {
+      "junctions": 99,
+      "mapped": 128,
+      "within_snap": 127
+    }
+  },
+  "per_borough": 8,
+  "pickups": "NYC TLC, January\u2013June 2024 Yellow Taxi, native zone",
+  "poi": "afb81e80a305bdf1",
+  "radius_m": 800,
+  "support": {
+    "all_population": 8622467.0,
+    "distance_quantiles_m": [
+      45.311484826050545,
+      134.1036960246621,
+      362.5974024817003
+    ],
+    "eligible": 14418,
+    "grid_m": 400,
+    "max_snap_m": 500.0,
+    "supported_population": 8615856.431180924,
+    "unconnected_people": 6610.568819076832,
+    "units": 14493
+  }
+}

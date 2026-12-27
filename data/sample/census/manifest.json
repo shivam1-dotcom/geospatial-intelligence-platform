@@ -1,0 +1,64 @@
+{
+  "attribution": "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+  "borough_population": {
+    "Bronx": 1443229,
+    "Brooklyn": 2679620,
+    "Manhattan": 1645867,
+    "Queens": 2360826,
+    "Staten Island": 492925
+  },
+  "detail": "2018\u20132022 estimates and 90% margins. Land areas exclude 2022 mapped water. Display polygons simplified by 15 m. No resident point locations observed.",
+  "files": {
+    "land.geojson.gz": "2a059125b77e1ed0d7baf2746eacee043f885665eec037082df0ce87b4eb9c54",
+    "weights.parquet": "c56b6e6b4781697a7dbdc98a2d4c900046e4ee9c6f118aee2accfcd9a427ed28",
+    "zones.json": "614e40acb40bf13e26bd82e1d266455283b1d94b441b21eafad043246c5324e6"
+  },
+  "id": "5493ba985875a8c4",
+  "mapped_tracts": 2324,
+  "rights": "US federal statistical data, 17 USC 105 https://www.copyright.gov/title17/92chap1.html#105",
+  "source_id": "bf0ef4ebd2fe44df",
+  "study": "NYC tracts, ACS 2018\u20132022 and 2022 TIGER/Line",
+  "totals": {
+    "age_16_plus": 7037637,
+    "civilian_labor_force": 4445502,
+    "employed": 4108682,
+    "family_households": 1930996,
+    "households": 3282804,
+    "population": 8622467,
+    "transit_commuters": 1888814,
+    "unemployed": 336820,
+    "work_at_home": 520795,
+    "workers": 3991760
+  },
+  "unavailable_estimates": {
+    "age_16_plus": 0,
+    "civilian_labor_force": 0,
+    "employed": 0,
+    "family_households": 0,
+    "households": 0,
+    "median_age": 88,
+    "median_gross_rent": 145,
+    "median_income": 126,
+    "population": 0,
+    "transit_commuters": 0,
+    "unemployed": 0,
+    "work_at_home": 0,
+    "workers": 0
+  },
+  "url": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+  "water_only": [
+    "36047990100",
+    "36081990100",
+    "36085990100"
+  ],
+  "zones": {
+    "covered_population": 8606198.174,
+    "covered_share": 0.998113205200568,
+    "excess_overlap_m2": 251.132,
+    "intersections": 5075,
+    "uncovered_population": 16268.826,
+    "zones_without_land": [
+      1
+    ]
+  }
+}

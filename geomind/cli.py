@@ -192,6 +192,31 @@ def publish_traffic_command(
     emit(publish(Settings(), study, dest))
 
 
+@spatial_app.command("build-sites")
+def build_sites_command(
+    streets: Path = Path("data/sample/osm-nyc"),
+    nyc: Path = Path("data/sample/nyc"),
+    census: Path = Path("data/sample/census"),
+    dest: Path = Path("data/sample/osm-nyc/sites"),
+    output: Path = Path("reports/site-build.json"),
+) -> None:
+    """Screen junctions and calculate directed road access to candidate and existing services."""
+    from geomind.io import write_json
+    from geomind.sites.build import run
+
+    report = run(Settings(), streets, nyc, census, dest)
+    write_json(output, report)
+    emit(report)
+
+
+@spatial_app.command("place-types")
+def place_types_command(streets: Path = Path("data/sample/osm-nyc")) -> None:
+    """Classify dining venues, freight facilities and parcel lockers in the original OSM extract."""
+    from geomind.sites.places import build
+
+    emit(build(Settings(), streets))
+
+
 @spatial_app.command("link-traffic")
 def link_traffic_command(
     streets: Path = Path("data/sample/osm-nyc"),
