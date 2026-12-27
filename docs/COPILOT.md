@@ -100,3 +100,15 @@ The [development history](../EXPERIMENTS.md#local-tool-planner-development) reta
 - `POST /api/v1/copilot/chat` accepts `{"message":"Compare Brooklyn and Queens","index":14660,"horizon":60,"use_model":false}`. Set `selected` to the chosen TLC IDs. A follow-up supplies the last successful `context` object in `previous`. No arbitrary SQL, prompt configuration or prior answer text is accepted. Check `status` before using metrics. Inspect `calls` for the executed operations and `references` for retrieved reading.
 - Add `?include_report=true` to return a printable `report_html` string with the JSON in a single call. Download that string as a file. Do not insert it into the application DOM. `POST /api/v1/copilot/report` also accepts a fresh question and returns an HTML attachment. It runs the analysis once. A refusal has no report.
 - Operator access is required for dispatch, route solving, site and facility studies or requesting a language model. Viewer access permits the remaining analytical queries and their exports. Server inference is disabled by default. Browser clients should respect 429 and Retry-After. The request limit is independent of SQL timeouts.
+
+### Working in the console
+
+![A one-hour prediction with ranked zones, the New York issue time and a forecast interval](screens/copilot.png)
+
+Open **Copilot**. The map initially accepts multiple zone selections. Use a named place in the question or click the selection label to refer to those zones. Ask for a prediction and select a row in the chart to visit its zone. Ask for a report for that selection. Then try **And for April?** Inspect the scope and local dates before using the numbers.
+
+- Enter sends the question. Shift+Enter adds a line. Select a previous question to edit it. The examples start new requests. Uncheck **Use context** for an independent question.
+- Expand **History** to revisit up to 16 requests in this tab. A new follow-up can start from a previous answer. **New chat** and page reload clear the history. A zone selection is separate dashboard state and has its own clear control.
+- **Fit map** returns to the result extent. On [phones](screens/copilot-mobile.png) the map sits above the answer. Numbered pins and chart rows select individual locations, and a tract map shows estimated access at the existing facilities. Drag the divider on imagery comparisons.
+- **Sources and scope**, **Methods and assumptions** and **Tool calls and SQL** let you check a result. **Save brief** downloads the printable standalone report. **JSON** preserves the underlying values and call record. Both refer to the same computation. No numerical export is offered for a declined question.
+- A canceled question discards its result on the client. Work already accepted by the server may complete. A retry resubmits the original parameters. The inference switch appears only for an operator with a configured model.

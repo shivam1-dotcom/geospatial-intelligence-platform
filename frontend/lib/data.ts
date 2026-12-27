@@ -26,6 +26,7 @@ export type View =
   | "Map explorer"
   | "Mobility"
   | "Forecast"
+  | "Copilot"
   | "Fleet"
   | "Simulator"
   | "Routes"

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./copilot.css";
 :root {
   --bg: #090f1a;
   --surface: #101925;

@@ -70,5 +70,17 @@ try {
    await page.locator(".region-field").waitFor();
    await save("anomalies");
  }
+ if(requested("copilot")){
+   await click("Copilot");
+   const ask=page.getByLabel("Ask GeoMind");
+   await ask.fill("Which zones have the highest predicted demand?");
+   await ask.press("Enter");
+   await page.getByTestId("copilot-response").waitFor();
+   await page.locator(".region-field").waitFor();
+   await save("copilot");
+   await page.setViewportSize({width:390,height:844});
+   await page.locator(".cp-query").evaluate(el=>el.scrollIntoView());
+   await save("copilot-mobile");
+ }
  await page.close();
 } finally {await browser.close();}

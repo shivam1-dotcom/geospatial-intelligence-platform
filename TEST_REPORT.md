@@ -87,3 +87,7 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - All 15 tests in `test_explanations.py` and `test_forecasting.py` passed. Exercised every published horizon for three native estimators, lag timing, invalid requests, integrity rejection and numerical reconciliation. Four dependency warnings. [The independent rescore](reports/forecast-explanations.json) also checked the complete held-out archive. Ruff and mypy passed.
 
 - `e2e/forecast.spec.ts` and `e2e/mobility.spec.ts` each passed two cases in Chrome. The exported LightGBM terms reconstructed the selected point, the UI changed to coefficient terms for a GLM selection and the prior playback and phone checks passed.
+
+### Copilot console
+
+The production static build passed TypeScript validation. Chrome exercised selecting a forecast zone, generating a neighbourhood report, changing only its period, matching the printable report and JSON, changing views, restoring history and clearing chat. A separate path checked failed configuration and request retries, cancellation, refusals, editable text and a citation-backed definition. A 390 × 844 viewport exercised the access field, map return and satellite divider. The first cancellation run caught the submit button taking over a cancel click. Distinct button identities and explicit default prevention passed the delayed-response test. Run `npm test -- e2e/copilot.spec.ts` from `frontend` against the running demo.

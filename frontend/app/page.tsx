@@ -18,6 +18,7 @@ import {
   FlaskConical,
   Map as MapIcon,
   MapPin,
+  MessagesSquare,
   PanelRightClose,
   PanelRightOpen,
   RefreshCcw,
@@ -58,6 +59,8 @@ import { SitePanel } from "@/components/SitePanel";
 import { SatellitePanel } from "@/components/SatellitePanel";
 import { EnvironmentPanel } from "@/components/EnvironmentPanel";
 import { AnomalyPanel } from "@/components/AnomalyPanel";
+import { CopilotPanel } from "@/components/CopilotPanel";
+import type { Turn } from "@/lib/copilot";
 import type { Selection as Reading } from "@/lib/anomalies";
 import { saveObject, type Overlay } from "@/lib/overlay";
 import { defaults, flowLines, type Controls, type Plan } from "@/lib/fleet";
@@ -67,6 +70,7 @@ const pages: [View, typeof LayoutDashboard][] = [
   ["Map explorer", MapIcon],
   ["Mobility", ChartNoAxesCombined],
   ["Forecast", TrendingUp],
+  ["Copilot", MessagesSquare],
   ["Traffic", TrafficCone],
   ["Fleet", CarFront],
   ["Simulator", PlayCircle],
@@ -82,6 +86,7 @@ const pages: [View, typeof LayoutDashboard][] = [
 ];
 const layerList: Metric[] = ["actual", "arrivals", "balance", "hotspots"];
 const studyViews: View[] = [
+  "Copilot",
   "Routes",
   "Traffic",
   "Locations",
@@ -162,6 +167,7 @@ function Workspace({ study }: { study: Snapshot }) {
   const [controls, setControls] = useState<Controls>(defaults);
   const [published, setPublished] = useState<Plan>();
   const [selection, setSelection] = useState<number[]>([]);
+  const [conversation, setConversation] = useState<Turn[]>([]);
   const [frame, setFrame] = useState<Frame>();
   const [trend, setTrend] = useState<Trend>();
   const [metric, setMetric] = useState<Metric>("actual");
@@ -267,7 +273,7 @@ function Workspace({ study }: { study: Snapshot }) {
     if (v !== view) setOverlay(undefined);
     if (studyViews.includes(v)) {
       setPlaying(false);
-      setSelection([]);
+      if (v !== "Copilot") setSelection([]);
       if (v !== view) setFocus(v === "Routes" ? { lon: -73.985, lat: 40.749, zoom: 13 } : HOME);
     }
     setView(v);
@@ -568,6 +574,20 @@ function Workspace({ study }: { study: Snapshot }) {
             trend &&
             (view === "Traffic" ? (
               <TrafficPanel show={setOverlay} focus={setFocus} />
+            ) : view === "Copilot" ? (
+              <CopilotPanel
+                show={setOverlay}
+                focus={setFocus}
+                geo={study.geo}
+                selected={selection}
+                select={setSelection}
+                index={index}
+                horizon={horizon}
+                model={model}
+                issue={frame.issue}
+                history={conversation}
+                update={setConversation}
+              />
             ) : view === "Locations" ? (
               <SitePanel show={setOverlay} focus={setFocus} />
             ) : view === "Satellite" ? (
