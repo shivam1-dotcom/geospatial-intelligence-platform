@@ -720,6 +720,29 @@ def explore_command(
     )
 
 
+@data_app.command("services")
+def build_services(
+    bundle: Path = Path("data/replay"),
+    profile: str | None = None,
+    ranged: bool = typer.Option(
+        False, help="Verify remote objects in bounded memory when the full files are absent."
+    ),
+    refresh: bool = typer.Option(
+        False, help="Rebuild every service partition from verified inputs."
+    ),
+    expected: Path | None = typer.Option(
+        None, help="Pin all source hashes and counts to a previous services/manifest.json."
+    ),
+) -> None:
+    """Add an hourly Yellow, Green and high-volume for-hire pickup comparison."""
+    from geomind.lake.services import publish as publish_services
+
+    data = publish_services(
+        settings(profile), bundle, ranged=ranged, refresh=refresh, expected=expected
+    )
+    emit({k: data[k] for k in ("dataset", "release", "hours", "totals", "files")})
+
+
 @data_app.command("patterns")
 def build_patterns(bundle: Path = Path("data/replay"), profile: str | None = None) -> None:
     """Verify complete OD counts and distance profiles against a published study."""

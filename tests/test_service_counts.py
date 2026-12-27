@@ -130,3 +130,105 @@ def test_monthly_cache_and_pins(tmp_path):
         write_json(manifest, {**read_json(manifest), "schema": {}})
         with pytest.raises(ValueError, match="schema changed"):
             partition(cfg, kind, month, client, refresh=True)
+
+
+@pytest.fixture
+def service_sample(tmp_path):
+    from geomind.io import checksum
+    from geomind.lake.services import publish
+
+    cfg = Settings(home=tmp_path, profile="dev")
+    with httpx.Client(transport=httpx.MockTransport(lambda _: pytest.fail("offline"))) as client:
+        yellow = register(cfg, "yellow", client)
+        register(cfg, "green", client)
+        register(cfg, "fhvhv", client)
+    bundle = tmp_path / "demo"
+    bundle.mkdir()
+    history = bundle / "history.npz"
+    pickups = np.zeros((31 * 96, len(cfg.study.zone_ids)), dtype=np.int32)
+    pickups[23 * 96 + 19 * 4, 0] = 2
+    np.savez_compressed(history, pickups=pickups)
+    meta = {
+        "dataset": "test-only",
+        "files": {"history.npz": checksum(history)},
+        "bins": len(pickups),
+        "total": 2,
+        "zone_ids": list(cfg.study.zone_ids),
+        "missing_cells": 0,
+        "timezone": "America/New_York",
+        "minutes": 15,
+        "start_utc": "2024-01-01T05:00:00+00:00",
+        "sources": [
+            {
+                "month": "2024-01",
+                "input": yellow["sha256"],
+                "raw": 4,
+                "accepted": 3,
+                "rejected": {"outside_partition": 1},
+            }
+        ],
+    }
+    write_json(bundle / "snapshot.json", meta)
+    rec = publish(cfg, bundle)
+    return cfg, bundle, pickups, meta, rec
+
+
+def test_offline_publication_and_identity(service_sample):
+    from geomind.io import fingerprint
+    from geomind.lake.services import Services, publish
+
+    cfg, bundle, pickups, meta, rec = service_sample
+    home = bundle / "services"
+    ref = home / "manifest.json"
+    assert rec["hours"] == 744
+    for service in SERVICES:
+        assert rec["totals"][service]["outside_study"] == {"2024-01": 1}
+        assert rec["totals"][service]["pickups"] == 2
+    panel = Services(home, meta, pickups)
+    assert not panel.counts.flags.writeable and panel.counts.shape == (3, 744, 58)
+    assert (
+        rec["release"]
+        == panel.release
+        == publish(cfg, bundle, refresh=True, expected=ref)["release"]
+    )
+    with pytest.raises(ValueError, match="Profile"):
+        publish(Settings(home=cfg.home, profile="full"), bundle)
+    bad = {**rec, "dataset": "different"}
+    write_json(ref, bad)
+    with pytest.raises(ValueError, match="incompatible"):
+        publish(cfg, bundle, expected=ref)
+    for key, value in [("hours", 3), ("release", "invalid")]:
+        changed = {k: v for k, v in rec.items() if k != "id"}
+        changed[key] = value
+        changed["id"] = fingerprint(changed)
+        write_json(ref, changed)
+        with pytest.raises(ValueError, match="disagrees"):
+            Services(home, meta, pickups)
+    with pytest.raises(ValueError, match="pinned"):
+        publish(cfg, bundle, expected=ref)
+    write_json(ref, rec)
+    (home / "counts.npz").write_bytes(b"truncated")
+    with pytest.raises(ValueError, match="Integrity"):
+        Services(home, meta, pickups)
+
+
+def test_study_alignment_and_audit(service_sample):
+    from geomind.lake.services import Services, reconcile
+
+    _, bundle, pickups, meta, rec = service_sample
+    partitions = rec["partitions"]
+    values = Services(bundle / "services", meta, pickups).counts
+    for changed, why in [
+        ({"missing_cells": 2}, "dimensions"),
+        ({"sources": [{**meta["sources"][0], "accepted": 123}]}, "published audit"),
+    ]:
+        with pytest.raises(ValueError, match=why):
+            reconcile({**meta, **changed}, pickups, values, partitions)
+    with pytest.raises(ValueError, match="Missing"):
+        reconcile(meta, pickups, values, {**partitions, "green": {}})
+    with pytest.raises(ValueError, match="quarter-hour"):
+        reconcile(meta, np.roll(pickups, 4, axis=0), values, partitions)
+    more = values.copy()
+    more[1, :, 0] += 1
+    with pytest.raises(ValueError, match="Monthly"):
+        reconcile(meta, pickups, more, partitions)

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+from dataclasses import asdict
 from typing import Any
 
 import httpx
@@ -67,25 +69,37 @@ class Counts:
             raise ValueError("Count outside archive bounds")
 
 
-def validate(record: dict, matrix: np.ndarray, month: str, kind: Kind) -> None:
+def validate_receipt(record: dict, month: str, kind: Kind) -> None:
     source = trip_source(month, kind)
-    n = len(bins(*month_bounds(month))) // 4
-    raw = record["source"]["schema"]["rows"]
+    info = record["source"]
+    raw = info["schema"]["rows"]
     rejected = record["excluded"]
     if (
         record["version"] != VERSION
         or record["id"] != fingerprint({k: v for k, v in record.items() if k != "id"})
-        or record["source"]["url"] != source.url
-        or record["source"]["name"] != source.name
-        or record["source"]["period"] != month
+        or any(info.get(k) != v for k, v in asdict(source).items())
+        or not re.fullmatch("[a-f0-9]{64}", info["sha256"])
+        or not re.fullmatch("[a-f0-9]{64}", record["archive_sha256"])
+        or info["mode"] not in ("verified_local", "complete_ranged_scan")
+        or info["quality"] != "schema_verified"
         or record["service"] != kind
+        or raw <= 0
+        or record["accepted"] < 0
         or set(rejected) != set(REASONS)
         or any(type(v) is not int or v < 0 for v in rejected.values())
-        or matrix.shape != (n, 263)
+        or record["accepted"] + sum(rejected.values()) != raw
+    ):
+        raise ValueError("Inconsistent monthly service receipt")
+
+
+def validate(record: dict, matrix: np.ndarray, month: str, kind: Kind) -> None:
+    validate_receipt(record, month, kind)
+    n = len(bins(*month_bounds(month))) // 4
+    if (
+        matrix.shape != (n, 263)
         or matrix.dtype != np.int32
         or (matrix < 0).any()
         or record["accepted"] != int(matrix.sum())
-        or record["accepted"] + sum(rejected.values()) != raw
     ):
         raise ValueError("Inconsistent monthly service counts")
 

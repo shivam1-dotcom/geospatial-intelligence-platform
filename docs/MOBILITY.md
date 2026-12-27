@@ -71,3 +71,26 @@ Open **Mobility → Patterns**, set **Weekends** and **18–24 · Evening**, the
 The displayed 24 links cover **42.0%** of this corridor. Eight displayed links still yield a complete 138-row CSV with two origins and 69 destinations. A same-zone trip has volume in the matrix but no visible arc. Counts measure completed records under the filters. They cannot establish how many riders were unable to get a cab.
 
 The [default map](screens/flows.png) uses projected SVG curves. Select a curve or use the keyboard-accessible list to isolate a link. The optional [3D view](screens/arcs.png) uses [deck.gl on MapLibre](https://deck.gl/docs/developer-guide/base-maps/using-with-maplibre) with an [ArcLayer](https://deck.gl/docs/api-reference/layers/arc-layer). Width represents the square root of volume relative to the largest link. Heights separate links visually. Endpoints represent taxi zones, so neither height nor the curve measures a route or journey duration. Browsers without WebGL2 keep the 2D map and both exports.
+
+## Compare three TLC services
+
+The optional service comparison counts pickup **records** from Yellow Taxi, Green Taxi and high-volume for-hire vehicle (HVFHV) Parquet files. A combined share has only these three streams in its denominator. Coverage and reporting vary by service. The results describe recorded trips rather than people, unmet demand or a share of all travel. See [TLC metadata and dictionaries](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) and [acquisition notes](../DATA_SOURCES.md).
+
+After publishing the matching Yellow study, choose full file retention or bounded storage. For an immutable local copy use the following commands. The original Yellow files are already registered by the core build.
+
+```sh
+geomind data download --profile full --kind green
+geomind data download --profile full --kind fhvhv
+geomind data services --profile full --bundle data/replay
+```
+
+To conserve disk, skip the Green and HVFHV downloads and run the command below. It reads every byte of any missing object over HTTPS, with a conditional ETag and a full SHA-256 check. It keeps counts and source receipts in `data/service-counts`, omitting raw trip storage for those remote inputs. It still transfers about 2.9 GB for the six HVFHV files. Interrupted builds reuse verified months. Use `--refresh` to rebuild those counts. To recover a changed remote object you need the previous source bytes.
+
+```sh
+geomind data services --profile full --bundle data/replay --ranged \
+  --expected data/sample/nyc/services/manifest.json
+```
+
+For a January development release, substitute `--profile dev` in all steps and omit `--expected`. An independently prepared study with a new dataset ID needs its own manifest. The archive is optional. Neither the Yellow model nor the solver reads it. A forecast, zone ranking in a forecast, or strategy replay still refers to Yellow alone.
+
+The publisher checks input hashes, mutually exclusive exclusion counts and every Yellow zone-hour against its four published quarter-hours. It retains coincident pickups because matching times and zones alone do not identify duplicates. All comparisons use elapsed hours indexed by New York local date. A missing spring hour adds no exposure. Ambiguous pickup clocks are rejected. Unmapped zones, records outside the file month and missing timestamps are tracked separately. A valid trip outside the development selection counts toward the source audit but is excluded from the 58-zone panel.
