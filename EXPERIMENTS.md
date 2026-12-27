@@ -145,3 +145,16 @@ Remove a 32-cell border from each square for development and evaluation. The res
 The initial Landsat uncertainty cap of 3 K retained 14.8%, 29.5% and 29.7% of the respective grids. Inspecting the QA bands showed the losses came largely from the product uncertainty threshold. Preserve uncapped QA-passing samples and their uncertainty. For exploratory exposure use 4 K as a middle sensitivity setting and report 3 and 5 K separately. This choice is informed by observed coverage. It is neither an accuracy guarantee nor an operational standard.
 
 [Geographic audit](reports/image-split.json) · [Random Forest fit](reports/satellite/random_forest.json). Training cores contained 1,604,998 supported date-pixels. Sample 18,000 per core without replacement. Fit 48 trees of maximum depth 16 and minimum leaf size four with 80% bootstrap samples, using either empirical weights or class balancing per bootstrap. Pooled validation mean IoU rose from 0.8042 to 0.8144 with balancing. On 800,028 held-out date-pixels the selected model achieved 0.7908 mean IoU with vegetation precision 0.5453 and recall 0.8372. It more often agreed with the reference on water and the dominant built category. Only 2,500 of 394,894 matched test cells changed reference category. Accuracy alone would reward predicting stability everywhere.
+
+### Held-out segmentation results
+
+Each row uses all 800,028 labelled date-pixels in four held-out geographic cores. IoU measures agreement with the annual classification. Use class-specific results alongside the mean, given the dominance of built land.
+
+| Model | Validation mean IoU | Test mean IoU | Test vegetation IoU |
+|---|---:|---:|---:|
+| [Random Forest](reports/satellite/random_forest.json) | 0.8144 | 0.7908 | 0.4930 |
+| [U-Net](reports/satellite/unet.json) | 0.8253 | 0.8097 | 0.5435 |
+| [DeepLabV3+](reports/satellite/deeplabv3plus.json) | 0.8677 | 0.8628 | 0.6761 |
+| [SegFormer](reports/satellite/segformer.json) | 0.8754 | 0.8756 | 0.6949 |
+
+Selected the compact SegFormer by stitched validation mean IoU. Its test water and built IoUs were 0.9572 and 0.9748. The weakest category remained vegetation, at 0.7941 precision and 0.8476 recall. Independently comparing the two predicted maps produced only 0.1496 F1 for reference transitions. The reference and the inputs share a satellite source, so independent survey accuracy remains unknown.
