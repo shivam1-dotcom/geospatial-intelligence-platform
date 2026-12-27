@@ -30,6 +30,7 @@ import {
   type Zone,
 } from "@/lib/data";
 import { Chart } from "./Chart";
+import { JobPanel, type Analysis } from "./JobPanel";
 import { OverviewSignals } from "./OverviewSignals";
 import type { Selection } from "@/lib/anomalies";
 import type { Plan } from "@/lib/fleet";
@@ -184,7 +185,16 @@ export function Insights(props: AnalysisProps) {
   const title = single?.name ?? (selected.length ? selected.length + " zones" : "New York City");
   const [borough, setBorough] = useState("All boroughs");
   const [generating, setGenerating] = useState("");
+  const [background, setBackground] = useState(false);
   const [failure, setFailure] = useState("");
+  const analysis: Analysis = {
+    index: frame.index,
+    horizon: frame.horizon,
+    model: frame.model || props.requestedModel || null,
+    ids: selected,
+    scenario: props.plan?.parameters,
+    simulate: !!props.plan?.comparison,
+  };
   async function report(kind: "html" | "json") {
     setGenerating(kind);
     setFailure("");
@@ -192,14 +202,7 @@ export function Insights(props: AnalysisProps) {
       await download(
         "reports/generate?format=" + kind,
         "GeoMind-" + frame.index + "-" + frame.horizon + "m." + kind,
-        {
-          index: frame.index,
-          horizon: frame.horizon,
-          model: frame.model || props.requestedModel || null,
-          ids: selected,
-          scenario: props.plan?.parameters,
-          simulate: !!props.plan?.comparison,
-        },
+        analysis,
       );
     } catch (e) {
       setFailure((e as Error).message);
@@ -298,54 +301,75 @@ export function Insights(props: AnalysisProps) {
         <p>
           {frame.issue.slice(0, 10)} · {clock(frame.issue)} to {clock(frame.end)} New York time
         </p>
-        <dl>
-          <dt>Geographic units</dt>
-          <dd>{zones.length}</dd>
-          <dt>Recorded pickups</dt>
-          <dd>{fmt(count)}</dd>
-          <dt>Recorded arrivals</dt>
-          <dd>{fmt(arrivals)}</dd>
-          <dt>Model</dt>
-          <dd>{frame.model ?? "Historical only"}</dd>
-        </dl>
-        {props.plan && (
-          <p className="caution">
-            Includes a citywide {props.plan.comparison ? "policy comparison" : "allocation"} with{" "}
-            {fmt(props.plan.allocation.vehicles)} vehicles, separate from the geographic selection.
-          </p>
+        <div className="segments report-mode" role="group" aria-label="Report delivery">
+          <button aria-pressed={!background} onClick={() => setBackground(false)}>
+            Download now
+          </button>
+          <button aria-pressed={background} onClick={() => setBackground(true)}>
+            Background jobs
+          </button>
+        </div>
+        {background ? (
+          <JobPanel
+            meta={meta}
+            analysis={analysis}
+            pending={props.pending}
+            seek={seek}
+            go={() => go("Simulator")}
+          />
+        ) : (
+          <>
+            <dl>
+              <dt>Geographic units</dt>
+              <dd>{zones.length}</dd>
+              <dt>Recorded pickups</dt>
+              <dd>{fmt(count)}</dd>
+              <dt>Recorded arrivals</dt>
+              <dd>{fmt(arrivals)}</dd>
+              <dt>Model</dt>
+              <dd>{frame.model ?? "Historical only"}</dd>
+            </dl>
+            {props.plan && (
+              <p className="caution">
+                Includes a citywide {props.plan.comparison ? "policy comparison" : "allocation"}{" "}
+                with {fmt(props.plan.allocation.vehicles)} vehicles, separate from the geographic
+                selection.
+              </p>
+            )}
+            <button
+              className="primary full"
+              disabled={!!generating || props.pending}
+              onClick={() => report("html")}
+            >
+              <ClipboardList size={16} />
+              {generating === "html" ? "Generating…" : "Download analytical brief · HTML"}
+            </button>
+            <button
+              className="secondary full"
+              disabled={!!generating || props.pending}
+              onClick={() => report("json")}
+            >
+              <Download size={16} />
+              {generating === "json" ? "Generating…" : "Download reproducible report · JSON"}
+            </button>
+            <p>
+              The print-ready brief includes observations, interval bounds, limits and sources.
+              Rebuild it using the JSON file with the geomind report command.
+            </p>
+            {failure && (
+              <p role="alert" className="caution">
+                {failure}
+              </p>
+            )}
+            <button className="secondary full" disabled={props.pending} onClick={save}>
+              <Download size={16} /> Export zone data · CSV
+            </button>
+            <p>
+              Source and study identifier, time, observed counts and any available forecasts for
+              this selection.
+            </p>
+          </>
         )}
-        <button
-          className="primary full"
-          disabled={!!generating || props.pending}
-          onClick={() => report("html")}
-        >
-          <ClipboardList size={16} />
-          {generating === "html" ? "Generating…" : "Download analytical brief · HTML"}
-        </button>
-        <button
-          className="secondary full"
-          disabled={!!generating || props.pending}
-          onClick={() => report("json")}
-        >
-          <Download size={16} />
-          {generating === "json" ? "Generating…" : "Download reproducible report · JSON"}
-        </button>
-        <p>
-          The print-ready brief includes observations, interval bounds, limits and sources. Rebuild
-          it using the JSON file with the geomind report command.
-        </p>
-        {failure && (
-          <p role="alert" className="caution">
-            {failure}
-          </p>
-        )}
-        <button className="secondary full" disabled={props.pending} onClick={save}>
-          <Download size={16} /> Export zone data · CSV
-        </button>
-        <p>
-          Source and study identifier, time, observed counts and any available forecasts for this
-          selection.
-        </p>
       </section>
     );
   if (view === "Settings")

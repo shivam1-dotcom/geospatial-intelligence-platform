@@ -311,3 +311,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Added bounded historical frame caching and conditional requests. Eighteen checks passed with two service-dependent skips. Coverage includes concurrent eviction, isolation of releases, model changes, viewer access, invalid queries and unavailable forecasts. The benchmark now counts observed cache hits.
 
 - Added [HTTP telemetry](docs/OPERATIONS.md#request-telemetry), OpenAPI bearer support and worker metrics. A loopback collector received real OTLP spans for a successful spatial query and an invalid body. Corrected nested FastAPI route templates to preserve the version prefix in logs and metrics.
+
+- Connected the [Reports console](docs/screens/jobs.png) to the worker. Operators can submit studies, monitor active jobs, cancel publication, retry failures and download verified results. The dashboard reads eligibility dates and the deployed horizon from the API.

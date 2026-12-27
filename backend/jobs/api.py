@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Path, Query, Response
+from fastapi import Request as HTTPRequest
 
 from .queue import Conflict, Summary
 from .service import Request, Runner
@@ -34,11 +35,17 @@ def routes(runner: Runner) -> APIRouter:
     api = APIRouter(tags=["Jobs"])
 
     @api.get("/pipelines")
-    def pipelines() -> dict:
+    def pipelines(request: HTTPRequest) -> dict:
         """Discover supported background computations without exposing paths or credentials."""
         cfg = runner.options
         data = runner.data
+        try:
+            contract = runner.forecast_contract()
+        except (OSError, KeyError, ImportError, ValueError):
+            contract = None
         return dict(
+            can_manage=request.state.role == "operator",
+            forecast=contract,
             dataset=data.meta["dataset"],
             snapshot=runner.snapshot_id,
             mode=cfg.job_mode,

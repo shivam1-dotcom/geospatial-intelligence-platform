@@ -139,3 +139,7 @@ The recovery trial used a 1,728,098-byte custom `pg_dump` archive, an empty data
 ### Request telemetry
 
 19 tests passed in 16.27 seconds using the services environment and the telemetry, API, cache, replay and replay API modules. The test collector decoded OTLP protobuf on loopback, confirmed trace parentage and verified that the supplied access key, longitude, private request body, baggage and vendor state were absent. A prior assertion caught a missing route prefix on nested routers. The repeat verified the full template without the job ID. This covers export at the HTTP boundary, independent of a monitoring dashboard.
+
+### Reports and background work
+
+Five Chrome checks passed in 31.6 s against the Windows production export and the SQLite worker. The [job cases](frontend/e2e/jobs.spec.ts) verify repeat downloads without duplicate jobs, 12 forecasts on a 390 × 844 viewport and conservation of 945 vehicles across a submitted allocation. All three artifact types passed digest verification. Both existing Fleet cases also passed. The TypeScript check passed after adding the new tests.

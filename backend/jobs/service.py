@@ -110,27 +110,38 @@ class Runner:
             ]
         )
 
+    def forecast_contract(self) -> dict:
+        from geomind.io import read_json
+        from geomind.lifecycle.package import location
+        from geomind.lifecycle.serving import catalog
+
+        active = catalog(self.deployment)
+        card = read_json(location(self.deployment, active["active"]) / "card.json")
+        horizon = card["contract"]["horizon"]
+        if self.data.meta["dataset"] != card["contract"]["dataset"]:
+            raise ValueError("The release and snapshot refer to different datasets")
+        return {
+            "release": active["active"],
+            "generation": active["generation"],
+            "horizon": horizon,
+            "first": self.data.meta["test_start"],
+            "last": len(self.data.pickups) - horizon // 15,
+        }
+
     def submit(self, task: Request) -> Job:
         payload = dict(request=task.model_dump(mode="json"), snapshot=self.snapshot_id)
         d = self.data
         if isinstance(task, Forecast):
-            from geomind.io import read_json
-            from geomind.lifecycle.package import location
-            from geomind.lifecycle.serving import catalog
-
-            active = catalog(self.deployment)
-            card = read_json(location(self.deployment, active["active"]) / "card.json")
-            horizon = card["contract"]["horizon"]
-            if d.meta["dataset"] != card["contract"]["dataset"] or len(set(task.issues)) != len(
-                task.issues
-            ):
-                raise ValueError("Use distinct issue indices and a matching snapshot")
+            active = self.forecast_contract()
+            horizon = active["horizon"]
+            if len(set(task.issues)) != len(task.issues):
+                raise ValueError("Use distinct issue indices")
             for t in task.issues:
                 d.check(t, horizon)
                 if t < d.meta["test_start"]:
                     raise ValueError("Use an issue within the holdout window")
             d.keys(task.zone_ids)
-            payload.update(release=active["active"], generation=active["generation"])
+            payload.update(release=active["release"], generation=active["generation"])
         elif isinstance(task, Simulation):
             s = task.scenario
             d.check(s.index, s.horizon)

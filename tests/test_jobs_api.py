@@ -60,6 +60,11 @@ def test_api_lifecycle_security_and_artifact(setup):
         )
         pipelines = api.get("/api/v1/pipelines").json()
         assert pipelines["queue"] == "sqlite" and pipelines["mode"] == "external"
+        assert pipelines["can_manage"] and pipelines["forecast"]["first"] == first
+        assert pipelines["forecast"]["last"] == len(api.app.state.data.pickups) - 4
+        assert not api.get(
+            "/api/v1/pipelines", headers={"Authorization": "Bearer " + VIEWER}
+        ).json()["can_manage"]
         created = api.post(path, json=task)
         assert created.status_code == 202 and created.json()["status"] == "queued"
         url = created.headers["location"]

@@ -19,6 +19,15 @@ try {
  };
  const only=process.argv.slice(2);
  const requested=(name)=>!only.length||only.includes(name);
+ if(requested("jobs")){
+   await click("Reports");await click("Background jobs");
+   await page.getByLabel("Analysis",{exact:true}).selectOption("forecast");
+   await page.getByLabel("Issue times",{exact:true}).selectOption("12");
+   await click("Queue forecast batch");
+   await page.locator(".job-row.focused [data-status='succeeded']").waitFor({timeout:90000});
+   await page.locator(".insights").evaluate(el=>el.scrollTo(0,0));
+   await save("jobs");
+ }
  if(requested("monitoring")){
    await click("Models");await click("Monitoring");
    await page.getByTestId("operational-kpis").waitFor();

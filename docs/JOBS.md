@@ -28,3 +28,9 @@ Install the `services` extra in both environments. Set `GEOMIND_JOB_MODE=externa
 For multiple hosts supply an authenticated `GEOMIND_REDIS_URL` and matching `GEOMIND_JOB_NAMESPACE`. Use a new namespace and drain pending jobs for incompatible code changes. Configure persistence and no eviction. The queue uses optimistic updates with one atomic Lua script per transition.
 
 Set `GEOMIND_S3_BUCKET` and optionally `GEOMIND_S3_ENDPOINT` for an existing private S3-compatible bucket. Provide credentials through the standard AWS provider chain. Limit access to the `jobs/` prefix. Workers need write permission and the API needs read permission. Use transport encryption outside the isolated local network. JSON results are capped at 16 MiB. Without a bucket the processes must share a local artifact directory. A SQLite queue also requires a local, transaction-safe filesystem.
+
+## From the dashboard
+
+Select **Reports → Background jobs**. A report includes the current selection and matching applied fleet plan. For batch forecasts, select how many quarter-hour issues to evaluate starting at the current timeline position. The API pins the active model when the job is submitted. Its horizon can differ from the timeline setting. For a simulation, first apply the parameters on Fleet or Simulator. The policy comparison covers the whole city.
+
+[Job history](screens/jobs.png) polls active rows while the panel is open. You can navigate away and return later. Use refresh for work submitted by other operators. The date in each row is the job creation time in your browser's time zone. The forecast period above is in New York time. The download button shows the file size and exposes the full digest in its tooltip.

@@ -2,6 +2,7 @@
 @import "./copilot.css";
 @import "./replay.css";
 @import "./operations.css";
+@import "./jobs.css";
 :root {
   --bg: #090f1a;
   --surface: #101925;
