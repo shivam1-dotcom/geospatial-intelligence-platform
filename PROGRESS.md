@@ -313,3 +313,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Added [HTTP telemetry](docs/OPERATIONS.md#request-telemetry), OpenAPI bearer support and worker metrics. A loopback collector received real OTLP spans for a successful spatial query and an invalid body. Corrected nested FastAPI route templates to preserve the version prefix in logs and metrics.
 
 - Connected the [Reports console](docs/screens/jobs.png) to the worker. Operators can submit studies, monitor active jobs, cancel publication, retry failures and download verified results. The dashboard reads eligibility dates and the deployed horizon from the API.
+
+- Locked the isolated Linux CUDA environment and [hardware comparison protocol](pipelines/gpu/PROTOCOL.md) before measurement. Keep complete outputs and absolute error checks even when a timing comparison is disqualified. The portable app continues to use the CPU environment.

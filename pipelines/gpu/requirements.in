@@ -1,0 +1,16 @@
+# Linux x86-64, CPython 3.12, CUDA 13.0. Separate from the portable CPU lock.
+torch==2.12.1
+cuda-toolkit==13.0.2
+nvidia-cuda-crt==13.0.88
+cudf-cu13==26.6.0
+cuml-cu13==26.6.0
+cupy-cuda13x==14.3.0
+xgboost==3.5.0
+pandas==2.3.3
+numpy>=2.2,<2.5
+pyarrow>=21,<25
+scikit-learn>=1.7,<1.10
+polars>=1.37,<2
+psutil==7.2.2
+nvidia-ml-py>=13,<14
+threadpoolctl>=3.5,<4
