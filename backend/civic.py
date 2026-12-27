@@ -1,5 +1,6 @@
 """Read-only NYC community context with explicit coverage and spatial support."""
 
+from pathlib import Path
 from threading import Lock
 from typing import Annotated, Literal
 from zipfile import BadZipFile
@@ -19,6 +20,7 @@ from geomind.geospatial.civic import (
     TITLES,
     Civic,
 )
+from geomind.research.location_evidence import Study, verified
 
 LayerName = Literal["crashes", "permits", "meters", "facilities", "blockfaces"]
 
@@ -148,7 +150,7 @@ def analyze(data: Snapshot, archive: Civic, spec: Filters) -> Layer:
     )
 
 
-def routes(data: Snapshot) -> APIRouter:
+def routes(data: Snapshot, evidence: Path | None = None) -> APIRouter:
     api = APIRouter(tags=["City context"])
     lock = Lock()
     archive: Civic | None = None
@@ -187,5 +189,14 @@ def routes(data: Snapshot) -> APIRouter:
     def manifest(cube: Annotated[Civic, Depends(source)]) -> dict:
         """Return the spatial audit, source URLs, hashed projections and catalog metadata."""
         return cube.manifest
+
+    @api.get("/map/civic/scale-study")
+    def scales(cube: Annotated[Civic, Depends(source)]) -> Study:
+        """Fixed historical location experiment. Only aggregate loss and coverage are published."""
+        path = evidence or Path(__file__).resolve().parents[1] / "reports/location-scale.json"
+        try:
+            return verified(path, data.meta, cube)
+        except (OSError, ValueError, TypeError, KeyError, IndexError) as exc:
+            raise HTTPException(503, "Location study unavailable for this release") from exc
 
     return api

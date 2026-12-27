@@ -43,7 +43,7 @@ RUN python /app/audit.py
 COPY data/sample/ data/sample/
 COPY models/nyc/ models/nyc/
 COPY models/operations/ models/operations/
-COPY reports/forecast-run.json reports/acceleration.json reports/acceleration-audit.json reports/
+COPY reports/forecast-run.json reports/acceleration.json reports/acceleration-audit.json reports/location-scale.json reports/
 COPY pipelines/ pipelines/
 COPY database/ database/
 COPY geomind/ geomind/
