@@ -128,9 +128,10 @@ class Event(Record):
         if isinstance(self.data, (ZoneCount, Review, Traffic, Prediction)):
             if self.occurred_at.timestamp() % WINDOW:
                 raise ValueError("The measurement must start at a quarter boundary")
-        if isinstance(
-            self.data, (ZoneCount, Review)
-        ) and self.available_at < self.occurred_at + timedelta(minutes=30):
+        if (
+            isinstance(self.data, (Trip, ZoneCount, Review))
+            and self.available_at.timestamp() < self.window + 2 * WINDOW
+        ):
             raise ValueError("Taxi quarters are delayed until 15 minutes after the bin ends")
         if isinstance(self.data, Traffic) and self.available_at < self.occurred_at + timedelta(
             minutes=15

@@ -58,6 +58,9 @@ raster = [
 copilot = [
     "qdrant-client>=1.15.1,<2",
 ]
+streaming = [
+    "confluent-kafka>=2.12,<3",
+]
 
 [project.scripts]
 geomind = "geomind.cli:app"
