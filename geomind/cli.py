@@ -66,5 +66,65 @@ def init() -> None:
     emit({"home": cfg.home, "profile": cfg.profile, "study": cfg.study.model_dump()})
 
 
+data_app = typer.Typer(help="Acquire, validate and process official data.", no_args_is_help=True)
+app.add_typer(data_app, name="data")
+spatial_app = typer.Typer(help="Build and inspect geographic dimensions.", no_args_is_help=True)
+app.add_typer(spatial_app, name="spatial")
+
+
+@spatial_app.command("build-zones")
+def zone_command() -> None:
+    """Repair, join and project authentic taxi zone boundaries to GeoParquet."""
+    from geomind.geospatial.zones import build_zones
+
+    emit(build_zones(Settings()))
+
+
+def settings(profile: str | None = None) -> Settings:
+    return Settings.model_validate({"profile": profile}) if profile else Settings()
+
+
+@data_app.command("list")
+def list_data() -> None:
+    """List acquired datasets with source information and integrity status."""
+    from geomind.io import read_json
+
+    emit([read_json(p) for p in sorted((Settings().home / "manifests").glob("*.json"))])
+
+
+@data_app.command("download")
+def download_data(
+    profile: str | None = None,
+    kind: str = "yellow",
+    refresh: bool = False,
+    source: str = "nyc-tlc",
+    year: int = 2024,
+    month: int | None = typer.Option(None, min=1, max=12),
+) -> None:
+    """Download official trips and zones. A month overrides the profile for backfills."""
+    from geomind.ingestion.tlc import download
+
+    if source != "nyc-tlc" or kind not in ("yellow", "green", "fhvhv") or year != 2024:
+        raise typer.BadParameter("Use nyc-tlc, 2024, and yellow, green or fhvhv")
+    from typing import cast
+
+    from geomind.ingestion.tlc import Kind
+
+    results = download(
+        settings(profile), cast(Kind, kind), refresh, [f"{year}-{month:02}"] if month else None
+    )
+    emit([{k: r[k] for k in ("name", "bytes", "sha256", "quality")} for r in results])
+
+
+@data_app.command("validate")
+def validate_data(profile: str | None = None, kind: str = "yellow") -> None:
+    """Recompute file hashes and inspect actual schema and zone archive."""
+    from typing import cast
+
+    from geomind.ingestion.tlc import Kind, validate
+
+    emit(validate(settings(profile), cast(Kind, kind)))
+
+
 if __name__ == "__main__":
     app()

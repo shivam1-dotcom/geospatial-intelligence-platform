@@ -10,3 +10,5 @@ The [NYC Taxi and Limousine Commission catalog](https://www.nyc.gov/site/tlc/abo
 | [Boundary archive](https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip) | Shapefile with PRJ for NAD83 New York Long Island in US survey feet | Polygon |
 
 The default study covers January through June 2024. Validate actual downloads and schema variants on every run. Never assign a taxi-zone count to a precise lat/lon or H3 cell.
+
+See [acquisition receipts](reports/tlc-receipts.json) for immutable digests, times, observed schemas and URLs. The [2024 Yellow Taxi catalog entry](https://data.cityofnewyork.us/Transportation/2024-Yellow-Taxi-Trip-Data/rwwi-khbc) marks the license unspecified. Raw trips and boundaries stay out of Git. [High volume for-hire](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_hvfhs.pdf) uses pickup_datetime, dropoff_datetime, trip_miles and base_passenger_fare. Verify the file itself with `geomind data download --kind fhvhv` before use.

@@ -41,3 +41,7 @@ flowchart LR
 - Change future counts and check feature invariance. Compare baselines with boosted predictions on a chronologically withheld set. Report errors, sample sizes and interval coverage by group.
 - Verify units, travel eligibility, vehicle conservation, capacity and infeasibility. Compare counterfactuals without claiming operational savings.
 - Exercise API contracts, desktop and narrow-screen controls, map selection, report export and fresh-install commands. Measure performance under stated conditions. Publish skipped checks separately.
+
+## Storage paths
+
+`data/bronze/<sha256>/<asset>` contains immutable source bytes. A sibling receipt records provenance. `data/manifests/<asset>.json` points at the validated version. `data/silver/zones.parquet` stores EPSG:32618 geometries, interior label points and square kilometres. `geomind data list` prints local receipts.
