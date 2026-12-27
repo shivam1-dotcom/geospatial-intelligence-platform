@@ -11,6 +11,7 @@ import psutil
 import typer
 
 from geomind.config import Settings
+from geomind.lifecycle.cli import app as lifecycle_app
 from geomind.streaming.cli import app as streaming_app
 
 app = typer.Typer(
@@ -82,6 +83,7 @@ app.add_typer(environment_app, name="environment")
 anomalies_app = typer.Typer(help="Calibrated retrospective anomaly analysis.", no_args_is_help=True)
 app.add_typer(anomalies_app, name="anomalies")
 app.add_typer(streaming_app, name="stream")
+app.add_typer(lifecycle_app, name="ops")
 
 
 @anomalies_app.command("fit")
