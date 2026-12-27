@@ -565,6 +565,23 @@ def db_migrate() -> None:
     emit({"applied": migrate()})
 
 
+@db_app.command("create-reader")
+def db_create_reader() -> None:
+    """Create a new read-only analytics login from a secret supplied outside the command line."""
+    import os
+    from getpass import getpass
+
+    from pydantic import SecretStr
+
+    from geomind.copilot.reader import provision
+    from geomind.lake.warehouse import connect
+
+    value = os.getenv("GEOMIND_READER_PASSWORD") or getpass("New analytics password: ")
+    with connect() as db:
+        provision(db, SecretStr(value))
+    emit({"created": "geomind_reader", "views": ["geo.analytics_zones", "geo.analytics_days"]})
+
+
 @db_app.command("load")
 def db_load(profile: str | None = None, include_trips: bool = False) -> None:
     """Bulk load verified panels, geography and flows. Optionally load silver trips."""

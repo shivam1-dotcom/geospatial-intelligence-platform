@@ -41,3 +41,18 @@ erDiagram
 ```
 
 Zone geometry is one common vintage in this schema. To change boundaries, create a new database or a migration that adds a vintage to zone keys before loading. The quarter dimension is wall time. The fact key includes a UTC instant so a repeated wall hour cannot collide.
+
+## Restricted analytical login
+
+Apply [migration 003](migrations/003_analytics.sql) after the standard schema and load the desired study. In a **dedicated** database, use an administrative account once to run `geomind db create-reader`. Supply a fresh secret through the hidden prompt or a secret store that injects `GEOMIND_READER_PASSWORD`. The CLI sends a client-generated SCRAM verifier in the role command and fails if the role already exists. Administrative statement logs may contain the verifier and must be protected. For manual administration, run [reader.sql](queries/reader.sql) in a transaction, grant CONNECT on the target database and use psql's password prompt. [PostgreSQL roles](https://www.postgresql.org/docs/17/sql-createrole.html)
+
+Run the API in a **separate** process without administrative credentials. Set `GEOMIND_ANALYTICS_DSN` using a secret manager or a file accessible only to the server. Specify the user `geomind_reader` explicitly. Use a verified TLS connection for a remote server. No warehouse login is required in the offline demo.
+
+| View | Grain | Exposed fields |
+|---|---|---|
+| `geo.analytics_days` | Dataset, local day and pickup zone | Counts, weekend flag and covered and expected quarters |
+| `geo.analytics_zones` | NYC taxi zone | ID, borough, name, representative point and boundary |
+
+The role receives SELECT on these two [owner-backed views](https://www.postgresql.org/docs/17/sql-createview.html). Inspect the effective privileges, including PUBLIC and any organization-wide grants, on each deployment. Use a trusted migration owner and prevent untrusted CREATE privileges in application and extension schemas. A read-only default can be changed by a session. The grants supply a second boundary. The server also sets transaction mode, a minimal search path, a statement timeout and a lock timeout. [Read-only transactions](https://www.postgresql.org/docs/17/sql-set-transaction.html) · [Session limits](https://www.postgresql.org/docs/17/runtime-config-client.html) · [Schema trust](https://www.postgresql.org/docs/17/ddl-schemas.html)
+
+To verify locally, provide the administrative and reader connection strings to an isolated test process, set `GEOMIND_VERIFY_WAREHOUSE=1`, and run `pytest -q tests/test_warehouse.py tests/test_analytics_reader.py`. The integration fixtures expect both the January development and the full six-month panels.

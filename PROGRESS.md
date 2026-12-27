@@ -226,3 +226,9 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Bound the overview's prior-hour review list to the same availability lag used in forecasting. Checked exact inclusion at the start and end of the replay, the default selection and the June 14 evening example. Normalized rounded negative zeros for exact browser export equivalence. All 16 API tests passed.
 
 - Shipped the [Anomaly explorer](docs/screens/anomalies.png). Choose among five historical archives, inspect one time or a full date range, compare detection rules on the same observation and export the queue, peer map and evidence. The overview now links earlier reviews and reports the selected forecast, validation error and monthly coverage.
+
+## Phase 16 · GeoMind Copilot
+
+- Registered [numerical, spatial, routing and attribution checks](EXPERIMENTS.md#copilot-evaluation-protocol). Inspected the warehouse daily materialization, source panel, zone anchors, snapshot, spatial APIs and application roles. Added forward migration 003 for two aggregate and geographic views, with a separate no-inheritance login script.
+
+- Applied the migration and provisioned the restricted role in the isolated test database. Reconciled both panels. Verified login defaults, ordinary grants, denied table access and protection against replacing a role. [Database guide](database/README.md#restricted-analytical-login).
