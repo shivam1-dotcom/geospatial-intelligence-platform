@@ -279,12 +279,13 @@ def create_app(
 
     api.include_router(planning_routes(data))
     api.include_router(report_routes(data))
+    traffic = Path(os.getenv("GEOMIND_TRAFFIC", str(ROOT / "data/sample/traffic")))
     api.include_router(
-        street_routes(Path(os.getenv("GEOMIND_STREETS", str(ROOT / "data/sample/osm-nyc"))))
+        street_routes(
+            Path(os.getenv("GEOMIND_STREETS", str(ROOT / "data/sample/osm-nyc"))), traffic
+        )
     )
-    api.include_router(
-        traffic_routes(Path(os.getenv("GEOMIND_TRAFFIC", str(ROOT / "data/sample/traffic"))))
-    )
+    api.include_router(traffic_routes(traffic))
     app.include_router(api)
     web = static or ROOT / "frontend" / "out"
     if (web / "index.html").is_file():

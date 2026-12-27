@@ -1,0 +1,1316 @@
+{
+  "algorithms": [
+    "bidirectional",
+    "astar"
+  ],
+  "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+  "cases": [
+    {
+      "case": "BQE north",
+      "departure": "2024-06-18T03:30:00-04:00",
+      "end_offset_m": 16.5,
+      "original": {
+        "covered_fraction": 0.8222,
+        "matched_metres": 5574.85,
+        "same_path_adjusted_seconds": 476.724,
+        "same_path_base_seconds": 476.724,
+        "sensors": [
+          4616257
+        ],
+        "unmonitored_seconds": 150.686
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.8222,
+        "matched_metres": 5574.85,
+        "same_path_adjusted_seconds": 476.724,
+        "same_path_base_seconds": 476.724,
+        "sensors": [
+          4616257
+        ],
+        "unmonitored_seconds": 150.686,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.94829,
+          40.71759
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.99911,
+          40.69153
+        ],
+        "traffic_interval": 301
+      },
+      "start_offset_m": 23.1
+    },
+    {
+      "case": "BQE north",
+      "departure": "2024-06-18T08:30:00-04:00",
+      "end_offset_m": 16.5,
+      "original": {
+        "covered_fraction": 0.8222,
+        "matched_metres": 5574.85,
+        "same_path_adjusted_seconds": 476.724,
+        "same_path_base_seconds": 476.724,
+        "sensors": [
+          4616257
+        ],
+        "unmonitored_seconds": 150.686
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.8222,
+        "matched_metres": 5574.85,
+        "same_path_adjusted_seconds": 476.724,
+        "same_path_base_seconds": 476.724,
+        "sensors": [
+          4616257
+        ],
+        "unmonitored_seconds": 150.686,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.94829,
+          40.71759
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.99911,
+          40.69153
+        ],
+        "traffic_interval": 321
+      },
+      "start_offset_m": 23.1
+    },
+    {
+      "case": "BQE north",
+      "departure": "2024-06-18T17:30:00-04:00",
+      "end_offset_m": 16.5,
+      "original": {
+        "covered_fraction": 0.8222,
+        "matched_metres": 5574.85,
+        "same_path_adjusted_seconds": 607.139,
+        "same_path_base_seconds": 476.724,
+        "sensors": [
+          4616257
+        ],
+        "unmonitored_seconds": 150.686
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.8222,
+        "matched_metres": 5574.85,
+        "same_path_adjusted_seconds": 607.139,
+        "same_path_base_seconds": 476.724,
+        "sensors": [
+          4616257
+        ],
+        "unmonitored_seconds": 150.686,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.94829,
+          40.71759
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.99911,
+          40.69153
+        ],
+        "traffic_interval": 357
+      },
+      "start_offset_m": 23.1
+    },
+    {
+      "case": "BQE north",
+      "departure": "2024-06-18T22:00:00-04:00",
+      "end_offset_m": 16.5,
+      "original": {
+        "covered_fraction": 0.8222,
+        "matched_metres": 5574.85,
+        "same_path_adjusted_seconds": 512.211,
+        "same_path_base_seconds": 476.724,
+        "sensors": [
+          4616257
+        ],
+        "unmonitored_seconds": 150.686
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.8222,
+        "matched_metres": 5574.85,
+        "same_path_adjusted_seconds": 512.211,
+        "same_path_base_seconds": 476.724,
+        "sensors": [
+          4616257
+        ],
+        "unmonitored_seconds": 150.686,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.94829,
+          40.71759
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.99911,
+          40.69153
+        ],
+        "traffic_interval": 375
+      },
+      "start_offset_m": 23.1
+    },
+    {
+      "case": "BQE south",
+      "departure": "2024-06-18T03:30:00-04:00",
+      "end_offset_m": 17.4,
+      "original": {
+        "covered_fraction": 0.80662,
+        "matched_metres": 5835.26,
+        "same_path_adjusted_seconds": 507.887,
+        "same_path_base_seconds": 507.887,
+        "sensors": [
+          4616271
+        ],
+        "unmonitored_seconds": 166.624
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.80662,
+        "matched_metres": 5835.26,
+        "same_path_adjusted_seconds": 507.887,
+        "same_path_base_seconds": 507.887,
+        "sensors": [
+          4616271
+        ],
+        "unmonitored_seconds": 166.624,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.99929,
+          40.69158
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.94829,
+          40.71773
+        ],
+        "traffic_interval": 301
+      },
+      "start_offset_m": 16.2
+    },
+    {
+      "case": "BQE south",
+      "departure": "2024-06-18T08:30:00-04:00",
+      "end_offset_m": 17.4,
+      "original": {
+        "covered_fraction": 0.80662,
+        "matched_metres": 5835.26,
+        "same_path_adjusted_seconds": 1327.523,
+        "same_path_base_seconds": 507.887,
+        "sensors": [
+          4616271
+        ],
+        "unmonitored_seconds": 166.624
+      },
+      "reduction_seconds": 519.724,
+      "reoptimized": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 807.799,
+        "same_path_base_seconds": 807.799,
+        "sensors": [],
+        "unmonitored_seconds": 807.799,
+        "unmonitored_tie_multiplier": 1.8106
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.99929,
+          40.69158
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.94829,
+          40.71773
+        ],
+        "traffic_interval": 321
+      },
+      "start_offset_m": 16.2
+    },
+    {
+      "case": "BQE south",
+      "departure": "2024-06-18T17:30:00-04:00",
+      "end_offset_m": 17.4,
+      "original": {
+        "covered_fraction": 0.80662,
+        "matched_metres": 5835.26,
+        "same_path_adjusted_seconds": 1531.676,
+        "same_path_base_seconds": 507.887,
+        "sensors": [
+          4616271
+        ],
+        "unmonitored_seconds": 166.624
+      },
+      "reduction_seconds": 723.877,
+      "reoptimized": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 807.799,
+        "same_path_base_seconds": 807.799,
+        "sensors": [],
+        "unmonitored_seconds": 807.799,
+        "unmonitored_tie_multiplier": 2.129
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.99929,
+          40.69158
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.94829,
+          40.71773
+        ],
+        "traffic_interval": 357
+      },
+      "start_offset_m": 16.2
+    },
+    {
+      "case": "BQE south",
+      "departure": "2024-06-18T22:00:00-04:00",
+      "end_offset_m": 17.4,
+      "original": {
+        "covered_fraction": 0.80662,
+        "matched_metres": 5835.26,
+        "same_path_adjusted_seconds": 880.758,
+        "same_path_base_seconds": 507.887,
+        "sensors": [
+          4616271
+        ],
+        "unmonitored_seconds": 166.624
+      },
+      "reduction_seconds": 82.076,
+      "reoptimized": {
+        "covered_fraction": 0.14842,
+        "matched_metres": 974.21,
+        "same_path_adjusted_seconds": 798.682,
+        "same_path_base_seconds": 736.432,
+        "sensors": [
+          4616271
+        ],
+        "unmonitored_seconds": 679.459,
+        "unmonitored_tie_multiplier": 1.16
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.99929,
+          40.69158
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.94829,
+          40.71773
+        ],
+        "traffic_interval": 375
+      },
+      "start_offset_m": 16.2
+    },
+    {
+      "case": "FDR north",
+      "departure": "2024-06-18T03:30:00-04:00",
+      "end_offset_m": 21.9,
+      "original": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 481.664,
+        "same_path_base_seconds": 481.664,
+        "sensors": [],
+        "unmonitored_seconds": 481.664
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 481.664,
+        "same_path_base_seconds": 481.664,
+        "sensors": [],
+        "unmonitored_seconds": 481.664,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.97466,
+          40.73691
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.9959,
+          40.70908
+        ],
+        "traffic_interval": 301
+      },
+      "start_offset_m": 18.4
+    },
+    {
+      "case": "FDR north",
+      "departure": "2024-06-18T08:30:00-04:00",
+      "end_offset_m": 21.9,
+      "original": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 481.664,
+        "same_path_base_seconds": 481.664,
+        "sensors": [],
+        "unmonitored_seconds": 481.664
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 481.664,
+        "same_path_base_seconds": 481.664,
+        "sensors": [],
+        "unmonitored_seconds": 481.664,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.97466,
+          40.73691
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.9959,
+          40.70908
+        ],
+        "traffic_interval": 321
+      },
+      "start_offset_m": 18.4
+    },
+    {
+      "case": "FDR north",
+      "departure": "2024-06-18T17:30:00-04:00",
+      "end_offset_m": 21.9,
+      "original": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 481.664,
+        "same_path_base_seconds": 481.664,
+        "sensors": [],
+        "unmonitored_seconds": 481.664
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 481.664,
+        "same_path_base_seconds": 481.664,
+        "sensors": [],
+        "unmonitored_seconds": 481.664,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.97466,
+          40.73691
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.9959,
+          40.70908
+        ],
+        "traffic_interval": 357
+      },
+      "start_offset_m": 18.4
+    },
+    {
+      "case": "FDR north",
+      "departure": "2024-06-18T22:00:00-04:00",
+      "end_offset_m": 21.9,
+      "original": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 481.664,
+        "same_path_base_seconds": 481.664,
+        "sensors": [],
+        "unmonitored_seconds": 481.664
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 481.664,
+        "same_path_base_seconds": 481.664,
+        "sensors": [],
+        "unmonitored_seconds": 481.664,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.97466,
+          40.73691
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.9959,
+          40.70908
+        ],
+        "traffic_interval": 375
+      },
+      "start_offset_m": 18.4
+    },
+    {
+      "case": "FDR south",
+      "departure": "2024-06-18T03:30:00-04:00",
+      "end_offset_m": 11.6,
+      "original": {
+        "covered_fraction": 0.51025,
+        "matched_metres": 2306.17,
+        "same_path_adjusted_seconds": 410.746,
+        "same_path_base_seconds": 406.762,
+        "sensors": [
+          4616333
+        ],
+        "unmonitored_seconds": 255.034
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.51025,
+        "matched_metres": 2306.17,
+        "same_path_adjusted_seconds": 410.746,
+        "same_path_base_seconds": 406.762,
+        "sensors": [
+          4616333
+        ],
+        "unmonitored_seconds": 255.034,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.99593,
+          40.70914
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.97477,
+          40.73697
+        ],
+        "traffic_interval": 301
+      },
+      "start_offset_m": 11.4
+    },
+    {
+      "case": "FDR south",
+      "departure": "2024-06-18T08:30:00-04:00",
+      "end_offset_m": 11.6,
+      "original": {
+        "covered_fraction": 0.51025,
+        "matched_metres": 2306.17,
+        "same_path_adjusted_seconds": 424.101,
+        "same_path_base_seconds": 406.762,
+        "sensors": [
+          4616333
+        ],
+        "unmonitored_seconds": 255.034
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.51025,
+        "matched_metres": 2306.17,
+        "same_path_adjusted_seconds": 424.101,
+        "same_path_base_seconds": 406.762,
+        "sensors": [
+          4616333
+        ],
+        "unmonitored_seconds": 255.034,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.99593,
+          40.70914
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.97477,
+          40.73697
+        ],
+        "traffic_interval": 321
+      },
+      "start_offset_m": 11.4
+    },
+    {
+      "case": "FDR south",
+      "departure": "2024-06-18T17:30:00-04:00",
+      "end_offset_m": 11.6,
+      "original": {
+        "covered_fraction": 0.51025,
+        "matched_metres": 2306.17,
+        "same_path_adjusted_seconds": 518.007,
+        "same_path_base_seconds": 406.762,
+        "sensors": [
+          4616333
+        ],
+        "unmonitored_seconds": 255.034
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.51025,
+        "matched_metres": 2306.17,
+        "same_path_adjusted_seconds": 518.007,
+        "same_path_base_seconds": 406.762,
+        "sensors": [
+          4616333
+        ],
+        "unmonitored_seconds": 255.034,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.99593,
+          40.70914
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.97477,
+          40.73697
+        ],
+        "traffic_interval": 357
+      },
+      "start_offset_m": 11.4
+    },
+    {
+      "case": "FDR south",
+      "departure": "2024-06-18T22:00:00-04:00",
+      "end_offset_m": 11.6,
+      "original": {
+        "covered_fraction": 0.51025,
+        "matched_metres": 2306.17,
+        "same_path_adjusted_seconds": 434.325,
+        "same_path_base_seconds": 406.762,
+        "sensors": [
+          4616333
+        ],
+        "unmonitored_seconds": 255.034
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.51025,
+        "matched_metres": 2306.17,
+        "same_path_adjusted_seconds": 434.325,
+        "same_path_base_seconds": 406.762,
+        "sensors": [
+          4616333
+        ],
+        "unmonitored_seconds": 255.034,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.99593,
+          40.70914
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.97477,
+          40.73697
+        ],
+        "traffic_interval": 375
+      },
+      "start_offset_m": 11.4
+    },
+    {
+      "case": "Van Wyck south",
+      "departure": "2024-06-18T03:30:00-04:00",
+      "end_offset_m": 13.0,
+      "original": {
+        "covered_fraction": 0.76845,
+        "matched_metres": 5271.56,
+        "same_path_adjusted_seconds": 425.813,
+        "same_path_base_seconds": 420.171,
+        "sensors": [
+          4616259,
+          4616272
+        ],
+        "unmonitored_seconds": 154.026
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.76845,
+        "matched_metres": 5271.56,
+        "same_path_adjusted_seconds": 425.813,
+        "same_path_base_seconds": 420.171,
+        "sensors": [
+          4616259,
+          4616272
+        ],
+        "unmonitored_seconds": 154.026,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.80181,
+          40.67445
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.83298,
+          40.72792
+        ],
+        "traffic_interval": 301
+      },
+      "start_offset_m": 17.7
+    },
+    {
+      "case": "Van Wyck south",
+      "departure": "2024-06-18T08:30:00-04:00",
+      "end_offset_m": 13.0,
+      "original": {
+        "covered_fraction": 0.76845,
+        "matched_metres": 5271.56,
+        "same_path_adjusted_seconds": 1075.582,
+        "same_path_base_seconds": 420.171,
+        "sensors": [
+          4616259,
+          4616272
+        ],
+        "unmonitored_seconds": 154.026
+      },
+      "reduction_seconds": 196.912,
+      "reoptimized": {
+        "covered_fraction": 0.27845,
+        "matched_metres": 1910.28,
+        "same_path_adjusted_seconds": 878.67,
+        "same_path_base_seconds": 662.785,
+        "sensors": [
+          4616259,
+          4616272
+        ],
+        "unmonitored_seconds": 564.705,
+        "unmonitored_tie_multiplier": 1.4795
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.80181,
+          40.67445
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.83298,
+          40.72792
+        ],
+        "traffic_interval": 321
+      },
+      "start_offset_m": 17.7
+    },
+    {
+      "case": "Van Wyck south",
+      "departure": "2024-06-18T17:30:00-04:00",
+      "end_offset_m": 13.0,
+      "original": {
+        "covered_fraction": 0.76845,
+        "matched_metres": 5271.56,
+        "same_path_adjusted_seconds": 1049.432,
+        "same_path_base_seconds": 420.171,
+        "sensors": [
+          4616259,
+          4616272
+        ],
+        "unmonitored_seconds": 154.026
+      },
+      "reduction_seconds": 160.775,
+      "reoptimized": {
+        "covered_fraction": 0.05496,
+        "matched_metres": 406.21,
+        "same_path_adjusted_seconds": 888.657,
+        "same_path_base_seconds": 850.018,
+        "sensors": [
+          4616272
+        ],
+        "unmonitored_seconds": 829.707,
+        "unmonitored_tie_multiplier": 1.2379
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.80181,
+          40.67445
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.83298,
+          40.72792
+        ],
+        "traffic_interval": 357
+      },
+      "start_offset_m": 17.7
+    },
+    {
+      "case": "Van Wyck south",
+      "departure": "2024-06-18T22:00:00-04:00",
+      "end_offset_m": 13.0,
+      "original": {
+        "covered_fraction": 0.76845,
+        "matched_metres": 5271.56,
+        "same_path_adjusted_seconds": 678.916,
+        "same_path_base_seconds": 420.171,
+        "sensors": [
+          4616259,
+          4616272
+        ],
+        "unmonitored_seconds": 154.026
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.76845,
+        "matched_metres": 5271.56,
+        "same_path_adjusted_seconds": 678.916,
+        "same_path_base_seconds": 420.171,
+        "sensors": [
+          4616259,
+          4616272
+        ],
+        "unmonitored_seconds": 154.026,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.80181,
+          40.67445
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.83298,
+          40.72792
+        ],
+        "traffic_interval": 375
+      },
+      "start_offset_m": 17.7
+    },
+    {
+      "case": "Cross Island north",
+      "departure": "2024-06-18T03:30:00-04:00",
+      "end_offset_m": 124.4,
+      "original": {
+        "covered_fraction": 0.58971,
+        "matched_metres": 5087.08,
+        "same_path_adjusted_seconds": 722.848,
+        "same_path_base_seconds": 719.499,
+        "sensors": [
+          4616351,
+          4616352
+        ],
+        "unmonitored_seconds": 451.74
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.58971,
+        "matched_metres": 5087.08,
+        "same_path_adjusted_seconds": 722.848,
+        "same_path_base_seconds": 719.499,
+        "sensors": [
+          4616351,
+          4616352
+        ],
+        "unmonitored_seconds": 451.74,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.74885,
+          40.75855
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.72839,
+          40.71167
+        ],
+        "traffic_interval": 301
+      },
+      "start_offset_m": 12.2
+    },
+    {
+      "case": "Cross Island north",
+      "departure": "2024-06-18T08:30:00-04:00",
+      "end_offset_m": 124.4,
+      "original": {
+        "covered_fraction": 0.58971,
+        "matched_metres": 5087.08,
+        "same_path_adjusted_seconds": 1071.422,
+        "same_path_base_seconds": 719.499,
+        "sensors": [
+          4616351,
+          4616352
+        ],
+        "unmonitored_seconds": 451.74
+      },
+      "reduction_seconds": 156.893,
+      "reoptimized": {
+        "covered_fraction": 0.00799,
+        "matched_metres": 77.91,
+        "same_path_adjusted_seconds": 914.529,
+        "same_path_base_seconds": 911.993,
+        "sensors": [
+          4616352
+        ],
+        "unmonitored_seconds": 907.892,
+        "unmonitored_tie_multiplier": 1.3439
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.74885,
+          40.75855
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.72839,
+          40.71167
+        ],
+        "traffic_interval": 321
+      },
+      "start_offset_m": 12.2
+    },
+    {
+      "case": "Cross Island north",
+      "departure": "2024-06-18T17:30:00-04:00",
+      "end_offset_m": 124.4,
+      "original": {
+        "covered_fraction": 0.58971,
+        "matched_metres": 5087.08,
+        "same_path_adjusted_seconds": 743.501,
+        "same_path_base_seconds": 719.499,
+        "sensors": [
+          4616351,
+          4616352
+        ],
+        "unmonitored_seconds": 451.74
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.58971,
+        "matched_metres": 5087.08,
+        "same_path_adjusted_seconds": 743.501,
+        "same_path_base_seconds": 719.499,
+        "sensors": [
+          4616351,
+          4616352
+        ],
+        "unmonitored_seconds": 451.74,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.74885,
+          40.75855
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.72839,
+          40.71167
+        ],
+        "traffic_interval": 357
+      },
+      "start_offset_m": 12.2
+    },
+    {
+      "case": "Cross Island north",
+      "departure": "2024-06-18T22:00:00-04:00",
+      "end_offset_m": 124.4,
+      "original": {
+        "covered_fraction": 0.58971,
+        "matched_metres": 5087.08,
+        "same_path_adjusted_seconds": 758.045,
+        "same_path_base_seconds": 719.499,
+        "sensors": [
+          4616351,
+          4616352
+        ],
+        "unmonitored_seconds": 451.74
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.58971,
+        "matched_metres": 5087.08,
+        "same_path_adjusted_seconds": 758.045,
+        "same_path_base_seconds": 719.499,
+        "sensors": [
+          4616351,
+          4616352
+        ],
+        "unmonitored_seconds": 451.74,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.74885,
+          40.75855
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.72839,
+          40.71167
+        ],
+        "traffic_interval": 375
+      },
+      "start_offset_m": 12.2
+    },
+    {
+      "case": "Midtown",
+      "departure": "2024-06-18T03:30:00-04:00",
+      "end_offset_m": 62.9,
+      "original": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 136.413,
+        "same_path_base_seconds": 136.413,
+        "sensors": [],
+        "unmonitored_seconds": 136.413
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 136.413,
+        "same_path_base_seconds": 136.413,
+        "sensors": [],
+        "unmonitored_seconds": 136.413,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.9772,
+          40.7527
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.9857,
+          40.7484
+        ],
+        "traffic_interval": 301
+      },
+      "start_offset_m": 61.4
+    },
+    {
+      "case": "Midtown",
+      "departure": "2024-06-18T08:30:00-04:00",
+      "end_offset_m": 62.9,
+      "original": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 136.413,
+        "same_path_base_seconds": 136.413,
+        "sensors": [],
+        "unmonitored_seconds": 136.413
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 136.413,
+        "same_path_base_seconds": 136.413,
+        "sensors": [],
+        "unmonitored_seconds": 136.413,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.9772,
+          40.7527
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.9857,
+          40.7484
+        ],
+        "traffic_interval": 321
+      },
+      "start_offset_m": 61.4
+    },
+    {
+      "case": "Midtown",
+      "departure": "2024-06-18T17:30:00-04:00",
+      "end_offset_m": 62.9,
+      "original": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 136.413,
+        "same_path_base_seconds": 136.413,
+        "sensors": [],
+        "unmonitored_seconds": 136.413
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 136.413,
+        "same_path_base_seconds": 136.413,
+        "sensors": [],
+        "unmonitored_seconds": 136.413,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.9772,
+          40.7527
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.9857,
+          40.7484
+        ],
+        "traffic_interval": 357
+      },
+      "start_offset_m": 61.4
+    },
+    {
+      "case": "Midtown",
+      "departure": "2024-06-18T22:00:00-04:00",
+      "end_offset_m": 62.9,
+      "original": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 136.413,
+        "same_path_base_seconds": 136.413,
+        "sensors": [],
+        "unmonitored_seconds": 136.413
+      },
+      "reduction_seconds": 0.0,
+      "reoptimized": {
+        "covered_fraction": 0.0,
+        "matched_metres": 0.0,
+        "same_path_adjusted_seconds": 136.413,
+        "same_path_base_seconds": 136.413,
+        "sensors": [],
+        "unmonitored_seconds": 136.413,
+        "unmonitored_tie_multiplier": null
+      },
+      "request": {
+        "algorithm": "bidirectional",
+        "count": 1,
+        "end": [
+          -73.9772,
+          40.7527
+        ],
+        "scenario": {
+          "avoid_motorways": false,
+          "closed": [],
+          "delays": {},
+          "metric": "time"
+        },
+        "start": [
+          -73.9857,
+          40.7484
+        ],
+        "traffic_interval": 375
+      },
+      "start_offset_m": 61.4
+    }
+  ],
+  "credit": {
+    "counts": "https://data.cityofnewyork.us/d/7ym2-wayt",
+    "name": "NYC DOT via NYC Open Data",
+    "speeds": "https://data.cityofnewyork.us/d/i4gi-tjb9",
+    "terms": "https://www.nyc.gov/main/terms-of-use"
+  },
+  "crosswalk": "c950bebd7dfa5674",
+  "improved": 6,
+  "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+  "network": "a8ebee69b5407378",
+  "original_with_observations": 20,
+  "pairs": 28,
+  "study": "Fixed-path sensitivities to the last completed DOT quarter. All travel times are modeled costs."
+}

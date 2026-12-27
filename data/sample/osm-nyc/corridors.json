@@ -1,0 +1,636 @@
+{
+  "ambiguous_arcs": 10,
+  "arcs": 408,
+  "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+  "audit": [
+    {
+      "decision": "unsupported_name",
+      "label": "LINCOLN TUNNEL E SOUTH TUBE - NJ - NY",
+      "link": 4329472
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "LINCOLN TUNNEL W NORTH TUBE NY - NJ",
+      "link": 4329507
+    },
+    {
+      "arcs": 9,
+      "decision": "associated",
+      "heading": "N",
+      "label": "CVE NB GCP - WILLETS PT BLVD",
+      "link": 4362250,
+      "metres": 4456.5,
+      "reversed": true,
+      "street": "Clearview Expressway"
+    },
+    {
+      "arcs": 9,
+      "decision": "associated",
+      "heading": "E",
+      "label": "LIE E 84TH ST - 108TH ST",
+      "link": 4362342,
+      "metres": 1755.8,
+      "reversed": false,
+      "street": "Long Island Expressway"
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "FDR N - TBB E 116TH STREET - MANHATTAN TRUSS",
+      "link": 4456450
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "TBB W - FDR S MANHATTAN TRUSS - E116TH STREET",
+      "link": 4456452
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "TBB N QUEENS ANCHORAGE - MANHATTAN LIFT SPAN",
+      "link": 4456476
+    },
+    {
+      "decision": "no_agreement",
+      "heading": "S",
+      "label": "MDE S TBB EXIT RAMP - QUEENS ANCHORAGE",
+      "link": 4456477,
+      "reversed": true,
+      "street": "Major Deegan Expressway"
+    },
+    {
+      "arcs": 2,
+      "decision": "associated",
+      "heading": "S",
+      "label": "BE S TBB EXIT RAMP - QUEENS ANCHORAGE",
+      "link": 4456478,
+      "metres": 76.1,
+      "reversed": true,
+      "street": "Bruckner Expressway"
+    },
+    {
+      "decision": "ambiguous_direction",
+      "heading": "S",
+      "label": "BE S TBB EXIT RAMP - MANHATTAN LIFT SPAN",
+      "link": 4456479,
+      "street": "Bruckner Expressway"
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "TBB S MANHATTAN LIFT SPAN - QUEENS ANCHORAGE",
+      "link": 4456481
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "BWB S Toll Plaza - Queens Anchorage",
+      "link": 4456496
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "BWB N Queens Anchorage - Toll Plaza",
+      "link": 4456497
+    },
+    {
+      "decision": "no_agreement",
+      "heading": "S",
+      "label": "HRP S Lafayette Ave - BWB S Toll Plaza",
+      "link": 4456498,
+      "reversed": false,
+      "street": "Hutchinson River Parkway"
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "Whitestone Expwy N Exit 14 (Linden Pl) - BWB N Queens Anchorage",
+      "link": 4456500
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "BBT W Toll Plaza - Manhattan Portal",
+      "link": 4456501
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "BBT E Manhattan Portal - Toll Plaza",
+      "link": 4456502
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "TNB N Queens Anchorage - Toll Plaza",
+      "link": 4456505
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "TNB S Toll Plaza - Queens Anchorage",
+      "link": 4456506
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "QMT W Toll Plaza - Manhattan Side",
+      "link": 4456510
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "QMT E Manhattan Side - Toll Plaza",
+      "link": 4456511
+    },
+    {
+      "arcs": 15,
+      "decision": "associated",
+      "heading": "E",
+      "label": "SIE E CLOVE ROAD - FINGERBOARD ROAD",
+      "link": 4616192,
+      "metres": 2478.0,
+      "reversed": false,
+      "street": "Staten Island Expressway"
+    },
+    {
+      "arcs": 13,
+      "decision": "associated",
+      "heading": "E",
+      "label": "SIE E BRADLEY AVENUE - CLOVE ROAD",
+      "link": 4616193,
+      "metres": 2639.5,
+      "reversed": true,
+      "street": "Staten Island Expressway"
+    },
+    {
+      "arcs": 3,
+      "decision": "associated",
+      "heading": "E",
+      "label": "SIE E WOOLEY AVENUE - BRADLEY AVENUE",
+      "link": 4616194,
+      "metres": 621.1,
+      "reversed": true,
+      "street": "Staten Island Expressway"
+    },
+    {
+      "arcs": 13,
+      "decision": "associated",
+      "heading": "E",
+      "label": "SIE E RICHMOND AVENUE - WOOLEY AVENUE",
+      "link": 4616195,
+      "metres": 1650.8,
+      "reversed": false,
+      "street": "Staten Island Expressway"
+    },
+    {
+      "arcs": 6,
+      "decision": "associated",
+      "heading": "E",
+      "label": "SIE E SOUTH AVENUE - RICHMOND AVENUE",
+      "link": 4616197,
+      "metres": 1150.3,
+      "reversed": false,
+      "street": "Staten Island Expressway"
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "WSE N-SIE E SOUTH AVENUE - SOUTH AVENUE",
+      "link": 4616198
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "SIE W - WSE S SOUTH AVENUE - SOUTH AVENUE",
+      "link": 4616199
+    },
+    {
+      "arcs": 12,
+      "decision": "associated",
+      "heading": "W",
+      "label": "SIE W FINGERBOARD ROAD - CLOVE ROAD",
+      "link": 4616206,
+      "metres": 2350.4,
+      "reversed": true,
+      "street": "Staten Island Expressway"
+    },
+    {
+      "arcs": 1,
+      "decision": "associated",
+      "heading": "W",
+      "label": "SIE W BRADLEY AVENUE - WOOLEY AVENUE",
+      "link": 4616208,
+      "metres": 234.3,
+      "reversed": true,
+      "street": "Staten Island Expressway"
+    },
+    {
+      "arcs": 13,
+      "decision": "associated",
+      "heading": "W",
+      "label": "SIE W WOOLEY AVENUE - RICHMOND AVENUE",
+      "link": 4616209,
+      "metres": 1642.5,
+      "reversed": true,
+      "street": "Staten Island Expressway"
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "MLK S - SIE W WALKER STREET - RICHMOND AVENUE",
+      "link": 4616210
+    },
+    {
+      "arcs": 4,
+      "decision": "associated",
+      "heading": "W",
+      "label": "SIE W RICHMOND AVENUE - SOUTH AVENUE",
+      "link": 4616211,
+      "metres": 1141.7,
+      "reversed": false,
+      "street": "Staten Island Expressway"
+    },
+    {
+      "arcs": 7,
+      "decision": "associated",
+      "heading": "N",
+      "label": "GOW N 92ND STREET - 7TH AVENUE",
+      "link": 4616220,
+      "metres": 1650.3,
+      "reversed": false,
+      "street": "Gowanus Expressway"
+    },
+    {
+      "decision": "no_agreement",
+      "heading": "N",
+      "label": "GOW N 9TH STREET - ATLANTIC AVENUE",
+      "link": 4616223,
+      "reversed": false,
+      "street": "Gowanus Expressway"
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "TBB N QUEENS ANCHORAGE - BE N",
+      "link": 4616225
+    },
+    {
+      "arcs": 5,
+      "decision": "associated",
+      "heading": "S",
+      "label": "GOW S 7TH AVENUE - 92ND STREET",
+      "link": 4616226,
+      "metres": 2056.2,
+      "reversed": true,
+      "street": "Gowanus Expressway"
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "I-87 NYST S Exit 1 - MDE S Van Cortlandt Park",
+      "link": 4616228
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "BQE S - GOW S ALTANTIC AVENUE - 9TH STREET",
+      "link": 4616229
+    },
+    {
+      "decision": "ambiguous_direction",
+      "heading": "N",
+      "label": "BE N STRATFORD AVENUE - CASTLE HILL AVE",
+      "link": 4616246,
+      "street": "Bruckner Expressway"
+    },
+    {
+      "arcs": 9,
+      "decision": "associated",
+      "heading": "N",
+      "label": "BE N Castle Hill Avenue - Griswold Ave",
+      "link": 4616247,
+      "metres": 2431.9,
+      "reversed": false,
+      "street": "Bruckner Expressway"
+    },
+    {
+      "arcs": 6,
+      "decision": "associated",
+      "heading": "N",
+      "label": "HRP N LAFAYETTE AVENUE - E TREMONT AVENUE",
+      "link": 4616250,
+      "metres": 1108.7,
+      "reversed": true,
+      "street": "Hutchinson River Parkway"
+    },
+    {
+      "arcs": 17,
+      "decision": "associated",
+      "heading": "N",
+      "label": "BRP N WATSON AVENUE - FORDHAM ROAD",
+      "link": 4616252,
+      "metres": 3033.3,
+      "reversed": true,
+      "street": "Bronx River Parkway"
+    },
+    {
+      "arcs": 44,
+      "decision": "associated",
+      "heading": "N",
+      "label": "BQE N ATLANTIC AVENUE - LEONARD STREET",
+      "link": 4616257,
+      "metres": 6235.4,
+      "reversed": false,
+      "street": "Brooklyn-Queens Expressway"
+    },
+    {
+      "arcs": 9,
+      "decision": "associated",
+      "heading": "S",
+      "label": "VWE S MP6.39 (Exit 11 Jewel Ave) - MP4.63 (Exit 6 Jamaica Ave)",
+      "link": 4616259,
+      "metres": 2438.6,
+      "reversed": false,
+      "street": "Van Wyck Expressway"
+    },
+    {
+      "decision": "ambiguous_direction",
+      "heading": "S",
+      "label": "BE S CASTLE HILL AVENUE - STRATFORD AVENUE",
+      "link": 4616260,
+      "street": "Bruckner Expressway"
+    },
+    {
+      "decision": "ambiguous_direction",
+      "heading": "S",
+      "label": "BE S Griswold - Castle Hill Avenue",
+      "link": 4616261,
+      "street": "Bruckner Expressway"
+    },
+    {
+      "arcs": 6,
+      "decision": "associated",
+      "heading": "W",
+      "label": "CBE W CASTLE HILL AVENUE - TAYLOR AVENUE",
+      "link": 4616267,
+      "metres": 1378.3,
+      "reversed": false,
+      "street": "Cross Bronx Expressway"
+    },
+    {
+      "arcs": 40,
+      "decision": "associated",
+      "heading": "S",
+      "label": "BQE S LEONARD STREET - ATLANTIC AVENUE",
+      "link": 4616271,
+      "metres": 6775.2,
+      "reversed": true,
+      "street": "Brooklyn-Queens Expressway"
+    },
+    {
+      "arcs": 9,
+      "decision": "associated",
+      "heading": "S",
+      "label": "VWE S MP4.63 (Exit 6 Jamaica Ave) - MP2.66 (Exit 2 Roackaway Blvd)",
+      "link": 4616272,
+      "metres": 2833.0,
+      "reversed": false,
+      "street": "Van Wyck Expressway"
+    },
+    {
+      "decision": "ambiguous_direction",
+      "heading": "S",
+      "label": "VWE S MP2.66 (Exit 2 Rockaway Blvd) - Belt Pkwy E 182nd St",
+      "link": 4616276,
+      "street": "Van Wyck Expressway"
+    },
+    {
+      "arcs": 4,
+      "decision": "associated",
+      "heading": "E",
+      "label": "CBE E CASTLE HILL AVE - BE N WATERBURY AVE",
+      "link": 4616297,
+      "metres": 513.7,
+      "reversed": false,
+      "street": "Cross Bronx Expressway"
+    },
+    {
+      "arcs": 9,
+      "decision": "associated",
+      "heading": "N",
+      "label": "VWE N MP4.63 (Exit 6 - Jamaica Ave) - MP6.39 (Exit 11 Jewel Ave)",
+      "link": 4616298,
+      "metres": 2030.6,
+      "reversed": true,
+      "street": "Van Wyck Expressway"
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "BWB N Toll Plaza - HRP N Lafayatte Ave",
+      "link": 4616305
+    },
+    {
+      "arcs": 12,
+      "decision": "associated",
+      "heading": "E",
+      "label": "CBE E AMSTERDAM AVE(U/LVL) - MORRIS AVE",
+      "link": 4616309,
+      "metres": 1626.7,
+      "reversed": false,
+      "street": "Cross Bronx Expressway"
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "BWB S Queens Anchorage - WSE S Exit 14 (Linden Pl)",
+      "link": 4616312
+    },
+    {
+      "decision": "ambiguous_direction",
+      "heading": "N",
+      "label": "CIP N TNB - Whitestone Expwy S Exit 14 (Linden Pl)",
+      "link": 4616320,
+      "street": "Cross Island Parkway"
+    },
+    {
+      "arcs": 9,
+      "decision": "associated",
+      "heading": "N",
+      "label": "FDR N Catherine Slip - 25th St",
+      "link": 4616328,
+      "metres": 4221.5,
+      "reversed": false,
+      "street": "FDR Drive"
+    },
+    {
+      "arcs": 12,
+      "decision": "associated",
+      "heading": "N",
+      "label": "FDR N 25th - 63rd St",
+      "link": 4616329,
+      "metres": 2604.5,
+      "reversed": false,
+      "street": "FDR Drive"
+    },
+    {
+      "arcs": 19,
+      "decision": "associated",
+      "heading": "S",
+      "label": "FDR S 63rd - 25th St",
+      "link": 4616332,
+      "metres": 3002.6,
+      "reversed": false,
+      "street": "FDR Drive"
+    },
+    {
+      "arcs": 13,
+      "decision": "associated",
+      "heading": "S",
+      "label": "FDR S 25th St - Catherine Slip",
+      "link": 4616333,
+      "metres": 4302.2,
+      "reversed": false,
+      "street": "FDR Drive"
+    },
+    {
+      "arcs": 18,
+      "decision": "associated",
+      "heading": "S",
+      "label": "CIP S LIE - Hempstead Tpk",
+      "link": 4616350,
+      "metres": 4156.1,
+      "reversed": false,
+      "street": "Cross Island Parkway"
+    },
+    {
+      "arcs": 22,
+      "decision": "associated",
+      "heading": "N",
+      "label": "CIP N Hempstead Tpk - LIE",
+      "link": 4616351,
+      "metres": 5780.8,
+      "reversed": false,
+      "street": "Cross Island Parkway"
+    },
+    {
+      "arcs": 11,
+      "decision": "associated",
+      "heading": "S",
+      "label": "CIP S Hempstead Tpk - Laurelton Pkwy @ SSP",
+      "link": 4616352,
+      "metres": 2447.8,
+      "reversed": false,
+      "street": "Cross Island Parkway"
+    },
+    {
+      "decision": "unmatched_name",
+      "heading": "N",
+      "label": "Laurelton Pkwy N @ SSP - CIP N Hempstead Tpk",
+      "link": 4616353,
+      "reversed": false,
+      "street": "Laurelton Parkway"
+    },
+    {
+      "decision": "unmatched_name",
+      "heading": "S",
+      "label": "Laurelton Pkwy S @ SSP - Belt Pkwy W 182nd St",
+      "link": 4616354,
+      "reversed": false,
+      "street": "Laurelton Parkway"
+    },
+    {
+      "arcs": 10,
+      "decision": "associated",
+      "heading": "E",
+      "label": "Belt Pkwy E 182nd St - Laurelton Pkwy N @ SSP",
+      "link": 4616355,
+      "metres": 3841.8,
+      "reversed": false,
+      "street": "Belt Parkway"
+    },
+    {
+      "arcs": 6,
+      "decision": "associated",
+      "heading": "W",
+      "label": "Belt Pkwy W 182nd St - JFK Expressway",
+      "link": 4616356,
+      "metres": 1299.2,
+      "reversed": false,
+      "street": "Belt Parkway"
+    },
+    {
+      "arcs": 1,
+      "decision": "associated",
+      "heading": "W",
+      "label": "Belt Pkwy W JFK Expressway - VWE N Jamaica Ave",
+      "link": 4616357,
+      "metres": 159.4,
+      "reversed": false,
+      "street": "Belt Parkway"
+    },
+    {
+      "arcs": 8,
+      "decision": "associated",
+      "heading": "W",
+      "label": "LIE W 108TH ST - 84TH ST",
+      "link": 4616364,
+      "metres": 1738.5,
+      "reversed": false,
+      "street": "Long Island Expressway"
+    },
+    {
+      "decision": "unsupported_name",
+      "label": "GWB E LOWER LEVEL PLAZA - CBE E LOWER LEVEL AMSTERDAM AVE",
+      "link": 4620298
+    },
+    {
+      "decision": "no_agreement",
+      "heading": "W",
+      "label": "CBE W U/LEV AMSTERDAM AVE - I95 S EXP LNS",
+      "link": 4620310,
+      "reversed": false,
+      "street": "Cross Bronx Expressway"
+    },
+    {
+      "decision": "no_agreement",
+      "heading": "S",
+      "label": "MDE S HARLEM RIVER PARK - GWB W AMSTERDAM AVENUE UPPER LEVEL",
+      "link": 4620314,
+      "reversed": false,
+      "street": "Major Deegan Expressway"
+    },
+    {
+      "decision": "no_agreement",
+      "heading": "S",
+      "label": "MDE S HARLEM RIVER PARK - GWB W AMSTERDAM AVENUE LOWER LEVEL",
+      "link": 4620330,
+      "reversed": false,
+      "street": "Major Deegan Expressway"
+    },
+    {
+      "decision": "no_agreement",
+      "heading": "W",
+      "label": "CBE W MORRIS AVE - GWB W AMSTERDAM AVE (U/LVL)",
+      "link": 4620331,
+      "reversed": true,
+      "street": "Cross Bronx Expressway"
+    },
+    {
+      "arcs": 2,
+      "decision": "associated",
+      "heading": "W",
+      "label": "CBE W MORRIS AVE - GWB W AMSTERDAM AVE (L/LVL)",
+      "link": 4620332,
+      "metres": 166.8,
+      "reversed": true,
+      "street": "Cross Bronx Expressway"
+    }
+  ],
+  "credit": {
+    "counts": "https://data.cityofnewyork.us/d/7ym2-wayt",
+    "name": "NYC DOT via NYC Open Data",
+    "speeds": "https://data.cityofnewyork.us/d/i4gi-tjb9",
+    "terms": "https://www.nyc.gov/main/terms-of-use"
+  },
+  "factor_cap": 4.0,
+  "id": "c950bebd7dfa5674",
+  "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+  "max_gap_m": 25.0,
+  "metres": 88030.3,
+  "min_orientation": 0.4,
+  "min_progress": 0.8,
+  "network": "a8ebee69b5407378",
+  "notice": "Historical DOT corridor slowdown applied to matching OSM main carriageways. Unmatched edges retain class speeds. This is a static scenario, without live navigation or verified edge-level times.",
+  "projected_epsg": 32618,
+  "sha256": "2e71b70027b6f24f2dfd7ac535701409d225240c9c32056b8b8a07271b36c5aa",
+  "status": {
+    "ambiguous_direction": 6,
+    "associated": 37,
+    "no_agreement": 7,
+    "unmatched_name": 2,
+    "unsupported_name": 24
+  },
+  "traffic": "6cf36c93fc5fe26c"
+}

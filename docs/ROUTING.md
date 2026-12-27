@@ -35,3 +35,26 @@ The solver uses parallel cheapest insertion and guided local search in OR-Tools.
 ## Limits
 
 This snapshot is clipped to a study box and to the New York extract, which excludes cross-state alternatives. Clip out entire ways that leave the box. Snap input locations to a junction of the largest strongly connected component within 2 km and report every offset. The great-circle metric uses a spherical Earth. Road-class assumptions are capped by 85% of supported tagged maximum speeds. There is no signal delay, parking cost, live incident feed or direct estimate of demand at a facility. The algorithm supports static driving access, one-ways, selected barriers and simple via-node restrictions. Conditional, complex via-way, vehicle-specific and lane-level rules are incomplete. Do not rely on the study for field navigation, emergency response or current legal access.
+
+## Historical corridor scenarios
+
+The [crosswalk](../data/sample/osm-nyc/corridors.json) is a separate ODbL database. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), using [NYC DOT](https://data.cityofnewyork.us/d/i4gi-tjb9) sensor references. Use the bundled databases together or build both, then run the following commands.
+
+```bash
+geomind spatial link-traffic
+python -m scripts.corridor_study
+```
+
+For a fastest path choose **Routes → Apply historical DOT delays → Load Brooklyn example → Find routes**. The corresponding directions body is shown below. Interval 357 spans 17:15–17:30 EDT on June 18, 2024. Departure follows its completion. Omitting the interval restores class speeds.
+
+```json
+{"start":[-73.94829,40.71773],"end":[-73.99929,40.69158],"traffic_interval":357,"algorithm":"bidirectional","count":3}
+```
+
+Freeze geometry, validate corridor labels against a reviewed abbreviation list and orient each line using the signed projection on its labeled cardinal axis. Require that projection to span at least 40% of line length. In EPSG:32618 compare exact-name motorway or trunk edges of at least 10 m, using seven interior probes from 3% to 97%. Require ≤25 m separation at every probe, monotone progress within 0.5 m and along-line progress of 80–130% of the probed arc. Reject all ten ambiguous arcs. This yielded 408 directed arcs covering 88.03 km across 37 of 76 sensor links. Similarity cannot verify exact detector position, lane or access.
+
+Multiply eligible time costs by the May 85th-percentile speed divided by the last observed speed, clipped to 1–4. Use class speeds for missing and unmatched segments. Retain scenario closures, penalties and restrictions. Freeze the cost field for the whole trip. Each path exposes its covered distance, sensor IDs and time before and after the change. Compare the best adjusted path with the original optimum priced on those same adjusted costs.
+
+[28 cases](../reports/corridor-study.json) cover six selected corridors and a Midtown control at four departure times. Both searches agreed. Original routes intersected observed links in 20 cases and reoptimization improved the modeled cost in six. This convenience sample deliberately includes known corridors. Alternatives can look favourable because they switch to unobserved streets.
+
+In the Brooklyn example the original optimum increases from 507.9 to 1,531.7 modeled seconds with 80.7% of its distance covered. A route of 807.8 seconds has **zero** sensor coverage. If a common multiplier applies to all unmatched time on both fixed paths, they tie at 2.129. This is one plus the adjusted cost difference divided by the additional unmatched seconds. Report that threshold only for positive margins and positive denominators. It is a sensitivity check. No time savings were measured in the field.

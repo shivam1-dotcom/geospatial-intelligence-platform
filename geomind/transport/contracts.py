@@ -36,6 +36,11 @@ class Directions(Request):
     end: Point
     algorithm: Algorithm = "astar"
     count: int = Field(1, ge=1, le=3)
+    traffic_interval: int | None = Field(
+        None,
+        ge=0,
+        description="Last completed 15-minute DOT interval in the traffic replay. Optional time-cost scenario.",
+    )
     scenario: Scenario = Field(default_factory=Scenario)
 
 

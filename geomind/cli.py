@@ -166,6 +166,18 @@ def publish_traffic_command(
     emit(publish(Settings(), study, dest))
 
 
+@spatial_app.command("link-traffic")
+def link_traffic_command(
+    streets: Path = Path("data/sample/osm-nyc"),
+    traffic: Path = Path("data/sample/traffic"),
+) -> None:
+    """Associate qualifying DOT corridors to a separately attributed street database."""
+    from geomind.traffic.corridors import build
+
+    result = build(streets, traffic)
+    emit({k: v for k, v in result.items() if k != "audit"})
+
+
 @data_app.command("weather")
 def weather_command(refresh: bool = False) -> None:
     """Acquire non-commercial historical IFS estimates from Open-Meteo for the NYC study."""

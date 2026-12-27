@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { api, fmt, type Zone } from "@/lib/data";
+import { pct } from "@/lib/study";
 import type { Point } from "@/lib/map";
 import { bounds, saveObject, trackColors, type MapControls } from "@/lib/overlay";
 import {
@@ -25,6 +26,7 @@ import {
   mins,
   modes,
   presets,
+  type Endpoint,
   type Mode,
   type Result,
   type RoadData,
@@ -46,6 +48,8 @@ export function RoutePanel({ show, focus, zones }: MapControls & { zones: Zone[]
   const [points, setPoints] = useState(presets);
   const [target, setTarget] = useState(1);
   const [metric, setMetric] = useState("time");
+  const [historical, setHistorical] = useState(false);
+  const [quarter, setQuarter] = useState(357);
   const [algorithm, setAlgorithm] = useState("bidirectional");
   const [motorways, setMotorways] = useState(false);
   const [category, setCategory] = useState("fuel");
@@ -126,6 +130,8 @@ export function RoutePanel({ show, focus, zones }: MapControls & { zones: Zone[]
     setDisruption(undefined);
     setMotorways(false);
     setMetric("time");
+    setHistorical(false);
+    setQuarter(357);
     setAlgorithm("bidirectional");
     setMinutes(10);
     setCategory("fuel");
@@ -168,7 +174,14 @@ export function RoutePanel({ show, focus, zones }: MapControls & { zones: Zone[]
     try {
       const request =
         mode === "directions"
-          ? { start, end: active[1].point, scenario, algorithm, count: 3 }
+          ? {
+              start,
+              end: active[1].point,
+              scenario,
+              algorithm,
+              count: 3,
+              traffic_interval: historical && metric === "time" ? quarter : undefined,
+            }
           : mode === "nearest"
             ? { start, scenario, category, count: 3 }
             : mode === "isochrone"
@@ -490,6 +503,73 @@ export function RoutePanel({ show, focus, zones }: MapControls & { zones: Zone[]
                       />
                       Avoid motorways
                     </label>
+                    {mode === "directions" && metric === "time" && context?.traffic && (
+                      <>
+                        <label className="road-avoid">
+                          <input
+                            type="checkbox"
+                            checked={historical}
+                            onChange={(e) => {
+                              setHistorical(e.target.checked);
+                              clear();
+                            }}
+                          />
+                          Apply historical DOT delays
+                        </label>
+                        {historical && (
+                          <div className="analysis traffic-control">
+                            <label className="study-field">
+                              Departure ·{" "}
+                              {new Date(
+                                Date.parse(context.traffic.start) + (quarter + 1) * 900000,
+                              ).toLocaleString("en-GB", {
+                                timeZone: "America/New_York",
+                                month: "short",
+                                day: "numeric",
+                                hour: "2-digit",
+                                minute: "2-digit",
+                                year: "numeric",
+                              })}{" "}
+                              ET
+                              <input
+                                type="range"
+                                aria-label="Traffic departure"
+                                min={0}
+                                max={context.traffic.steps - 1}
+                                value={quarter}
+                                onChange={(e) => {
+                                  setQuarter(+e.target.value);
+                                  clear();
+                                }}
+                              />
+                            </label>
+                            <p>
+                              Prior quarter on {context.traffic.sensors} matched corridors. Other
+                              streets keep their class speeds.
+                            </p>
+                            <button
+                              className="text-action"
+                              type="button"
+                              onClick={() => {
+                                const pair: Endpoint[] = [
+                                  { id: "Leonard Street", point: [-73.94829, 40.71773] },
+                                  { id: "Atlantic Avenue", point: [-73.99929, 40.69158] },
+                                ];
+                                setPoints([...pair, ...presets.slice(2)]);
+                                setQuarter(357);
+                                setDisruption(undefined);
+                                setMotorways(false);
+                                setTarget(1);
+                                clear();
+                                focus(bounds(pair.map((p) => p.point)));
+                              }}
+                            >
+                              Load Brooklyn example
+                            </button>
+                          </div>
+                        )}
+                      </>
+                    )}
                     {disruption && (
                       <div className="row caution">
                         {disruption.step.name} ·{" "}
@@ -569,8 +649,8 @@ export function RoutePanel({ show, focus, zones }: MapControls & { zones: Zone[]
       <section className="section">
         <h3>Driving assumptions</h3>
         <p>
-          Static speeds by road class. Stops snap to junctions. Excludes walking, live conditions
-          and some turn restrictions. Use for historical analysis only.
+          Base speeds by road class. Stops snap to junctions. Excludes walking, live conditions and
+          some turn restrictions. Use for historical analysis only.
         </p>
         <p>
           <a
@@ -652,6 +732,29 @@ function RoadResults({
           </div>
           {result.mode === "directions" && selected && (
             <>
+              {result.traffic && selected.traffic && (
+                <div className="analysis traffic-control">
+                  <h3>Sensor coverage</h3>
+                  <p>
+                    {pct(selected.traffic.covered_fraction, 1)} of selected path ·{" "}
+                    {fmt(selected.traffic.sensors.length)} sensor links
+                  </p>
+                  <p>
+                    Original best path ·{" "}
+                    {mins(result.traffic.unadjusted_choice.same_path_base_seconds)} base,{" "}
+                    {mins(result.traffic.unadjusted_choice.same_path_adjusted_seconds)} adjusted.
+                    Observations cover {pct(result.traffic.unadjusted_choice.covered_fraction, 1)}{" "}
+                    of its distance.
+                  </p>
+                  {selected.traffic.unmonitored_tie_multiplier != null && (
+                    <p className="caution">
+                      The two paths tie if all unmeasured portions take{" "}
+                      {fmt(selected.traffic.unmonitored_tie_multiplier, 2)}× as long.
+                    </p>
+                  )}
+                  <p>{result.notice}</p>
+                </div>
+              )}
               <p>
                 Snap offsets {fmt(result.start.offset_m)} m and {fmt(result.end.offset_m)} m ·{" "}
                 {fmt(selected.expanded)} states searched.

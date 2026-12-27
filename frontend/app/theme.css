@@ -2235,3 +2235,15 @@ button.domain-pin:not(:disabled):hover {
   display: block;
   margin: 5px 0;
 }
+
+.traffic-control {
+  padding: 12px 14px;
+  background: #132333;
+  border: 1px solid #293e53;
+  border-radius: 9px;
+  margin: 12px 0;
+}
+.traffic-control .study-field,
+.traffic-control h3 {
+  margin: 0;
+}

@@ -7,12 +7,23 @@ export type Mode = keyof typeof modes;
 export type Endpoint = { id: string; point: Point };
 export type RoadData = {
   available: boolean;
+  traffic?: { start: string; steps: number; arcs: number; sensors: number; notice: string } | null;
   as_of: string;
   directed_edges: number;
   categories: Record<string, number>;
 };
 export type Step = { way: number; name: string; seconds: number; metres: number };
+type Support = {
+  covered_fraction: number;
+  matched_metres: number;
+  sensors: number[];
+  unmonitored_seconds: number;
+  same_path_base_seconds: number;
+  same_path_adjusted_seconds: number;
+  unmonitored_tie_multiplier?: number | null;
+};
 export type Trip = {
+  traffic?: Support;
   geometry?: LineString;
   metres: number;
   seconds: number;
@@ -48,7 +59,16 @@ type Base = {
 };
 export type Result = Base &
   (
-    | { mode: "directions"; end: { point: Point; offset_m: number }; routes: Trip[] }
+    | {
+        mode: "directions";
+        end: { point: Point; offset_m: number };
+        routes: Trip[];
+        traffic?: {
+          departure: string;
+          credit: { speeds: string; name: string };
+          unadjusted_choice: Support;
+        };
+      }
     | { mode: "nearest"; eligible: number; mapped: number; places: Place[] }
     | {
         mode: "isochrone";
@@ -104,6 +124,10 @@ export function draw(
       tour: "Delivery tour",
     }[mode],
     osm: true,
+    credit:
+      result?.mode === "directions" && result.traffic
+        ? { name: result.traffic.credit.name, url: result.traffic.credit.speeds }
+        : undefined,
     pins,
     routes,
     exportData: run,

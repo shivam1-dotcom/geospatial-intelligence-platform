@@ -76,3 +76,21 @@ test("phone can pick a destination and preserve the result when expanding the ma
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   ).toBeTruthy();
 });
+
+test("retrospective traffic exposes sensor gaps and the fixed-path tie", async ({ page }) => {
+  await page.goto("/");
+  const click = (name: string) => page.getByRole("button", { name, exact: true }).click();
+  await click("Routes");
+  await page.getByLabel("Apply historical DOT delays").check();
+  await click("Load Brooklyn example");
+  const req = page.waitForResponse((r) => r.url().endsWith("/routes/directions"));
+  await click("Find routes");
+  const data = await (await req).json();
+  expect(data.traffic.departure).toBe("2024-06-18T17:30:00-04:00");
+  expect(data.traffic.unadjusted_choice.covered_fraction).toBeGreaterThan(0.8);
+  expect(data.routes[0].traffic.covered_fraction).toBe(0);
+  await expect(page.locator(".results-area")).toContainText("The two paths tie");
+  await expect(page.locator(".attribution")).toContainText("NYC DOT");
+  await page.getByLabel("Traffic departure").fill("280");
+  await expect(page.locator(".results-area")).toHaveCount(0);
+});

@@ -25,3 +25,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Four traffic learning tests and six replay tests passed on CPU. Checked causal lags, unchanging historical features and calibration under later perturbation, partial-neighbour support, training-only clustering, effect decay, both neural weight reloads, hourly coverage, hash failures, API validation and numerical agreement on all published sensor series. The only cross-run difference in scores was at most 5.83e-11 seconds in daily forest sums. The FastAPI test client emitted an upstream HTTPX deprecation warning.
 
 - `frontend/e2e/traffic.spec.ts` passed against the local production export with Chrome. Manually reviewed the [rendered screen](docs/screens/traffic.png) and the linked sensor's interval, model and geography.
+
+- Nine road integration tests passed, including the seven-probe direction check, unsupported labels, missing intervals, closed edges, upper cap, tie equation and isolation of per-request costs. The four Chrome routing and traffic cases exercised directions, restrictions, reach, tour, phone input, historical presets, scenario clearing and export.
