@@ -25,6 +25,7 @@ dependencies = [
   "tzdata>=2025.1",
   "typer>=0.16,<1",
   "httpx>=0.28,<0.29",
+  "pillow>=11.2,<13",
   "pydantic-settings>=2.8,<3",
   "fastapi>=0.120,<1",
   "uvicorn[standard]>=0.34,<1",
@@ -49,7 +50,6 @@ streets = [
     "osmnx>=2.0.2,<3",
 ]
 raster = [
-    "pillow>=11.2,<13",
     "rasterio>=1.4.4,<1.6",
 ]
 

@@ -45,3 +45,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Six spatial evaluation cases exercise paired date exclusion, 1.28 km separation, normalization guards, irregular overlapping windows, unavailable labels, threshold ties and tree serialization. For the fitted forest, 8,471 vectors matched the sklearn probabilities to a maximum difference of 1.67 × 10⁻¹⁵.
 
 - Five neural imagery tests passed on CPU. They independently checked all eight orientations and each of four networks for output geometry, missing-label gradients, finite parameter gradients, strict safetensors reloads and, for paired change, symmetry under swapping dates.
+
+- Regional imagery · 30 tests passed covering catalog contracts, masks and ratios, spatial separation, five architectures, reload and symmetry, regional comparisons, raster encoding, nearest-cell inspection, hash verification and HTTP caching. The [independent coordinate audit](reports/atlas-check.json) found zero disagreements after correcting the display transform. Static checks passed for 105 Python service and library files.

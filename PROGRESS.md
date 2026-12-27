@@ -174,3 +174,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Implemented and gradient-tested U-Net, DeepLabV3+, SegFormer and the shared-weight Siamese network. Fitted [U-Net](reports/satellite/unet.json) and replayed its saved weights on held-out input. The initial post-classification change result had only 5.4% precision. A high land-cover score cannot establish reliable change detection.
 
 - All four segmenters completed. The [compact SegFormer](reports/satellite/segformer.json) had the best stitched validation score (0.8754). Preserved the CPU fits, including [DeepLabV3+](reports/satellite/deeplabv3plus.json), with reload checks. Continuing with paired change and regional inference.
+
+- Completed the Siamese fit, verified both selected weights by replaying held-out predictions, and exported [regional review areas](reports/imagery.json). The class difference baseline led on change F1. Net built direction remains unresolved. A coordinate audit caught approximate reprojection errors in the browser images. The replacement exact centre lookup passed [all four checks](reports/atlas-check.json). The 30-layer API runs without GDAL or Torch.

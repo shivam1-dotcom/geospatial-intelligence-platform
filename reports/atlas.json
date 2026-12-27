@@ -1,0 +1,49 @@
+{
+  "atlas": "46ace2103f63adc5",
+  "bytes": 18836738,
+  "centre_check": {
+    "col": 767,
+    "id": "46ace2103f63adc5",
+    "notice": "Nearest display cell. Values use the published display bins. Blanks mean unavailable.",
+    "row": 768,
+    "sample": [
+      -73.96873064912141,
+      40.76310283882357
+    ],
+    "selected": [
+      -73.96861079496612,
+      40.76319396833276
+    ],
+    "values": {
+      "change": 0.06,
+      "classification-2018": "Built",
+      "classification-2023": "Built",
+      "delta": 0.1,
+      "evi-2018": 0.0,
+      "evi-2023": 0.025,
+      "ndbi-2018": 0.1,
+      "ndbi-2023": 0.15,
+      "ndvi-2018": -0.025,
+      "ndvi-2023": 0.075,
+      "ndwi-2018": 0.1,
+      "ndwi-2023": -0.075,
+      "reference-2018": "Built",
+      "reference-2023": "Built",
+      "review": "No signal",
+      "source-2018": "2018-08-16",
+      "source-2023": "2023-08-20",
+      "split": null,
+      "strength-2018": 1.0,
+      "strength-2023": 0.99,
+      "surface-2018": 37.5,
+      "surface-2023": 29.0,
+      "surface-2024": 28.0,
+      "uncertainty-2018": 4.1,
+      "uncertainty-2023": 4.9,
+      "uncertainty-2024": 4.3
+    }
+  },
+  "planes": 30,
+  "seconds": 21.39938550000079,
+  "study": "0ee1af4bb1513420"
+}

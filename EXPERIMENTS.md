@@ -158,3 +158,9 @@ Each row uses all 800,028 labelled date-pixels in four held-out geographic cores
 | [SegFormer](reports/satellite/segformer.json) | 0.8754 | 0.8756 | 0.6949 |
 
 Selected the compact SegFormer by stitched validation mean IoU. Its test water and built IoUs were 0.9572 and 0.9748. The weakest category remained vegetation, at 0.7941 precision and 0.8476 recall. Independently comparing the two predicted maps produced only 0.1496 F1 for reference transitions. The reference and the inputs share a satellite source, so independent survey accuracy remains unknown.
+
+### Paired change and review
+
+The [Siamese model](reports/satellite/siamese.json) froze its validation threshold at 0.502. On the [same 394,894 held-out pairs](reports/imagery.json), 2,500 changed in the reference. Positive-class F1 was 0 for always-stable, 0.0179 for spectral differencing, 0.1204 for Siamese, 0.1496 for comparing class maps and 0.0885 for agreement between both model signals. Accuracy alone rewards always-stable at 99.37%.
+
+The exploratory vegetation-to-built rule combines agreement, primary dates and contiguous groups of at least four cells. Of 213 flagged test cells, 66 matched the reference (31.0% precision, 7.4% recall of 890). The full grid produced 142 review groups covering 198.6 ha. On the 2,280,198 cells shared by predictions and annual labels across both dates, net built estimates differ in sign (+11.2912 versus −0.4820 km²). These observations support visual review only. Independent validation would require other labels, regions and years.

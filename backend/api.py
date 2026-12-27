@@ -274,6 +274,7 @@ def create_app(
 
     from backend.planning import routes as planning_routes
     from backend.reports import routes as report_routes
+    from backend.satellite import routes as satellite_routes
     from backend.sites import routes as site_routes
     from backend.streets import routes as street_routes
     from backend.traffic import routes as traffic_routes
@@ -287,6 +288,9 @@ def create_app(
         )
     )
     api.include_router(traffic_routes(traffic))
+    api.include_router(
+        satellite_routes(Path(os.getenv("GEOMIND_IMAGERY", str(ROOT / "data/sample/imagery"))))
+    )
     api.include_router(
         site_routes(
             Path(os.getenv("GEOMIND_SITES", str(ROOT / "data/sample/osm-nyc/sites"))),

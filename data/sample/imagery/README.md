@@ -1,0 +1,5 @@
+# Offline map images
+
+These 30 co-registered layers support comparison in a browser and nearest-cell inspection. The [manifest](manifest.json) records image hashes, bounds, dates, scales, clipping, evaluation and credits. The [reproduction guide](../../../docs/IMAGERY.md) explains where to get the analytical GeoTIFFs. The indexed PNGs intentionally quantize display values. The natural and false-colour WebP images use a common contrast curve per band combination and lossy compression.
+
+Contains modified Copernicus Sentinel data 2018, 2023. The annual reference is adapted from [Impact Observatory, Microsoft and Esri](https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Landsat imagery courtesy of the U.S. Geological Survey. Processing includes clipping, reprojection, masking, compositing, class aggregation, model fitting, derived indices and colour mapping. See [source identities and terms](../../../DATA_SOURCES.md).

@@ -5,3 +5,5 @@ Completed taxi records omit unserved requests and vehicle availability. Monthly 
 - [Historical corridor routing](docs/ROUTING.md#historical-corridor-scenarios) has selective sensor coverage, an assumed street-speed baseline and no independent lane ground truth. A shortcut can switch to streets with no observations. Compare coverage and the reported sensitivity before drawing conclusions.
 
 The imagery study covers a regional square crossing administrative boundaries. The annual reference is model-derived from related imagery. Seasonal and radiometric differences, mixed pixels, shadows, clouds and imperfect reference maps can all produce apparent changes. Never infer construction permits, turnover or individual objects below image support. Surface temperature and ambient air temperature are different quantities.
+
+- The [cover models](models/satellite) agree reasonably well with related annual maps on homogeneous classes. The change detectors miss most reference transitions. Predicted and reference net built area move in opposite directions on identical support. Treat the review clusters as hypotheses only.

@@ -108,8 +108,8 @@ def train_images(
     report_dir: Path = Path("reports/satellite"),
 ) -> None:
     """Fit random_forest, unet, deeplabv3plus, segformer or siamese on separated geographic cores."""
-    from geomind.satellite.split import describe
     from geomind.io import write_json
+    from geomind.satellite.split import describe
 
     cfg = Settings()
     if model == "random_forest":
@@ -134,6 +134,22 @@ def train_images(
     emit({k: fit[k] for k in ("name", "split", "sha256", "seconds")})
 
 
+@satellite_app.command("analyse")
+def analyse_imagery(
+    model_dir: Path = Path("models/satellite"),
+    report_dir: Path = Path("reports/satellite"),
+    output: Path = Path("reports/imagery.json"),
+) -> None:
+    """Select on validation, replay the spatial holdout and write georeferenced predictions."""
+    from geomind.io import write_json
+    from geomind.satellite.study import run
+
+    cfg = Settings()
+    report = run(cfg.home, model_dir, report_dir, cfg.threads)
+    write_json(output, report)
+    emit({k: report[k] for k in ("id", "selected", "validation", "seconds")})
+
+
 @satellite_app.command("clip")
 def imagery_clip(
     raster: Path, area: Path, out: Path, band: list[str] | None = typer.Option(None)
@@ -143,6 +159,19 @@ def imagery_clip(
     from geomind.satellite.grid import clip
 
     emit(clip(raster, read_json(area), out, band or []))
+
+
+@satellite_app.command("publish")
+def satellite_publish(
+    dest: Path = Path("data/sample/imagery"), output: Path = Path("reports/atlas.json")
+) -> None:
+    """Export local offline map layers. No external upload."""
+    from geomind.io import write_json
+    from geomind.satellite.render import run
+
+    result = run(Settings().home, dest)
+    write_json(output, result)
+    emit(result)
 
 
 @spatial_app.command("build-zones")

@@ -1,0 +1,24 @@
+{
+  "archive": "46ace2103f63adc5",
+  "layers": {
+    "classification-2018": {
+      "disagreements": 0,
+      "valid": 966
+    },
+    "ndvi-2023": {
+      "disagreements": 0,
+      "valid": 962
+    },
+    "review": {
+      "disagreements": 0,
+      "valid": 957
+    },
+    "surface-2024": {
+      "disagreements": 0,
+      "valid": 959
+    }
+  },
+  "requested": 1000,
+  "sampled": 974,
+  "seed": 42
+}

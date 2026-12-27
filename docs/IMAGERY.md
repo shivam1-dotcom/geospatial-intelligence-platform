@@ -65,3 +65,27 @@ The [architectures](../geomind/satellite/vision.py) are compact implementations 
 Train with fixed seed 42 and batches of eight 64 × 64 patches. Apply a common random quarter turn and reflection to all bands, dates and targets. Use inverse square-root class frequency in cross-entropy. For paired change add 0.3 times the soft foreground Dice loss. AdamW uses weight decay 0.001 and a cosine learning-rate schedule. Choose checkpoints using non-overlapping validation patches, with four epochs of patience and a ceiling of twelve. Re-evaluate the chosen weights on overlapping windows, blending probabilities with a separable Hann taper bounded below at 0.05 and a 32-cell step. Use the stitched validation results for model selection. In paired detection choose the positive-class F1 threshold on stitched validation only, then freeze it. No test tile contributes pixels to a validation prediction.
 
 Each fit publishes a [machine-readable report](../reports/satellite) and lossless numerical weights. The tests include date-exchange symmetry, alignment under rotations and reflections, ignored pixels, backpropagation in every branch, and serialization. These are compact CPU experiments. Small-scale objects, mixed cells and a single pair of dates impose limits on any use for planning.
+
+## Generate and audit the interactive map
+
+After preparing the observations and obtaining the weights and fit reports, run
+
+```sh
+geomind satellite analyse
+geomind satellite publish
+python -m scripts.check_atlas
+```
+
+The analysis checks the input split and artifact hashes. It replays stitched held-out inference before computing regional maps. The [comparison](../reports/imagery.json) includes the confusion matrices, positive-class prevalence, held-out numbers and whole-region descriptions. The [model card](../models/satellite) explains their limits.
+
+| File in `data/gold/satellite` | Values |
+|---|---|
+| classification-YYYY.tif | 1 water, 2 vegetation, 3 built, 0 missing |
+| strength-YYYY.tif | Maximum class score, scale 0.0001 |
+| change-score.tif | Paired change score, scale 0.0001 |
+| transition.tif | 1 neither rule, 2 class difference alone, 3 paired alone, 4 both, 5 review subset, 0 missing |
+| split.tif | 1 train, 2 validation, 3 test, 0 guard band |
+
+Publish transforms each display cell centre back to the native study grid and selects its containing pixel. This creates an aligned 1,536 × 1,536 Web Mercator view. Discrete labels retain their categories. The quantitative PNGs use bounded bins and transparent missing values. The nearest-cell API reports those same bins. Use native-grid GeoTIFFs for statistics and area. The [independent check](../reports/atlas-check.json) queries projected map centres against source files for a class, an index, temperature and review flags.
+
+Use the local `/api/v1/satellite/context` catalog, fetch its exact `/layer/{name}` resources and inspect coordinates with `/api/v1/satellite/inspect?lon=-73.97&lat=40.78`. The browser can operate from the included [offline copy](../data/sample/imagery) alone.
