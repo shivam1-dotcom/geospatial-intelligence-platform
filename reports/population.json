@@ -1,0 +1,93 @@
+{
+  "annotations": {
+    "median_age": {
+      "-666666666": 88
+    },
+    "median_age_moe": {
+      "-222222222": 88
+    },
+    "median_gross_rent": {
+      "-666666666": 145
+    },
+    "median_gross_rent_moe": {
+      "-222222222": 145,
+      "-333333333": 49
+    },
+    "median_income": {
+      "-666666666": 126
+    },
+    "median_income_moe": {
+      "-222222222": 126,
+      "-333333333": 12
+    }
+  },
+  "area_ratios_p01_50_99": [
+    0.9993194672914077,
+    0.9994052575332433,
+    0.9994854514163604
+  ],
+  "borough_population": {
+    "Bronx": 1443229,
+    "Brooklyn": 2679620,
+    "Manhattan": 1645867,
+    "Queens": 2360826,
+    "Staten Island": 492925
+  },
+  "crs": 32618,
+  "files": {
+    "land.parquet": "fd1fd5248e0a87d6cf73ddd46409d97bc2f462298fa22483386fce92b77c8a00",
+    "weights.parquet": "c56b6e6b4781697a7dbdc98a2d4c900046e4ee9c6f118aee2accfcd9a427ed28",
+    "zones.parquet": "1daf3aa02d87442cd9614a4da4adceabe1cd19c50ac5b15abf754df636d88f55"
+  },
+  "id": "bf0ef4ebd2fe44df",
+  "mapped_tracts": 2324,
+  "projected_land_m2": 777716287.3819994,
+  "raw_tract_sha256": "2f35a0dd5f8cc91c69ce80da155c6bff037251ce7c08b6a8cb87b32db6229468",
+  "reported_land_m2": 778180766,
+  "source": "0447ea52c2355ef7",
+  "study": "NYC tracts, ACS 2018\u20132022 and 2022 TIGER/Line",
+  "totals": {
+    "age_16_plus": 7037637,
+    "civilian_labor_force": 4445502,
+    "employed": 4108682,
+    "family_households": 1930996,
+    "households": 3282804,
+    "population": 8622467,
+    "transit_commuters": 1888814,
+    "unemployed": 336820,
+    "work_at_home": 520795,
+    "workers": 3991760
+  },
+  "tracts": 2327,
+  "unavailable_estimates": {
+    "age_16_plus": 0,
+    "civilian_labor_force": 0,
+    "employed": 0,
+    "family_households": 0,
+    "households": 0,
+    "median_age": 88,
+    "median_gross_rent": 145,
+    "median_income": 126,
+    "population": 0,
+    "transit_commuters": 0,
+    "unemployed": 0,
+    "work_at_home": 0,
+    "workers": 0
+  },
+  "water_only": [
+    "36047990100",
+    "36081990100",
+    "36085990100"
+  ],
+  "zone_geometry": "c6cc29b9b255e4cc612825e07d47f8afd290261c899fb914cdaa26c5456e4fad",
+  "zones": {
+    "covered_population": 8606198.174,
+    "covered_share": 0.998113205200568,
+    "excess_overlap_m2": 251.132,
+    "intersections": 5075,
+    "uncovered_population": 16268.826,
+    "zones_without_land": [
+      1
+    ]
+  }
+}

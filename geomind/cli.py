@@ -139,6 +139,17 @@ def census_data_command(
     emit({"id": result["id"], "output": output, **result["summary"]})
 
 
+@spatial_app.command("population")
+def population_command(output: Path = Path("reports/population.json")) -> None:
+    """Join ACS estimates to land-only tracts and interpolate additive totals to zones."""
+    from geomind.geospatial.population import process
+    from geomind.io import write_json
+
+    result = process(Settings())
+    write_json(output, result)
+    emit({k: v for k, v in result.items() if k != "annotations"})
+
+
 @data_app.command("traffic")
 def traffic_command(refresh: bool = False) -> None:
     """Download and reconcile DOT link speeds and independent recorder counts."""

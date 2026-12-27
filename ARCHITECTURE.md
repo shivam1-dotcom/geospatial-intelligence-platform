@@ -101,3 +101,7 @@ The [routing service](docs/ROUTING.md) uses a sparse edge-transition matrix with
 NYC DOT archives → daily validated speed and travel-time Parquet → fixed link × 15-minute array, per-window observation count, link catalog, proximity operator and manifest. A separate branch transforms recorder points and sampled counts into Parquet. The two sources use different identifiers and time support. No taxi zone trip supplies a road speed. Proximity considers endpoints within 600 metres, up to four neighbours before symmetrization, exponential decay with a 350 m scale and row normalization. There are 137 undirected pairs and one isolated link. A proximity edge alone is insufficient evidence of travel direction or a legal turn.
 
 The traffic UI reads verified link, recorder and replay files on demand. An optional crosswalk in the separately attributed OSM directory binds a graph ID and a sensor archive ID. Each historical directions request copies its own time costs and applies completed-quarter slowdowns only to covered edges. Nearby links in the learning graph do not establish an OSM match.
+
+### Census support
+
+The five-year source tables and group definitions are registered separately. Silver stores raw boundaries and paired estimates and margins in GeoParquet. Gold stores land-only geometry, one row per tract–zone intersection with the area weight, and additive zone estimates. Sampling uncertainty and spatial allocation assumptions are distinct. Neither operation moves taxi pickups off their native zones.
