@@ -11,33 +11,18 @@ Read access should use a separate role granted CONNECT, USAGE on geo and SELECT 
 
 ## Entity relationships
 
+Follow the [foreign-key diagrams and field reference](SCHEMA.md) for the complete schema. This overview traces the two supported paths into the daily reader view.
+
 ```mermaid
-erDiagram
-  dim_city ||--o{ dim_zone : contains
-  dim_city ||--o{ road_network : has
-  dim_zone ||--o{ fact_trips : origin
-  dim_zone |o--o{ fact_trips : destination
-  dataset ||--o{ fact_trips : identifies
-  dataset ||--o{ fact_zone_demand : identifies
-  dim_zone ||--o{ fact_zone_demand : records
-  dim_date ||--o{ fact_zone_demand : local_day
-  dim_time ||--o{ fact_zone_demand : local_clock
-  fact_zone_demand ||--|| fact_zone_arrivals : aligns
-  dim_zone ||--o{ origin_destination_matrix : connects
-  dim_model_version ||--o{ fact_demand_forecast : estimates
-  dim_zone ||--o{ fact_demand_forecast : target
-  dim_model_version ||--o{ fact_model_predictions : predicts
-  dim_model_version ||--o{ fact_simulation_results : informs
-  fact_simulation_results ||--o{ fact_vehicle_allocation : tests
-  road_network ||--o{ road_network_nodes : comprises
-  road_network_nodes ||--o{ dim_road_segment : joins
-  dim_road_segment ||--o{ fact_traffic : measured
-  dim_location ||--o{ fact_points_of_interest : locates
-  dim_poi_category ||--o{ fact_points_of_interest : labels
-  dim_location ||--o{ fact_accessibility : scores
-  dim_location ||--o{ fact_location_scores : ranks
-  dim_location ||--o{ fact_weather : sampled
-  census_tracts ||--o{ fact_population : estimates
+flowchart TD
+  D[(dataset)] --> A[(fact_zone_demand)]
+  A --> M[(daily_zone)]
+  S[(snapshot)] --> B[(snapshot_days)]
+  D -->|blocks matching compact IDs| F{Full load exists?}
+  B --> F
+  F -->|no| V[analytics_days]
+  M --> V
+  C[dim_date] --> V
 ```
 
 Zone geometry is one common vintage in this schema. To change boundaries, create a new database or a migration that adds a vintage to zone keys before loading. The quarter dimension is wall time. The fact key includes a UTC instant so a repeated wall hour cannot collide.
@@ -74,3 +59,11 @@ erDiagram
   daily_zone }o--o| analytics_days : preferred
   dim_zone ||--|| analytics_zones : exposes
 ```
+
+## Inspect the installed schema
+
+The [column reference and ER diagrams](SCHEMA.md) describe each parent relation and declared primary and foreign key in `geo`. The [data dictionary](../DATA_DICTIONARY.md) identifies what the loaders populate.
+
+Use `python -m scripts.catalog` to verify migration hashes and derived Markdown offline. With the warehouse extra, `python -m scripts.catalog --verify-live` opens a read-only repeatable-read transaction. It compares the applied ledger, columns and keys with [catalog.json](catalog.json). The account needs to see `public.geomind_migrations`. Keep that grant away from the restricted analytics login.
+
+After a migration, update the descriptions in [scripts/catalog.py](../scripts/catalog.py), run `python -m scripts.catalog --refresh` against a clean migrated database and review both files before committing. This command exports metadata only.

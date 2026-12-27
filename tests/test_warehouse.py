@@ -27,3 +27,15 @@ def test_warehouse() -> None:
         assert db.execute(
             "SELECT count(*) FROM geo.daily_zone WHERE covered_bins<>expected_bins"
         ).fetchone() == (0,)
+
+
+@pytest.mark.optional
+@pytest.mark.skipif(
+    os.getenv("GEOMIND_VERIFY_WAREHOUSE") != "1", reason="Requires migrated PostGIS"
+)
+def test_physical_data_dictionary() -> None:
+    import json
+
+    from scripts.catalog import CATALOG, extract
+
+    assert extract() == json.loads(CATALOG.read_text(encoding="utf8"))

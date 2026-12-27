@@ -1,0 +1,1808 @@
+{
+  "migrations": {
+    "001_warehouse.sql": "d3c4ee5227b897b4f0d1c8c18fef5ce782590ba9e72cf3e137963d9402735208",
+    "002_geography.sql": "cdb9dde96c0c939e9147379ebf71439a4a66a20344e8710a1cae7b3755e7c5c1",
+    "003_analytics.sql": "75106931714edfbbf48f1e57cffc88bf812b82ca5f84f8702bd89af010607ed1",
+    "004_snapshot.sql": "7063c096cb38538652db73e77d48a9328dc328c052f056a6f2f746870c13c294"
+  },
+  "relations": {
+    "analytics_days": {
+      "columns": [
+        {
+          "name": "dataset_id",
+          "required": false,
+          "type": "text"
+        },
+        {
+          "name": "zone_id",
+          "required": false,
+          "type": "smallint"
+        },
+        {
+          "name": "local_day",
+          "required": false,
+          "type": "date"
+        },
+        {
+          "name": "is_weekend",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "recorded",
+          "required": false,
+          "type": "bigint"
+        },
+        {
+          "name": "covered_bins",
+          "required": false,
+          "type": "bigint"
+        },
+        {
+          "name": "expected_bins",
+          "required": false,
+          "type": "bigint"
+        }
+      ],
+      "fk": [],
+      "kind": "view",
+      "pk": []
+    },
+    "analytics_zones": {
+      "columns": [
+        {
+          "name": "zone_id",
+          "required": false,
+          "type": "smallint"
+        },
+        {
+          "name": "name",
+          "required": false,
+          "type": "text"
+        },
+        {
+          "name": "borough",
+          "required": false,
+          "type": "text"
+        },
+        {
+          "name": "anchor",
+          "required": false,
+          "type": "geometry(Point,4326)"
+        },
+        {
+          "name": "shape",
+          "required": false,
+          "type": "geometry(MultiPolygon,4326)"
+        }
+      ],
+      "fk": [],
+      "kind": "view",
+      "pk": []
+    },
+    "building_footprints": {
+      "columns": [
+        {
+          "name": "building_id",
+          "required": true,
+          "type": "bigint"
+        },
+        {
+          "name": "source",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "shape",
+          "required": true,
+          "type": "geometry(MultiPolygon,4326)"
+        }
+      ],
+      "fk": [],
+      "kind": "table",
+      "pk": [
+        "building_id"
+      ]
+    },
+    "census_tracts": {
+      "columns": [
+        {
+          "name": "geoid",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "vintage",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "city_id",
+          "required": false,
+          "type": "text"
+        },
+        {
+          "name": "shape",
+          "required": true,
+          "type": "geometry(MultiPolygon,4326)"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "city_id"
+          ],
+          "parent": "dim_city",
+          "targets": [
+            "city_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "geoid",
+        "vintage"
+      ]
+    },
+    "city_boundaries": {
+      "columns": [
+        {
+          "name": "city_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "shape",
+          "required": true,
+          "type": "geometry(MultiPolygon,4326)"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "city_id"
+          ],
+          "parent": "dim_city",
+          "targets": [
+            "city_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "city_id"
+      ]
+    },
+    "daily_zone": {
+      "columns": [
+        {
+          "name": "dataset_id",
+          "required": false,
+          "type": "text"
+        },
+        {
+          "name": "zone_id",
+          "required": false,
+          "type": "smallint"
+        },
+        {
+          "name": "local_day",
+          "required": false,
+          "type": "date"
+        },
+        {
+          "name": "recorded",
+          "required": false,
+          "type": "bigint"
+        },
+        {
+          "name": "covered_bins",
+          "required": false,
+          "type": "bigint"
+        },
+        {
+          "name": "expected_bins",
+          "required": false,
+          "type": "bigint"
+        }
+      ],
+      "fk": [],
+      "kind": "materialized view",
+      "pk": []
+    },
+    "dataset": {
+      "columns": [
+        {
+          "name": "dataset_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "source",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "manifest",
+          "required": true,
+          "type": "jsonb"
+        },
+        {
+          "name": "loaded_at",
+          "required": true,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "fk": [],
+      "kind": "table",
+      "pk": [
+        "dataset_id"
+      ]
+    },
+    "dim_city": {
+      "columns": [
+        {
+          "name": "city_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "timezone",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "metric_epsg",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "fk": [],
+      "kind": "table",
+      "pk": [
+        "city_id"
+      ]
+    },
+    "dim_date": {
+      "columns": [
+        {
+          "name": "day",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "name": "iso_day",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "is_weekend",
+          "required": true,
+          "type": "boolean"
+        },
+        {
+          "name": "holiday",
+          "required": false,
+          "type": "text"
+        }
+      ],
+      "fk": [],
+      "kind": "table",
+      "pk": [
+        "day"
+      ]
+    },
+    "dim_location": {
+      "columns": [
+        {
+          "name": "location_id",
+          "required": true,
+          "type": "bigint"
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "city_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "zone_id",
+          "required": false,
+          "type": "smallint"
+        },
+        {
+          "name": "point",
+          "required": true,
+          "type": "geometry(Point,4326)"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "city_id"
+          ],
+          "parent": "dim_city",
+          "targets": [
+            "city_id"
+          ]
+        },
+        {
+          "fields": [
+            "zone_id"
+          ],
+          "parent": "dim_zone",
+          "targets": [
+            "zone_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "location_id"
+      ]
+    },
+    "dim_model_version": {
+      "columns": [
+        {
+          "name": "model_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "algorithm",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "trained_until",
+          "required": true,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "feature_version",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "artifact_sha256",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "attributes",
+          "required": true,
+          "type": "jsonb"
+        }
+      ],
+      "fk": [],
+      "kind": "table",
+      "pk": [
+        "model_id"
+      ]
+    },
+    "dim_poi_category": {
+      "columns": [
+        {
+          "name": "category_id",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "label",
+          "required": true,
+          "type": "text"
+        }
+      ],
+      "fk": [],
+      "kind": "table",
+      "pk": [
+        "category_id"
+      ]
+    },
+    "dim_road_segment": {
+      "columns": [
+        {
+          "name": "segment_id",
+          "required": true,
+          "type": "bigint"
+        },
+        {
+          "name": "network_id",
+          "required": false,
+          "type": "text"
+        },
+        {
+          "name": "start_node",
+          "required": true,
+          "type": "bigint"
+        },
+        {
+          "name": "end_node",
+          "required": true,
+          "type": "bigint"
+        },
+        {
+          "name": "length_m",
+          "required": true,
+          "type": "double precision"
+        },
+        {
+          "name": "shape",
+          "required": true,
+          "type": "geometry(LineString,4326)"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "network_id"
+          ],
+          "parent": "road_network",
+          "targets": [
+            "network_id"
+          ]
+        },
+        {
+          "fields": [
+            "network_id",
+            "end_node"
+          ],
+          "parent": "road_network_nodes",
+          "targets": [
+            "network_id",
+            "node_id"
+          ]
+        },
+        {
+          "fields": [
+            "network_id",
+            "start_node"
+          ],
+          "parent": "road_network_nodes",
+          "targets": [
+            "network_id",
+            "node_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "segment_id"
+      ]
+    },
+    "dim_time": {
+      "columns": [
+        {
+          "name": "quarter",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "local_time",
+          "required": true,
+          "type": "time without time zone"
+        }
+      ],
+      "fk": [],
+      "kind": "table",
+      "pk": [
+        "quarter"
+      ]
+    },
+    "dim_transport_mode": {
+      "columns": [
+        {
+          "name": "mode_id",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "label",
+          "required": true,
+          "type": "text"
+        }
+      ],
+      "fk": [],
+      "kind": "table",
+      "pk": [
+        "mode_id"
+      ]
+    },
+    "dim_weather_condition": {
+      "columns": [
+        {
+          "name": "code",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "label",
+          "required": true,
+          "type": "text"
+        }
+      ],
+      "fk": [],
+      "kind": "table",
+      "pk": [
+        "code"
+      ]
+    },
+    "dim_zone": {
+      "columns": [
+        {
+          "name": "zone_id",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "city_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "borough",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "area_km2",
+          "required": true,
+          "type": "double precision"
+        },
+        {
+          "name": "shape",
+          "required": true,
+          "type": "geometry(MultiPolygon,4326)"
+        },
+        {
+          "name": "anchor",
+          "required": true,
+          "type": "geometry(Point,4326)"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "city_id"
+          ],
+          "parent": "dim_city",
+          "targets": [
+            "city_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "zone_id"
+      ]
+    },
+    "fact_accessibility": {
+      "columns": [
+        {
+          "name": "location_id",
+          "required": true,
+          "type": "bigint"
+        },
+        {
+          "name": "category_id",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "mode_id",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "as_of",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "name": "minutes",
+          "required": false,
+          "type": "real"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "location_id"
+          ],
+          "parent": "dim_location",
+          "targets": [
+            "location_id"
+          ]
+        },
+        {
+          "fields": [
+            "category_id"
+          ],
+          "parent": "dim_poi_category",
+          "targets": [
+            "category_id"
+          ]
+        },
+        {
+          "fields": [
+            "mode_id"
+          ],
+          "parent": "dim_transport_mode",
+          "targets": [
+            "mode_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "location_id",
+        "category_id",
+        "mode_id",
+        "as_of"
+      ]
+    },
+    "fact_demand_forecast": {
+      "columns": [
+        {
+          "name": "model_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "dataset_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "zone_id",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "issue_at",
+          "required": true,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "horizon_min",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "point",
+          "required": true,
+          "type": "real"
+        },
+        {
+          "name": "low",
+          "required": true,
+          "type": "real"
+        },
+        {
+          "name": "high",
+          "required": true,
+          "type": "real"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "dataset_id"
+          ],
+          "parent": "dataset",
+          "targets": [
+            "dataset_id"
+          ]
+        },
+        {
+          "fields": [
+            "model_id"
+          ],
+          "parent": "dim_model_version",
+          "targets": [
+            "model_id"
+          ]
+        },
+        {
+          "fields": [
+            "zone_id"
+          ],
+          "parent": "dim_zone",
+          "targets": [
+            "zone_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "model_id",
+        "dataset_id",
+        "zone_id",
+        "issue_at",
+        "horizon_min"
+      ]
+    },
+    "fact_location_scores": {
+      "columns": [
+        {
+          "name": "location_id",
+          "required": true,
+          "type": "bigint"
+        },
+        {
+          "name": "scenario",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "score",
+          "required": false,
+          "type": "real"
+        },
+        {
+          "name": "weights",
+          "required": true,
+          "type": "jsonb"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "location_id"
+          ],
+          "parent": "dim_location",
+          "targets": [
+            "location_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "location_id",
+        "scenario"
+      ]
+    },
+    "fact_model_predictions": {
+      "columns": [
+        {
+          "name": "model_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "dataset_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "item_key",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "predicted_at",
+          "required": true,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "prediction",
+          "required": true,
+          "type": "jsonb"
+        },
+        {
+          "name": "truth",
+          "required": false,
+          "type": "jsonb"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "dataset_id"
+          ],
+          "parent": "dataset",
+          "targets": [
+            "dataset_id"
+          ]
+        },
+        {
+          "fields": [
+            "model_id"
+          ],
+          "parent": "dim_model_version",
+          "targets": [
+            "model_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "model_id",
+        "dataset_id",
+        "item_key",
+        "predicted_at"
+      ]
+    },
+    "fact_points_of_interest": {
+      "columns": [
+        {
+          "name": "location_id",
+          "required": true,
+          "type": "bigint"
+        },
+        {
+          "name": "category_id",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "source",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "as_of",
+          "required": true,
+          "type": "date"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "location_id"
+          ],
+          "parent": "dim_location",
+          "targets": [
+            "location_id"
+          ]
+        },
+        {
+          "fields": [
+            "category_id"
+          ],
+          "parent": "dim_poi_category",
+          "targets": [
+            "category_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "location_id",
+        "category_id",
+        "as_of"
+      ]
+    },
+    "fact_population": {
+      "columns": [
+        {
+          "name": "geoid",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "vintage",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "population",
+          "required": false,
+          "type": "bigint"
+        },
+        {
+          "name": "households",
+          "required": false,
+          "type": "bigint"
+        },
+        {
+          "name": "median_income_usd",
+          "required": false,
+          "type": "numeric"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "geoid",
+            "vintage"
+          ],
+          "parent": "census_tracts",
+          "targets": [
+            "geoid",
+            "vintage"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "geoid",
+        "vintage"
+      ]
+    },
+    "fact_simulation_results": {
+      "columns": [
+        {
+          "name": "scenario_id",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "dataset_id",
+          "required": false,
+          "type": "text"
+        },
+        {
+          "name": "model_id",
+          "required": false,
+          "type": "text"
+        },
+        {
+          "name": "issue_at",
+          "required": true,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "assumptions",
+          "required": true,
+          "type": "jsonb"
+        },
+        {
+          "name": "results",
+          "required": true,
+          "type": "jsonb"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "dataset_id"
+          ],
+          "parent": "dataset",
+          "targets": [
+            "dataset_id"
+          ]
+        },
+        {
+          "fields": [
+            "model_id"
+          ],
+          "parent": "dim_model_version",
+          "targets": [
+            "model_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "scenario_id"
+      ]
+    },
+    "fact_traffic": {
+      "columns": [
+        {
+          "name": "segment_id",
+          "required": true,
+          "type": "bigint"
+        },
+        {
+          "name": "ts",
+          "required": true,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "source",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "speed_kmh",
+          "required": false,
+          "type": "real"
+        },
+        {
+          "name": "volume",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "segment_id"
+          ],
+          "parent": "dim_road_segment",
+          "targets": [
+            "segment_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "segment_id",
+        "ts",
+        "source"
+      ]
+    },
+    "fact_trips": {
+      "columns": [
+        {
+          "name": "dataset_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "source_month",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "name": "row_id",
+          "required": true,
+          "type": "bigint"
+        },
+        {
+          "name": "pickup_at",
+          "required": true,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "dropoff_at",
+          "required": false,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "origin",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "destination",
+          "required": false,
+          "type": "smallint"
+        },
+        {
+          "name": "distance_km",
+          "required": false,
+          "type": "real"
+        },
+        {
+          "name": "fare_usd",
+          "required": false,
+          "type": "real"
+        },
+        {
+          "name": "mode_id",
+          "required": true,
+          "type": "smallint"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "dataset_id"
+          ],
+          "parent": "dataset",
+          "targets": [
+            "dataset_id"
+          ]
+        },
+        {
+          "fields": [
+            "mode_id"
+          ],
+          "parent": "dim_transport_mode",
+          "targets": [
+            "mode_id"
+          ]
+        },
+        {
+          "fields": [
+            "destination"
+          ],
+          "parent": "dim_zone",
+          "targets": [
+            "zone_id"
+          ]
+        },
+        {
+          "fields": [
+            "origin"
+          ],
+          "parent": "dim_zone",
+          "targets": [
+            "zone_id"
+          ]
+        }
+      ],
+      "kind": "partitioned table",
+      "pk": [
+        "dataset_id",
+        "source_month",
+        "row_id",
+        "pickup_at"
+      ]
+    },
+    "fact_vehicle_allocation": {
+      "columns": [
+        {
+          "name": "scenario_id",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "strategy",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "origin",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "destination",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "vehicles",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "km",
+          "required": true,
+          "type": "real"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "destination"
+          ],
+          "parent": "dim_zone",
+          "targets": [
+            "zone_id"
+          ]
+        },
+        {
+          "fields": [
+            "origin"
+          ],
+          "parent": "dim_zone",
+          "targets": [
+            "zone_id"
+          ]
+        },
+        {
+          "fields": [
+            "scenario_id"
+          ],
+          "parent": "fact_simulation_results",
+          "targets": [
+            "scenario_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "scenario_id",
+        "strategy",
+        "origin",
+        "destination"
+      ]
+    },
+    "fact_weather": {
+      "columns": [
+        {
+          "name": "location_id",
+          "required": true,
+          "type": "bigint"
+        },
+        {
+          "name": "valid_at",
+          "required": true,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "available_at",
+          "required": true,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "condition_code",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "temp_c",
+          "required": false,
+          "type": "real"
+        },
+        {
+          "name": "rain_mm",
+          "required": false,
+          "type": "real"
+        },
+        {
+          "name": "humidity_pct",
+          "required": false,
+          "type": "real"
+        },
+        {
+          "name": "snow_cm",
+          "required": false,
+          "type": "real"
+        },
+        {
+          "name": "wind_kmh",
+          "required": false,
+          "type": "real"
+        },
+        {
+          "name": "product",
+          "required": false,
+          "type": "text"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "location_id"
+          ],
+          "parent": "dim_location",
+          "targets": [
+            "location_id"
+          ]
+        },
+        {
+          "fields": [
+            "condition_code"
+          ],
+          "parent": "dim_weather_condition",
+          "targets": [
+            "code"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "location_id",
+        "valid_at",
+        "available_at"
+      ]
+    },
+    "fact_zone_arrivals": {
+      "columns": [
+        {
+          "name": "dataset_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "zone_id",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "ts",
+          "required": true,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "arrivals",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "dataset_id",
+            "zone_id",
+            "ts"
+          ],
+          "parent": "fact_zone_demand",
+          "targets": [
+            "dataset_id",
+            "zone_id",
+            "ts"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "dataset_id",
+        "zone_id",
+        "ts"
+      ]
+    },
+    "fact_zone_demand": {
+      "columns": [
+        {
+          "name": "dataset_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "zone_id",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "ts",
+          "required": true,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "local_day",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "name": "quarter",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "pickups",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "observed",
+          "required": true,
+          "type": "boolean"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "dataset_id"
+          ],
+          "parent": "dataset",
+          "targets": [
+            "dataset_id"
+          ]
+        },
+        {
+          "fields": [
+            "local_day"
+          ],
+          "parent": "dim_date",
+          "targets": [
+            "day"
+          ]
+        },
+        {
+          "fields": [
+            "quarter"
+          ],
+          "parent": "dim_time",
+          "targets": [
+            "quarter"
+          ]
+        },
+        {
+          "fields": [
+            "zone_id"
+          ],
+          "parent": "dim_zone",
+          "targets": [
+            "zone_id"
+          ]
+        }
+      ],
+      "kind": "partitioned table",
+      "pk": [
+        "dataset_id",
+        "zone_id",
+        "ts"
+      ]
+    },
+    "h3_cells": {
+      "columns": [
+        {
+          "name": "cell",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "resolution",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "shape",
+          "required": true,
+          "type": "geometry(Polygon,4326)"
+        }
+      ],
+      "fk": [],
+      "kind": "table",
+      "pk": [
+        "cell"
+      ]
+    },
+    "origin_destination_matrix": {
+      "columns": [
+        {
+          "name": "dataset_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "origin",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "destination",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "trips",
+          "required": true,
+          "type": "bigint"
+        },
+        {
+          "name": "mean_km",
+          "required": false,
+          "type": "real"
+        },
+        {
+          "name": "mean_minutes",
+          "required": false,
+          "type": "real"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "dataset_id"
+          ],
+          "parent": "dataset",
+          "targets": [
+            "dataset_id"
+          ]
+        },
+        {
+          "fields": [
+            "destination"
+          ],
+          "parent": "dim_zone",
+          "targets": [
+            "zone_id"
+          ]
+        },
+        {
+          "fields": [
+            "origin"
+          ],
+          "parent": "dim_zone",
+          "targets": [
+            "zone_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "dataset_id",
+        "origin",
+        "destination"
+      ]
+    },
+    "road_network": {
+      "columns": [
+        {
+          "name": "network_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "city_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "source",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "extracted_at",
+          "required": true,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "city_id"
+          ],
+          "parent": "dim_city",
+          "targets": [
+            "city_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "network_id"
+      ]
+    },
+    "road_network_edges": {
+      "columns": [
+        {
+          "name": "segment_id",
+          "required": false,
+          "type": "bigint"
+        },
+        {
+          "name": "network_id",
+          "required": false,
+          "type": "text"
+        },
+        {
+          "name": "start_node",
+          "required": false,
+          "type": "bigint"
+        },
+        {
+          "name": "end_node",
+          "required": false,
+          "type": "bigint"
+        },
+        {
+          "name": "length_m",
+          "required": false,
+          "type": "double precision"
+        },
+        {
+          "name": "shape",
+          "required": false,
+          "type": "geometry(LineString,4326)"
+        }
+      ],
+      "fk": [],
+      "kind": "view",
+      "pk": []
+    },
+    "road_network_nodes": {
+      "columns": [
+        {
+          "name": "network_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "node_id",
+          "required": true,
+          "type": "bigint"
+        },
+        {
+          "name": "point",
+          "required": true,
+          "type": "geometry(Point,4326)"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "network_id"
+          ],
+          "parent": "road_network",
+          "targets": [
+            "network_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "network_id",
+        "node_id"
+      ]
+    },
+    "satellite_imagery_metadata": {
+      "columns": [
+        {
+          "name": "scene_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "collection",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "acquired_at",
+          "required": true,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "asset_uri",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "shape",
+          "required": true,
+          "type": "geometry(MultiPolygon,4326)"
+        },
+        {
+          "name": "epsg",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "resolution_m",
+          "required": false,
+          "type": "real"
+        },
+        {
+          "name": "cloud_pct",
+          "required": false,
+          "type": "real"
+        }
+      ],
+      "fk": [],
+      "kind": "table",
+      "pk": [
+        "scene_id"
+      ]
+    },
+    "snapshot": {
+      "columns": [
+        {
+          "name": "dataset_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "digest",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "loaded_at",
+          "required": true,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "fk": [],
+      "kind": "table",
+      "pk": [
+        "dataset_id"
+      ]
+    },
+    "snapshot_days": {
+      "columns": [
+        {
+          "name": "dataset_id",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "zone_id",
+          "required": true,
+          "type": "smallint"
+        },
+        {
+          "name": "local_day",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "name": "recorded",
+          "required": false,
+          "type": "bigint"
+        },
+        {
+          "name": "covered_bins",
+          "required": true,
+          "type": "bigint"
+        },
+        {
+          "name": "expected_bins",
+          "required": true,
+          "type": "bigint"
+        }
+      ],
+      "fk": [
+        {
+          "fields": [
+            "local_day"
+          ],
+          "parent": "dim_date",
+          "targets": [
+            "day"
+          ]
+        },
+        {
+          "fields": [
+            "zone_id"
+          ],
+          "parent": "dim_zone",
+          "targets": [
+            "zone_id"
+          ]
+        },
+        {
+          "fields": [
+            "dataset_id"
+          ],
+          "parent": "snapshot",
+          "targets": [
+            "dataset_id"
+          ]
+        }
+      ],
+      "kind": "table",
+      "pk": [
+        "dataset_id",
+        "zone_id",
+        "local_day"
+      ]
+    },
+    "taxi_zones": {
+      "columns": [
+        {
+          "name": "zone_id",
+          "required": false,
+          "type": "smallint"
+        },
+        {
+          "name": "city_id",
+          "required": false,
+          "type": "text"
+        },
+        {
+          "name": "borough",
+          "required": false,
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "required": false,
+          "type": "text"
+        },
+        {
+          "name": "area_km2",
+          "required": false,
+          "type": "double precision"
+        },
+        {
+          "name": "shape",
+          "required": false,
+          "type": "geometry(MultiPolygon,4326)"
+        },
+        {
+          "name": "anchor",
+          "required": false,
+          "type": "geometry(Point,4326)"
+        }
+      ],
+      "fk": [],
+      "kind": "view",
+      "pk": []
+    }
+  },
+  "schema": "geo"
+}
