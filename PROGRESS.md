@@ -381,3 +381,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Preflighted five additional city catalogs and projected exports. Verified record units, actual bounds, coordinate availability, ID duplication, update dates and terms. Permit data supports borough-level comparisons. Parking and facility inventories are newer than the historical replay.
 
 - Implemented `geomind data civic` for two historical archives and three inventories with content-addressed CSVs, separate count queries and source update checks. Eleven ingestion tests passed, including upstream changes and truncated extracts. The real January–June police extract has 45,568 distinct report IDs. 2,719 lack coordinates.
+
+- Built five aggregate civic layers from 237,388 source records. `geomind data process-civic --bundle data/sample/nyc` produced `5a89b523d3c3e66c`. The 19 construction and ingestion tests include an independent real-data rebuild. Corrected two NumPy argument types and reran the tests with mypy across 211 modules. See the [reconciliation](DATA_QUALITY_REPORT.md#nyc-civic-layers) for unplaced records and non-additive permit counts.

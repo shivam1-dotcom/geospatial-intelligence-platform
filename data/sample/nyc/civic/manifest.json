@@ -1,0 +1,1132 @@
+{
+  "boroughs": [
+    "Bronx",
+    "Brooklyn",
+    "Manhattan",
+    "Queens",
+    "Staten Island"
+  ],
+  "dataset": "f9a0cfd4c17ed85c",
+  "files": {
+    "counts.npz": "b3aed156948764282a433382f3b9c5d5bfa6705bc2d229642bfdf3f42cf8d2ca"
+  },
+  "geometry": "582b84e0d9b96b7423630e3531c162a44a459df55206e9df0accb973d9addd9a",
+  "id": "85529972d14fd8d9",
+  "layers": {
+    "blockfaces": {
+      "groups": [
+        "All",
+        "All Vehicles",
+        "Charter Bus Only",
+        "Commercial Only",
+        "Dual (Commercial / All Vehicles)"
+      ],
+      "rows": 11185
+    },
+    "crashes": {
+      "groups": [
+        "All"
+      ],
+      "mapped": 42688,
+      "rows": 45568,
+      "ties": 0,
+      "unplaced": {
+        "invalid": 0,
+        "missing": 2719,
+        "outside": 54,
+        "zero_pair": 107
+      }
+    },
+    "facilities": {
+      "groups": [
+        "All",
+        "ADULT SERVICES",
+        "CAMPS",
+        "CHILD SERVICES AND WELFARE",
+        "CITY AGENCY PARKING, MAINTENANCE, AND STORAGE",
+        "CULTURAL INSTITUTIONS",
+        "DAY CARE AND PRE-KINDERGARTEN",
+        "EMERGENCY SERVICES",
+        "HEALTH CARE",
+        "HIGHER EDUCATION",
+        "HISTORICAL SITES",
+        "HUMAN SERVICES",
+        "JUSTICE AND CORRECTIONS",
+        "LIBRARIES",
+        "MATERIAL SUPPLIES AND MARKETS",
+        "OFFICES, TRAINING, AND TESTING",
+        "OTHER PROPERTY",
+        "PARKS AND PLAZAS",
+        "PUBLIC SAFETY",
+        "SCHOOLS (K-12)",
+        "SOLID WASTE",
+        "TELECOMMUNICATIONS",
+        "TRANSPORTATION",
+        "VOCATIONAL AND PROPRIETARY SCHOOLS",
+        "WATER AND WASTEWATER",
+        "YOUTH SERVICES"
+      ],
+      "mapped": 33618,
+      "rows": 34446,
+      "ties": 0,
+      "unplaced": {
+        "invalid": 0,
+        "missing": 0,
+        "outside": 149,
+        "zero_pair": 679
+      }
+    },
+    "meters": {
+      "groups": [
+        "All",
+        "Active",
+        "Inactive",
+        "Unknown"
+      ],
+      "mapped": 15598,
+      "repeated_meter_numbers": 6,
+      "rows": 15598,
+      "ties": 0,
+      "unique_meter_numbers": 15592,
+      "unplaced": {
+        "invalid": 0,
+        "missing": 0,
+        "outside": 0,
+        "zero_pair": 0
+      }
+    },
+    "permits": {
+      "distinct_ids": 18019,
+      "end_before_start": 1,
+      "groups": [
+        "All",
+        "Athletic Race / Tour",
+        "Bike the Block",
+        "Block Party",
+        "Clean-Up",
+        "Farmers Market",
+        "Grid Request",
+        "Health Fair",
+        "Open Culture",
+        "Open Street Partner Event",
+        "Parade",
+        "Plaza Event",
+        "Plaza Partner Event",
+        "Press Conference",
+        "Production Event",
+        "Religious Event",
+        "Shooting Permit",
+        "Sidewalk Sale",
+        "Single Block Festival",
+        "Special Event",
+        "Sport - Adult",
+        "Sport - Youth",
+        "Stationary Demonstration",
+        "Stickball",
+        "Street Event",
+        "Street Festival",
+        "Theater Load in and Load Outs",
+        "Full street closure permits"
+      ],
+      "multi_month_ids": 5104,
+      "rows": 130591,
+      "zero_duration": 122
+    }
+  },
+  "months": [
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06"
+  ],
+  "release": "5a89b523d3c3e66c",
+  "source_receipt": {
+    "assets": {
+      "blockfaces": {
+        "asset": "e7yp-wx55",
+        "catalog": {
+          "acquired_at": "2026-12-27T18:49:50.426922+00:00",
+          "attribution": "NYC Department of Transportation",
+          "bytes": 29880,
+          "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+          "name": "civic-blockfaces-catalog.json",
+          "period": "Current metadata for historical archive",
+          "provider": "NYC Department of Transportation",
+          "quality": "schema_verified",
+          "refresh": "Before refresh",
+          "schema": {
+            "dataset": "e7yp-wx55",
+            "fields": {
+              "all_vehi_1": "text",
+              "all_vehi_2": "text",
+              "all_vehi_3": "text",
+              "all_vehicl": "text",
+              "borough": "text",
+              "commerci_1": "text",
+              "commerci_2": "text",
+              "commerci_3": "text",
+              "commercial": "text",
+              "from_stree": "text",
+              "meter_rate": "text",
+              "on_street": "text",
+              "pay_by_cel": "text",
+              "shape_leng": "number",
+              "side_of_st": "text",
+              "the_geom": "multiline",
+              "to_street": "text",
+              "vehicle_ty": "text"
+            },
+            "metadata": {
+              "Dataset Information": {
+                "Agency": "Department of Transportation (DOT)"
+              },
+              "Update": {
+                "Automation": "Yes",
+                "Date Made Public": "6/5/2019",
+                "Update Frequency": "Monthly"
+              }
+            },
+            "metadata_license": null,
+            "source_update": 1796124664,
+            "title": "Parking Meters - ParkNYC Block Faces"
+          },
+          "schema_version": "soda-metadata-v1",
+          "seconds": 0.364,
+          "sha256": "1f68d02993bf950d43b2826ab99845a851e71b0d36acca2f9e9bff1e7913bd45",
+          "spatial_resolution": "Dataset schema",
+          "temporal_resolution": "Catalog entry",
+          "url": "https://data.cityofnewyork.us/api/views/e7yp-wx55.json"
+        },
+        "control": {
+          "acquired_at": "2026-12-27T18:49:51.215343+00:00",
+          "attribution": "NYC Department of Transportation, NYC Open Data",
+          "bytes": 16,
+          "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+          "name": "civic-blockfaces-control.json",
+          "period": "Current inventory",
+          "provider": "NYC Department of Transportation",
+          "quality": "schema_verified",
+          "refresh": "Monthly",
+          "schema": {
+            "expected": {
+              "inventory": 11185
+            },
+            "rows": 1
+          },
+          "schema_version": "nyc-civic-1",
+          "seconds": 0.784,
+          "sha256": "40ca9a241ea533140114b465fc1f176e01ae0ec88e9491cacc96eae61ccf6b2d",
+          "spatial_resolution": "Citywide",
+          "temporal_resolution": "Partition counts",
+          "url": "https://data.cityofnewyork.us/resource/e7yp-wx55.json?%24select=count%28%2A%29+as+n&%24where=1%3D1"
+        },
+        "parts": {
+          "inventory": {
+            "acquired_at": "2026-12-27T18:49:52.069101+00:00",
+            "attribution": "NYC Department of Transportation, NYC Open Data",
+            "bytes": 49133,
+            "content": "Lossless original response bytes after HTTP content decoding",
+            "encoding": "gzip",
+            "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+            "name": "civic-blockfaces-inventory.csv.gz",
+            "period": "inventory",
+            "provider": "NYC Department of Transportation",
+            "quality": "schema_verified",
+            "refresh": "Monthly",
+            "schema": {
+              "cap": 100000,
+              "fields": [
+                "pay_by_cel",
+                "borough",
+                "vehicle_ty",
+                "meter_rate"
+              ],
+              "rows": 11185
+            },
+            "schema_version": "nyc-civic-1",
+            "seconds": 0.839,
+            "sha256": "60fc81ea99e44ae52141049dc5b9452b276371c9f3a275616a57676dfe083724",
+            "spatial_resolution": "Block face summarized by reported borough",
+            "temporal_resolution": "Current inventory only",
+            "url": "https://data.cityofnewyork.us/resource/e7yp-wx55.csv?%24select=pay_by_cel%2Cborough%2Cvehicle_ty%2Cmeter_rate&%24where=1%3D1&%24order=pay_by_cel&%24limit=100000"
+          }
+        },
+        "source_update": "2026-12-01T11:31:04+00:00",
+        "total": 11185
+      },
+      "crashes": {
+        "asset": "h9gi-nx95",
+        "catalog": {
+          "acquired_at": "2026-12-27T18:48:47.334975+00:00",
+          "attribution": "NYC Police Department",
+          "bytes": 57033,
+          "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+          "name": "civic-crashes-catalog.json",
+          "period": "Current metadata for historical archive",
+          "provider": "NYC Police Department",
+          "quality": "schema_verified",
+          "refresh": "Before refresh",
+          "schema": {
+            "dataset": "h9gi-nx95",
+            "fields": {
+              "borough": "text",
+              "collision_id": "text",
+              "contributing_factor_vehicle_1": "text",
+              "contributing_factor_vehicle_2": "text",
+              "contributing_factor_vehicle_3": "text",
+              "contributing_factor_vehicle_4": "text",
+              "contributing_factor_vehicle_5": "text",
+              "crash_date": "calendar_date",
+              "crash_time": "text",
+              "cross_street_name": "text",
+              "latitude": "number",
+              "location": "location",
+              "longitude": "number",
+              "number_of_cyclist_injured": "number",
+              "number_of_cyclist_killed": "number",
+              "number_of_motorist_injured": "number",
+              "number_of_motorist_killed": "number",
+              "number_of_pedestrians_injured": "number",
+              "number_of_pedestrians_killed": "number",
+              "number_of_persons_injured": "number",
+              "number_of_persons_killed": "number",
+              "off_street_name": "text",
+              "on_street_name": "text",
+              "vehicle_type_code1": "text",
+              "vehicle_type_code2": "text",
+              "vehicle_type_code_3": "text",
+              "vehicle_type_code_4": "text",
+              "vehicle_type_code_5": "text",
+              "zip_code": "text"
+            },
+            "metadata": {
+              "Data Collection": {
+                "Data Collection": "Motor Vehicle Collisions"
+              },
+              "Dataset Information": {
+                "Agency": "Police Department (NYPD)"
+              },
+              "Update": {
+                "Automation": "Yes",
+                "Date Made Public": "5/7/2014",
+                "Update Frequency": "Daily"
+              }
+            },
+            "metadata_license": null,
+            "source_update": 1798382484,
+            "title": "Motor Vehicle Collisions - Crashes"
+          },
+          "schema_version": "soda-metadata-v1",
+          "seconds": 1.747,
+          "sha256": "ad1fea9bf01d728c8ce27d8434183093d77909b09ecb3c7e0e553017112505cd",
+          "spatial_resolution": "Dataset schema",
+          "temporal_resolution": "Catalog entry",
+          "url": "https://data.cityofnewyork.us/api/views/h9gi-nx95.json"
+        },
+        "control": {
+          "acquired_at": "2026-12-27T18:48:48.029116+00:00",
+          "attribution": "NYC Police Department, NYC Open Data",
+          "bytes": 133,
+          "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+          "name": "civic-crashes-control.json",
+          "period": "January-June 2024",
+          "provider": "NYC Police Department",
+          "quality": "schema_verified",
+          "refresh": "Daily",
+          "schema": {
+            "expected": {
+              "2024-01": 7542,
+              "2024-02": 6841,
+              "2024-03": 7861,
+              "2024-04": 7161,
+              "2024-05": 8196,
+              "2024-06": 7967
+            },
+            "rows": 6
+          },
+          "schema_version": "nyc-civic-1",
+          "seconds": 0.687,
+          "sha256": "07ee5b087f7f014a7e96df767a038c2104571eb82bd93d395ffb43cf7b4467c0",
+          "spatial_resolution": "Citywide",
+          "temporal_resolution": "Partition counts",
+          "url": "https://data.cityofnewyork.us/resource/h9gi-nx95.json?%24select=date_extract_m%28crash_date%29+as+m%2Ccount%28%2A%29+as+n&%24where=crash_date+%3E%3D+%272024-01-01T00%3A00%3A00%27+AND+crash_date+%3C+%272024-07-01T00%3A00%3A00%27&%24group=date_extract_m%28crash_date%29&%24order=m"
+        },
+        "parts": {
+          "2024-01": {
+            "acquired_at": "2026-12-27T18:48:54.085804+00:00",
+            "attribution": "NYC Police Department, NYC Open Data",
+            "bytes": 278874,
+            "content": "Lossless original response bytes after HTTP content decoding",
+            "encoding": "gzip",
+            "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+            "name": "civic-crashes-2024-01.csv.gz",
+            "period": "2024-01",
+            "provider": "NYC Police Department",
+            "quality": "schema_verified",
+            "refresh": "Daily",
+            "schema": {
+              "cap": 100000,
+              "fields": [
+                "collision_id",
+                "crash_date",
+                "crash_time",
+                "latitude",
+                "longitude",
+                "number_of_persons_injured",
+                "number_of_persons_killed",
+                "number_of_pedestrians_injured",
+                "number_of_cyclist_injured"
+              ],
+              "rows": 7542
+            },
+            "schema_version": "nyc-civic-1",
+            "seconds": 6.048,
+            "sha256": "68a5a721795aa26fbc86c27a68c26c30b0c87936d4bec454492c1a48fcc6c6dc",
+            "spatial_resolution": "Police report position where available",
+            "temporal_resolution": "Local crash_date",
+            "url": "https://data.cityofnewyork.us/resource/h9gi-nx95.csv?%24select=collision_id%2Ccrash_date%2Ccrash_time%2Clatitude%2Clongitude%2Cnumber_of_persons_injured%2Cnumber_of_persons_killed%2Cnumber_of_pedestrians_injured%2Cnumber_of_cyclist_injured&%24where=crash_date+%3E%3D+%272024-01-01T00%3A00%3A00%27+AND+crash_date+%3C+%272024-02-01T00%3A00%3A00%27&%24order=collision_id&%24limit=100000"
+          },
+          "2024-02": {
+            "acquired_at": "2026-12-27T18:48:59.430988+00:00",
+            "attribution": "NYC Police Department, NYC Open Data",
+            "bytes": 252948,
+            "content": "Lossless original response bytes after HTTP content decoding",
+            "encoding": "gzip",
+            "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+            "name": "civic-crashes-2024-02.csv.gz",
+            "period": "2024-02",
+            "provider": "NYC Police Department",
+            "quality": "schema_verified",
+            "refresh": "Daily",
+            "schema": {
+              "cap": 100000,
+              "fields": [
+                "collision_id",
+                "crash_date",
+                "crash_time",
+                "latitude",
+                "longitude",
+                "number_of_persons_injured",
+                "number_of_persons_killed",
+                "number_of_pedestrians_injured",
+                "number_of_cyclist_injured"
+              ],
+              "rows": 6841
+            },
+            "schema_version": "nyc-civic-1",
+            "seconds": 5.335,
+            "sha256": "39cfbcdf424d3c1b30a5910db94d99da2e9805c38d42a965715d43ed71f9f7cb",
+            "spatial_resolution": "Police report position where available",
+            "temporal_resolution": "Local crash_date",
+            "url": "https://data.cityofnewyork.us/resource/h9gi-nx95.csv?%24select=collision_id%2Ccrash_date%2Ccrash_time%2Clatitude%2Clongitude%2Cnumber_of_persons_injured%2Cnumber_of_persons_killed%2Cnumber_of_pedestrians_injured%2Cnumber_of_cyclist_injured&%24where=crash_date+%3E%3D+%272024-02-01T00%3A00%3A00%27+AND+crash_date+%3C+%272024-03-01T00%3A00%3A00%27&%24order=collision_id&%24limit=100000"
+          },
+          "2024-03": {
+            "acquired_at": "2026-12-27T18:49:05.555817+00:00",
+            "attribution": "NYC Police Department, NYC Open Data",
+            "bytes": 290310,
+            "content": "Lossless original response bytes after HTTP content decoding",
+            "encoding": "gzip",
+            "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+            "name": "civic-crashes-2024-03.csv.gz",
+            "period": "2024-03",
+            "provider": "NYC Police Department",
+            "quality": "schema_verified",
+            "refresh": "Daily",
+            "schema": {
+              "cap": 100000,
+              "fields": [
+                "collision_id",
+                "crash_date",
+                "crash_time",
+                "latitude",
+                "longitude",
+                "number_of_persons_injured",
+                "number_of_persons_killed",
+                "number_of_pedestrians_injured",
+                "number_of_cyclist_injured"
+              ],
+              "rows": 7861
+            },
+            "schema_version": "nyc-civic-1",
+            "seconds": 6.115,
+            "sha256": "2d5ede51b80cf07e0aa79394785b98bf19e9b6c36614526f1df2147ecc151024",
+            "spatial_resolution": "Police report position where available",
+            "temporal_resolution": "Local crash_date",
+            "url": "https://data.cityofnewyork.us/resource/h9gi-nx95.csv?%24select=collision_id%2Ccrash_date%2Ccrash_time%2Clatitude%2Clongitude%2Cnumber_of_persons_injured%2Cnumber_of_persons_killed%2Cnumber_of_pedestrians_injured%2Cnumber_of_cyclist_injured&%24where=crash_date+%3E%3D+%272024-03-01T00%3A00%3A00%27+AND+crash_date+%3C+%272024-04-01T00%3A00%3A00%27&%24order=collision_id&%24limit=100000"
+          },
+          "2024-04": {
+            "acquired_at": "2026-12-27T18:49:10.685156+00:00",
+            "attribution": "NYC Police Department, NYC Open Data",
+            "bytes": 264647,
+            "content": "Lossless original response bytes after HTTP content decoding",
+            "encoding": "gzip",
+            "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+            "name": "civic-crashes-2024-04.csv.gz",
+            "period": "2024-04",
+            "provider": "NYC Police Department",
+            "quality": "schema_verified",
+            "refresh": "Daily",
+            "schema": {
+              "cap": 100000,
+              "fields": [
+                "collision_id",
+                "crash_date",
+                "crash_time",
+                "latitude",
+                "longitude",
+                "number_of_persons_injured",
+                "number_of_persons_killed",
+                "number_of_pedestrians_injured",
+                "number_of_cyclist_injured"
+              ],
+              "rows": 7161
+            },
+            "schema_version": "nyc-civic-1",
+            "seconds": 5.12,
+            "sha256": "13931ac7011ae0715e640dc53dbbe2eee60a2b3a73c3a700a1c23d7055930092",
+            "spatial_resolution": "Police report position where available",
+            "temporal_resolution": "Local crash_date",
+            "url": "https://data.cityofnewyork.us/resource/h9gi-nx95.csv?%24select=collision_id%2Ccrash_date%2Ccrash_time%2Clatitude%2Clongitude%2Cnumber_of_persons_injured%2Cnumber_of_persons_killed%2Cnumber_of_pedestrians_injured%2Cnumber_of_cyclist_injured&%24where=crash_date+%3E%3D+%272024-04-01T00%3A00%3A00%27+AND+crash_date+%3C+%272024-05-01T00%3A00%3A00%27&%24order=collision_id&%24limit=100000"
+          },
+          "2024-05": {
+            "acquired_at": "2026-12-27T18:49:17.098292+00:00",
+            "attribution": "NYC Police Department, NYC Open Data",
+            "bytes": 303316,
+            "content": "Lossless original response bytes after HTTP content decoding",
+            "encoding": "gzip",
+            "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+            "name": "civic-crashes-2024-05.csv.gz",
+            "period": "2024-05",
+            "provider": "NYC Police Department",
+            "quality": "schema_verified",
+            "refresh": "Daily",
+            "schema": {
+              "cap": 100000,
+              "fields": [
+                "collision_id",
+                "crash_date",
+                "crash_time",
+                "latitude",
+                "longitude",
+                "number_of_persons_injured",
+                "number_of_persons_killed",
+                "number_of_pedestrians_injured",
+                "number_of_cyclist_injured"
+              ],
+              "rows": 8196
+            },
+            "schema_version": "nyc-civic-1",
+            "seconds": 6.403,
+            "sha256": "63d8972b4c952c383395b2a305cd04afc3d92f78bdd2d1ac9def2932d569bdb7",
+            "spatial_resolution": "Police report position where available",
+            "temporal_resolution": "Local crash_date",
+            "url": "https://data.cityofnewyork.us/resource/h9gi-nx95.csv?%24select=collision_id%2Ccrash_date%2Ccrash_time%2Clatitude%2Clongitude%2Cnumber_of_persons_injured%2Cnumber_of_persons_killed%2Cnumber_of_pedestrians_injured%2Cnumber_of_cyclist_injured&%24where=crash_date+%3E%3D+%272024-05-01T00%3A00%3A00%27+AND+crash_date+%3C+%272024-06-01T00%3A00%3A00%27&%24order=collision_id&%24limit=100000"
+          },
+          "2024-06": {
+            "acquired_at": "2026-12-27T18:49:22.920342+00:00",
+            "attribution": "NYC Police Department, NYC Open Data",
+            "bytes": 294813,
+            "content": "Lossless original response bytes after HTTP content decoding",
+            "encoding": "gzip",
+            "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+            "name": "civic-crashes-2024-06.csv.gz",
+            "period": "2024-06",
+            "provider": "NYC Police Department",
+            "quality": "schema_verified",
+            "refresh": "Daily",
+            "schema": {
+              "cap": 100000,
+              "fields": [
+                "collision_id",
+                "crash_date",
+                "crash_time",
+                "latitude",
+                "longitude",
+                "number_of_persons_injured",
+                "number_of_persons_killed",
+                "number_of_pedestrians_injured",
+                "number_of_cyclist_injured"
+              ],
+              "rows": 7967
+            },
+            "schema_version": "nyc-civic-1",
+            "seconds": 5.796,
+            "sha256": "6b899546e2e227fb30abe8839ffbb397f6d5dc9c6e3efafbe12f7d59551951c5",
+            "spatial_resolution": "Police report position where available",
+            "temporal_resolution": "Local crash_date",
+            "url": "https://data.cityofnewyork.us/resource/h9gi-nx95.csv?%24select=collision_id%2Ccrash_date%2Ccrash_time%2Clatitude%2Clongitude%2Cnumber_of_persons_injured%2Cnumber_of_persons_killed%2Cnumber_of_pedestrians_injured%2Cnumber_of_cyclist_injured&%24where=crash_date+%3E%3D+%272024-06-01T00%3A00%3A00%27+AND+crash_date+%3C+%272024-07-01T00%3A00%3A00%27&%24order=collision_id&%24limit=100000"
+          }
+        },
+        "source_update": "2026-12-27T14:41:24+00:00",
+        "total": 45568
+      },
+      "facilities": {
+        "asset": "ji82-xba5",
+        "catalog": {
+          "acquired_at": "2026-12-27T18:49:47.937375+00:00",
+          "attribution": "NYC Department of City Planning",
+          "bytes": 73811,
+          "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+          "name": "civic-facilities-catalog.json",
+          "period": "Current metadata for historical archive",
+          "provider": "NYC Department of City Planning",
+          "quality": "schema_verified",
+          "refresh": "Before refresh",
+          "schema": {
+            "dataset": "ji82-xba5",
+            "fields": {
+              "address": "text",
+              "addressnum": "text",
+              "bbl": "number",
+              "bin": "number",
+              "boro": "text",
+              "borocode": "number",
+              "capacity": "text",
+              "captype": "text",
+              "cd": "number",
+              "city": "text",
+              "council": "number",
+              "ct2010": "text",
+              "ct2020": "text",
+              "datasource": "text",
+              "facdomain": "text",
+              "facgroup": "text",
+              "facname": "text",
+              "facsubgrp": "text",
+              "factype": "text",
+              "geometry": "text",
+              "latitude": "number",
+              "longitude": "number",
+              "nta2010": "text",
+              "nta2020": "text",
+              "opabbrev": "text",
+              "opname": "text",
+              "optype": "text",
+              "overabbrev": "text",
+              "overagency": "text",
+              "overlevel": "text",
+              "policeprct": "number",
+              "schooldist": "number",
+              "servarea": "text",
+              "streetname": "text",
+              "uid": "text",
+              "xcoord": "number",
+              "ycoord": "number",
+              "zipcode": "text"
+            },
+            "metadata": {
+              "Dataset Information": {
+                "Agency": "Department of City Planning (DCP)"
+              },
+              "Update": {
+                "Automation": "Yes",
+                "Data Change Frequency": "Bi-annually",
+                "Update Frequency": "Every 6 months"
+              }
+            },
+            "metadata_license": null,
+            "source_update": 1784223208,
+            "title": "Facilities Database"
+          },
+          "schema_version": "soda-metadata-v1",
+          "seconds": 0.386,
+          "sha256": "358c736ab49b836d6fbe1b4c6e69ed218522ab00b1c737bd68b0cea7afafd278",
+          "spatial_resolution": "Dataset schema",
+          "temporal_resolution": "Catalog entry",
+          "url": "https://data.cityofnewyork.us/api/views/ji82-xba5.json"
+        },
+        "control": {
+          "acquired_at": "2026-12-27T18:49:48.406299+00:00",
+          "attribution": "NYC Department of City Planning, NYC Open Data",
+          "bytes": 16,
+          "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+          "name": "civic-facilities-control.json",
+          "period": "Current inventory",
+          "provider": "NYC Department of City Planning",
+          "quality": "schema_verified",
+          "refresh": "Every 6 months",
+          "schema": {
+            "expected": {
+              "inventory": 34446
+            },
+            "rows": 1
+          },
+          "schema_version": "nyc-civic-1",
+          "seconds": 0.463,
+          "sha256": "0ac0cd8717030510ba554227d02622719f7768fba4d9815c111e5ba0bc041d49",
+          "spatial_resolution": "Citywide",
+          "temporal_resolution": "Partition counts",
+          "url": "https://data.cityofnewyork.us/resource/ji82-xba5.json?%24select=count%28%2A%29+as+n&%24where=1%3D1"
+        },
+        "parts": {
+          "inventory": {
+            "acquired_at": "2026-12-27T18:49:49.686086+00:00",
+            "attribution": "NYC Department of City Planning, NYC Open Data",
+            "bytes": 1214849,
+            "content": "Lossless original response bytes after HTTP content decoding",
+            "encoding": "gzip",
+            "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+            "name": "civic-facilities-inventory.csv.gz",
+            "period": "inventory",
+            "provider": "NYC Department of City Planning",
+            "quality": "schema_verified",
+            "refresh": "Every 6 months",
+            "schema": {
+              "cap": 100000,
+              "fields": [
+                "uid",
+                "latitude",
+                "longitude",
+                "facgroup"
+              ],
+              "rows": 34446
+            },
+            "schema_version": "nyc-civic-1",
+            "seconds": 1.269,
+            "sha256": "f951aaed33a489d21896a1d3121a83758b0b2868200d2550d0e926340d07defe",
+            "spatial_resolution": "Facility or program position",
+            "temporal_resolution": "Current inventory only",
+            "url": "https://data.cityofnewyork.us/resource/ji82-xba5.csv?%24select=uid%2Clatitude%2Clongitude%2Cfacgroup&%24where=1%3D1&%24order=uid&%24limit=100000"
+          }
+        },
+        "source_update": "2026-07-16T17:33:28+00:00",
+        "total": 34446
+      },
+      "meters": {
+        "asset": "693u-uax6",
+        "catalog": {
+          "acquired_at": "2026-12-27T18:49:44.622934+00:00",
+          "attribution": "NYC Department of Transportation",
+          "bytes": 38042,
+          "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+          "name": "civic-meters-catalog.json",
+          "period": "Current metadata for historical archive",
+          "provider": "NYC Department of Transportation",
+          "quality": "schema_verified",
+          "refresh": "Before refresh",
+          "schema": {
+            "dataset": "693u-uax6",
+            "fields": {
+              ":@computed_region_92fq_4b7q": "number",
+              ":@computed_region_efsh_h5xi": "number",
+              ":@computed_region_f5dn_yrer": "number",
+              ":@computed_region_sbqj_enih": "number",
+              ":@computed_region_yeji_bk3q": "number",
+              "borough": "text",
+              "facility": "text",
+              "from_street": "text",
+              "lat": "number",
+              "location": "point",
+              "long": "number",
+              "meter_hours": "text",
+              "meter_number": "text",
+              "objectid": "text",
+              "on_street": "text",
+              "parking_facility_name": "text",
+              "pay_by_cell_number": "text",
+              "side_of_street": "text",
+              "status": "text",
+              "to_street": "text",
+              "x": "number",
+              "y": "number"
+            },
+            "metadata": {
+              "Dataset Information": {
+                "Agency": "Department of Transportation (DOT)"
+              },
+              "Update": {
+                "Automation": "Yes",
+                "Data Change Frequency": "Daily",
+                "Date Made Public": "3/6/2023",
+                "Update Frequency": "Weekly"
+              }
+            },
+            "metadata_license": null,
+            "source_update": 1797858958,
+            "title": "Parking Meters Locations and Status"
+          },
+          "schema_version": "soda-metadata-v1",
+          "seconds": 0.415,
+          "sha256": "aa494a01236ae9273bb563a7afc10bb430d088ec943e583094d67e75872365b0",
+          "spatial_resolution": "Dataset schema",
+          "temporal_resolution": "Catalog entry",
+          "url": "https://data.cityofnewyork.us/api/views/693u-uax6.json"
+        },
+        "control": {
+          "acquired_at": "2026-12-27T18:49:45.047607+00:00",
+          "attribution": "NYC Department of Transportation, NYC Open Data",
+          "bytes": 16,
+          "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+          "name": "civic-meters-control.json",
+          "period": "Current inventory",
+          "provider": "NYC Department of Transportation",
+          "quality": "schema_verified",
+          "refresh": "Weekly",
+          "schema": {
+            "expected": {
+              "inventory": 15598
+            },
+            "rows": 1
+          },
+          "schema_version": "nyc-civic-1",
+          "seconds": 0.418,
+          "sha256": "3cca3471dbd21653233af33aa87f2b2ffd7fb25d37bcbe3abf942fcce2f67550",
+          "spatial_resolution": "Citywide",
+          "temporal_resolution": "Partition counts",
+          "url": "https://data.cityofnewyork.us/resource/693u-uax6.json?%24select=count%28%2A%29+as+n&%24where=1%3D1"
+        },
+        "parts": {
+          "inventory": {
+            "acquired_at": "2026-12-27T18:49:47.180276+00:00",
+            "attribution": "NYC Department of Transportation, NYC Open Data",
+            "bytes": 382145,
+            "content": "Lossless original response bytes after HTTP content decoding",
+            "encoding": "gzip",
+            "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+            "name": "civic-meters-inventory.csv.gz",
+            "period": "inventory",
+            "provider": "NYC Department of Transportation",
+            "quality": "schema_verified",
+            "refresh": "Weekly",
+            "schema": {
+              "cap": 100000,
+              "fields": [
+                "objectid",
+                "meter_number",
+                "lat",
+                "long",
+                "status",
+                "facility"
+              ],
+              "rows": 15598
+            },
+            "schema_version": "nyc-civic-1",
+            "seconds": 2.125,
+            "sha256": "b16ef720531e120e579753427ab1b6737aa8b67667d732ce550dde1a0798076d",
+            "spatial_resolution": "Meter inventory position",
+            "temporal_resolution": "Current inventory only",
+            "url": "https://data.cityofnewyork.us/resource/693u-uax6.csv?%24select=objectid%2Cmeter_number%2Clat%2Clong%2Cstatus%2Cfacility&%24where=1%3D1&%24order=objectid&%24limit=100000"
+          }
+        },
+        "source_update": "2026-12-21T13:15:58+00:00",
+        "total": 15598
+      },
+      "permits": {
+        "asset": "bkfu-528j",
+        "catalog": {
+          "acquired_at": "2026-12-27T18:49:23.702363+00:00",
+          "attribution": "NYC Office of Citywide Event Coordination and Management",
+          "bytes": 26961,
+          "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+          "name": "civic-permits-catalog.json",
+          "period": "Current metadata for historical archive",
+          "provider": "NYC Office of Citywide Event Coordination and Management",
+          "quality": "schema_verified",
+          "refresh": "Before refresh",
+          "schema": {
+            "dataset": "bkfu-528j",
+            "fields": {
+              "cemsid": "text",
+              "community_board": "text",
+              "end_date_time": "calendar_date",
+              "event_agency": "text",
+              "event_borough": "text",
+              "event_id": "number",
+              "event_location": "text",
+              "event_name": "text",
+              "event_street_side": "text",
+              "event_type": "text",
+              "police_precinct": "text",
+              "start_date_time": "calendar_date",
+              "street_closure_type": "text"
+            },
+            "metadata": {
+              "Dataset Information": {
+                "Agency": "Office of Citywide Event Coordination and Management (CECM)"
+              },
+              "Update": {
+                "Automation": "Yes",
+                "Date Made Public": "9/11/2017",
+                "Update Frequency": "As needed"
+              }
+            },
+            "metadata_license": null,
+            "source_update": 1785262004,
+            "title": "NYC Permitted Event Information - Historical"
+          },
+          "schema_version": "soda-metadata-v1",
+          "seconds": 0.392,
+          "sha256": "372f6b96dec953ffeea5dc7bda4e202c58d62b960d2b33f11ffb8703219c7e7d",
+          "spatial_resolution": "Dataset schema",
+          "temporal_resolution": "Catalog entry",
+          "url": "https://data.cityofnewyork.us/api/views/bkfu-528j.json"
+        },
+        "control": {
+          "acquired_at": "2026-12-27T18:49:26.881392+00:00",
+          "attribution": "NYC Office of Citywide Event Coordination and Management, NYC Open Data",
+          "bytes": 137,
+          "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+          "name": "civic-permits-control.json",
+          "period": "January-June 2024",
+          "provider": "NYC Office of Citywide Event Coordination and Management",
+          "quality": "schema_verified",
+          "refresh": "As needed",
+          "schema": {
+            "expected": {
+              "2024-01": 5967,
+              "2024-02": 6254,
+              "2024-03": 15082,
+              "2024-04": 31549,
+              "2024-05": 36525,
+              "2024-06": 35214
+            },
+            "rows": 6
+          },
+          "schema_version": "nyc-civic-1",
+          "seconds": 3.167,
+          "sha256": "ea77b63e445d3d538a1f4917d9ae7eb571522e3149e515c0c9108d3a8a171a80",
+          "spatial_resolution": "Citywide",
+          "temporal_resolution": "Partition counts",
+          "url": "https://data.cityofnewyork.us/resource/bkfu-528j.json?%24select=date_extract_m%28start_date_time%29+as+m%2Ccount%28%2A%29+as+n&%24where=start_date_time+%3E%3D+%272024-01-01T00%3A00%3A00%27+AND+start_date_time+%3C+%272024-07-01T00%3A00%3A00%27&%24group=date_extract_m%28start_date_time%29&%24order=m"
+        },
+        "parts": {
+          "2024-01": {
+            "acquired_at": "2026-12-27T18:49:29.403075+00:00",
+            "attribution": "NYC Office of Citywide Event Coordination and Management, NYC Open Data",
+            "bytes": 46190,
+            "content": "Lossless original response bytes after HTTP content decoding",
+            "encoding": "gzip",
+            "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+            "name": "civic-permits-2024-01.csv.gz",
+            "period": "2024-01",
+            "provider": "NYC Office of Citywide Event Coordination and Management",
+            "quality": "schema_verified",
+            "refresh": "As needed",
+            "schema": {
+              "cap": 100000,
+              "fields": [
+                "event_id",
+                "start_date_time",
+                "end_date_time",
+                "event_borough",
+                "street_closure_type",
+                "event_type"
+              ],
+              "rows": 5967
+            },
+            "schema_version": "nyc-civic-1",
+            "seconds": 2.512,
+            "sha256": "9d50fa7ddf7963e556f34bd26dc0a6a790095d5077f6da9fb02314d678b8acea",
+            "spatial_resolution": "Event borough",
+            "temporal_resolution": "Local start_date_time",
+            "url": "https://data.cityofnewyork.us/resource/bkfu-528j.csv?%24select=event_id%2Cstart_date_time%2Cend_date_time%2Cevent_borough%2Cstreet_closure_type%2Cevent_type&%24where=start_date_time+%3E%3D+%272024-01-01T00%3A00%3A00%27+AND+start_date_time+%3C+%272024-02-01T00%3A00%3A00%27&%24order=event_id%2Cstart_date_time%2Cend_date_time%2Cevent_borough%2Cstreet_closure_type%2Cevent_type&%24limit=100000"
+          },
+          "2024-02": {
+            "acquired_at": "2026-12-27T18:49:31.101715+00:00",
+            "attribution": "NYC Office of Citywide Event Coordination and Management, NYC Open Data",
+            "bytes": 49671,
+            "content": "Lossless original response bytes after HTTP content decoding",
+            "encoding": "gzip",
+            "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+            "name": "civic-permits-2024-02.csv.gz",
+            "period": "2024-02",
+            "provider": "NYC Office of Citywide Event Coordination and Management",
+            "quality": "schema_verified",
+            "refresh": "As needed",
+            "schema": {
+              "cap": 100000,
+              "fields": [
+                "event_id",
+                "start_date_time",
+                "end_date_time",
+                "event_borough",
+                "street_closure_type",
+                "event_type"
+              ],
+              "rows": 6254
+            },
+            "schema_version": "nyc-civic-1",
+            "seconds": 1.689,
+            "sha256": "3ce9a1c8b103f2c94237b603b7e2f019dbe208ef90355548a8606c56c5228a08",
+            "spatial_resolution": "Event borough",
+            "temporal_resolution": "Local start_date_time",
+            "url": "https://data.cityofnewyork.us/resource/bkfu-528j.csv?%24select=event_id%2Cstart_date_time%2Cend_date_time%2Cevent_borough%2Cstreet_closure_type%2Cevent_type&%24where=start_date_time+%3E%3D+%272024-02-01T00%3A00%3A00%27+AND+start_date_time+%3C+%272024-03-01T00%3A00%3A00%27&%24order=event_id%2Cstart_date_time%2Cend_date_time%2Cevent_borough%2Cstreet_closure_type%2Cevent_type&%24limit=100000"
+          },
+          "2024-03": {
+            "acquired_at": "2026-12-27T18:49:34.600139+00:00",
+            "attribution": "NYC Office of Citywide Event Coordination and Management, NYC Open Data",
+            "bytes": 124110,
+            "content": "Lossless original response bytes after HTTP content decoding",
+            "encoding": "gzip",
+            "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+            "name": "civic-permits-2024-03.csv.gz",
+            "period": "2024-03",
+            "provider": "NYC Office of Citywide Event Coordination and Management",
+            "quality": "schema_verified",
+            "refresh": "As needed",
+            "schema": {
+              "cap": 100000,
+              "fields": [
+                "event_id",
+                "start_date_time",
+                "end_date_time",
+                "event_borough",
+                "street_closure_type",
+                "event_type"
+              ],
+              "rows": 15082
+            },
+            "schema_version": "nyc-civic-1",
+            "seconds": 3.469,
+            "sha256": "ce4462fcce86e50bb5d5c0f40ef3315b9bf894dce167eff52fec062ad725866b",
+            "spatial_resolution": "Event borough",
+            "temporal_resolution": "Local start_date_time",
+            "url": "https://data.cityofnewyork.us/resource/bkfu-528j.csv?%24select=event_id%2Cstart_date_time%2Cend_date_time%2Cevent_borough%2Cstreet_closure_type%2Cevent_type&%24where=start_date_time+%3E%3D+%272024-03-01T00%3A00%3A00%27+AND+start_date_time+%3C+%272024-04-01T00%3A00%3A00%27&%24order=event_id%2Cstart_date_time%2Cend_date_time%2Cevent_borough%2Cstreet_closure_type%2Cevent_type&%24limit=100000"
+          },
+          "2024-04": {
+            "acquired_at": "2026-12-27T18:49:37.433984+00:00",
+            "attribution": "NYC Office of Citywide Event Coordination and Management, NYC Open Data",
+            "bytes": 248058,
+            "content": "Lossless original response bytes after HTTP content decoding",
+            "encoding": "gzip",
+            "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+            "name": "civic-permits-2024-04.csv.gz",
+            "period": "2024-04",
+            "provider": "NYC Office of Citywide Event Coordination and Management",
+            "quality": "schema_verified",
+            "refresh": "As needed",
+            "schema": {
+              "cap": 100000,
+              "fields": [
+                "event_id",
+                "start_date_time",
+                "end_date_time",
+                "event_borough",
+                "street_closure_type",
+                "event_type"
+              ],
+              "rows": 31549
+            },
+            "schema_version": "nyc-civic-1",
+            "seconds": 2.821,
+            "sha256": "5d178433b1da1dc83fec259ad5d93b78522bf3cdf5fc6881c4d67ef9e78fd863",
+            "spatial_resolution": "Event borough",
+            "temporal_resolution": "Local start_date_time",
+            "url": "https://data.cityofnewyork.us/resource/bkfu-528j.csv?%24select=event_id%2Cstart_date_time%2Cend_date_time%2Cevent_borough%2Cstreet_closure_type%2Cevent_type&%24where=start_date_time+%3E%3D+%272024-04-01T00%3A00%3A00%27+AND+start_date_time+%3C+%272024-05-01T00%3A00%3A00%27&%24order=event_id%2Cstart_date_time%2Cend_date_time%2Cevent_borough%2Cstreet_closure_type%2Cevent_type&%24limit=100000"
+          },
+          "2024-05": {
+            "acquired_at": "2026-12-27T18:49:41.357475+00:00",
+            "attribution": "NYC Office of Citywide Event Coordination and Management, NYC Open Data",
+            "bytes": 296164,
+            "content": "Lossless original response bytes after HTTP content decoding",
+            "encoding": "gzip",
+            "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+            "name": "civic-permits-2024-05.csv.gz",
+            "period": "2024-05",
+            "provider": "NYC Office of Citywide Event Coordination and Management",
+            "quality": "schema_verified",
+            "refresh": "As needed",
+            "schema": {
+              "cap": 100000,
+              "fields": [
+                "event_id",
+                "start_date_time",
+                "end_date_time",
+                "event_borough",
+                "street_closure_type",
+                "event_type"
+              ],
+              "rows": 36525
+            },
+            "schema_version": "nyc-civic-1",
+            "seconds": 3.915,
+            "sha256": "d4a286dc4bbe70405b3dedc34dccdfcaa2674edcb5421c7bac7b1f27669fbceb",
+            "spatial_resolution": "Event borough",
+            "temporal_resolution": "Local start_date_time",
+            "url": "https://data.cityofnewyork.us/resource/bkfu-528j.csv?%24select=event_id%2Cstart_date_time%2Cend_date_time%2Cevent_borough%2Cstreet_closure_type%2Cevent_type&%24where=start_date_time+%3E%3D+%272024-05-01T00%3A00%3A00%27+AND+start_date_time+%3C+%272024-06-01T00%3A00%3A00%27&%24order=event_id%2Cstart_date_time%2Cend_date_time%2Cevent_borough%2Cstreet_closure_type%2Cevent_type&%24limit=100000"
+          },
+          "2024-06": {
+            "acquired_at": "2026-12-27T18:49:43.813284+00:00",
+            "attribution": "NYC Office of Citywide Event Coordination and Management, NYC Open Data",
+            "bytes": 297667,
+            "content": "Lossless original response bytes after HTTP content decoding",
+            "encoding": "gzip",
+            "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+            "name": "civic-permits-2024-06.csv.gz",
+            "period": "2024-06",
+            "provider": "NYC Office of Citywide Event Coordination and Management",
+            "quality": "schema_verified",
+            "refresh": "As needed",
+            "schema": {
+              "cap": 100000,
+              "fields": [
+                "event_id",
+                "start_date_time",
+                "end_date_time",
+                "event_borough",
+                "street_closure_type",
+                "event_type"
+              ],
+              "rows": 35214
+            },
+            "schema_version": "nyc-civic-1",
+            "seconds": 2.444,
+            "sha256": "7c71dafcf5d4c8bf2e5015bb675f7b7a849e7bc32804825c17aa7c07b89baed2",
+            "spatial_resolution": "Event borough",
+            "temporal_resolution": "Local start_date_time",
+            "url": "https://data.cityofnewyork.us/resource/bkfu-528j.csv?%24select=event_id%2Cstart_date_time%2Cend_date_time%2Cevent_borough%2Cstreet_closure_type%2Cevent_type&%24where=start_date_time+%3E%3D+%272024-06-01T00%3A00%3A00%27+AND+start_date_time+%3C+%272024-07-01T00%3A00%3A00%27&%24order=event_id%2Cstart_date_time%2Cend_date_time%2Cevent_borough%2Cstreet_closure_type%2Cevent_type&%24limit=100000"
+          }
+        },
+        "source_update": "2026-07-28T18:06:44+00:00",
+        "total": 130591
+      }
+    },
+    "id": "7614e70160751d1e",
+    "version": "nyc-civic-1"
+  },
+  "sources": {
+    "blockfaces": {
+      "parts": {
+        "inventory": "60fc81ea99e44ae52141049dc5b9452b276371c9f3a275616a57676dfe083724"
+      },
+      "updated": "2026-12-01T11:31:04+00:00"
+    },
+    "crashes": {
+      "parts": {
+        "2024-01": "68a5a721795aa26fbc86c27a68c26c30b0c87936d4bec454492c1a48fcc6c6dc",
+        "2024-02": "39cfbcdf424d3c1b30a5910db94d99da2e9805c38d42a965715d43ed71f9f7cb",
+        "2024-03": "2d5ede51b80cf07e0aa79394785b98bf19e9b6c36614526f1df2147ecc151024",
+        "2024-04": "13931ac7011ae0715e640dc53dbbe2eee60a2b3a73c3a700a1c23d7055930092",
+        "2024-05": "63d8972b4c952c383395b2a305cd04afc3d92f78bdd2d1ac9def2932d569bdb7",
+        "2024-06": "6b899546e2e227fb30abe8839ffbb397f6d5dc9c6e3efafbe12f7d59551951c5"
+      },
+      "updated": "2026-12-27T14:41:24+00:00"
+    },
+    "facilities": {
+      "parts": {
+        "inventory": "f951aaed33a489d21896a1d3121a83758b0b2868200d2550d0e926340d07defe"
+      },
+      "updated": "2026-07-16T17:33:28+00:00"
+    },
+    "meters": {
+      "parts": {
+        "inventory": "b16ef720531e120e579753427ab1b6737aa8b67667d732ce550dde1a0798076d"
+      },
+      "updated": "2026-12-21T13:15:58+00:00"
+    },
+    "permits": {
+      "parts": {
+        "2024-01": "9d50fa7ddf7963e556f34bd26dc0a6a790095d5077f6da9fb02314d678b8acea",
+        "2024-02": "3ce9a1c8b103f2c94237b603b7e2f019dbe208ef90355548a8606c56c5228a08",
+        "2024-03": "ce4462fcce86e50bb5d5c0f40ef3315b9bf894dce167eff52fec062ad725866b",
+        "2024-04": "5d178433b1da1dc83fec259ad5d93b78522bf3cdf5fc6881c4d67ef9e78fd863",
+        "2024-05": "d4a286dc4bbe70405b3dedc34dccdfcaa2674edcb5421c7bac7b1f27669fbceb",
+        "2024-06": "7c71dafcf5d4c8bf2e5015bb675f7b7a849e7bc32804825c17aa7c07b89baed2"
+      },
+      "updated": "2026-07-28T18:06:44+00:00"
+    }
+  },
+  "version": "civic-layers-1"
+}

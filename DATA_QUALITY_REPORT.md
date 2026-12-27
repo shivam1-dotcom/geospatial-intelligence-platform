@@ -93,3 +93,18 @@ The [zone partition](reports/imagery-areas.json) preserves all 2,359,296 cell ce
 | Total | 141,536,568 | 0 | 193 | 79 | 82,674 | 141,453,622 |
 
 The 79 clock exceptions came from the March HVFHV file. Local 02:00 on March 10 was absent. The ten March weekend dates supply 59 midnight-to-06:00 hours. Counts retain records without requiring a valid fare, distance or destination. Each of the 1,148,521 Yellow zone-hours matches the independent sum of four published 15-minute counts. Both methods use the same source timestamps and eligibility policy, so agreement does not establish completeness of the underlying trip reports.
+
+## NYC civic layers
+
+The [December 27 source receipt and layer audit](data/sample/nyc/civic/manifest.json) records all 237,388 rows, the geometry digest, exact projections and source revisions. There is no cross-table sum with an interpretable unit. The following reconciliation is by source.
+
+| Position-based source | Rows | Missing | (0, 0) | Outside all polygons | Assigned | Ties |
+|---|---:|---:|---:|---:|---:|---:|
+| Reported collisions, January–June 2024 | 45,568 | 2,719 | 107 | 54 | 42,688 | 0 |
+| Facility records, July 2026 update | 34,446 | 0 | 679 | 149 | 33,618 | 0 |
+| Meter records, December 2026 update | 15,598 | 0 | 0 | 0 | 15,598 | 0 |
+
+No other malformed coordinates were found. Coverage uses full repaired WGS84 polygons, including their boundaries. The lowest zone ID resolves ties. A point outside remains unassigned regardless of its borough text. Among 26,232 reported injuries across all crash records, 1,896 are on unplaced reports. Among 139 reported deaths, 15 are on unplaced reports. Counts are preliminary and reflect reporting and location completeness. They cannot by themselves support a comparison of road danger.
+
+- Meters have 15,598 unique object IDs. Six meter numbers repeat. Status normalization yields 12,798 active, 2,763 inactive and 37 unknown. No inventory record is deduplicated by number. The separate 11,185 ParkNYC block-face records reconcile by reported borough after case normalization. Neither source supplies free parking spaces.
+- The CECM extract has 130,591 start rows from 18,019 distinct event IDs. Each ID maps to one borough, event type and closure category here. 5,104 IDs have starts in multiple months. Across the full period, 1,275 IDs with a full street closure designation correspond to 1,377 start rows. Retain the 122 zero-length intervals and one reversed interval as starts only. No duration, realized attendance or road disruption is derived.

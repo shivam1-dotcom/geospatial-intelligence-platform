@@ -476,6 +476,23 @@ def civic_command(refresh: bool = False) -> None:
     )
 
 
+@data_app.command("process-civic")
+def build_civic(bundle: Path = Path("data/replay")) -> None:
+    """Aggregate verified city records using analytical taxi zones or reported boroughs."""
+    from geomind.geospatial.civic_build import build
+
+    rec = build(Settings().home, bundle)
+    emit(
+        {
+            "release": rec["release"],
+            "layers": {
+                k: {name: x for name, x in v.items() if name != "groups"}
+                for k, v in rec["layers"].items()
+            },
+        }
+    )
+
+
 @data_app.command("traffic")
 def traffic_command(refresh: bool = False) -> None:
     """Download and reconcile DOT link speeds and independent recorder counts."""
