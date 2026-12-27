@@ -220,3 +220,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Completed [independent July scoring](reports/anomaly-july.json) and [retrospective workload matching](reports/anomaly-workload.json). At 1,636 reviews, conditional sensitivity to injected doublings was 59.8% versus 47.8% for spatial contrast. The frozen rules produced different July volumes. All four preserved those original decisions in the archive.
 
 - Added [site-level review and quality flags](data/sample/anomalies/sensors) across 76 road links, 13 air monitors and five gauges. All 1,760 missing entries are excluded from the physical review queue.
+
+- Added a viewer-safe [historical review API](docs/ANOMALIES.md#read-the-offline-archives). Reconciled per-location and daily review counts against each method and measured the same-time peer values against the original June observations.

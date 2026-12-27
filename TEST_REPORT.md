@@ -73,3 +73,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Nine pickup anomaly tests passed with PyTorch installed. Checked exact held-out reload on 128 observations and numerical consistency across inference batches. The separate replay on 2,048 sampled real June quarters matched ranks exactly using saved scores. Recomputed scores had maximum absolute difference 4.77 × 10⁻⁷. Ruff and mypy passed.
 
 - 20 anomaly tests passed after a fresh sensor publication, including UTC elapsed time through the spring clock jump, repeated paired readings, sparse histories, unavailable telemetry, invalid measurements, bounded workloads, tie weighting and exact July replay. The sensor content ID remained `36e7ac4040f8a564`. Ruff and mypy passed.
+
+- 38 targeted anomaly and API tests passed. After adding location and date totals, repeated all 14 anomaly API tests. Every method reconciled to published counts at both grains. Exercised authenticated read access, input validation, empty results, gaps, archive mismatch, directional paging and the June 30 comparison. Four deprecation warnings from dependencies. Ruff and mypy passed.

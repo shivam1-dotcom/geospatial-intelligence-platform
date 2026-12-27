@@ -137,3 +137,7 @@ The environment publisher checks the exact order and versions of the study outpu
 The anomaly study consumes the verified mobility panel directly. Seasonal reference, training, score calibration, composite calibration and retrospective evaluation are disjoint. It uses closed windows and cannot supply features to earlier pickup forecasts. Perturbed cases are isolated from ordinary historical outputs and retained only as aggregate validation evidence.
 
 The later [conditional benchmark](geomind/anomalies/conditional.py) reads a separate July partition for evaluation. It never changes the original full study, model manifests, replay timeline or issue-time feature store. All same-quarter cross-zone features exclude the target cell. Explicit calendar index lookups avoid assuming that a local week always has 672 quarters.
+
+### Anomaly review
+
+The [review service](backend/anomalies.py) reads three [verified archives](geomind/anomalies/release.py) without loading the fit stack. A process lock prevents concurrent first-load copies. The June reader replays original gates using authenticated history and integer ranks. July displays pre-rounding decisions and lower-precision tails. Sensor readers bind every column to the geography of the verified source release. All views expose the original measurement grain. Data quality has precedence over rarity. [Study and endpoints](docs/ANOMALIES.md).

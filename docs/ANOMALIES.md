@@ -96,3 +96,19 @@ After the [traffic study](ROUTING.md) and [environment release](ENVIRONMENT.md) 
 For traffic compare actual travel times with the typical May quarter for the link, distinguishing weekends. For daily monitors compare signed log-transformed readings to the station median. A zero rainfall day is common. Unusually low particle readings also warrant a review of instrument noise. A missing value in the analysis can result from earlier validation filters.
 
 An unchanged speed and travel time pair over eight consecutive quarters raises a possible telemetry issue from the eighth reading. There were no such runs meeting that test in the evaluation period. A provider failure needs independent evidence. Measuring ingestion delay requires a receipt timestamp and a documented allowance. These archives supply neither. The [quality rules](../geomind/anomalies/quality.py) keep such cases separate from the physical measurement. No threshold here is a health, emergency or traffic safety guideline.
+
+## Read the offline archives
+
+Use the read-only endpoints below after starting `geomind serve`. The archives are historical releases. A missing study may be omitted. A mismatched checksum, zone order or sensor release blocks the response. Set `GEOMIND_ANOMALIES` to use an alternate release directory matched to the installed source bundles.
+
+```sh
+curl 'http://127.0.0.1:8000/api/v1/anomalies/context'
+curl 'http://127.0.0.1:8000/api/v1/anomalies?layer=june&kind=down&start=2024-06-30'
+curl 'http://127.0.0.1:8000/api/v1/anomalies/detail?layer=june&site=230&index=1324'
+curl 'http://127.0.0.1:8000/api/v1/anomalies?layer=july&method=conditional&order=change'
+curl 'http://127.0.0.1:8000/api/v1/anomalies?layer=travel&kind=quality'
+```
+
+- Context lists available methods and column identifiers by layer. Pass site identifiers as strings to preserve leading zeros.
+- The queue accepts inclusive local dates, one site, kind, ordering, offset and limit (maximum 200). The per-day and per-location counts span **all** matching pages. The location index identifies its first match under that ordering. Totals for increases, declines and quality gaps respect the chosen dates and site before applying the kind filter.
+- Detail returns every location in the same interval and every method at that location. It also gives the full local day for quarter-hour data or 31 surrounding daily measurements, clipped to the study. These timelines include later intervals for retrospective review. Inspect the flags calculated at each interval to avoid rounding effects.
