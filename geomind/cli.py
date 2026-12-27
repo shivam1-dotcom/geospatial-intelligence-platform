@@ -126,5 +126,13 @@ def validate_data(profile: str | None = None, kind: str = "yellow") -> None:
     emit(validate(settings(profile), cast(Kind, kind)))
 
 
+@data_app.command("process")
+def process_data(profile: str | None = None, force: bool = False) -> None:
+    """Audit monthly trips and build a complete, timezone-aware study panel."""
+    from geomind.lake.gold import process
+
+    emit(process(settings(profile), force=force))
+
+
 if __name__ == "__main__":
     app()

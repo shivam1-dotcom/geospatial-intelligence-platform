@@ -12,3 +12,8 @@
 - Downloaded and independently revalidated all six monthly Yellow Taxi Parquet files, lookup and shapefile using `geomind data download --profile full` and `geomind data validate --profile full`.
 - `geomind spatial build-zones` joined 263 unique IDs and stored projected GeoParquet. Tests include archive integrity dependencies, typed schema, refresh, retries, tamper detection, polygon repair and metric area. Ruff and mypy passed, 6 tests passed.
 - Added green and high-volume FHV variants to the download and validation commands. The forecasting study remains restricted to Yellow Taxi.
+
+## Phase 3 • Partitioned lake
+
+- Cleaned six real files, built 4,594,084 cells, reconciled 20,254,960 mapped pickups, and verified a no-op repeat. See [quality report](DATA_QUALITY_REPORT.md).
+- Tested non-existent and repeated wall times, idempotence, duplicate evidence, quarantine, missing coverage, unit conversion and panel joins. Nine tests passed, Ruff and mypy clean.
