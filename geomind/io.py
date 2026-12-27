@@ -38,6 +38,7 @@ def write_json(path: Path, data: Any) -> None:
         tmp.write_text(
             json.dumps(data, indent=2, sort_keys=True, allow_nan=False, default=str) + "\n",
             encoding="utf-8",
+            newline="\n",
         )
 
 

@@ -29,3 +29,8 @@
 - Implemented projected overlays, Voronoi and square grids, point lookup, nearest geometry, inverse-distance interpolation, H3 resolution comparison, density and clustering. H3 refuses taxi zone rows.
 - Ran `geomind spatial explore --profile full` on log1p zone totals. Global Moran's I was 0.763 for five nearest neighbours, 0.761 for queen contiguity, 0.742 for 4 km inverse-distance edges. Each two-sided randomization p value was 0.001 across 999 permutations. See [spatial estimates](reports/spatial.json).
 - Twelve automated checks passed and the optional database test was gated during the full load. Ruff and mypy passed.
+
+## Phase 5 • Replay data service
+
+- Published a compact offline six-month study with 263 simplified shapes, 15-minute pickup and arrival matrices, flow summaries and Census backdrop. Source and transformations in [the sample](data/sample/nyc/README.md).
+- FastAPI supports geometry, search, intersection, nearest, history, time series, OD flows, hotspots, CSV, Prometheus, optional API keys with role checks and request throttling. Four API tests passed. Type and lint checks passed.

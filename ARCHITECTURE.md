@@ -53,3 +53,5 @@ The DuckDB working set defaults to two threads and a 512 MB engine limit. Monthl
 ## Spatial methods
 
 Calculations use UTM 18N around NYC. Network approximations use within-zone representative points. Each weights matrix has no diagonal and rows sum to one except zero-degree islands. Global Moran and Geary tests and local Moran use row-standardized weights. Gi* uses binary neighbours including self. Local p values use unconditional permutations across all zones with a fixed seed and separate Benjamini-Hochberg correction by statistic. Islands receive no local significance. Neighbour sensitivity and area aggregation matter for interpretation. A change in areal boundaries changes the estimand (MAUP).
+
+The API reads immutable replay bundles containing timestamped aggregate matrices and compressed WGS84 display layers. Checksums are verified on startup. Matrix offsets refer to real UTC quarter-hours even across clock changes. Simplification is for display and selection. Projected source geometry remains authoritative. Large data stays on the server.

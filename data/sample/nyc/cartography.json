@@ -1,0 +1,334 @@
+[
+  {
+    "acquired_at": "2026-12-27T06:16:51.585251+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 11626066,
+    "license": "US government public data",
+    "name": "cb_2024_us_county_500k.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "STATEFP",
+        "COUNTYFP",
+        "COUNTYNS",
+        "GEOIDFQ",
+        "GEOID",
+        "NAME",
+        "NAMELSAD",
+        "STUSPS",
+        "STATE_NAME",
+        "LSAD",
+        "ALAND",
+        "AWATER"
+      ],
+      "rows": 3235
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 15.499,
+    "sha256": "da4051717caec55c75e3748c3608c2a3dbde8d1ff401bbaf4f952e3c3fb63ef1",
+    "spatial_resolution": "county 1:500,000",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:16:53.450636+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 431201,
+    "license": "US government public data",
+    "name": "tl_2024_36005_roads.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "LINEARID",
+        "FULLNAME",
+        "RTTYP",
+        "MTFCC"
+      ],
+      "rows": 3345
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.711,
+    "sha256": "d94e57fc8a9a2fd077d65421fcd76f788f476aa3bad902bbc627caae08c9bde0",
+    "spatial_resolution": "street line",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_36005_roads.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:16:55.237373+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 515847,
+    "license": "US government public data",
+    "name": "tl_2024_36047_roads.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "LINEARID",
+        "FULLNAME",
+        "RTTYP",
+        "MTFCC"
+      ],
+      "rows": 3496
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.596,
+    "sha256": "d5b0776dbd5064846bac9cb56b29585b1315a6b7a340a891d1f49724d0c61553",
+    "spatial_resolution": "street line",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_36047_roads.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:16:56.239782+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 328719,
+    "license": "US government public data",
+    "name": "tl_2024_36061_roads.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "LINEARID",
+        "FULLNAME",
+        "RTTYP",
+        "MTFCC"
+      ],
+      "rows": 2226
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.537,
+    "sha256": "b14a1cd499798f50b7b4e20262ab201dfbd673384d698532a2483984eeebaad0",
+    "spatial_resolution": "street line",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_36061_roads.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:16:57.523906+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 1069115,
+    "license": "US government public data",
+    "name": "tl_2024_36081_roads.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "LINEARID",
+        "FULLNAME",
+        "RTTYP",
+        "MTFCC"
+      ],
+      "rows": 8325
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.911,
+    "sha256": "b9f19cf73bb7152a8791ca75ecc8fe29bd0043448da7a7460623ebc92b91b2ff",
+    "spatial_resolution": "street line",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_36081_roads.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:16:59.128202+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 478094,
+    "license": "US government public data",
+    "name": "tl_2024_36085_roads.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "LINEARID",
+        "FULLNAME",
+        "RTTYP",
+        "MTFCC"
+      ],
+      "rows": 4699
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.58,
+    "sha256": "df8fcbe54ffe4adf51a21f755cd29efec7d9385927d1b18a4b587c1a608fd2ce",
+    "spatial_resolution": "street line",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_36085_roads.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:17:00.063388+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 442530,
+    "license": "US government public data",
+    "name": "tl_2024_34017_roads.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "LINEARID",
+        "FULLNAME",
+        "RTTYP",
+        "MTFCC"
+      ],
+      "rows": 3167
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.629,
+    "sha256": "d6e58b0d8d456fe7b87abb2ecf4d6043e569ab65e451ad57f9154fe91cfffd79",
+    "spatial_resolution": "street line",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_34017_roads.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:17:01.488117+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 2081178,
+    "license": "US government public data",
+    "name": "tl_2024_34003_roads.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "LINEARID",
+        "FULLNAME",
+        "RTTYP",
+        "MTFCC"
+      ],
+      "rows": 14650
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 1.082,
+    "sha256": "55a30a48a014065e3b6645f8dd424e666cfff6a2abec0efc8102c742963b7207",
+    "spatial_resolution": "street line",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_34003_roads.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:17:03.575775+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 976664,
+    "license": "US government public data",
+    "name": "tl_2024_34039_roads.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "LINEARID",
+        "FULLNAME",
+        "RTTYP",
+        "MTFCC"
+      ],
+      "rows": 7110
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.659,
+    "sha256": "c63b3f0ec055e41a9ed30c46b4da1601cf0d6793a409ee50d42be9ba97761880",
+    "spatial_resolution": "street line",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_34039_roads.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:17:05.210767+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 2922482,
+    "license": "US government public data",
+    "name": "tl_2024_36059_roads.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "LINEARID",
+        "FULLNAME",
+        "RTTYP",
+        "MTFCC"
+      ],
+      "rows": 21207
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 1.131,
+    "sha256": "756f456d99418a1ee7ad4a2b4e7e840ebaf96a6714eeaf2ffc1663a9736e1a6a",
+    "spatial_resolution": "street line",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_36059_roads.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:17:07.141383+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 3428490,
+    "license": "US government public data",
+    "name": "tl_2024_36119_roads.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "LINEARID",
+        "FULLNAME",
+        "RTTYP",
+        "MTFCC"
+      ],
+      "rows": 19351
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 1.104,
+    "sha256": "13d418a5624413bdf9b729ea2af99443c8602cffc4abc155bbf86b5a859b2cb3",
+    "spatial_resolution": "street line",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_36119_roads.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:17:08.302944+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 1177324,
+    "license": "US government public data",
+    "name": "tl_2024_34013_roads.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "LINEARID",
+        "FULLNAME",
+        "RTTYP",
+        "MTFCC"
+      ],
+      "rows": 8049
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.59,
+    "sha256": "139f84e26e201086b00015b17612f4c7f6e958817e4d95aba510d663c9a79ef6",
+    "spatial_resolution": "street line",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_34013_roads.zip"
+  }
+]

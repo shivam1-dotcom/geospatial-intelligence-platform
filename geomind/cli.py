@@ -181,5 +181,38 @@ def explore_command(
     )
 
 
+@app.command()
+def publish(
+    output: Path = Path("data/replay"), profile: str | None = None, basemap: bool = False
+) -> None:
+    """Build a portable analytical snapshot. Use --basemap for Census cartography."""
+    from geomind.publish import publish_history
+
+    cfg = settings(profile)
+    if basemap:
+        from geomind.ingestion.cartography import build_map
+
+        build_map(cfg, output)
+    result = publish_history(cfg, output)
+    emit({"dataset": result["dataset"], "total": result["total"], "output": output})
+
+
+@app.command("serve")
+def serve(
+    bundle: Path | None = None,
+    host: str | None = None,
+    port: int | None = typer.Option(None, min=1, max=65535),
+) -> None:
+    """Serve the API, offline demonstration and any exported frontend."""
+    import uvicorn
+
+    from backend.api import create_app
+
+    cfg = Settings()
+    uvicorn.run(
+        create_app(bundle), host=host or cfg.host, port=port or cfg.port, proxy_headers=False
+    )
+
+
 if __name__ == "__main__":
     app()
