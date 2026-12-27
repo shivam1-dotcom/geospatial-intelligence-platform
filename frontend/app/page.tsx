@@ -21,6 +21,7 @@ import {
   PanelRightClose,
   PanelRightOpen,
   RefreshCcw,
+  Route,
   Search,
   Settings2,
   X,
@@ -46,6 +47,8 @@ import { Insights } from "@/components/Insights";
 import { Timing } from "@/components/Timeline";
 import { ForecastPanel } from "@/components/ForecastPanel";
 import { FleetPanel } from "@/components/FleetPanel";
+import { RoutePanel } from "@/components/RoutePanel";
+import { saveObject, type Overlay } from "@/lib/overlay";
 import { defaults, flowLines, type Controls, type Plan } from "@/lib/fleet";
 
 const pages: [View, typeof LayoutDashboard][] = [
@@ -55,6 +58,7 @@ const pages: [View, typeof LayoutDashboard][] = [
   ["Forecast", TrendingUp],
   ["Fleet", CarFront],
   ["Simulator", PlayCircle],
+  ["Routes", Route],
   ["Models", FlaskConical],
   ["Reports", FileText],
   ["Data", Database],
@@ -138,6 +142,8 @@ function Workspace({ study }: { study: Snapshot }) {
   const [trend, setTrend] = useState<Trend>();
   const [metric, setMetric] = useState<Metric>("actual");
   const [view, setView] = useState<View>("Overview");
+  const [overlay, setOverlay] = useState<Overlay>();
+  const specialized = view === "Routes";
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
   const [showCity, setShowCity] = useState(false);
@@ -232,6 +238,12 @@ function Workspace({ study }: { study: Snapshot }) {
     return () => window.removeEventListener("keydown", hotkey);
   }, [index, seek]);
   const go = (v: View) => {
+    if (v !== view) setOverlay(undefined);
+    if (v === "Routes") {
+      setPlaying(false);
+      setSelection([]);
+      if (v !== view) setFocus({ lon: -73.985, lat: 40.749, zoom: 13 });
+    }
     setView(v);
     setExpanded(false);
     setWide(false);
@@ -253,7 +265,10 @@ function Workspace({ study }: { study: Snapshot }) {
   const select = (z: number[]) => {
     setSelection(z);
     if (z.length) {
-      if (!["Overview", "Mobility", "Forecast", "Fleet", "Simulator"].includes(view))
+      if (
+        !specialized &&
+        !["Overview", "Mobility", "Forecast", "Fleet", "Simulator"].includes(view)
+      )
         go("Overview");
       setExpanded(false);
     }
@@ -275,6 +290,10 @@ function Workspace({ study }: { study: Snapshot }) {
     setIndex((n) => Math.min(n, meta.bins - h / 15));
   };
   const save = () => {
+    if (specialized) {
+      if (overlay?.exportData) saveObject(overlay.exportData, "GeoMind-" + view);
+      return;
+    }
     if (frame)
       download(
         "reports/zones.csv?index=" +
@@ -401,13 +420,13 @@ function Workspace({ study }: { study: Snapshot }) {
         <div className="header-end">
           <button className="replay-state" onClick={() => go("Data")} title="View study details">
             <History size={15} />
-            <span>Historical replay</span>
+            <span>{specialized ? "Historical study" : "Historical replay"}</span>
           </button>
           <button
             className="primary export"
-            aria-label="Export zone data"
+            aria-label={specialized ? "Export analysis" : "Export zone data"}
             onClick={save}
-            disabled={!frame || pending}
+            disabled={specialized ? !overlay?.exportData : !frame || pending}
           >
             <Download size={16} />
             <span>Export</span>
@@ -475,23 +494,26 @@ function Workspace({ study }: { study: Snapshot }) {
                     ]
                   : layerList
               }
-              lines={activeMetric === "fleet" ? lines : undefined}
+              overlay={specialized ? overlay : undefined}
+              lines={!specialized && activeMetric === "fleet" ? lines : undefined}
               selected={selection}
               select={select}
               focus={focus}
               expanded={expanded}
               toggleExpand={() => setExpanded(!expanded)}
             />
-            <Timing
-              frame={frame}
-              trend={trend}
-              meta={meta}
-              seek={seek}
-              playing={playing}
-              setPlay={setPlaying}
-              speed={speed}
-              setSpeed={setSpeed}
-            />
+            {!specialized && (
+              <Timing
+                frame={frame}
+                trend={trend}
+                meta={meta}
+                seek={seek}
+                playing={playing}
+                setPlay={setPlaying}
+                speed={speed}
+                setSpeed={setSpeed}
+              />
+            )}
           </>
         ) : (
           <div className="boot">
@@ -509,11 +531,18 @@ function Workspace({ study }: { study: Snapshot }) {
           </div>
         )}
       </section>
-      {!expanded && (
-        <aside className="insights" aria-label="Zone insights" aria-busy={pending}>
+      {(!expanded || specialized) && (
+        <aside
+          className="insights"
+          style={expanded ? { display: "none" } : undefined}
+          aria-label={specialized ? view + " insights" : "Zone insights"}
+          aria-busy={pending}
+        >
           {frame &&
             trend &&
-            (view === "Fleet" || view === "Simulator" ? (
+            (view === "Routes" ? (
+              <RoutePanel show={setOverlay} focus={setFocus} zones={zones} />
+            ) : view === "Fleet" || view === "Simulator" ? (
               <FleetPanel
                 frame={frame}
                 zones={zones}

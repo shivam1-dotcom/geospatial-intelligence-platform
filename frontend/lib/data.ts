@@ -28,6 +28,7 @@ export type View =
   | "Forecast"
   | "Fleet"
   | "Simulator"
+  | "Routes"
   | "Models"
   | "Reports"
   | "Data"

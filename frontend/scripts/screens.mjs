@@ -1,0 +1,29 @@
+import { chromium } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
+import path from "node:path";
+
+const dir=path.resolve(import.meta.dirname,"../../docs/screens");
+const url=process.env.GEOMIND_URL||"http://127.0.0.1:8317";
+const browser=await chromium.launch({channel:process.env.GEOMIND_BROWSER||undefined});
+try {
+ await mkdir(dir,{recursive:true});
+ const page=await browser.newPage({viewport:{width:1440,height:930},reducedMotion:"reduce",locale:"en-US"});
+ await page.goto(url);
+ const click=label=>page.getByRole("button",{name:label,exact:true}).click();
+ const save=async(name)=>{
+   await page.evaluate(()=>document.fonts.ready);
+   await page.waitForTimeout(600);
+   await page.mouse.move(1,1);
+   await page.screenshot({path:path.join(dir,name+".png"),animations:"disabled"});
+   console.log(name);
+ };
+ await click("Routes");
+ await click("Find routes");
+ await page.getByText("Best path").waitFor();
+ await save("routes");
+ await click("Reach");
+ await click("Map reach");
+ await page.getByText(/H3 cells/).waitFor();
+ await save("reach");
+ await page.close();
+} finally {await browser.close();}

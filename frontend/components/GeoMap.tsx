@@ -37,6 +37,8 @@ import {
   type Zone,
 } from "@/lib/data";
 import { createCanvas, createGL, HOME, names, type Engine, type Point } from "@/lib/map";
+import type { Overlay } from "@/lib/overlay";
+import { MapOverlay } from "./MapOverlay";
 
 const tools = {
   select: MousePointer2,
@@ -57,6 +59,7 @@ type Props = {
   select: (ids: number[]) => void;
   focus: Focus | null;
   lines?: Line[];
+  overlay?: Overlay;
   expanded: boolean;
   toggleExpand: () => void;
 };
@@ -81,6 +84,7 @@ export default function GeoMap({
   select,
   focus,
   lines = empty,
+  overlay,
   expanded,
   toggleExpand,
 }: Props) {
@@ -180,13 +184,20 @@ export default function GeoMap({
       nums,
       metric,
       selected,
-      opacity,
+      opacity: overlay ? 0 : opacity,
       roads: streets,
       light,
-      extrude,
+      extrude: !overlay && extrude,
       lines,
     });
-  }, [nums, metric, selected, opacity, streets, light, extrude, lines, ready]);
+  }, [nums, metric, selected, opacity, streets, light, extrude, lines, ready, !!overlay]);
+  useEffect(() => {
+    setHover(null);
+    setMenu(null);
+    setTool("select");
+    setTrace([]);
+    setMeasurement("");
+  }, [!!overlay]);
   useEffect(() => {
     if (focus && renderer.current && !keepCenter.current) renderer.current.fly(focus);
     if (ready) keepCenter.current = null;
@@ -226,6 +237,10 @@ export default function GeoMap({
     setMenu(null);
     setHover(null);
     const p = map.unproject([x, y]);
+    if (overlay) {
+      overlay.onPick?.(p);
+      return;
+    }
     if (tool !== "select") {
       const points = [...trace, p];
       setTrace(points);
@@ -259,7 +274,7 @@ export default function GeoMap({
     h = host.current?.clientHeight ?? 0;
   const cityCenter = map?.center();
   const markers: Zone[] = [];
-  if (map && text && metric !== "hotspots") {
+  if (!overlay && map && text && metric !== "hotspots") {
     const sorted = study.geo.features
       .map((f) => f.properties)
       .sort((a, b) => (nums[b.key] ?? 0) - (nums[a.key] ?? 0));
@@ -290,18 +305,25 @@ export default function GeoMap({
   return (
     <section
       className={"map-area " + (light ? "bright" : "")}
-      aria-label="Interactive taxi zone map"
+      aria-label={overlay?.heading || "Interactive taxi zone map"}
       data-renderer={ready || "loading"}
     >
       <div
-        className={"map-host " + (tool === "select" ? "" : "drawing")}
+        className={"map-host " + (tool === "select" && !overlay?.onPick ? "" : "drawing")}
         ref={host}
         onPointerDown={(e) => {
           down.current = pointAt(e);
         }}
         onPointerUp={click}
         onPointerMove={(e) => {
-          if (!map || tool !== "select" || e.buttons || e.pointerType === "touch" || menu) {
+          if (
+            overlay ||
+            !map ||
+            tool !== "select" ||
+            e.buttons ||
+            e.pointerType === "touch" ||
+            menu
+          ) {
             setHover(null);
             return;
           }
@@ -335,7 +357,8 @@ export default function GeoMap({
             </span>
           );
         })}
-      {trace.length > 0 && map && (
+      {overlay && map && ready && <MapOverlay layer={overlay} map={map} />}
+      {!overlay && trace.length > 0 && map && (
         <svg className="sketch">
           <polyline
             points={(coords ?? (trace.length > 2 ? [...trace, trace[0]] : trace))
@@ -382,23 +405,32 @@ export default function GeoMap({
         </div>
       )}
       <div className="map-floating">
-        <button
-          className="glass layer-pick"
-          onClick={() => toggle("layers")}
-          aria-expanded={menu === "layers"}
-        >
-          <Layers size={16} />
-          {labels[metric]}
-          <ChevronDown size={14} />
-        </button>
-        <button
-          className={"glass icon-button " + (menu === "tools" ? "active" : "")}
-          title="Selection and measurement"
-          aria-label="Selection and measurement"
-          onClick={() => toggle("tools")}
-        >
-          <Scan size={18} />
-        </button>
+        {overlay ? (
+          <div className="glass layer-pick domain-heading">
+            <Layers size={16} />
+            {overlay.heading}
+          </div>
+        ) : (
+          <>
+            <button
+              className="glass layer-pick"
+              onClick={() => toggle("layers")}
+              aria-expanded={menu === "layers"}
+            >
+              <Layers size={16} />
+              {labels[metric]}
+              <ChevronDown size={14} />
+            </button>
+            <button
+              className={"glass icon-button " + (menu === "tools" ? "active" : "")}
+              title="Selection and measurement"
+              aria-label="Selection and measurement"
+              onClick={() => toggle("tools")}
+            >
+              <Scan size={18} />
+            </button>
+          </>
+        )}
         <button
           className="glass icon-button"
           title="Geographic bookmarks"
@@ -535,7 +567,7 @@ export default function GeoMap({
           </button>
         </div>
         <div className="glass">
-          {!glFailed && (
+          {!overlay && !glFailed && (
             <button
               aria-label="3D map"
               title="3D map"
@@ -555,7 +587,7 @@ export default function GeoMap({
           </button>
         </div>
       </div>
-      {(tool !== "select" || measurement || selected.length > 0) && (
+      {!overlay && (tool !== "select" || measurement || selected.length > 0) && (
         <div className="measure-tip glass">
           {tool !== "select"
             ? tool === "polygon"
@@ -574,24 +606,44 @@ export default function GeoMap({
           </button>
         </div>
       )}
-      <aside className="legend glass">
-        <div>
-          {labels[metric]} <span>{metric === "hotspots" ? "Gi* z" : "per zone"}</span>
-        </div>
-        <div className="ramp">
-          {palette.palette.map((c) => (
-            <i key={c} style={{ background: c }} />
-          ))}
-        </div>
-        <div className="legend-nums">
-          <span>{palette.diverge ? "−" + fmt(palette.limit, 1) : "0"}</span>
-          <span>{palette.diverge ? "0" : fmt(palette.limit * 0.23)}</span>
-          <span>{fmt(palette.limit, metric === "hotspots" ? 1 : 0)}</span>
-        </div>
-      </aside>
-      <a className="attribution" href={study.meta.source_url} target="_blank" rel="noreferrer">
-        NYC TLC · U.S. Census Bureau
-      </a>
+      {!overlay && (
+        <aside className="legend glass">
+          <div>
+            {labels[metric]} <span>{metric === "hotspots" ? "Gi* z" : "per zone"}</span>
+          </div>
+          <div className="ramp">
+            {palette.palette.map((c) => (
+              <i key={c} style={{ background: c }} />
+            ))}
+          </div>
+          <div className="legend-nums">
+            <span>{palette.diverge ? "−" + fmt(palette.limit, 1) : "0"}</span>
+            <span>{palette.diverge ? "0" : fmt(palette.limit * 0.23)}</span>
+            <span>{fmt(palette.limit, metric === "hotspots" ? 1 : 0)}</span>
+          </div>
+        </aside>
+      )}
+      <div className="attribution">
+        {overlay?.osm && (
+          <>
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+              © OpenStreetMap contributors
+            </a>{" "}
+            ·{" "}
+          </>
+        )}
+        {overlay?.credit && (
+          <>
+            <a href={overlay.credit.url} target="_blank" rel="noreferrer">
+              {overlay.credit.name}
+            </a>{" "}
+            ·{" "}
+          </>
+        )}
+        <a href={study.meta.source_url} target="_blank" rel="noreferrer">
+          NYC TLC · U.S. Census Bureau
+        </a>
+      </div>
       <Compass className="north" size={20} />
     </section>
   );

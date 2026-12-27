@@ -125,3 +125,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Extended study completed the seasonal forecast, eight rolling trials, three quantile regressions and isolated 180- and 1,440-minute studies. Recorded the June 24-hour selection reversal, conditional airport gaps and hourly comparisons in [experiments](EXPERIMENTS.md).
 
 - Second statewide scan completed in 369.6 s, with four identical hashes and successful cleanup. Published the attributed, separately licensed database. All four search implementations agreed on 16 real-network objectives. Independent checks accepted three of four assignment proposals in the eight-stop example. [Evidence](BENCHMARKS.md).
+
+- Added map picking, route and alternative comparison, closures, per-way delays, closest facilities, H3 reach, stop configuration, capacity and time controls, advanced requests and JSON export. Production build and all seven Chrome tests passed, including a phone viewport and infeasible assignment. Captured [routing](docs/screens/routes.png) and [reach](docs/screens/reach.png) from the running app.
