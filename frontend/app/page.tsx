@@ -50,6 +50,7 @@ import {
 } from "@/lib/data";
 import type { FeatureCollection } from "geojson";
 import { HOME } from "@/lib/map";
+import { PanelLoading } from "@/components/PanelLoading";
 import GeoMap from "@/components/GeoMap";
 import {
   readBookmarks,
@@ -58,31 +59,67 @@ import {
   signIn,
   type MapStyle,
 } from "@/lib/preferences";
-import { SettingsPanel } from "@/components/SettingsPanel";
 import { Insights } from "@/components/Insights";
 import { Timing } from "@/components/Timeline";
-import { ForecastPanel } from "@/components/ForecastPanel";
-import { OperationsPanel } from "@/components/OperationsPanel";
 import { modelTabs, type Lab } from "@/lib/lifecycle";
 import { useStudy } from "@/lib/study";
 import { receiptPath, type Hardware } from "@/lib/hardware";
 import { mobilityTabs, type MobilityTab } from "@/lib/mobility";
-import { FleetPanel } from "@/components/FleetPanel";
-import { ExpansionPanel } from "@/components/ExpansionPanel";
-import { RoutePanel } from "@/components/RoutePanel";
-import { TrafficPanel } from "@/components/TrafficPanel";
-import { ReplayPanel } from "@/components/ReplayPanel";
-import { SitePanel } from "@/components/SitePanel";
-import { SatellitePanel } from "@/components/SatellitePanel";
-import { EnvironmentPanel } from "@/components/EnvironmentPanel";
-import { AnomalyPanel } from "@/components/AnomalyPanel";
-import { CopilotPanel } from "@/components/CopilotPanel";
 import type { Turn } from "@/lib/copilot";
 import type { Selection as Reading } from "@/lib/anomalies";
 import { saveObject, type Overlay } from "@/lib/overlay";
 import { views as explorerTabs, type ExplorerTab } from "@/lib/explorer";
 import { defaults, flowLines, type Controls, type Plan } from "@/lib/fleet";
 
+// Keep tools outside the overview bundle. Each explicit import is a separate split point.
+const SettingsPanel = dynamic(
+  () => import("@/components/SettingsPanel").then((m) => m.SettingsPanel),
+  { loading: PanelLoading },
+);
+const ForecastPanel = dynamic(
+  () => import("@/components/ForecastPanel").then((m) => m.ForecastPanel),
+  { loading: PanelLoading },
+);
+const OperationsPanel = dynamic(
+  () => import("@/components/OperationsPanel").then((m) => m.OperationsPanel),
+  { loading: PanelLoading },
+);
+const FleetPanel = dynamic(() => import("@/components/FleetPanel").then((m) => m.FleetPanel), {
+  loading: PanelLoading,
+});
+const ExpansionPanel = dynamic(
+  () => import("@/components/ExpansionPanel").then((m) => m.ExpansionPanel),
+  { loading: PanelLoading },
+);
+const RoutePanel = dynamic(() => import("@/components/RoutePanel").then((m) => m.RoutePanel), {
+  loading: PanelLoading,
+});
+const TrafficPanel = dynamic(
+  () => import("@/components/TrafficPanel").then((m) => m.TrafficPanel),
+  { loading: PanelLoading },
+);
+const ReplayPanel = dynamic(() => import("@/components/ReplayPanel").then((m) => m.ReplayPanel), {
+  loading: PanelLoading,
+});
+const SitePanel = dynamic(() => import("@/components/SitePanel").then((m) => m.SitePanel), {
+  loading: PanelLoading,
+});
+const SatellitePanel = dynamic(
+  () => import("@/components/SatellitePanel").then((m) => m.SatellitePanel),
+  { loading: PanelLoading },
+);
+const EnvironmentPanel = dynamic(
+  () => import("@/components/EnvironmentPanel").then((m) => m.EnvironmentPanel),
+  { loading: PanelLoading },
+);
+const AnomalyPanel = dynamic(
+  () => import("@/components/AnomalyPanel").then((m) => m.AnomalyPanel),
+  { loading: PanelLoading },
+);
+const CopilotPanel = dynamic(
+  () => import("@/components/CopilotPanel").then((m) => m.CopilotPanel),
+  { loading: PanelLoading },
+);
 const HardwareView = dynamic(() => import("@/components/HardwareView"), {
   loading: () => (
     <div className="boot">

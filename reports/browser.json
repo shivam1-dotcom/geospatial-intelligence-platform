@@ -1,39 +1,39 @@
 {
   "browser": "159.0.8154.113",
-  "time": "2026-12-27T06:56:18.215Z",
+  "time": "2026-12-27T21:04:44.174Z",
   "viewport": "1440x930",
   "concurrency": 1,
   "method": "Fresh headless browser context per navigation, shared browser process. Localhost production build. Navigation to canvas, value bubbles and total plus two frames. Selection from click to updated heading and idle data.",
   "navigation": {
     "samples_ms": [
-      2258,
-      1450,
-      1474,
-      905,
-      1439,
-      899,
-      985,
-      922,
-      1308,
-      890
+      1740,
+      682,
+      731,
+      596,
+      737,
+      651,
+      690,
+      748,
+      641,
+      664
     ],
-    "median_ms": 1146.5,
-    "p95_ms": 2258
+    "median_ms": 686,
+    "p95_ms": 1740
   },
   "selection": {
     "samples_ms": [
-      178,
-      169,
-      166,
-      199,
-      166,
-      180,
-      156,
-      165,
-      164,
-      166
+      147,
+      102,
+      94,
+      111,
+      102,
+      98,
+      112,
+      126,
+      104,
+      81
     ],
-    "median_ms": 166.0,
-    "p95_ms": 199
+    "median_ms": 103,
+    "p95_ms": 147
   }
 }

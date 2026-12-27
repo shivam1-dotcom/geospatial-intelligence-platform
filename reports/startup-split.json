@@ -1,0 +1,1359 @@
+{
+  "started": "2026-12-27T21:03:23.528Z",
+  "version": "159.0.8154.113",
+  "viewport": {
+    "width": 1440,
+    "height": 930
+  },
+  "processes": 3,
+  "contexts_per_process": 10,
+  "method": "Local production build. New context each navigation. Clock starts before page.goto and ends after visible canvas, bubble, total and two frames. Browser launch and context creation excluded. Timings within a page are relative to navigation start. Script bytes are decoded sizes at measurement, excluding inline scripts. P95 by nearest rank.",
+  "navigation": {
+    "n": 30,
+    "median_ms": 763,
+    "p95_ms": 2001,
+    "max_ms": 3126,
+    "under_3s": 29
+  },
+  "first_in_process": {
+    "n": 3,
+    "median_ms": 1490,
+    "p95_ms": 3126,
+    "max_ms": 3126,
+    "under_3s": 2
+  },
+  "samples": [
+    {
+      "browser_index": 1,
+      "context_index": 1,
+      "launch_ms": 4509,
+      "ready_ms": 3126,
+      "document_ttfb_ms": 1017,
+      "dom_content_ms": 1206,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 1616,
+          "end_ms": 1736,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 1616,
+          "end_ms": 1742,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 1616,
+          "end_ms": 1750,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 1966,
+          "end_ms": 2124,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 1966,
+          "end_ms": 2250,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 2840,
+          "end_ms": 2857,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 1,
+      "context_index": 2,
+      "launch_ms": null,
+      "ready_ms": 1535,
+      "document_ttfb_ms": 22,
+      "dom_content_ms": 217,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 446,
+          "end_ms": 460,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 447,
+          "end_ms": 470,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 448,
+          "end_ms": 474,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 623,
+          "end_ms": 633,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 624,
+          "end_ms": 636,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 1098,
+          "end_ms": 1106,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 1,
+      "context_index": 3,
+      "launch_ms": null,
+      "ready_ms": 767,
+      "document_ttfb_ms": 13,
+      "dom_content_ms": 176,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 335,
+          "end_ms": 344,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 336,
+          "end_ms": 347,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 337,
+          "end_ms": 355,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 435,
+          "end_ms": 443,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 436,
+          "end_ms": 450,
+          "bytes": 4167
+        }
+      ]
+    },
+    {
+      "browser_index": 1,
+      "context_index": 4,
+      "launch_ms": null,
+      "ready_ms": 842,
+      "document_ttfb_ms": 15,
+      "dom_content_ms": 159,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 387,
+          "end_ms": 402,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 388,
+          "end_ms": 413,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 389,
+          "end_ms": 416,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 515,
+          "end_ms": 528,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 515,
+          "end_ms": 531,
+          "bytes": 4167
+        }
+      ]
+    },
+    {
+      "browser_index": 1,
+      "context_index": 5,
+      "launch_ms": null,
+      "ready_ms": 759,
+      "document_ttfb_ms": 16,
+      "dom_content_ms": 143,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 306,
+          "end_ms": 316,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 307,
+          "end_ms": 323,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 307,
+          "end_ms": 327,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 424,
+          "end_ms": 438,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 424,
+          "end_ms": 440,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 741,
+          "end_ms": 746,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 1,
+      "context_index": 6,
+      "launch_ms": null,
+      "ready_ms": 755,
+      "document_ttfb_ms": 12,
+      "dom_content_ms": 135,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 301,
+          "end_ms": 310,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 302,
+          "end_ms": 314,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 302,
+          "end_ms": 320,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 416,
+          "end_ms": 429,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 416,
+          "end_ms": 434,
+          "bytes": 4167
+        }
+      ]
+    },
+    {
+      "browser_index": 1,
+      "context_index": 7,
+      "launch_ms": null,
+      "ready_ms": 896,
+      "document_ttfb_ms": 12,
+      "dom_content_ms": 148,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 354,
+          "end_ms": 368,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 354,
+          "end_ms": 375,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 355,
+          "end_ms": 380,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 493,
+          "end_ms": 504,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 493,
+          "end_ms": 509,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 853,
+          "end_ms": 860,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 1,
+      "context_index": 8,
+      "launch_ms": null,
+      "ready_ms": 848,
+      "document_ttfb_ms": 12,
+      "dom_content_ms": 138,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 350,
+          "end_ms": 360,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 350,
+          "end_ms": 365,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 351,
+          "end_ms": 370,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 478,
+          "end_ms": 489,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 478,
+          "end_ms": 493,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 831,
+          "end_ms": 837,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 1,
+      "context_index": 9,
+      "launch_ms": null,
+      "ready_ms": 695,
+      "document_ttfb_ms": 12,
+      "dom_content_ms": 117,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 267,
+          "end_ms": 276,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 268,
+          "end_ms": 282,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 268,
+          "end_ms": 289,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 379,
+          "end_ms": 386,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 380,
+          "end_ms": 390,
+          "bytes": 4167
+        }
+      ]
+    },
+    {
+      "browser_index": 1,
+      "context_index": 10,
+      "launch_ms": null,
+      "ready_ms": 585,
+      "document_ttfb_ms": 10,
+      "dom_content_ms": 89,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 209,
+          "end_ms": 215,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 209,
+          "end_ms": 219,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 210,
+          "end_ms": 224,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 295,
+          "end_ms": 303,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 295,
+          "end_ms": 306,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 569,
+          "end_ms": 573,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 2,
+      "context_index": 1,
+      "launch_ms": 523,
+      "ready_ms": 1490,
+      "document_ttfb_ms": 14,
+      "dom_content_ms": 91,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 361,
+          "end_ms": 374,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 362,
+          "end_ms": 381,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 362,
+          "end_ms": 387,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 463,
+          "end_ms": 474,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 463,
+          "end_ms": 477,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 949,
+          "end_ms": 955,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 2,
+      "context_index": 2,
+      "launch_ms": null,
+      "ready_ms": 698,
+      "document_ttfb_ms": 12,
+      "dom_content_ms": 119,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 277,
+          "end_ms": 285,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 277,
+          "end_ms": 292,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 278,
+          "end_ms": 295,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 378,
+          "end_ms": 386,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 379,
+          "end_ms": 388,
+          "bytes": 4167
+        }
+      ]
+    },
+    {
+      "browser_index": 2,
+      "context_index": 3,
+      "launch_ms": null,
+      "ready_ms": 636,
+      "document_ttfb_ms": 9,
+      "dom_content_ms": 99,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 225,
+          "end_ms": 233,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 226,
+          "end_ms": 239,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 226,
+          "end_ms": 243,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 304,
+          "end_ms": 310,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 304,
+          "end_ms": 313,
+          "bytes": 4167
+        }
+      ]
+    },
+    {
+      "browser_index": 2,
+      "context_index": 4,
+      "launch_ms": null,
+      "ready_ms": 643,
+      "document_ttfb_ms": 14,
+      "dom_content_ms": 131,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 259,
+          "end_ms": 266,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 259,
+          "end_ms": 272,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 260,
+          "end_ms": 276,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 353,
+          "end_ms": 360,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 354,
+          "end_ms": 363,
+          "bytes": 4167
+        }
+      ]
+    },
+    {
+      "browser_index": 2,
+      "context_index": 5,
+      "launch_ms": null,
+      "ready_ms": 835,
+      "document_ttfb_ms": 10,
+      "dom_content_ms": 101,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 286,
+          "end_ms": 294,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 286,
+          "end_ms": 301,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 287,
+          "end_ms": 304,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 404,
+          "end_ms": 415,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 405,
+          "end_ms": 421,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 803,
+          "end_ms": 808,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 2,
+      "context_index": 6,
+      "launch_ms": null,
+      "ready_ms": 609,
+      "document_ttfb_ms": 9,
+      "dom_content_ms": 110,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 224,
+          "end_ms": 233,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 224,
+          "end_ms": 237,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 225,
+          "end_ms": 241,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 308,
+          "end_ms": 316,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 309,
+          "end_ms": 318,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 591,
+          "end_ms": 595,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 2,
+      "context_index": 7,
+      "launch_ms": null,
+      "ready_ms": 635,
+      "document_ttfb_ms": 13,
+      "dom_content_ms": 104,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 241,
+          "end_ms": 251,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 242,
+          "end_ms": 258,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 242,
+          "end_ms": 263,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 340,
+          "end_ms": 349,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 340,
+          "end_ms": 352,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 624,
+          "end_ms": 627,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 2,
+      "context_index": 8,
+      "launch_ms": null,
+      "ready_ms": 2001,
+      "document_ttfb_ms": 10,
+      "dom_content_ms": 1639,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 1672,
+          "end_ms": 1678,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 1672,
+          "end_ms": 1682,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 1672,
+          "end_ms": 1686,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 1738,
+          "end_ms": 1746,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 1739,
+          "end_ms": 1748,
+          "bytes": 4167
+        }
+      ]
+    },
+    {
+      "browser_index": 2,
+      "context_index": 9,
+      "launch_ms": null,
+      "ready_ms": 688,
+      "document_ttfb_ms": 10,
+      "dom_content_ms": 92,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 242,
+          "end_ms": 259,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 243,
+          "end_ms": 265,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 243,
+          "end_ms": 270,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 365,
+          "end_ms": 373,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 365,
+          "end_ms": 375,
+          "bytes": 4167
+        }
+      ]
+    },
+    {
+      "browser_index": 2,
+      "context_index": 10,
+      "launch_ms": null,
+      "ready_ms": 617,
+      "document_ttfb_ms": 11,
+      "dom_content_ms": 106,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 239,
+          "end_ms": 249,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 239,
+          "end_ms": 255,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 240,
+          "end_ms": 261,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 319,
+          "end_ms": 327,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 319,
+          "end_ms": 333,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 602,
+          "end_ms": 607,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 3,
+      "context_index": 1,
+      "launch_ms": 355,
+      "ready_ms": 1142,
+      "document_ttfb_ms": 13,
+      "dom_content_ms": 72,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 276,
+          "end_ms": 285,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 277,
+          "end_ms": 291,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 277,
+          "end_ms": 296,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 333,
+          "end_ms": 340,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 333,
+          "end_ms": 343,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 718,
+          "end_ms": 723,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 3,
+      "context_index": 2,
+      "launch_ms": null,
+      "ready_ms": 596,
+      "document_ttfb_ms": 14,
+      "dom_content_ms": 109,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 230,
+          "end_ms": 236,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 230,
+          "end_ms": 241,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 230,
+          "end_ms": 244,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 306,
+          "end_ms": 313,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 306,
+          "end_ms": 316,
+          "bytes": 4167
+        }
+      ]
+    },
+    {
+      "browser_index": 3,
+      "context_index": 3,
+      "launch_ms": null,
+      "ready_ms": 777,
+      "document_ttfb_ms": 14,
+      "dom_content_ms": 140,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 320,
+          "end_ms": 337,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 321,
+          "end_ms": 347,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 321,
+          "end_ms": 353,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 442,
+          "end_ms": 450,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 443,
+          "end_ms": 452,
+          "bytes": 4167
+        }
+      ]
+    },
+    {
+      "browser_index": 3,
+      "context_index": 4,
+      "launch_ms": null,
+      "ready_ms": 657,
+      "document_ttfb_ms": 11,
+      "dom_content_ms": 104,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 254,
+          "end_ms": 261,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 254,
+          "end_ms": 265,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 255,
+          "end_ms": 289,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 344,
+          "end_ms": 351,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 345,
+          "end_ms": 352,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 634,
+          "end_ms": 639,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 3,
+      "context_index": 5,
+      "launch_ms": null,
+      "ready_ms": 928,
+      "document_ttfb_ms": 9,
+      "dom_content_ms": 175,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 360,
+          "end_ms": 368,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 360,
+          "end_ms": 374,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 361,
+          "end_ms": 380,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 488,
+          "end_ms": 496,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 489,
+          "end_ms": 500,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 883,
+          "end_ms": 890,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 3,
+      "context_index": 6,
+      "launch_ms": null,
+      "ready_ms": 720,
+      "document_ttfb_ms": 12,
+      "dom_content_ms": 128,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 278,
+          "end_ms": 288,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 278,
+          "end_ms": 295,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 279,
+          "end_ms": 300,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 383,
+          "end_ms": 390,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 384,
+          "end_ms": 395,
+          "bytes": 4167
+        }
+      ]
+    },
+    {
+      "browser_index": 3,
+      "context_index": 7,
+      "launch_ms": null,
+      "ready_ms": 718,
+      "document_ttfb_ms": 11,
+      "dom_content_ms": 120,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 296,
+          "end_ms": 305,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 296,
+          "end_ms": 311,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 297,
+          "end_ms": 315,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 395,
+          "end_ms": 404,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 396,
+          "end_ms": 409,
+          "bytes": 4167
+        }
+      ]
+    },
+    {
+      "browser_index": 3,
+      "context_index": 8,
+      "launch_ms": null,
+      "ready_ms": 972,
+      "document_ttfb_ms": 11,
+      "dom_content_ms": 281,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 379,
+          "end_ms": 394,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 380,
+          "end_ms": 403,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 381,
+          "end_ms": 409,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 562,
+          "end_ms": 569,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 562,
+          "end_ms": 577,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 951,
+          "end_ms": 959,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 3,
+      "context_index": 9,
+      "launch_ms": null,
+      "ready_ms": 835,
+      "document_ttfb_ms": 13,
+      "dom_content_ms": 147,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 351,
+          "end_ms": 361,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 352,
+          "end_ms": 367,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 353,
+          "end_ms": 373,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 471,
+          "end_ms": 478,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 472,
+          "end_ms": 484,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 811,
+          "end_ms": 816,
+          "bytes": 737
+        }
+      ]
+    },
+    {
+      "browser_index": 3,
+      "context_index": 10,
+      "launch_ms": null,
+      "ready_ms": 819,
+      "document_ttfb_ms": 10,
+      "dom_content_ms": 298,
+      "script_bytes": 591638,
+      "api": [
+        {
+          "path": "/api/v1/context",
+          "start_ms": 359,
+          "end_ms": 367,
+          "bytes": 79803
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 360,
+          "end_ms": 372,
+          "bytes": 117026
+        },
+        {
+          "path": "/api/v1/geometries",
+          "start_ms": 360,
+          "end_ms": 378,
+          "bytes": 382709
+        },
+        {
+          "path": "/api/v1/mobility/statistics",
+          "start_ms": 480,
+          "end_ms": 489,
+          "bytes": 7638
+        },
+        {
+          "path": "/api/v1/mobility/trend",
+          "start_ms": 481,
+          "end_ms": 488,
+          "bytes": 4167
+        },
+        {
+          "path": "/api/v1/anomalies/recent",
+          "start_ms": 804,
+          "end_ms": 809,
+          "bytes": 737
+        }
+      ]
+    }
+  ]
+}

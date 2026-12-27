@@ -1,0 +1,39 @@
+{
+  "browser": "159.0.8154.113",
+  "time": "2026-12-27T20:58:04.737Z",
+  "viewport": "1440x930",
+  "concurrency": 1,
+  "method": "Fresh headless browser context per navigation, shared browser process. Localhost production build. Navigation to canvas, value bubbles and total plus two frames. Selection from click to updated heading and idle data.",
+  "navigation": {
+    "samples_ms": [
+      5065,
+      652,
+      731,
+      1875,
+      947,
+      1324,
+      1495,
+      937,
+      922,
+      624
+    ],
+    "median_ms": 942,
+    "p95_ms": 5065
+  },
+  "selection": {
+    "samples_ms": [
+      138,
+      101,
+      215,
+      115,
+      187,
+      202,
+      190,
+      182,
+      149,
+      91
+    ],
+    "median_ms": 165.5,
+    "p95_ms": 215
+  }
+}

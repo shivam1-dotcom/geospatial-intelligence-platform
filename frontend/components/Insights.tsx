@@ -26,12 +26,20 @@ import {
   type View,
   type Zone,
 } from "@/lib/data";
-import { SourcePanel } from "./SourcePanel";
+import dynamic from "next/dynamic";
+import { PanelLoading } from "./PanelLoading";
 import { Chart } from "./Chart";
-import { JobPanel, type Analysis } from "./JobPanel";
+import type { Analysis } from "./JobPanel";
 import { OverviewSignals } from "./OverviewSignals";
 import type { Selection } from "@/lib/anomalies";
 import type { Plan } from "@/lib/fleet";
+
+const SourcePanel = dynamic(() => import("./SourcePanel").then((m) => m.SourcePanel), {
+  loading: PanelLoading,
+});
+const JobPanel = dynamic(() => import("./JobPanel").then((m) => m.JobPanel), {
+  loading: PanelLoading,
+});
 
 export type AnalysisProps = {
   flows?: () => void;

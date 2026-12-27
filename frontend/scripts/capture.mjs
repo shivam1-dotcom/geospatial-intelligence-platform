@@ -40,6 +40,7 @@ try{
    filter.push(Math.round(performance.now()-t));
    if(i===0){
      await button("Forecast").click();
+     await page.getByRole("heading",{name:"Actual vs. forecast",exact:true}).waitFor();
      await save("forecast");
      await button("Clear selected zones").click();
      await button("Reset map").click();

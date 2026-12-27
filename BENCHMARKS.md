@@ -14,12 +14,25 @@ Windows, i5-12450H, 12 logical processors, 7.68 GiB system memory. Full study f9
 |---|---:|---:|
 | Warm 263-zone HTTP summary | 11.941 ms | <300 ms |
 | Manhattan intersection over HTTP | 9.328 ms | <1,000 ms |
-| Dashboard to populated canvas | 2,258 ms | <3,000 ms |
-| Times Square selection to idle data | 199 ms | <1,000 ms |
+| Dashboard to populated canvas | 1,740 ms | <3,000 ms |
+| Times Square selection to idle data | 147 ms | <1,000 ms |
 
-The [HTTP samples](reports/http.json) use 50 repeated, body-checked requests per operation after three warmups. The [browser samples](reports/browser.json) use 10 fresh contexts in one Chrome 159 process, 1440 × 930, production build, 2D canvas. The median navigation was 1,146.5 ms. Selection took 166 ms at the median. P95 uses nearest rank, so the browser P95 is the maximum of this small sample. Selection starts after search results appear. Browser timing ends after the selected data settles, before the camera animation necessarily completes.
+The [HTTP samples](reports/http.json) use 50 repeated, body-checked requests per operation after three warmups. The [browser samples](reports/browser.json) use 10 fresh contexts in one Chrome 159 process, 1440 × 930, production build, 2D canvas. The median navigation was 686 ms. Selection took 103 ms at the median. P95 uses nearest rank, so the browser P95 is the maximum of this small sample. Selection starts after search results appear. Browser timing ends after the selected data settles, before the camera animation necessarily completes.
 
 To repeat, start `uv run geomind demo --port 8317`. In a second shell run `uv run geomind benchmark --url http://127.0.0.1:8317` then `node frontend/scripts/capture.mjs`. Install Playwright Chromium first, or set GEOMIND_BROWSER to chrome to use an installed browser. Run against a test instance. The capture command updates screenshots and timings. The service rate limiter applies.
+
+### Startup variation and deferred panels
+
+An [initial ten-context run](reports/browser-first.json) included a **5,065 ms** first load (median 942 ms). It missed the three-second goal. We kept that run and instrumented the production build. The dashboard now defers 15 panels until the user opens them. On this machine this reduces the decoded JavaScript body size observed on the overview by **26.8%**. This measure excludes inline scripts and it is different from compressed network transfer.
+
+| Diagnostic | Decoded JS bytes | Median | P95 | Maximum | Under 3 s |
+|---|---:|---:|---:|---:|---:|
+| [Before splitting](reports/startup-baseline.json) | 808,516 | 745 ms | 1,548 ms | 1,982 ms | 30 / 30 |
+| [Deferred panels](reports/startup-split.json) | 591,638 | 763 ms | 2,001 ms | 3,126 ms | 29 / 30 |
+
+The two diagnostic runs each use three consecutive Chrome processes with ten new contexts apiece on an already running API. Times include page navigation, visible values, canvas and two frames. They exclude browser launch and context creation. In the slowest new load the first byte of the document took 1,017 ms. No equivalent phase timing is available for the earlier five-second load. We cannot identify its cause. Sequential trials, variable host load, caching and a small number of independent browser launches preclude a speedup claim. The three-second aim holds at p95 in both diagnostics. Individual cold loads can still miss it.
+
+Run `node frontend/scripts/startup.mjs --processes 3 --contexts 10 --out runs/new-startup.json` against a local test server on port 8317. Use a fresh destination each time. The report records document timing, decoded script bytes, API timing and all navigation observations. To repeat the old-client comparison use the dashboard from `5aa72b3` with the same measurement script. The separate ten-context capture in the table above also exercises the zone selection and simulator.
 
 ## Street search on the bundled New York network
 
