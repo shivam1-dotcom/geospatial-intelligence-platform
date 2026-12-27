@@ -232,3 +232,19 @@ def test_study_alignment_and_audit(service_sample):
     more[1, :, 0] += 1
     with pytest.raises(ValueError, match="Monthly"):
         reconcile(meta, pickups, more, partitions)
+
+
+def test_real_supplement_schema_matches_preflight():
+    from pathlib import Path
+
+    ref = read_json(Path("reports/service-preflight.json"))
+    manifest = read_json(Path("data/sample/nyc/services/manifest.json"))
+    assert len(ref["assets"]) == 12
+    for asset in ref["assets"]:
+        kind, _, name = asset["name"].split("_")
+        entry = manifest["partitions"][kind][name.removesuffix(".parquet")]["source"]
+        assert entry["schema"]["fields"] == ref["schemas"][kind]
+        assert entry["schema"]["rows"] == asset["rows"]
+        assert (entry["url"], entry["bytes"]) == (asset["url"], asset["bytes"])
+        if kind == "fhvhv":
+            assert (entry["etag"], entry["row_groups"]) == (asset["etag"], asset["groups"])

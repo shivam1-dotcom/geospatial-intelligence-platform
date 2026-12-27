@@ -373,3 +373,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Nine focused tests passed for range semantics, nulls, unknown zones, date boundaries, repeated hours, the spring gap, retained coincident pickups and corrupted files. The real January–June Yellow and Green inputs passed monthly reconciliation. The full high-volume scan is in progress.
 
 - Published and reloaded a separate January release for the development profile. The 58 selected zones contain 2,840,334 Yellow, 33,079 Green and 8,541,481 high-volume for-hire pickup records. Another 11,121,684 mapped high-volume records are outside the selection. Release `ae36b5db1b76967f` passed the hourly checks. The joint unit and real-data run passed 21 tests and mypy on 207 modules.
+
+- Published January–June cross-service archive `767579a94dd8a17d`. All 18 files reconcile. The 12 additional schemas match the inspected footers. An independent, source-pinned publication from cached counts reproduced both the manifest and the counts byte for byte. See the quality report for the audit of 141,536,568 source rows.

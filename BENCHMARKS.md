@@ -184,3 +184,7 @@ On Windows 11 with headless Chrome using ANGLE on Intel UHD, a trace localized a
 ### H3 resolution on mapped places
 
 The [three-level comparison](docs/EXPLORER.md#h3-comparison) used all 69,665 historical OSM elements on the same Windows 11 Intel Core i5-12450H host. Preparing the spatial index, assigning zones and verifying the source took 396.97 ms once. A full grid ranged from 62,640 bytes to 1,506,624 bytes in compact JSON. The [raw observations](reports/place-scales.json) include five sequential grid timings per level, plus coordinate-to-center displacement, cell occupancy, label changes and direct versus parent membership.
+
+### Bounded storage trial for high-volume for-hire data
+
+One sequential run of the January to June 2024 HVFHV files on Windows read 120,864,668 records. The six [source receipts](data/sample/nyc/services/manifest.json) sum to 383.443 seconds of scan time including network I/O, parsing and incremental SHA-256. The largest contiguous span was 26,380,678 bytes. Peak process working set, sampled via psutil's lifetime peak after each partition, reached 422.37 MiB during a single process that also handled Yellow and Green. Total HVFHV object size was 2,902,282,811 bytes, excluding duplicate reads of the footer. The compressed three-service counts take 2,816,365 bytes. This is a single network-dependent feasibility measurement. Cached validation and publication time are separate.

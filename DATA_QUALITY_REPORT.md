@@ -80,3 +80,16 @@ The [zone partition](reports/imagery-areas.json) preserves all 2,359,296 cell ce
 ### Complete pickup-time flow accounting
 
 [Detailed definitions and counts](docs/MOBILITY.md) distinguish 20,122,087 valid mapped pairs from 5,550 unusable trip ends and 127,323 remaining unmapped destinations. The categories add to 20,254,960. Among mapped pairs, 990,914 begin and end in the same zone. A separate classification keeps 353,861 zero distances and 559 unknown distances. The all-pairs table matches the warehouse exactly. This is a descriptive archive, separate from the training graph.
+
+## Three TLC services, January–June 2024
+
+[Release 767579a94dd8a17d](data/sample/nyc/services/manifest.json) covers 4,367 elapsed hours, 263 TLC origins and 18 files. Each row can have only one rejection reason, applied from left to right.
+
+| Service | Source records | Missing time | Wrong month | Unresolved local clock | Unknown origin | Mapped pickups |
+|---|---:|---:|---:|---:|---:|---:|
+| Yellow | 20,332,093 | 0 | 149 | 0 | 76,984 | 20,254,960 |
+| Green | 339,807 | 0 | 44 | 0 | 924 | 338,839 |
+| High-volume for-hire | 120,864,668 | 0 | 0 | 79 | 4,766 | 120,859,823 |
+| Total | 141,536,568 | 0 | 193 | 79 | 82,674 | 141,453,622 |
+
+The 79 clock exceptions came from the March HVFHV file. Local 02:00 on March 10 was absent. The ten March weekend dates supply 59 midnight-to-06:00 hours. Counts retain records without requiring a valid fare, distance or destination. Each of the 1,148,521 Yellow zone-hours matches the independent sum of four published 15-minute counts. Both methods use the same source timestamps and eligibility policy, so agreement does not establish completeness of the underlying trip reports.
