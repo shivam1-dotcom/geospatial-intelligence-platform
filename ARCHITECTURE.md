@@ -274,3 +274,7 @@ City extracts use explicit source fields, a separate server-side control count, 
 ### Release boundary
 
 [Verification](docs/DELIVERY.md) exercises the committed snapshot with locked dependencies on a clean Linux runner. A separate manual action calls verification and stages the Compose services. A second image copies the static export into the API, enforces authenticated access and has no queue writes. In isolation it also supports the candidate training entry point. Probes run with temporary credentials and no cloud connectivity. Optional publication tags this exact tested image by commit and records the registry digest. Infrastructure deployment remains separate.
+
+### Warehouse release verification
+
+The [database audit](database/README.md#audit-a-release-without-writing-to-the-database) rebuilds expected SQLAlchemy and GeoAlchemy2 metadata from the reviewed catalog. Alembic compares parent definitions in a read-only database transaction. PostgreSQL identifies inherited copies of foreign keys. The check separately compares primary key order, projected geometry, daily observations and optional reader privileges. [Numbered SQL migrations](database/migrations) remain the sole schema writer.

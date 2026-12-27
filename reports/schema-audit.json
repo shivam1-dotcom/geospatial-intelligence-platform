@@ -1,0 +1,49 @@
+{
+  "mode": "read-only",
+  "catalog_sha256": "7f9ede7e09ca50f883007dcc60226d95dbec6e534a48a79b2bf7b9676450ca1a",
+  "migrations": {
+    "001_warehouse.sql": "d3c4ee5227b897b4f0d1c8c18fef5ce782590ba9e72cf3e137963d9402735208",
+    "002_geography.sql": "cdb9dde96c0c939e9147379ebf71439a4a66a20344e8710a1cae7b3755e7c5c1",
+    "003_analytics.sql": "75106931714edfbbf48f1e57cffc88bf812b82ca5f84f8702bd89af010607ed1",
+    "004_snapshot.sql": "7063c096cb38538652db73e77d48a9328dc328c052f056a6f2f746870c13c294"
+  },
+  "tables": 34,
+  "columns": 166,
+  "foreign_keys": 45,
+  "geometry": {
+    "rows": 263,
+    "valid_shape_anchor_area": 263,
+    "metric_epsg": 32618,
+    "tolerance_m2": 10
+  },
+  "reader_views": [
+    "analytics_days",
+    "analytics_zones"
+  ],
+  "comparisons": {
+    "bundle": {
+      "dataset": "f9a0cfd4c17ed85c",
+      "days": 182,
+      "zones": 263,
+      "zone_days": 47866,
+      "pickups": 20254960,
+      "missing_bins": 0
+    },
+    "gold": {
+      "dataset": "e8ef000c47d144ca",
+      "days": 31,
+      "zones": 58,
+      "zone_days": 1798,
+      "pickups": 2840334,
+      "missing_bins": 0
+    }
+  },
+  "versions": {
+    "PostgreSQL": "17.12",
+    "PostGIS": "3.7.0",
+    "alembic": "1.20.1",
+    "sqlalchemy": "2.1.10",
+    "geoalchemy2": "0.21.0",
+    "psycopg": "3.3.11"
+  }
+}

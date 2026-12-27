@@ -11,6 +11,7 @@
 !backend/
 !backend/**
 !database/
+!database/catalog.json
 !database/migrations/
 !database/migrations/*.sql
 !database/queries/

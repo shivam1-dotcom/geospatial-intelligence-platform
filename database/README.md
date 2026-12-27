@@ -67,3 +67,17 @@ The [column reference and ER diagrams](SCHEMA.md) describe each parent relation 
 Use `python -m scripts.catalog` to verify migration hashes and derived Markdown offline. With the warehouse extra, `python -m scripts.catalog --verify-live` opens a read-only repeatable-read transaction. It compares the applied ledger, columns and keys with [catalog.json](catalog.json). The account needs to see `public.geomind_migrations`. Keep that grant away from the restricted analytics login.
 
 After a migration, update the descriptions in [scripts/catalog.py](../scripts/catalog.py), run `python -m scripts.catalog --refresh` against a clean migrated database and review both files before committing. This command exports metadata only.
+
+## Audit a release without writing to the database
+
+Run `geomind db audit` against a migrated test instance containing the bundled dataset. To include a second local profile and check the installed reader, run the command below. It uses the same administrator connection settings as the loader. Give the analytics service only its reader credentials.
+
+```sh
+geomind db audit --bundle data/sample/nyc --gold data/gold/dev --check-reader
+```
+
+The [audit](../geomind/lake/audit.py) opens one read-only repeatable-read transaction. It checks migration digests and builds SQLAlchemy metadata for the 34 parent tables, including [GeoAlchemy2 geometries](https://geoalchemy-2.readthedocs.io/en/latest/types.html). [Alembic's metadata comparison](https://alembic.sqlalchemy.org/en/latest/api/autogenerate.html) checks type, nullability and foreign-key changes. A separate inspector checks ordered primary keys. The code filters inherited copies identified by `pg_constraint.conparentid`, including child references created when the target is partitioned. It generates no migration and executes no DDL. Index definitions, check expressions, defaults, views and grants outside `geo` need separate review.
+
+Zone checks cover SRID, validity, anchor containment and projected area, with a tolerance below 10 m². Each exposed day must match the local release in zone order, weekend flag, pickups and both coverage counts. An optional gold panel is independently rolled up with DuckDB. The reader probe checks effective table and column privileges on relations in `geo`, including partitions, and rejects schema creation privileges. It is a bounded deployment check. It does not assess privileges on functions, other schemas, other databases or infrastructure.
+
+The [recorded audit](../reports/schema-audit.json) passed against the 263-zone full release and the 58-zone development panel. The [negative tests](../tests/test_schema_audit.py) introduce a field type change and missing parent reference in memory while leaving the real database read-only.

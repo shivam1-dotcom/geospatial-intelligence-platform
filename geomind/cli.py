@@ -621,6 +621,18 @@ def db_migrate() -> None:
     emit({"applied": migrate()})
 
 
+@db_app.command("audit")
+def db_audit(
+    bundle: Path = Path("data/sample/nyc"),
+    gold: Path | None = None,
+    check_reader: bool = False,
+) -> None:
+    """Check live PostGIS columns, keys, geometry and zone-days without modifying them."""
+    from geomind.lake.audit import audit
+
+    emit(audit(bundle, gold, check_reader=check_reader))
+
+
 @db_app.command("create-reader")
 def db_create_reader() -> None:
     """Create a new read-only analytics login from a secret supplied outside the command line."""
