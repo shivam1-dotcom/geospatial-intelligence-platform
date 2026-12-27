@@ -1,5 +1,25 @@
 # Verification
 
+## Release checks
+
+The [five-environment matrix](reports/test-matrix.json) at [4350412](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/commit/4350412112aa790579d32aa27abbce5e92f7839f) covers **902 distinct Python cases** on Windows with Python 3.13.4. All passed. No case was left unexecuted. The [collection procedure](docs/DELIVERY.md) matches JUnit class and case names, requires corresponding coverage statements and treats a failure in any job as a failure overall.
+
+| Local environment | Passed in job | Additional unique cases | Seconds |
+|---|---:|---:|---:|
+| CPU, local files, CPU Torch and real study inputs | 883 | 883 | 441 |
+| PostGIS, restricted reader and native schema comparison | 12 | 9 | 29 |
+| Tracking, drift and telemetry | 10 | 4 | 188 |
+| Queue, worker and S3-compatible object storage | 13 | 5 | 107 |
+| Kafka broker recovery | 1 | 1 | 13 |
+
+The first job skipped 19 cases. The service jobs covered all 19 and repeated some shared checks. The union covers **3,361 of 3,516 backend statements (95.59%)**, 12,432 of 15,992 GeoMind package statements (77.74%) and 15,793 of 19,508 across both (80.96%). Imported test tooling emitted deprecation warnings. Browser, database migration scripts, orchestration, cloud modules and GPU kernels are outside those Python coverage denominators.
+
+The [independent Ubuntu verification](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/runs/52168330625) at the same revision passed 876 Python tests and 59 Chromium flows, with 94.94% backend line coverage. It skips 16 checks and deselects ten that use locally acquired data. Counts across machines overlap and should never be added together.
+
+Two additional reproducibility commands compare the [nine decision cases](docs/CASES.md) and [fleet margin sensitivity](reports/fleet-economics.json) with their archives. The [publication check](docs/reports/README.md) rebuilds both papers, compares Markdown and PDF drawing commands, validates bookmarks, and resolves all 55 evidence links. `python -m scripts.check_docs` checks links between tracked files and local heading anchors. It does not crawl third-party sites.
+
+## Development history
+
 At the first mobility gate, 33 Python tests passed, with one isolated PostGIS test skipped in the default environment and executed separately. Backend line coverage was 464/484 (95.9%). Including ingestion, database, model training and CLI code, the initial total was 1,632/2,305 (70.8%). See later runs below for expanded coverage. A test client dependency emits an HTTPX deprecation warning.
 
 Phase 1 ran `pytest -q` (3 passed), `ruff check .` and `mypy geomind` with Python 3.13.4 on Windows. A permissions issue in the host's existing pytest temp directory was isolated using a fresh project-specific base temp.
@@ -196,7 +216,7 @@ All three passed after isolating the graphics test. The separate native run on I
 
 ### Five-environment verification
 
-The [test matrix](reports/test-matrix.json) for `5d2db72` identifies 810 unique Python cases on Windows with Python 3.13.4. The baseline passed 794 with 16 skipped in 300 seconds. PostGIS added six, MLflow, Evidently and telemetry added four, Redis and S3 added five, and broker recovery added one. All 810 ran successfully at least once. Repeated tests count once. The [reproduction guide](docs/DELIVERY.md) specifies exactly how to combine results.
+The [earlier matrix](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/blob/6c87e2e7922aa2851aacf3dfcb58a10df7362bd2/reports/test-matrix.json) for `5d2db72` identifies 810 unique Python cases on Windows with Python 3.13.4. The baseline passed 794 with 16 skipped in 300 seconds. PostGIS added six, MLflow, Evidently and telemetry added four, Redis and S3 added five, and broker recovery added one. All 810 ran successfully at least once. Repeated tests count once. The [reproduction guide](docs/DELIVERY.md) specifies exactly how to combine results.
 
 | Code | Executed | Statements | Line coverage |
 |---|---:|---:|---:|

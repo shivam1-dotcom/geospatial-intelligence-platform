@@ -67,6 +67,10 @@ jobs:
           python -m scripts.check_compose
           python -m scripts.check_acceleration --output runs/ci/accelerator-audit.json
           (cd frontend && npx --no-install prettier --check app components lib e2e)
+      - name: Verify navigation and rebuild the research papers in memory
+        run: |
+          python -m scripts.check_docs
+          uv run --no-project --with-requirements scripts/briefs/requirements.txt python -m scripts.briefs --verify
       - name: Exercise the bundled release and unit fixtures
         run: |
           python -m pytest -q --tb=short --durations=20 -m "not real" \

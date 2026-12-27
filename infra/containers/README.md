@@ -8,7 +8,7 @@ docker compose config --quiet
 docker compose up --build
 ```
 
-On PowerShell the copy command is `Copy-Item .env.example .env`. All port defaults also work without an env file. First build needs Docker Hub, Debian packages, PyPI and npm. Runtime uses the repository's precomputed data and models. No data vendor login, cloud account or payment is required. Go to [GeoMind](http://127.0.0.1:8080), [API documentation](http://127.0.0.1:8080/docs) or [MLflow](http://127.0.0.1:5001). The optional interactive Swagger interface loads its assets from a CDN. The [OpenAPI contract](http://127.0.0.1:8080/openapi.json) works offline.
+On PowerShell the copy command is `Copy-Item .env.example .env`. All port defaults also work without an env file. First build needs Docker Hub, Debian packages, PyPI and npm. Runtime uses the repository's precomputed data and models. No data vendor login, cloud account or payment is required. Go to [GeoMind](http://127.0.0.1:8080), [API documentation](http://127.0.0.1:8080/docs) or [MLflow](http://127.0.0.1:5001). The interactive API explorer serves all its assets locally. The [OpenAPI contract](http://127.0.0.1:8080/openapi.json) works offline.
 
 The first launch runs three short tasks. Expect those containers to exit with code 0. The API and tracking builds check installed file hashes against the wheel records. If verification fails, repeat the affected build with a fresh, isolated BuildKit cache. After a build, repeat `docker compose exec api python /app/audit.py` or `docker compose exec tracking python /app/audit.py` to check for damage.
 

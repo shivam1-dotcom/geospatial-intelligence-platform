@@ -1,52 +1,52 @@
 {
-  "cases": 810,
+  "cases": 902,
   "coverage": {
     "backend": {
-      "covered": 3220,
-      "line_percent": 95.407,
-      "statements": 3375
+      "covered": 3361,
+      "line_percent": 95.592,
+      "statements": 3516
     },
     "combined": {
-      "covered": 14853,
-      "line_percent": 79.492,
-      "statements": 18685
+      "covered": 15793,
+      "line_percent": 80.957,
+      "statements": 19508
     },
     "geomind": {
-      "covered": 11633,
-      "line_percent": 75.983,
-      "statements": 15310
+      "covered": 12432,
+      "line_percent": 77.739,
+      "statements": 15992
     }
   },
   "failed": [],
-  "id": "aef4d33a61309da1",
+  "id": "11f1c50346fe17b6",
   "jobs": {
     "cpu": {
-      "case_names": "5b4452a5b3be9f25",
+      "case_names": "96bbedd184944073",
       "counts": {
-        "passed": 794,
-        "skipped": 16
+        "passed": 883,
+        "skipped": 19
       },
       "coverage": {
         "backend": {
-          "covered": 3176,
-          "line_percent": 94.104,
-          "statements": 3375
+          "covered": 3317,
+          "line_percent": 94.34,
+          "statements": 3516
         },
         "combined": {
-          "covered": 14519,
-          "line_percent": 77.704,
-          "statements": 18685
+          "covered": 15409,
+          "line_percent": 78.988,
+          "statements": 19508
         },
         "geomind": {
-          "covered": 11343,
-          "line_percent": 74.089,
-          "statements": 15310
+          "covered": 12092,
+          "line_percent": 75.613,
+          "statements": 15992
         }
       },
-      "coverage_sha256": "077e5c26eb4fe2c1a0c564510362049cf896cba96391a3e55f646f4ffe71567d",
-      "junit_sha256": "3b80684dd016b76e723bc7344f147996d2e5b6f2d1df11ba38ba714239925daf",
+      "coverage_sha256": "08060f5fbeb8f1215eb110d9cc6ac9bab6107e65e3c00172bd03a756b0b2dfb6",
+      "junit_sha256": "2e3922a5db75601818ed7a2ae1cfd35f13f6794a781921aa805102e6b41f9d77",
       "order": 1,
-      "seconds": 299.813,
+      "seconds": 441.262,
       "supplementary_cases": []
     },
     "jobs": {
@@ -56,25 +56,25 @@
       },
       "coverage": {
         "backend": {
-          "covered": 1857,
-          "line_percent": 55.022,
-          "statements": 3375
+          "covered": 1967,
+          "line_percent": 55.944,
+          "statements": 3516
         },
         "combined": {
-          "covered": 4468,
-          "line_percent": 23.912,
-          "statements": 18685
+          "covered": 4730,
+          "line_percent": 24.246,
+          "statements": 19508
         },
         "geomind": {
-          "covered": 2611,
-          "line_percent": 17.054,
-          "statements": 15310
+          "covered": 2763,
+          "line_percent": 17.277,
+          "statements": 15992
         }
       },
-      "coverage_sha256": "09cb16fa9091aa1405a357c5e7034ffe83383bad2a464e549efcf832c9e6cee8",
-      "junit_sha256": "96f98a97761da1eeb5e019c1138d99297a74e141b2d0c76b945aee1caf413f6a",
+      "coverage_sha256": "461e9f03d849cfc9b6a65a8a6b63513a889f1fbe1d534c085e3a8959f310641f",
+      "junit_sha256": "2104e5e0c258d9c9c7156237a4be8c84eb0a74470ce626c3396dbd5e6adcf742",
       "order": 4,
-      "seconds": 92.921,
+      "seconds": 106.975,
       "supplementary_cases": [
         "tests.test_job_queue::test_idempotent_submit_claim_and_cancel[redis]",
         "tests.test_job_queue::test_recency_and_distinct_requests[redis]",
@@ -92,23 +92,23 @@
         "backend": {
           "covered": 0,
           "line_percent": 0.0,
-          "statements": 3375
+          "statements": 3516
         },
         "combined": {
           "covered": 529,
-          "line_percent": 2.831,
-          "statements": 18685
+          "line_percent": 2.712,
+          "statements": 19508
         },
         "geomind": {
           "covered": 529,
-          "line_percent": 3.455,
-          "statements": 15310
+          "line_percent": 3.308,
+          "statements": 15992
         }
       },
-      "coverage_sha256": "3b1ce562c9f8f149f66c3c55f2a7ea081b2e6b546956915e73252ff738678ed2",
-      "junit_sha256": "17a6c56f1434fa13da2013b268a5ecbce690ccb63bd23490e362c93db7f36156",
+      "coverage_sha256": "7d60f79fe58f9d34be17bd5cbbbcd491afd1773f0d0c2f6b6ad26a4679c33c7b",
+      "junit_sha256": "4dff400d1cc8eae520bb37a4f7e28b0eef55200d1e04fc3356d341f85a492844",
       "order": 5,
-      "seconds": 10.306,
+      "seconds": 13.177,
       "supplementary_cases": [
         "tests.test_stream_sources::test_real_broker_recovery"
       ]
@@ -120,25 +120,25 @@
       },
       "coverage": {
         "backend": {
-          "covered": 1589,
-          "line_percent": 47.081,
-          "statements": 3375
+          "covered": 1699,
+          "line_percent": 48.322,
+          "statements": 3516
         },
         "combined": {
-          "covered": 4437,
-          "line_percent": 23.746,
-          "statements": 18685
+          "covered": 4699,
+          "line_percent": 24.088,
+          "statements": 19508
         },
         "geomind": {
-          "covered": 2848,
-          "line_percent": 18.602,
-          "statements": 15310
+          "covered": 3000,
+          "line_percent": 18.759,
+          "statements": 15992
         }
       },
-      "coverage_sha256": "2a7b21db2a991e262632e5aab276b6e006637f6bff8e6f97f44eed0bddb509ac",
-      "junit_sha256": "7a9bc31c8fb1a882f8ac757b5d6d65a7284230784271f11e3828feb125097328",
+      "coverage_sha256": "43607800d0e6eb8986807fd229cb53ec6757e09353e59e68e0e93e8b43b1c22b",
+      "junit_sha256": "80e6f51e65a76ecb5b4286197c87087997cf98e3f99385b79247f0e2f84ae46c",
       "order": 3,
-      "seconds": 176.905,
+      "seconds": 187.966,
       "supplementary_cases": [
         "tests.test_import_runs::test_mlflow_import_downloads_and_checks_the_real_artifacts",
         "tests.test_lifecycle_drift::test_real_evidently_distribution",
@@ -147,45 +147,48 @@
       ]
     },
     "postgis": {
-      "case_names": "dd2f160ffe487fc3",
+      "case_names": "2f7122da864719cb",
       "counts": {
-        "passed": 6
+        "passed": 12
       },
       "coverage": {
         "backend": {
           "covered": 83,
-          "line_percent": 2.459,
-          "statements": 3375
+          "line_percent": 2.361,
+          "statements": 3516
         },
         "combined": {
-          "covered": 595,
-          "line_percent": 3.184,
-          "statements": 18685
+          "covered": 723,
+          "line_percent": 3.706,
+          "statements": 19508
         },
         "geomind": {
-          "covered": 512,
-          "line_percent": 3.344,
-          "statements": 15310
+          "covered": 640,
+          "line_percent": 4.002,
+          "statements": 15992
         }
       },
-      "coverage_sha256": "661a042186e7c1b8d4fa9e660084ab01e1b9a05882ebb4991d5a57875d935bbc",
-      "junit_sha256": "deaf30817b0d3e9202de3f7118dd050693db938381626061cb226ad232f83e3e",
+      "coverage_sha256": "0823b5589f299650412bc695c141761bcbd6a4f4f7d272c7c885dad66b0fe28f",
+      "junit_sha256": "238a2a9acf5022a3016678631823c9aa3237f53e3b9d3399758616666e57e0b7",
       "order": 2,
-      "seconds": 30.157,
+      "seconds": 28.972,
       "supplementary_cases": [
         "tests.test_analytics_reader::test_login_defaults_grants_and_view_totals",
         "tests.test_analytics_reader::test_provisioning_refuses_to_replace_a_role",
         "tests.test_analytics_reader::test_trip_access_and_writes_denied_even_when_client_changes_default",
         "tests.test_copilot_queries::test_equivalent_postgis_and_offline_execution",
         "tests.test_release_mart::test_snapshot_seed_is_idempotent_and_does_not_add_fake_quarters",
+        "tests.test_schema_audit::test_read_only_audit_matches_receipt",
+        "tests.test_schema_audit::test_schema_comparison_catches_changes_without_ddl",
+        "tests.test_warehouse::test_physical_data_dictionary",
         "tests.test_warehouse::test_warehouse"
       ]
     }
   },
   "method": "Union executed line numbers by source. Unique JUnit class and name. Any failure prevails. A skip counts as unrun only without another execution.",
-  "passed": 810,
+  "passed": 902,
   "python": "3.13.4",
-  "revision": "5d2db72d439b386f4e6033fd6ebabbe2ad96c528",
+  "revision": "4350412112aa790579d32aa27abbce5e92f7839f",
   "system": "Windows",
   "unrun": []
 }

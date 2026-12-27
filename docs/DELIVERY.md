@@ -24,6 +24,8 @@ ruff format --check .
 ruff check .
 mypy geomind backend
 python -m scripts.check_compose
+python -m scripts.check_docs
+uv run --no-project --with-requirements scripts/briefs/requirements.txt python -m scripts.briefs --verify
 python -m scripts.check_acceleration
 mkdir -p runs/ci
 python -m pytest -q --tb=short -m "not real" --cov=backend --cov=geomind \
@@ -69,7 +71,7 @@ measure_group() {
 # Run one line at a time in the corresponding environment.
 measure_group cpu
 # Disposable GEOMIND_DSN, GEOMIND_ANALYTICS_DSN and GEOMIND_VERIFY_WAREHOUSE=1
-measure_group postgis tests/test_analytics_reader.py tests/test_copilot_queries.py::test_equivalent_postgis_and_offline_execution tests/test_release_mart.py tests/test_warehouse.py
+measure_group postgis tests/test_analytics_reader.py tests/test_copilot_queries.py::test_equivalent_postgis_and_offline_execution tests/test_release_mart.py tests/test_warehouse.py tests/test_schema_audit.py
 measure_group operations tests/test_import_runs.py tests/test_lifecycle_drift.py tests/test_lifecycle_tracking.py tests/test_telemetry.py
 # GEOMIND_TEST_REDIS, GEOMIND_TEST_BUCKET, GEOMIND_TEST_S3 and test credentials
 measure_group jobs tests/test_jobs_api.py tests/test_job_queue.py
