@@ -193,3 +193,17 @@ All three passed after isolating the graphics test. The separate native run on I
 - Service archive and API. The joint service, range and pattern API suite passed 37 tests. A follow-up check against all 12 preflight metadata records passed with six service construction tests. Ruff passed and mypy checked 208 modules. A separate source-pinned build reproduced the published NPZ and manifest hashes. The March weekend overnight test verifies 59 hours across ten dates. The JFK plus LaGuardia weekend evening query independently recovers 172,219 Yellow pickups.
 
 - City records and map explorer. All 56 ingestion, build, API and explorer tests passed, including verified local data reconstruction. Ruff and mypy passed across 212 source modules. The API keeps the Queens airport selection at borough level for event permits and handles Newark outside the five-borough scope. Invalid month, metric and group combinations return 422. A missing release returns 503.
+
+### Five-environment verification
+
+The [test matrix](reports/test-matrix.json) for `5d2db72` identifies 810 unique Python cases on Windows with Python 3.13.4. The baseline passed 794 with 16 skipped in 300 seconds. PostGIS added six, MLflow, Evidently and telemetry added four, Redis and S3 added five, and broker recovery added one. All 810 ran successfully at least once. Repeated tests count once. The [reproduction guide](docs/DELIVERY.md) specifies exactly how to combine results.
+
+| Code | Executed | Statements | Line coverage |
+|---|---:|---:|---:|
+| FastAPI and workers | 3,220 | 3,375 | 95.41% |
+| Data, models and CLI | 11,633 | 15,310 | 75.98% |
+| Combined | 14,853 | 18,685 | 79.49% |
+
+Two separate aggregator tests passed after this run. They check conflicting outcomes, duplicate identifiers, repeat and supplementary cases, invalid inputs and changed statement sets. This evidence excludes browser tests, the CUDA trials, infrastructure and external orchestrators.
+
+The [first hosted run](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/runs/52156963369) passed 790 Python tests with 13 skipped and seven real-data tests deselected on Ubuntu, with 94.73% backend line coverage. It failed the browser gate after 48 of 49 passed. Its screenshot showed a rate-limited job list. Browser clients now share a dedicated 2,000-request test budget, and the UI retains accepted receipts during throttled reads. Production defaults are unchanged.
