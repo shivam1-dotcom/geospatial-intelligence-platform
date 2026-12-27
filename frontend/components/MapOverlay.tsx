@@ -4,6 +4,7 @@ import type { Overlay } from "@/lib/overlay";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/data";
 import { MapRaster } from "./MapRaster";
+import { JourneyArcs } from "./JourneyArcs";
 import { ShuttleMarker } from "./ShuttleMarker";
 
 type Label = { a: Point; b: Point; text: string };
@@ -95,6 +96,9 @@ export function MapOverlay({ layer, map }: { layer: Overlay; map: Engine }) {
   return (
     <>
       {layer.raster && <MapRaster map={map} layer={layer.raster} />}
+      {layer.arcs?.length ? (
+        <JourneyArcs arcs={layer.arcs} raised={!!layer.raised} map={map} />
+      ) : null}
       {layer.osm && <StreetLabels map={map} layer={layer} />}
       <svg className="sketch domain-layer" aria-label={layer.heading + " graphics"}>
         {layer.regions?.map((r, i) => {

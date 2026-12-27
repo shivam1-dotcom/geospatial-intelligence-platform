@@ -44,8 +44,19 @@ export type RasterLayer = {
   adjust: (fraction: number) => void;
   discrete?: boolean;
 };
+export type Arc = {
+  id: string;
+  from: Point;
+  to: Point;
+  title: string;
+  width: number;
+  fade: boolean;
+  pick: () => void;
+};
 export type Overlay = {
   heading: string;
+  arcs?: Arc[];
+  raised?: boolean;
   motion?: import("./replay").Motion;
   hint?: string;
   legend?: [string, string][];

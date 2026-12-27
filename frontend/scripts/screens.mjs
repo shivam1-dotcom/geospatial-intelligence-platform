@@ -4,7 +4,7 @@ import path from "node:path";
 
 const dir=path.resolve(import.meta.dirname,"../../docs/screens");
 const url=process.env.GEOMIND_URL||"http://127.0.0.1:8317";
-const browser=await chromium.launch({channel:process.env.GEOMIND_BROWSER||undefined});
+const browser=await chromium.launch({channel:process.env.GEOMIND_BROWSER||undefined,args:["--enable-unsafe-swiftshader"]});
 try {
  await mkdir(dir,{recursive:true});
  const page=await browser.newPage({viewport:{width:1440,height:930},reducedMotion:"reduce",locale:"en-US"});
@@ -19,6 +19,29 @@ try {
  };
  const only=process.argv.slice(2);
  const requested=(name)=>!only.length||only.includes(name);
+ if(requested("patterns")||requested("arcs")){
+   await click("Mobility");await click("Patterns");
+   await page.getByLabel("Day type").selectOption("weekend");
+   await page.getByLabel("New York time").selectOption("evening");
+   await click("Use NYC airports");
+   await click("Destinations");
+   await page.getByText("TOP DESTINATIONS").waitFor();
+   const top=()=>page.locator(".insights").evaluate(el=>el.scrollTo(0,0));
+   await top();
+   await save("patterns");
+   await click("Flows");
+   await page.getByRole("button",{name:/Queens to Manhattan/}).click();
+   await page.getByTestId("flow-scope").getByText("Queens → Manhattan").waitFor();
+   await top();
+   await save("flows");
+   const start=Date.now();
+   await page.getByLabel("3D arcs").check();
+   await page.locator(".journeys[data-engine=webgl]").waitFor({state:"attached",timeout:60000});
+   console.log("3D first frame after",Date.now()-start,"ms");
+   await top();
+   await save("arcs");
+   await click("Reset study filters");await click("Interval");
+ }
  if(requested("expansion")){
    await click("Simulator");await click("Facilities");
    await page.locator(".domain-pin").first().waitFor({timeout:45000});

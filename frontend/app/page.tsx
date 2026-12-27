@@ -58,6 +58,7 @@ import { OperationsPanel } from "@/components/OperationsPanel";
 import { modelTabs, type Lab } from "@/lib/lifecycle";
 import { useStudy } from "@/lib/study";
 import { receiptPath, type Hardware } from "@/lib/hardware";
+import { mobilityTabs, type MobilityTab } from "@/lib/mobility";
 import { FleetPanel } from "@/components/FleetPanel";
 import { ExpansionPanel } from "@/components/ExpansionPanel";
 import { RoutePanel } from "@/components/RoutePanel";
@@ -81,6 +82,13 @@ const HardwareView = dynamic(() => import("@/components/HardwareView"), {
   ),
 });
 const HardwarePanel = dynamic(() => import("@/components/HardwarePanel"));
+const MobilityPanel = dynamic(() => import("@/components/MobilityPanel"), {
+  loading: () => (
+    <section className="section">
+      <i className="spinner" /> Reading trip study…
+    </section>
+  ),
+});
 const pages: [View, typeof LayoutDashboard][] = [
   ["Overview", LayoutDashboard],
   ["Map explorer", MapIcon],
@@ -194,6 +202,7 @@ function Workspace({ study }: { study: Snapshot }) {
   const [overlay, setOverlay] = useState<Overlay>();
   const [reading, setReading] = useState<Reading | null>(null);
   const [modelTab, setModelTab] = useState<Lab>("Benchmarks");
+  const [mobility, changeMobility] = useState<MobilityTab>("Interval");
   const hardware = view === "Models" && modelTab === "Hardware";
   const [selectedRun, selectRun] = useState("");
   const evidence = useStudy<Hardware>(hardware ? receiptPath : null);
@@ -201,6 +210,7 @@ function Workspace({ study }: { study: Snapshot }) {
   const [scenario, changeScenario] = useState<(typeof simulations)[number]>("Fleet shocks");
   const specialized =
     studyViews.includes(view) ||
+    (view === "Mobility" && mobility !== "Interval") ||
     (view === "Models" && modelTab !== "Benchmarks") ||
     (view === "Simulator" && scenario !== "Fleet shocks");
   const [query, setQuery] = useState("");
@@ -299,6 +309,7 @@ function Workspace({ study }: { study: Snapshot }) {
   const go = (v: View) => {
     setReading(null);
     if (v !== "Models") setModelTab("Benchmarks");
+    if (v !== "Mobility") changeMobility("Interval");
     if (v !== "Simulator") changeScenario("Fleet shocks");
     if (v !== view) setOverlay(v === "Replay" ? { heading: "Historical replay" } : undefined);
     if (studyViews.includes(v)) {
@@ -612,6 +623,31 @@ function Workspace({ study }: { study: Snapshot }) {
           aria-label={specialized ? view + " insights" : "Zone insights"}
           aria-busy={pending}
         >
+          {view === "Mobility" && (
+            <div className="op-nav">
+              <div className="domain-tabs" role="group" aria-label="Mobility analysis">
+                {mobilityTabs.map((name) => (
+                  <button
+                    key={name}
+                    aria-pressed={mobility === name}
+                    onClick={() => {
+                      if (mobility === name) return;
+                      changeMobility(name);
+                      setPlaying(false);
+                      if (name === "Interval") {
+                        setOverlay(undefined);
+                        setFocus(HOME);
+                      } else if (mobility === "Interval")
+                        setOverlay({ heading: "Reading trip counts…" });
+                      document.querySelector(".insights")?.scrollTo(0, 0);
+                    }}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           {view === "Simulator" && (
             <div className="op-nav">
               <div className="domain-tabs" role="group" aria-label="Scenario type">
@@ -676,7 +712,16 @@ function Workspace({ study }: { study: Snapshot }) {
           )}
           {frame &&
             trend &&
-            (view === "Replay" ? (
+            (view === "Mobility" && mobility !== "Interval" ? (
+              <MobilityPanel
+                selected={selection}
+                select={setSelection}
+                study={study}
+                tab={mobility}
+                show={setOverlay}
+                focus={setFocus}
+              />
+            ) : view === "Replay" ? (
               <ReplayPanel
                 show={setOverlay}
                 focus={setFocus}

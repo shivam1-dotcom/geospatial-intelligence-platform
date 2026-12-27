@@ -52,3 +52,22 @@ curl 'http://127.0.0.1:8000/api/v1/mobility/od.csv?month=2024-06&origin_area=Que
 ```
 
 The new archive is retrospective. Training and dispatch evaluation retain the separate, time-limited flow graph. No forecast takes its input from this archive.
+
+## Airport example
+
+Open **Mobility → Patterns**, set **Weekends** and **18–24 · Evening**, then select **Use NYC airports** below the airport table. Switch between pickup and destination shading. The [destination view](screens/patterns.png) ranks zones receiving travelers from those two origins. Choose **Flows** and select the Queens row and Manhattan column. **Download matrix** saves all cells in the selection. The header export saves the filters, complete borough context, link sample and highlighted link as JSON.
+
+| Weekend evenings, January through June 2024 | Observed count |
+|---|---:|
+| Dates with recorded intervals | 52 |
+| JFK pickups | 109,913 |
+| LaGuardia pickups | 62,306 |
+| Combined pickups | 172,219 |
+| With a usable end time and destination | 166,446 |
+| To Manhattan, including every selected origin | 98,065 |
+| Trips on the 24 largest Manhattan links | 41,210 |
+| JFK to Times Sq/Theatre District | 4,055 |
+
+The displayed 24 links cover **42.0%** of this corridor. Eight displayed links still yield a complete 138-row CSV with two origins and 69 destinations. A same-zone trip has volume in the matrix but no visible arc. Counts measure completed records under the filters. They cannot establish how many riders were unable to get a cab.
+
+The [default map](screens/flows.png) uses projected SVG curves. Select a curve or use the keyboard-accessible list to isolate a link. The optional [3D view](screens/arcs.png) uses [deck.gl on MapLibre](https://deck.gl/docs/developer-guide/base-maps/using-with-maplibre) with an [ArcLayer](https://deck.gl/docs/api-reference/layers/arc-layer). Width represents the square root of volume relative to the largest link. Heights separate links visually. Endpoints represent taxi zones, so neither height nor the curve measures a route or journey duration. Browsers without WebGL2 keep the 2D map and both exports.

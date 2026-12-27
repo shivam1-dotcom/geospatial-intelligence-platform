@@ -1,0 +1,244 @@
+.mobility-study .mob-reset {
+  width: 30px;
+  height: 30px;
+  background: #1b2a3e;
+  color: #a0bed1;
+  border-radius: 7px;
+}
+.mobility-study .mob-scope {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.mobility-study button.text-action {
+  font-size: 11px;
+  margin: 0;
+  color: var(--cyan);
+  padding: 3px 0;
+}
+.mobility-study h3 {
+  margin: 17px 0 8px;
+}
+.mobility-study .row h3 {
+  margin-top: 0;
+}
+.mobility-study .mob-filters {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 9px;
+}
+.mobility-study .mob-filters .study-field {
+  margin-bottom: 0;
+}
+.mobility-study .study-field {
+  margin: 12px 0;
+}
+.mobility-study .mob-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-block: 1px solid var(--line);
+  padding: 13px 0;
+  gap: 10px;
+  margin: 14px 0 9px;
+}
+.mob-totals div {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.mob-totals b,
+.trip-highlight b {
+  font: 500 clamp(18px, 1.43vw, 23px) var(--mono);
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+.mob-totals div + div b {
+  color: var(--cyan);
+}
+.mobility-study .section > h3:first-of-type {
+  margin-top: 10px;
+}
+.mobility-study .trip-bars,
+.trip-airports {
+  width: 100%;
+  text-align: right;
+  font-size: 11px;
+  border-collapse: collapse;
+}
+.mobility-study th {
+  font-weight: 500;
+}
+.mobility-study .trip-bars tr,
+.mobility-study .trip-airports tr {
+  height: 29px;
+  border-bottom: 1px solid #243243;
+}
+.trip-bars th,
+.trip-airports th:first-child {
+  text-align: left;
+}
+.trip-bars td:last-child,
+.trip-airports td {
+  font: 500 12px var(--mono);
+}
+.trip-bars td:nth-child(2) {
+  width: 40%;
+}
+.trip-bars td div {
+  height: 5px;
+  background: #22354a;
+  margin-inline: 7px;
+}
+.trip-bars td i {
+  height: 100%;
+  display: block;
+  background: linear-gradient(90deg, #157a9b, #4adfd2);
+}
+.trip-airports button {
+  color: #70d8de;
+  gap: 4px;
+}
+.trip-airports thead {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.trip-airports button:hover {
+  color: white;
+}
+.trip-airports tr th,
+.trip-airports tr td {
+  padding-block: 6px;
+}
+.mobility-study summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+.flow-settings {
+  font-size: 12px;
+}
+.flow-settings label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.flow-settings label select {
+  padding: 6px 8px;
+}
+.flow-table table {
+  table-layout: fixed;
+  margin: 9px -2px 0;
+  width: calc(100% + 4px);
+  border-spacing: 3px;
+  border-collapse: separate;
+}
+.flow-table table th {
+  font: 500 10.5px var(--mono);
+  text-align: center;
+  color: #a2b5cb;
+}
+.flow-table table th:first-child {
+  width: 19px;
+  text-align: left;
+}
+.flow-table table button {
+  border-radius: 4px;
+  height: 29px;
+  width: 100%;
+  font: 500 clamp(9px, 0.78vw, 11.5px) var(--mono);
+  letter-spacing: -0.04em;
+}
+.flow-table table button:hover,
+.flow-table table button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--amber);
+}
+.flow-table small {
+  display: block;
+  min-height: 21px;
+}
+.trip-highlight {
+  margin: 14px 0 10px;
+  border-left: 2px solid var(--cyan);
+  padding: 4px 12px 6px;
+  background: #0e202e;
+  border-radius: 0 5px 5px 0;
+}
+.trip-highlight b {
+  display: block;
+  margin-top: 3px;
+}
+.trip-highlight p {
+  margin-top: 3px;
+}
+.journey-list {
+  margin-top: 15px;
+}
+.journey-list > button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  padding: 10px 1px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--line);
+  white-space: normal;
+  text-align: left;
+  color: #d6e3f5;
+  font-size: 12px;
+}
+.journey-list > button[aria-pressed="true"],
+.journey-list > button:hover {
+  color: var(--cyan);
+  background: #122739;
+}
+.journey-list > button strong {
+  font: 500 12px var(--mono);
+  color: var(--cyan);
+}
+.arc-lines {
+  overflow: hidden;
+}
+.arc-lines .arc-hit {
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.arc-lines .arc-hit:hover {
+  stroke: #fff3;
+}
+.arc-message {
+  position: absolute;
+  top: 77px;
+  left: 20px;
+  padding: 8px 12px;
+  font-size: 11px;
+}
+.map-area:has(.journeys) .domain-hint {
+  max-width: calc(100% - 345px);
+  white-space: normal;
+  text-align: center;
+}
+@media (max-width: 880px) {
+  .flow-table table button {
+    height: 35px;
+    font-size: 11.5px;
+  }
+  .flow-table table th {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 690px) {
+  .map-area:has(.journeys) .domain-hint {
+    left: auto;
+    right: 11px;
+    bottom: 26px;
+    max-width: calc(100% - 148px);
+    transform: none;
+    font-size: 10px;
+  }
+  .map-area:has(.region-field) .domain-hint {
+    top: 74px;
+    bottom: auto;
+    white-space: normal;
+    max-width: calc(100% - 140px);
+    text-align: center;
+  }
+}

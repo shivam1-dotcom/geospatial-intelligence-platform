@@ -8,6 +8,7 @@ export type Zone = {
   lon: number;
   lat: number;
   area_km2: number;
+  airport: boolean;
   arrivals: number;
   pickups: number;
   gi_z: number | null;

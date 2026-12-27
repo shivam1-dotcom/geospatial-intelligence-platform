@@ -100,6 +100,7 @@ export default function GeoMap({
   const [text, setText] = useState(true);
   const [extrude, setExtrude] = useState(false);
   const [glRequested, setGlRequested] = useState(false);
+  const useGL = glRequested || !!overlay?.raised;
   const [glFailed, setGlFailed] = useState(false);
   const keepCenter = useRef<Focus | null>(null);
   function toggle3d() {
@@ -129,7 +130,7 @@ export default function GeoMap({
     node.className = "renderer";
     host.current!.appendChild(node);
     const init = async () => {
-      const requested = glRequested
+      const requested = useGL
         ? "webgl"
         : (new URLSearchParams(location.search).get("renderer") ?? "canvas");
       const context =
@@ -179,7 +180,7 @@ export default function GeoMap({
       renderer.current = null;
       node.remove();
     };
-  }, [study, redraw, glRequested]);
+  }, [study, redraw, useGL]);
   useEffect(() => {
     renderer.current?.draw({
       nums,

@@ -197,3 +197,5 @@ The application validates the complete frame before serializing it into a proces
 ### Retrospective mobility
 
 The [mobility archive](docs/MOBILITY.md) joins verified partitions to local time in DuckDB. It stores two compressed count arrays next to the historical release. The HTTP service loads them on first use, checks pickup and matrix totals, returns bounded summary JSON and streams complete OD rows for CSV. It keeps valid zero counts separate from unavailable measurements. Forecast features and operational graphs do not read these files.
+
+The [mobility panel](frontend/components/MobilityPanel.tsx) shares the selected origins with the replay browser. Month, weekday group and six-hour window key a cancellable historical query. Corridor selection narrows the link list and CSV, keeping the full borough matrix for context. The default projected SVG links and lazily requested deck.gl layer share derived widths, endpoints and a keyboard list. The analytical JSON includes the underlying counts. See the [filter and denominator contract](docs/MOBILITY.md).

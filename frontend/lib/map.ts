@@ -15,6 +15,7 @@ export type MapLayer = {
   lines: Line[];
 };
 export type Engine = {
+  gl?: GLMap;
   draw: (state: MapLayer) => void;
   project: (point: Point) => Point;
   unproject: (point: Point) => Point;
@@ -221,6 +222,7 @@ export async function createGL(
     });
   });
   return {
+    gl: map,
     draw,
     project(p) {
       const v = map.project(p);
