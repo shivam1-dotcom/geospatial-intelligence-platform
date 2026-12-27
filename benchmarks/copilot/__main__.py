@@ -43,6 +43,11 @@ def verify(frozen: dict) -> dict:
     return current
 
 
+def snapshot_sql(answer: Answer) -> Answer:
+    # All database fields are scalars. Copy before analytical decoration of grouped rows.
+    return Answer([dict(row) for row in answer.rows], answer.statement)
+
+
 def run(mode: str, questions: list[dict]) -> tuple[dict, list[tuple]]:
     assisted = mode == "local"
     store = "qdrant" if mode == "postgis" else "numpy"
@@ -67,7 +72,7 @@ def run(mode: str, questions: list[dict]) -> tuple[dict, list[tuple]]:
 
     def record(query: Question) -> Answer:
         answer = execute(query)
-        captured.append((query, answer))
+        captured.append((query, snapshot_sql(answer)))
         return answer
 
     results = []

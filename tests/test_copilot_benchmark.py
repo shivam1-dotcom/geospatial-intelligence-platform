@@ -77,3 +77,14 @@ def test_missed_number_or_source_lowers_score(ref):
     assert not bad["checks"]["sources"] and not bad["checks"]["numbers"]
     assert summarize([ok, bad])["metrics"]["all_required"]["fraction"] == 0.5
     assert not fields({"Point estimate": 1.0}, {"metrics": []})[0]["correct"]
+
+
+def test_row_evidence_is_immutable_after_response_enrichment():
+    from benchmarks.copilot.__main__ import snapshot_sql
+    from geomind.copilot.database import Answer
+    from geomind.copilot.queries import Statement
+
+    original = Answer([dict(borough="Queens", pickups=12)], Statement("duckdb", "SELECT 1", ()))
+    raw = snapshot_sql(original)
+    original.rows[0]["weekday"] = {"daily": 4}
+    assert raw.rows == [dict(borough="Queens", pickups=12)]
