@@ -271,3 +271,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 ## Phase 17 · Historical streams
 
 - Implemented a versioned event envelope and the transactional SQLite transport and sink. Twelve tests passed for the eight payload types, delayed release, partitioned checkpoints, event-time aggregation, restart, late events, duplicates, transient failures and fingerprint-only quarantine. Validated the June silver file schema and UTC range before adding the pickup source.
+
+- Verified an issue-time archive across TLC releases, interval forecasts, lagged anomaly reviews, weather, road observations, missing sensors and a separately labelled simulated shuttle. Released taxi counts and arrivals end a full quarter before issue. The replay test replaced every later count and confirmed an unchanged frame. All 19 stream tests passed with the real Kafka integration enabled.
