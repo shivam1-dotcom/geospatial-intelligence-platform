@@ -193,3 +193,7 @@ The application validates the complete frame before serializing it into a proces
 ### Hardware experiments
 
 [Isolated workers](pipelines/gpu/README.md) materialize identical host arrays, check device choice and return typed NumPy outputs. A separate [audit](scripts/check_acceleration.py) reconstructs inputs from the sample release, compares digests, recomputes error and suppresses ineligible timing ratios. Only the two JSON records are published. The production serving path needs no CUDA runtime.
+
+### Retrospective mobility
+
+The [mobility archive](docs/MOBILITY.md) joins verified partitions to local time in DuckDB. It stores two compressed count arrays next to the historical release. The HTTP service loads them on first use, checks pickup and matrix totals, returns bounded summary JSON and streams complete OD rows for CSV. It keeps valid zero counts separate from unavailable measurements. Forecast features and operational graphs do not read these files.

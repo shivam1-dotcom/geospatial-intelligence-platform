@@ -1,0 +1,54 @@
+# Understanding mobility patterns
+
+The [Yellow Taxi study](../data/sample/nyc/README.md) records pickups in 263 taxi zones. A trip can contribute one pickup without having a known destination, distance or end time. The [complete count archive](../data/sample/nyc/patterns/manifest.json) keeps that distinction visible for every period and selection.
+
+## Coverage and interpretation
+
+| January through June 2024 | Trips |
+|---|---:|
+| Accepted mapped pickups | 20,254,960 |
+| Valid time and both zones mapped | 20,122,087 |
+| Of those, same origin and destination | 990,914 |
+| End time absent, nonpositive or over 24 hours | 5,550 |
+| Remaining trips without a mapped destination | 127,323 |
+| Unknown distance, independent of destination | 559 |
+| Reported distance zero | 353,861 |
+
+Of 69,169 ordered zone pairs, 43,756 have at least one qualifying record. The older compact list retained 4,042 links accounting for 11,744,309 trips. It remains available for a quick ranking. The matrix includes zero cells and same-zone trips. The flow map omits same-zone links and draws a bounded number of the strongest links. A line connects representative points inside the zones. It gives no evidence about the passenger's actual path or precise location.
+
+All dimensions follow **New York pickup time**. For example, a trip starting late Saturday and ending early Sunday contributes a Saturday origin and destination. The replay timeline instead counts arrivals by drop-off time. Incoming airport flow counts are conditional on the selected origins. In the smaller January demonstration, a valid destination outside the 58-zone profile is counted separately. Trip counts do not measure unmet demand or vehicle supply.
+
+The distance field comes from the TLC meter reading in miles multiplied by 1.609344. The cleaning step treats negative, nonfinite and above-150-mile values as unavailable. Reported zero is its own band. Intermediate bands include the lower boundary and exclude the upper boundary, apart from the open interval between zero and one kilometer. Counts with missing distances remain in pickup totals.
+
+## Rebuild
+
+Prepare the full study using the project [quickstart](../README.md). The `publish` and `build-study` commands now build the archive during a fresh release. To add it independently to an existing, matching release, keep the six cleaned monthly partitions, the warehouse flow table, the study manifest and the published pickup history.
+
+```sh
+geomind data patterns --profile full --bundle data/replay
+pytest -q tests/test_patterns.py tests/test_patterns_api.py
+```
+
+[DuckDB aggregation](../geomind/lake/patterns.py) reads one verified partition at a time, joins UTC pickup hours to a local calendar and uses grouping sets for trip pairs and distance bands. The archive has 48 blocks. Each month contributes four six-hour periods on weekdays and four on weekends. The March daylight-saving gap reduces the number of available hours by one. On a full release all 12,624 origin-period counts must match the observed 15-minute history, and all 69,169 pairs must match the warehouse. The loader checks the manifest, binary digest, shape and reconciliation against the active snapshot. A mismatched archive cannot serve another study.
+
+## HTTP contract
+
+`GET /api/v1/mobility/patterns` returns one [typed summary](../backend/patterns.py). `GET /api/v1/mobility/od.csv` streams one row per valid origin and destination combination, including zero cells. The matching study and filtered time window are recorded in each row. The source archive ID is in both responses.
+
+| Query | Default | Scope |
+|---|---|---|
+| `month` | All | Study month such as `2024-03`. The month comparison retains all months |
+| `days` | `all` | `weekday` means Monday to Friday and `weekend` means Saturday and Sunday. Holidays follow day of week |
+| `period` | `all` | `overnight`, `morning`, `afternoon`, `evening` start at 00, 06, 12 and 18 respectively and cover six hours |
+| `ids` | All | Repeat for multiple origin zone IDs. Unknown and duplicate values fail validation |
+| `origin_area`, `destination_area` | All | Supply both borough labels to focus the links and CSV. Context totals retain the selected origins. EWR is a separate area |
+| `limit` | 24 | One to 120 displayed cross-zone links. CSV includes every pair in the chosen scope |
+
+Hourly means use observed quarter hours divided by four as exposure. Day-of-week and month means divide by distinct dates in the selected period. Excluded hours or days have a null mean and zero supporting intervals. The monthly chart compares the same origin and day filters through time. Six months cannot establish an annual seasonal cycle.
+
+```sh
+curl 'http://127.0.0.1:8000/api/v1/mobility/patterns?ids=132&ids=138&days=weekend&period=evening'
+curl 'http://127.0.0.1:8000/api/v1/mobility/od.csv?month=2024-06&origin_area=Queens&destination_area=Manhattan' -o queens-manhattan.csv
+```
+
+The new archive is retrospective. Training and dispatch evaluation retain the separate, time-limited flow graph. No forecast takes its input from this archive.

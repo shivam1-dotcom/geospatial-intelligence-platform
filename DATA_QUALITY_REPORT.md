@@ -76,3 +76,7 @@ Applied the identical TLC partition checks to July 2024. Of 3,076,903 rows, reta
 ### Matched imagery for geographic questions
 
 The [zone partition](reports/imagery-areas.json) preserves all 2,359,296 cell centres, including a separate outside-zone bin, and both full transition matrices. Zone 230 contains 1,314 cell centres but only 622 have a common land-cover label across two products and dates. The independent Shapely centre test reproduced the valid NDVI count and sums. The [interpretation](docs/IMAGERY.md#what-changed-inside-the-taxi-zones) distinguishes class area and spectral greenness.
+
+### Complete pickup-time flow accounting
+
+[Detailed definitions and counts](docs/MOBILITY.md) distinguish 20,122,087 valid mapped pairs from 5,550 unusable trip ends and 127,323 remaining unmapped destinations. The categories add to 20,254,960. Among mapped pairs, 990,914 begin and end in the same zone. A separate classification keeps 353,861 zero distances and 559 unknown distances. The all-pairs table matches the warehouse exactly. This is a descriptive archive, separate from the training graph.

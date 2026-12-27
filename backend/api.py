@@ -233,7 +233,11 @@ def create_app(
     ) -> Response:
         return cache.response(request, (index, horizon, model), require_forecast=True)
 
-    @api.get("/mobility/flows", tags=["Mobility"])
+    @api.get(
+        "/mobility/flows",
+        tags=["Mobility"],
+        description="Compact archive of at most 16 strongest destinations per origin. Use /mobility/patterns and /mobility/od.csv for complete counts.",
+    )
     def flows(origin: int | None = None, limit: int = Query(50, ge=1, le=500)) -> list[dict]:
         if origin is not None:
             data.keys([origin])
@@ -307,6 +311,7 @@ def create_app(
     from backend.jobs.api import routes as job_routes
     from backend.jobs.service import JobSettings, Runner
     from backend.lifecycle import routes as lifecycle_routes
+    from backend.patterns import routes as pattern_routes
     from backend.planning import routes as planning_routes
     from backend.replay import routes as replay_routes
     from backend.reports import routes as report_routes
@@ -317,6 +322,7 @@ def create_app(
     from geomind.streaming.archive import Archive
 
     api.include_router(planning_routes(data))
+    api.include_router(pattern_routes(data))
     api.include_router(hardware_routes(ROOT / "reports"))
     explainer = Explainer(data)
     copilot = Copilot.configured(data, explainer)

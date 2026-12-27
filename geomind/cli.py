@@ -720,6 +720,15 @@ def explore_command(
     )
 
 
+@data_app.command("patterns")
+def build_patterns(bundle: Path = Path("data/replay"), profile: str | None = None) -> None:
+    """Verify complete OD counts and distance profiles against a published study."""
+    from geomind.lake.patterns import publish as publish_patterns
+
+    data = publish_patterns(settings(profile), bundle)
+    emit({k: v for k, v in data.items() if k not in {"zone_ids", "sources"}})
+
+
 @app.command()
 def publish(
     output: Path = Path("data/replay"), profile: str | None = None, basemap: bool = False
@@ -733,6 +742,9 @@ def publish(
 
         build_map(cfg, output)
     result = publish_history(cfg, output)
+    from geomind.lake.patterns import publish as publish_patterns
+
+    publish_patterns(cfg, output)
     emit({"dataset": result["dataset"], "total": result["total"], "output": output})
 
 
@@ -1036,6 +1048,9 @@ def build_study(
 
         build_map(cfg, output)
     publish_history(cfg, output)
+    from geomind.lake.patterns import publish as publish_patterns
+
+    publish_patterns(cfg, output)
     export_run(cfg, output, run["id"])
     loaded = Snapshot(output)
     emit(
