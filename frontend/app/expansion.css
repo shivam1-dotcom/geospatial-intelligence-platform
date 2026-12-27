@@ -1,0 +1,100 @@
+.expansion .domain-tabs {
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.expansion .domain-tabs button {
+  padding: 0 6px;
+  font-size: 11.5px;
+}
+.expansion .site-constraint {
+  margin: 13px 0;
+}
+.expansion select {
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.expansion .expansion-highlight {
+  margin-top: 18px;
+  color: #d3e0eb;
+  font-size: 12.5px;
+}
+.expansion .expansion-highlight strong {
+  font-size: 31px;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  font-weight: 610;
+}
+.expansion .expansion-highlight span {
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 600;
+}
+.expansion .access-bar {
+  display: flex;
+  height: 7px;
+  background: #2a394a;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 7px 0;
+}
+.expansion .access-bar i:first-child {
+  background: #4e80ad;
+}
+.expansion .access-bar i:last-child {
+  background: var(--cyan);
+}
+.expansion .expansion-highlight small {
+  font-size: 11px;
+  color: #aabed1;
+}
+.expansion .expansion-highlight small:last-child,
+.access-table td:last-child {
+  color: var(--cyan);
+}
+.expansion .proposed-row {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  grid-template-columns: 23px 1fr auto;
+  gap: 9px;
+  padding: 11px 0;
+  font-size: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.expansion .proposed-row:hover {
+  color: var(--cyan);
+}
+.expansion .proposed-row span:first-child {
+  color: #112330;
+  background: var(--amber);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-weight: 650;
+}
+.expansion .proposed-row small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.expansion .proposed-row strong {
+  color: var(--cyan);
+}
+.expansion .tract-peek {
+  border-left: 2px solid var(--amber);
+  padding-left: 12px;
+}
+.expansion .comparison-table + h3 {
+  margin-top: 24px;
+}
+.expansion .field :is(input, select) {
+  font-size: 12px;
+}
+.expansion .field input[type="range"] {
+  max-width: 100%;
+}

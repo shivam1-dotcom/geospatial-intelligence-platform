@@ -19,6 +19,16 @@ try {
  };
  const only=process.argv.slice(2);
  const requested=(name)=>!only.length||only.includes(name);
+ if(requested("expansion")){
+   await click("Simulator");await click("Facilities");
+   await page.locator(".domain-pin").first().waitFor({timeout:45000});
+   await page.locator(".region-field").waitFor();
+   await page.locator(".insights").evaluate(el=>el.scrollTo(0,0));
+   await save("expansion");
+   await page.getByRole("table",{name:"Citywide access comparison"}).evaluate(el=>el.scrollIntoView({block:"center"}));
+   await save("facility-results");
+   await click("Fleet shocks");
+ }
  if(requested("jobs")){
    await click("Reports");await click("Background jobs");
    await page.getByLabel("Analysis",{exact:true}).selectOption("forecast");

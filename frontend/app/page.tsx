@@ -56,6 +56,7 @@ import { ForecastPanel } from "@/components/ForecastPanel";
 import { OperationsPanel } from "@/components/OperationsPanel";
 import { modelTabs, type Lab } from "@/lib/lifecycle";
 import { FleetPanel } from "@/components/FleetPanel";
+import { ExpansionPanel } from "@/components/ExpansionPanel";
 import { RoutePanel } from "@/components/RoutePanel";
 import { TrafficPanel } from "@/components/TrafficPanel";
 import { ReplayPanel } from "@/components/ReplayPanel";
@@ -89,6 +90,7 @@ const pages: [View, typeof LayoutDashboard][] = [
   ["Data", Database],
   ["Settings", Settings2],
 ];
+const simulations = ["Fleet shocks", "Road closure", "Facilities"] as const;
 const layerList: Metric[] = ["actual", "arrivals", "balance", "hotspots"];
 const studyViews: View[] = [
   "Replay",
@@ -181,7 +183,11 @@ function Workspace({ study }: { study: Snapshot }) {
   const [overlay, setOverlay] = useState<Overlay>();
   const [reading, setReading] = useState<Reading | null>(null);
   const [modelTab, setModelTab] = useState<Lab>("Benchmarks");
-  const specialized = studyViews.includes(view) || (view === "Models" && modelTab !== "Benchmarks");
+  const [scenario, changeScenario] = useState<(typeof simulations)[number]>("Fleet shocks");
+  const specialized =
+    studyViews.includes(view) ||
+    (view === "Models" && modelTab !== "Benchmarks") ||
+    (view === "Simulator" && scenario !== "Fleet shocks");
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
   const [showCity, setShowCity] = useState(false);
@@ -278,6 +284,7 @@ function Workspace({ study }: { study: Snapshot }) {
   const go = (v: View) => {
     setReading(null);
     if (v !== "Models") setModelTab("Benchmarks");
+    if (v !== "Simulator") changeScenario("Fleet shocks");
     if (v !== view) setOverlay(v === "Replay" ? { heading: "Historical replay" } : undefined);
     if (studyViews.includes(v)) {
       setPlaying(false);
@@ -578,6 +585,30 @@ function Workspace({ study }: { study: Snapshot }) {
           aria-label={specialized ? view + " insights" : "Zone insights"}
           aria-busy={pending}
         >
+          {view === "Simulator" && (
+            <div className="op-nav">
+              <div className="domain-tabs" role="group" aria-label="Scenario type">
+                {simulations.map((tab) => (
+                  <button
+                    key={tab}
+                    aria-pressed={tab === scenario}
+                    onClick={() => {
+                      if (scenario === tab) return;
+                      changeScenario(tab);
+                      setPlaying(false);
+                      setOverlay(tab === "Fleet shocks" ? undefined : { heading: tab });
+                      setFocus(
+                        tab === "Road closure" ? { lon: -73.981, lat: 40.75, zoom: 13 } : HOME,
+                      );
+                      document.querySelector(".insights")?.scrollTo(0, 0);
+                    }}
+                  >
+                    {tab}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           {view === "Models" && (
             <div className="op-nav">
               <div role="group" aria-label="Model laboratory" className="domain-tabs">
@@ -641,8 +672,16 @@ function Workspace({ study }: { study: Snapshot }) {
               <EnvironmentPanel show={setOverlay} focus={setFocus} />
             ) : view === "Anomalies" ? (
               <AnomalyPanel show={setOverlay} focus={setFocus} geo={study.geo} initial={reading} />
-            ) : view === "Routes" ? (
-              <RoutePanel show={setOverlay} focus={setFocus} zones={zones} />
+            ) : view === "Routes" || (view === "Simulator" && scenario === "Road closure") ? (
+              <RoutePanel
+                key={view}
+                show={setOverlay}
+                focus={setFocus}
+                zones={zones}
+                simulate={view === "Simulator"}
+              />
+            ) : view === "Simulator" && scenario === "Facilities" ? (
+              <ExpansionPanel show={setOverlay} focus={setFocus} />
             ) : view === "Fleet" || view === "Simulator" ? (
               <FleetPanel
                 frame={frame}

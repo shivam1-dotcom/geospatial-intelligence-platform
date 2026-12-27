@@ -337,3 +337,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - The Compose Kafka 4.3.0 broker served the live recovery test. All 24 streaming tests passed in 17.47 seconds. The [Kubernetes validator](infra/kubernetes/README.md) also accepted six local objects against the pinned v1.38.0 schema and rejected release mode without a real image digest. No cluster was contacted.
 
 - Extended the simulator with [facility additions](docs/SITES.md#comparing-facilities-with-the-mapped-network), independent city and borough coverage reconciliation, overlap accounting, user-entered prices and a matched slowdown test. Twelve site and expansion checks passed, including CLI and HTTP agreement on 9,880 candidate trios.
+
+- The [simulator](docs/screens/expansion.png) now includes all three facility types, tract-level before and after maps and a road closure test that recomputes both routes from matching endpoints. A rapid type change on a phone exposed a busy solver. A short debounce and bounded server-directed retries prevent obsolete results from replacing the new selection. Eleven browser interactions passed on the second run.

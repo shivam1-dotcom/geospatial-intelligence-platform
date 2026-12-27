@@ -52,6 +52,7 @@ type Score = {
   violations: Record<string, number>;
 };
 type Base = {
+  network: string;
   ms: number;
   notice: string;
   as_of: string;
@@ -104,7 +105,12 @@ export const methodNames: Record<string, string> = {
   random: "Random",
   greedy: "Greedy",
 };
-export type Run = { result: Result; request: unknown };
+export type Directions = Omit<Extract<Result, { mode: "directions" }>, "mode">;
+export type Run = {
+  result: Result;
+  request: unknown;
+  baseline?: { request: unknown; result: Directions };
+};
 export function draw(
   points: Endpoint[],
   mode: Mode,
@@ -147,6 +153,14 @@ export function draw(
     options.forEach((t, i) => {
       if (i !== choice) line(t.geometry, i, false);
     });
+    const before = run?.baseline?.result.routes[0];
+    if (before?.geometry)
+      routes.push({
+        geometry: before.geometry,
+        color: "#c5cfe1",
+        width: 5,
+        title: "Baseline best path",
+      });
     line(options[choice]?.geometry, choice, true);
     mark(result.start.point, "A", points[0].id);
     if (result.mode === "nearest") {
@@ -156,6 +170,11 @@ export function draw(
       trackColors[i],
       i + 1 + " · " + mins(t.seconds) + " · " + km(t.metres),
     ]);
+    if (before)
+      overlay.legend.push([
+        "#c5cfe1",
+        "Before · " + mins(before.seconds) + " · " + km(before.metres),
+      ]);
   } else if (result?.mode === "isochrone") {
     overlay.regions = [{ geometry: result.geometry, color: trackColors[0] }];
     mark(result.start.point, "A", points[0].id);

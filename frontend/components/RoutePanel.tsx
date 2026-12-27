@@ -26,6 +26,7 @@ import {
   mins,
   modes,
   presets,
+  type Directions,
   type Endpoint,
   type Mode,
   type Result,
@@ -42,7 +43,12 @@ const actions: Record<Mode, string> = {
   tour: "Optimize tour",
 };
 const initialTarget = (m: Mode) => (m === "directions" ? 1 : 0);
-export function RoutePanel({ show, focus, zones }: MapControls & { zones: Zone[] }) {
+export function RoutePanel({
+  show,
+  focus,
+  zones,
+  simulate = false,
+}: MapControls & { zones: Zone[]; simulate?: boolean }) {
   const [context, setContext] = useState<RoadData>();
   const [mode, setMode] = useState<Mode>("directions");
   const [points, setPoints] = useState(presets);
@@ -59,7 +65,6 @@ export function RoutePanel({ show, focus, zones }: MapControls & { zones: Zone[]
   const [limit, setLimit] = useState(90);
   const [service, setService] = useState(3);
   const [disruption, setDisruption] = useState<Disruption>();
-  const [reference, setReference] = useState<number>();
   const [run, setRun] = useState<Run>();
   const [choice, setChoice] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -89,7 +94,6 @@ export function RoutePanel({ show, focus, zones }: MapControls & { zones: Zone[]
     setRun(undefined);
     setChoice(0);
     setError("");
-    setReference(undefined);
   }
   function change(point: Point, name: string) {
     if (busy) return;
@@ -194,8 +198,25 @@ export function RoutePanel({ show, focus, zones }: MapControls & { zones: Zone[]
         mode,
       } as Result;
       if (ac.signal.aborted) return;
-      setRun({ result, request });
-      const display = draw(active, mode, target, () => {}, { result, request });
+      let baseline: Run["baseline"];
+      if (disruption && result.mode === "directions") {
+        const original = { ...request, scenario: { ...scenario, closed: [], delays: {} } };
+        const reference = await api<Directions>("routes/directions", original, ac.signal);
+        if (ac.signal.aborted) return;
+        if (
+          reference.network !== result.network ||
+          reference.as_of !== result.as_of ||
+          !reference.routes.length ||
+          JSON.stringify([reference.start.point, reference.end.point]) !==
+            JSON.stringify([result.start.point, result.end.point])
+        )
+          throw new Error(
+            "Baseline and disruption are on different networks or endpoints. Retry the search.",
+          );
+        baseline = { result: reference, request: original };
+      }
+      setRun({ result, request, baseline });
+      const display = draw(active, mode, target, () => {}, { result, request, baseline });
       const extent: Point[] = [
         ...(display.pins ?? []).map((p) => p.point),
         ...(display.routes ?? []).flatMap((r) => r.geometry.coordinates as Point[]),
@@ -218,8 +239,6 @@ export function RoutePanel({ show, focus, zones }: MapControls & { zones: Zone[]
   function disrupt(step: Step, kind: Disruption["kind"]) {
     clear();
     setDisruption({ step, kind });
-    if (run?.result.mode === "directions" && !disruption)
-      setReference(run.result.routes[0].seconds);
     document.querySelector(".insights")?.scrollTo({ top: 0, behavior: "smooth" });
   }
   const ready = context?.available;
@@ -240,7 +259,7 @@ export function RoutePanel({ show, focus, zones }: MapControls & { zones: Zone[]
             <RotateCcw size={14} />
           </button>
         </div>
-        <h2>Route planner</h2>
+        <h2>{simulate ? "Road closure" : "Route planner"}</h2>
         <p>
           {ready
             ? context.as_of.slice(0, 10) + " · " + fmt(context.directed_edges) + " directed links"
@@ -252,18 +271,25 @@ export function RoutePanel({ show, focus, zones }: MapControls & { zones: Zone[]
           </p>
         ) : (
           <>
-            <div className="domain-tabs" aria-label="Routing tool">
-              {Object.entries(modes).map(([m, label]) => (
-                <button
-                  key={m}
-                  disabled={busy}
-                  aria-pressed={mode === m}
-                  onClick={() => switchMode(m as Mode)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            {simulate ? (
+              <p>
+                Find a route, then open “Test a closure or delay” and choose a road. Run the same
+                search to compare both paths.
+              </p>
+            ) : (
+              <div className="domain-tabs" aria-label="Routing tool">
+                {Object.entries(modes).map(([m, label]) => (
+                  <button
+                    key={m}
+                    disabled={busy}
+                    aria-pressed={mode === m}
+                    onClick={() => switchMode(m as Mode)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -637,15 +663,7 @@ export function RoutePanel({ show, focus, zones }: MapControls & { zones: Zone[]
           </p>
         )}
       </section>
-      {run && (
-        <RoadResults
-          run={run}
-          choose={setChoice}
-          choice={choice}
-          disrupt={disrupt}
-          reference={reference}
-        />
-      )}
+      {run && <RoadResults run={run} choose={setChoice} choice={choice} disrupt={disrupt} />}
       <section className="section">
         <h3>Driving assumptions</h3>
         <p>
@@ -672,15 +690,14 @@ function RoadResults({
   choice,
   choose,
   disrupt,
-  reference,
 }: {
   run: Run;
   choice: number;
   choose: (n: number) => void;
   disrupt: (s: Step, k: Disruption["kind"]) => void;
-  reference?: number;
 }) {
   const result = run.result;
+  const reference = run.baseline?.result.routes[0];
   const trips =
     result.mode === "directions"
       ? result.routes
@@ -759,11 +776,41 @@ function RoadResults({
                 Snap offsets {fmt(result.start.offset_m)} m and {fmt(result.end.offset_m)} m ·{" "}
                 {fmt(selected.expanded)} states searched.
               </p>
-              {reference !== undefined && (
-                <p className="caution">
-                  Best path change {result.routes[0].seconds > reference ? "+" : ""}
-                  {mins(result.routes[0].seconds - reference)}.
-                </p>
+              {reference && (
+                <>
+                  <table
+                    className="comparison-table access-table"
+                    aria-label="Road disruption comparison"
+                  >
+                    <thead>
+                      <tr>
+                        <th>Best path</th>
+                        <th>Before</th>
+                        <th>After</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Time</td>
+                        <td>{mins(reference.seconds)}</td>
+                        <td>{mins(result.routes[0].seconds)}</td>
+                      </tr>
+                      <tr>
+                        <td>Distance</td>
+                        <td>{km(reference.metres)}</td>
+                        <td>{km(result.routes[0].metres)}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p className="caution">
+                    Best path change {result.routes[0].seconds > reference.seconds ? "+" : ""}
+                    {mins(result.routes[0].seconds - reference.seconds)}.
+                  </p>
+                  <p>
+                    Same endpoints, timing and route preferences. The baseline excludes the selected
+                    disruption.
+                  </p>
+                </>
               )}
               <details className="options">
                 <summary>Test a closure or delay</summary>

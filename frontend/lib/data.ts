@@ -173,6 +173,15 @@ export type Line = { coordinates: [number, number][]; label?: string; amount?: n
 export const baseURL =
   process.env.NEXT_PUBLIC_GEOMIND_API ??
   (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8000" : "");
+export class ServiceError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly retryAfter: number,
+  ) {
+    super(message);
+  }
+}
 export async function request(path: string, body?: unknown, signal?: AbortSignal) {
   const token = sessionStorage.getItem("geomind-token");
   const response = await fetch(baseURL + "/api/v1/" + path, {
@@ -186,12 +195,14 @@ export async function request(path: string, body?: unknown, signal?: AbortSignal
   });
   if (!response.ok) {
     const data = await response.json().catch(() => null);
-    throw new Error(
+    throw new ServiceError(
       response.status === 401
         ? "Access key required"
         : typeof data?.detail === "string"
           ? data.detail
           : data?.detail?.[0]?.msg || "Service error " + response.status,
+      response.status,
+      Number(response.headers.get("Retry-After")),
     );
   }
   return response;
