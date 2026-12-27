@@ -234,3 +234,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Applied the migration and provisioned the restricted role in the isolated test database. Reconciled both panels. Verified login defaults, ordinary grants, denied table access and protection against replacing a role. [Database guide](database/README.md#restricted-analytical-login).
 
 - Comparing PostGIS and the offline map exposed 3 cm of anchor rounding in a Times Square distance. Added an analytical GeoParquet file to the release with full repaired boundaries and original anchor precision. Republished the full snapshot. Its dataset ID, counts and preexisting member hashes were unchanged.
+
+- Implemented [seven bounded query operations](docs/COPILOT.md). All 19 paired tests reconciled on DuckDB and PostGIS including 12 spatial lookups and the March DST boundary. The full-precision geometry removed the measured anchor discrepancy.

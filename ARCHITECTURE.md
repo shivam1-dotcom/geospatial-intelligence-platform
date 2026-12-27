@@ -141,3 +141,7 @@ The later [conditional benchmark](geomind/anomalies/conditional.py) reads a sepa
 ### Anomaly review
 
 The [review service](backend/anomalies.py) reads three [verified archives](geomind/anomalies/release.py) without loading the fit stack. A process lock prevents concurrent first-load copies. The June reader replays original gates using authenticated history and integer ranks. July displays pre-rounding decisions and lower-precision tails. Sensor readers bind every column to the geography of the verified source release. All views expose the original measurement grain. Data quality has precedence over rarity. [Study and endpoints](docs/ANOMALIES.md).
+
+### Copilot query execution
+
+[Typed intent → generated parameterized SELECT](geomind/copilot/queries.py) → canonical validation → [temporary DuckDB views or dedicated PostGIS login](geomind/copilot/database.py). Each local query has a fresh read-only connection sharing immutable Arrow inputs. The remote path uses two owner-backed views, session privilege checks, a bounded row count and timeouts. SQL text from users and model providers cannot reach the executor. [Security model](docs/COPILOT.md).
