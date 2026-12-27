@@ -1,0 +1,5 @@
+# Print-only environment, separate from the service and training lock.
+reportlab==4.4.10
+pypdf==6.21.4
+pillow==13.0.0
+charset-normalizer==3.5.3

@@ -61,7 +61,7 @@ The [25 fitted comparisons](reports/tabular-full.json) use the same frozen datas
 
 Averaging the daily absolute errors for seeds 42, 11 and 97 before the block bootstrap gives the following 60-minute contrasts. Negative change means that the first design makes fewer errors. Brackets indicate 95% intervals across resampled dates.
 
-- **Neighbour lags** reduced MAE by 0.0104 pickups per zone-window [−0.0175, −0.0029] compared with removing the two neighbour features. Only 22 of 30 dates improved. Seed 42 individually favored the smaller model by 0.0043. The aggregate improvement is small. The standard seed 42 model still leaves spatially structured residuals (mean zone bias Moran's I 0.310, permutation p = 0.001).
+- **Neighbour lags** reduced MAE by 0.0104 pickups per zone-window [−0.0175, −0.0029] compared with removing the two neighbour features. Only 22 of 30 dates improved. Seed 42 individually favored the smaller model by 0.0042. The aggregate improvement is small. The standard seed 42 model still leaves spatially structured residuals (mean zone bias Moran's I 0.310, permutation p = 0.001).
 - **Weather** increased MAE by 0.0419 [+0.0143, +0.0735]. Ten dates improved. A single grid point, measurement latency and a single test month limit generalization. This cannot determine whether issuing actual forecasts of upcoming conditions would help.
 - **Unseen geography** compares two refits at seed 42, each excluding the target borough. Local histories reduced MAE from 7.311 to 1.948 in Queens (change −5.364 [−5.563, −5.153]) and from 1.791 to 1.020 in Brooklyn (−0.771 [−0.816, −0.728]). Both improved on all 30 dates. Even warm transfer missed the nominal 90% band in both areas, with 87.35% and 86.47% empirical coverage respectively. Recalibration merits testing before transferring any pickup service.
 
@@ -106,8 +106,8 @@ For next-hour demand, subtract the second estimator's MAE from the first. The sa
 | Contrast | Difference | 95% interval | Dates favoring first |
 |---|---:|---:|---:|
 | Graph minus self only | −0.102 | [−0.132, −0.070] | 29/30 |
-| Graph minus LightGBM | −0.132 | [−0.192, −0.074] | 24/30 |
-| Graph minus XGBoost | +0.093 | [+0.045, +0.147] | 7/30 |
+| Graph minus LightGBM | −0.132 | [−0.192, −0.073] | 24/30 |
+| Graph minus XGBoost | +0.093 | [+0.044, +0.147] | 7/30 |
 | Graph with weather minus graph | +0.140 | [+0.092, +0.185] | 6/30 |
 | Graph with weather minus self with weather | +0.007 | [−0.042, +0.054] | 14/30 |
 
