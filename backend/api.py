@@ -273,8 +273,10 @@ def create_app(
         )
 
     from backend.planning import routes as planning_routes
+    from backend.reports import routes as report_routes
 
     api.include_router(planning_routes(data))
+    api.include_router(report_routes(data))
     app.include_router(api)
     web = static or ROOT / "frontend" / "out"
     if (web / "index.html").is_file():

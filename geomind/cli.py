@@ -374,5 +374,123 @@ def simulate(
     dispatch(bundle, index, vehicles, horizon, "robust", scenario, True, seed)
 
 
+@app.command("report")
+def report(
+    output: Path = Path("reports/brief.html"),
+    request: Path | None = None,
+    bundle: Path = Path("data/sample/nyc"),
+    index: int | None = None,
+    horizon: int = 60,
+    simulate: bool = False,
+    vehicles: int = 1500,
+    zone: list[int] | None = None,
+) -> None:
+    """Export an HTML/JSON brief, or replay a JSON report with --request."""
+    from backend.reports import Analysis, build, render
+    from backend.snapshot import Snapshot
+    from geomind.io import read_json, staged, write_json
+
+    data = Snapshot(bundle)
+    original = read_json(request) if request else {}
+    if request:
+        spec = Analysis.model_validate(original.get("request", original))
+    else:
+        i = data.meta["default_index"] if index is None else index
+        spec = Analysis.model_validate(
+            {
+                "index": i,
+                "horizon": horizon,
+                "ids": zone or [],
+                "simulate": simulate,
+                "scenario": {"index": i, "horizon": horizon, "vehicles": vehicles}
+                if simulate
+                else None,
+            }
+        )
+    result = build(data, spec)
+    if original.get("id") and result["id"] != original["id"]:
+        raise typer.BadParameter(
+            "Input data, model or report content changed. The saved ID does not match."
+        )
+    if output.suffix.lower() == ".html":
+        with staged(output) as tmp:
+            tmp.write_text(render(result), encoding="utf-8", newline="\n")
+    elif output.suffix.lower() == ".json":
+        write_json(output, result)
+    else:
+        raise typer.BadParameter("Choose an .html or .json output")
+    emit({"id": result["id"], "output": output, "summary": result["summary"]})
+
+
+@app.command("build-study")
+def build_study(
+    profile: str = "dev", output: Path = Path("data/replay"), basemap: bool = False
+) -> None:
+    """Acquire, audit, fit and publish a replay. Existing valid inputs are reused."""
+    from backend.snapshot import Snapshot
+    from geomind.export_run import export_run
+    from geomind.forecasting.train import train
+    from geomind.ingestion.tlc import download, validate
+    from geomind.lake.gold import process
+    from geomind.publish import publish_history
+
+    cfg = settings(profile)
+    if output.resolve() == Path("data/sample/nyc").resolve():
+        raise typer.BadParameter(
+            "Choose a separate build folder to preserve the reference snapshot"
+        )
+    for name, action in (("download", download), ("validate", validate), ("process", process)):
+        typer.echo(f"Running {name}", err=True)
+        action(cfg)
+    typer.echo("Fitting chronological reference models", err=True)
+    run = train(cfg)
+    if basemap:
+        from geomind.ingestion.cartography import build_map
+
+        build_map(cfg, output)
+    publish_history(cfg, output)
+    export_run(cfg, output, run["id"])
+    loaded = Snapshot(output)
+    emit(
+        {
+            "profile": cfg.profile,
+            "dataset": loaded.meta["dataset"],
+            "run": run["id"],
+            "output": output,
+            "pickups": loaded.meta["total"],
+            "zones": len(loaded.ids),
+        }
+    )
+
+
+@app.command("demo")
+@app.command("dashboard")
+def demo(
+    bundle: Path | None = None,
+    host: str | None = None,
+    port: int | None = typer.Option(None, min=1, max=65535),
+    rebuild: bool = False,
+) -> None:
+    """Serve the offline dashboard. First use builds the frontend if necessary."""
+    web = Path(__file__).resolve().parents[1] / "frontend"
+    if rebuild or not (web / "out/index.html").is_file():
+        npm = shutil.which("npm")
+        if not npm or not (web / "package-lock.json").is_file():
+            raise typer.BadParameter(
+                "Build the frontend from a repository checkout with Node 22+ and npm"
+            )
+        subprocess.run([npm, "ci", "--no-audit", "--no-fund"], cwd=web, check=True)
+        subprocess.run([npm, "run", "build"], cwd=web, check=True)
+    serve(bundle, host, port)
+
+
+@app.command("test")
+def test_command() -> None:
+    """Run the local Python suite with the current environment."""
+    import sys
+
+    raise typer.Exit(subprocess.call([sys.executable, "-m", "pytest", "-q"]))
+
+
 if __name__ == "__main__":
     app()

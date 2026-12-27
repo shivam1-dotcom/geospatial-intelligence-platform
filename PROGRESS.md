@@ -60,3 +60,8 @@
 
 - Implemented issue-time fleet planning, shared event streams and five comparison strategies. Configurable events, coverage, empty movement caps, operating budget, trip duration variation and closures are available via HTTP and CLI.
 - Eight combined solver and scenario tests passed, including bounds, causal mutation, reproducibility and exact vehicle release. Executed 1,800 policy replays on the checked-in NYC snapshot. The [paired results](reports/fleet-study.json) favor point forecasts over staying put in this simulation. The interval comparison with historical allocation is inconclusive.
+
+### Phase 10 • Report reproducibility
+
+- Added a standalone print-ready brief, JSON evidence and CLI replay with content verification. Exported a simulated Times Square analysis and regenerated it from JSON (same ID 418f08feedd43da1). The server validates scope and recomputes results. Viewer access cannot invoke restricted dispatch indirectly.
+- Added an unshocked reference for the selected policy to separate strategy choice from the effect of a stress scenario. Six API, replay and report tests passed, including mismatched input rejection.

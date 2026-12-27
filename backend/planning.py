@@ -6,7 +6,7 @@ from fastapi import APIRouter
 from backend.snapshot import Snapshot
 from geomind.fleet.contracts import Scenario
 from geomind.fleet.dispatch import Inputs, plan, prepare, summarize
-from geomind.fleet.simulation import compare
+from geomind.fleet.simulation import compare, generate, replay
 from geomind.io import fingerprint
 
 ASSUMPTIONS = [
@@ -56,6 +56,30 @@ def evaluate(data: Snapshot, s: Scenario, *, simulation: bool = False) -> dict:
     if simulation:
         observed = data.pickups[s.index : s.index + s.horizon // 15]
         result["comparison"] = compare(x, s, observed, data.training_flows)
+        # Keep prices and binding coverage constraints, remove the stress assumptions.
+        base = s.model_copy(
+            update={
+                "vehicles": s.reference_vehicles or s.vehicles,
+                "volume_multiplier": 1.0,
+                "slowdown": 1.0,
+                "event_zone": None,
+                "event_extra": 0.0,
+                "closed_zones": [],
+            }
+        )
+        if base == s:
+            reference = next(
+                row for row in result["comparison"]["results"] if row["policy"] == s.policy
+            )
+        else:
+            initial = inputs(data, base)
+            action = plan(initial, base, base.policy)
+            stream = generate(observed, data.training_flows, initial, base)
+            reference = summarize(action, initial, base, base.policy) | replay(
+                stream, action, initial.minutes, base.horizon
+            )
+        result["comparison"]["reference"] = reference
+        result["comparison"]["reference_parameters"] = base.model_dump(mode="json")
     return result
 
 

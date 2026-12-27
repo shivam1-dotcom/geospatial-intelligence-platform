@@ -73,3 +73,7 @@ Fleet arcs connect independent origin supplies to allowed destinations including
 POST /api/v1/fleet/allocate accepts a typed scenario. The adapter resolves a published issue time, allocates stock by lagged drop-offs or validates manual stock, and computes constrained flows. It never passes realized pickups to the solver. POST /api/v1/simulation/compare creates one seeded request tape **after** defining the issue-time inputs. Each feasible policy uses the same events. A min-heap per zone enforces vehicle release times, including empty repositioning. If a fixed current fleet violates coverage, stay-put is explicitly excluded. A positive service duration prevents a car serving simultaneous requests twice.
 
 The objective charges for empty distance and time, and for uncovered expected pickups under a per-car capacity proxy. Risk adjustment interpolates between the point and upper bound. This is a heuristic for the decision target, not a probabilistic guarantee. The event engine instead models travel and service time. A good proxy objective need not maximize actual simulated service. The API distinguishes both quantities.
+
+### Publication
+
+A report request contains the replay coordinates, selected zone IDs, model choice and optional citywide scenario. The server recomputes values, retains the original file hashes and distinguishes marginal zone bounds from aggregate totals. Content IDs exclude runtime measurements. JSON can be passed to the CLI to verify a replay and regenerate the HTML copy. The HTML includes no remote assets or executable code.

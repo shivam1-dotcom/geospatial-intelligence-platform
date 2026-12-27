@@ -38,6 +38,7 @@ class Constraints(BaseModel):
 
 
 class Scenario(Constraints):
+    reference_vehicles: int | None = Field(default=None, ge=1, le=20000)
     index: int = Field(ge=0)
     horizon: Literal[15, 30, 60] = 60
     model: str | None = Field(default=None, max_length=40)
@@ -51,6 +52,8 @@ class Scenario(Constraints):
 
     @model_validator(mode="after")
     def event(self) -> "Scenario":
+        if self.current is not None and self.reference_vehicles not in (None, self.vehicles):
+            raise ValueError("Changing the reference fleet requires automatic starting stock")
         if self.event_extra > 0 and self.event_zone is None:
             raise ValueError("Select an event zone")
         return self

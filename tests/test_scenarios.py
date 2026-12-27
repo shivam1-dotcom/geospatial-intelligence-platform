@@ -65,6 +65,9 @@ def test_api_dispatch() -> None:
             json={"index": index, "vehicles": 1200, "volume_multiplier": 1.2},
         )
         assert sim.status_code == 200 and len(sim.json()["comparison"]["results"]) == 5
+        comparison = sim.json()["comparison"]
+        assert comparison["reference"]["requests"] == comparison["observed_pickups"]
+        assert comparison["simulated_requests"] > comparison["reference"]["requests"]
         for invalid in (
             {"vehicles": 0},
             {"index": 0},
