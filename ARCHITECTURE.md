@@ -4,25 +4,88 @@
 
 A dispatcher replays a historical New York issue time, compares realized Yellow Taxi pickups with estimates for the following 15, 30 or 60 minutes, and tests how to allocate a finite number of available cars. Every result carries a source, time window and model or scenario identifier. A pickup represents a recorded transaction. Driver supply, unmet requests, trip assignment and counterfactual outcomes require explicit simulation assumptions.
 
+## Build and publish a study
+
 ```mermaid
-flowchart LR
-  Sources[TLC and public sources] --> B[Immutable bronze + manifests]
-  B --> S[DuckDB validation by month]
-  S --> Q[Quarantine and quality ledgers]
-  S --> G[Silver trips + projected zones]
-  G --> W[Gold complete panel + OD + profiles]
-  G --> PG[(Optional PostGIS)]
-  W --> F[Causal features]
-  F --> M[Train / select / calibrate]
-  M --> R[Versioned run + model artifacts]
-  R --> A[FastAPI read service]
-  W --> A
-  A --> O[Constrained fleet flow]
-  O --> D[Event replay and scenarios]
-  D --> A
-  A --> U[Map and time controls]
-  A --> C[Grounded assistant and reports]
+flowchart TD
+  T[TLC trips and zones] --> B[(Source hashes and receipts)]
+  B --> S[DuckDB monthly checks]
+  S --> Q[Row exclusions and quarantine]
+  S --> G[Accepted trips and repaired zones]
+  G --> W[(Panel, movement pairs and profiles)]
+  W --> F[As-of features and training graph]
+  F --> M[Train, select and calibrate]
+  M --> R[June scoring and replay files]
+  W --> P[(Optional PostGIS)]
+  W --> V{Release checks}
+  R --> V
+  V -->|verified| H[(Offline study)]
+  V -->|failed| E[Keep previous release]
 ```
+
+The unit of publication is a dataset version and its compatible geography, forecast and extension manifests. A version is checked before readers rely on it. Read [field and time definitions](DATA_DICTIONARY.md) and [foreign-key diagrams](database/SCHEMA.md) together. The optional warehouse has a compact daily seed path and a separate full panel loader. It is never required for local map navigation.
+
+## Serve an interactive decision
+
+```mermaid
+flowchart TD
+  Browser[Next.js, MapLibre and deck.gl]
+  Browser -->|HTTP and WebSocket| Service[FastAPI access and request limits]
+  Service --> Frames[Replay and forecast readers]
+  Service --> Planner[Allocation and paired simulation]
+  Service --> Tools[Copilot actions]
+  Frames --> Files[(Verified release files)]
+  Planner --> Files
+  Tools --> Files
+  Tools -. optional .-> Reader[(PostGIS read views)]
+  Service --> Export[Reports and queued work]
+  Export --> Results[(Local files or object storage)]
+```
+
+Map geometry, fonts and charts can be served from local assets. The single-process service serves the static export and API on one port. The Compose frontend instead proxies the API. The urban, street, environment and image readers open independent releases as needed. Observation times and terms stay attached to each source. Independent sensor and city layers cannot silently enter the demand training set.
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant A as FastAPI
+  participant D as Study
+  participant P as Planner
+  B->>A: Request issue, zones, horizon, model
+  A->>D: Resolve snapshot and valid window
+  D-->>A: Observed, point, lower, upper
+  A-->>B: Map values and coverage
+  B->>A: Submit scenario and seed
+  A->>P: Check fleet, costs and feasible moves
+  P->>D: Read delayed supply proxy and training flows
+  alt Feasible plan
+    P->>P: Solve and replay matched requests
+    P-->>A: Moves, cost and simulated service
+    A-->>B: Compare policies and export
+  else Infeasible constraints
+    P-->>A: Explanation
+    A-->>B: Correct bounds or starting positions
+  end
+```
+
+FastAPI separates access control from model or tool selection. The assistant cannot grant roles. A local installation with no configured keys gives operator access to loopback clients. In a shared installation, require authentication, isolate credentials and use distinct viewer, operator and scrape keys. See [deployment settings](infra/containers/README.md) and [assistant boundaries](docs/COPILOT.md).
+
+## Optional services and isolation
+
+```mermaid
+flowchart TD
+  HTTP[HTTP entry point] --> API[API replica]
+  API -->|job ID and revision| R[(Redis)]
+  R -->|leased work| WK[Worker]
+  WK -->|result bytes| S[(S3-compatible bucket)]
+  WK -->|commit current lease| R
+  API -->|fetch and verify| S
+  API -->|aggregates only| PG[(PostGIS)]
+  API -. metrics .-> PR[Prometheus]
+  PR --> GR[Grafana]
+  API -. traces .-> J[Jaeger]
+```
+
+A local SQLite queue and filesystem support the same job contract. [The Compose topology](infra/containers/README.md) adds process isolation. An authenticated [stateless image](infra/gcp/README.md) can omit job submission altogether. [MLflow tracking and rollback](docs/OPERATIONS.md), [Kafka event replay](docs/STREAMING.md), [Spark and Sedona](pipelines/spark/README.md), [dbt](pipelines/dbt/README.md), [Airflow](pipelines/airflow/README.md) and [accelerator studies](pipelines/gpu/README.md) run independently of this request path.
 
 ### Contracts
 
