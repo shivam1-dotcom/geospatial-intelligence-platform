@@ -242,3 +242,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Integrated the local explanation with **Forecast**. Select one zone, request the decomposition and expand or download the full signed list. Four forecast and mobility browser scenarios passed, including a switch between explanation methods.
 
 - Added typed chat state, local date parsing and place resolution against the actual zone metadata. All ten brief examples reached their intended analytical intent in development tests. Covered misleading origin-to-destination requests, ambiguous names, date boundaries, fleet increments and unsupported quantities. Offline parser and SQL suite passed 101 tests. The separate warehouse integration was deselected by environment.
+
+- Connected the history, comparison, hotspot, spatial lookup, map and neighbourhood brief tools. Seven direct execution tests passed against the shipped panel, including separate Brooklyn and Queens calendar checks, coverage failure, both Gi* tails, empty geography and a four-query report.
