@@ -42,23 +42,29 @@ TOOLS: dict[Intent, Callable[[Analysis], Result]] = {
     Intent.IMAGERY: imagery,
     Intent.REVIEWS: reviews,
 }
-SUGGESTIONS = (
-    "Which zones have the highest predicted demand?",
-    "Compare transportation patterns in Brooklyn and Queens.",
-    "Where should I position 100 additional vehicles?",
-    "Find five suitable restaurant locations.",
-    "Which areas have insufficient hospital accessibility?",
-    "Show demand hotspots within a selected area.",
-    "Explain why the forecasting model predicted a spike.",
-    "Compare weekday and weekend transportation patterns.",
-    "Generate a report for the selected neighbourhood.",
-    "Explain how vegetation coverage changed over time.",
-    "Calculate driving time from Times Square to JFK.",
-    "Which zone contains -73.985, 40.758?",
-    "Show pickup anomalies in Queens in July.",
-    "How many people live in the Bronx?",
-    "What is NDVI?",
+OPERATOR_ACTIONS = frozenset({Intent.FLEET, Intent.ROUTE, Intent.SITE, Intent.ACCESS})
+EXAMPLES = (
+    (Intent.FORECAST, "Which zones have the highest predicted demand?"),
+    (Intent.COMPARE, "Compare transportation patterns in Brooklyn and Queens."),
+    (Intent.FLEET, "Where should I position 100 additional vehicles?"),
+    (Intent.SITE, "Find five suitable restaurant locations."),
+    (Intent.ACCESS, "Which areas have insufficient hospital accessibility?"),
+    (Intent.HOTSPOTS, "Show demand hotspots within a selected area."),
+    (Intent.EXPLAIN, "Explain why the forecasting model predicted a spike."),
+    (Intent.COMPARE, "Compare weekday and weekend transportation patterns."),
+    (Intent.REPORT, "Generate a report for the selected neighbourhood."),
+    (Intent.IMAGERY, "Explain how vegetation coverage changed over time."),
+    (Intent.ROUTE, "Calculate driving time from Times Square to JFK."),
+    (Intent.SPATIAL, "Which zone contains -73.985, 40.758?"),
+    (Intent.REVIEWS, "Show pickup anomalies in Queens in July."),
+    (Intent.POPULATION, "How many people live in the Bronx?"),
+    (Intent.HELP, "What is NDVI?"),
 )
+SUGGESTIONS = tuple(q for _, q in EXAMPLES)
+
+
+def examples(operator: bool) -> tuple[str, ...]:
+    return tuple(q for action, q in EXAMPLES if operator or action not in OPERATOR_ACTIONS)
 
 
 class Settings(BaseSettings):
@@ -73,7 +79,7 @@ class Settings(BaseSettings):
     copilot_store: Store = "numpy"
 
 
-def guidance(a: Analysis, refs: list[dict]) -> Result:
+def guidance(a: Analysis, refs: list[dict], operator: bool) -> Result:
     subjects = [APPROVED[r["key"]] for r in refs if r["key"] in APPROVED]
     p = subjects[0] if subjects else APPROVED["overview"]
     a.period = "Documentation for the installed study"
@@ -86,7 +92,7 @@ def guidance(a: Analysis, refs: list[dict]) -> Result:
         p.text,
         "metadata",
         "This is a definition of the method. A numeric answer requires a supported analytical question.",
-        detail={"suggestions": SUGGESTIONS},
+        detail={"suggestions": examples(operator)},
     )
 
 
@@ -141,15 +147,15 @@ class Copilot:
     def index(self) -> Retriever:
         return Retriever(self.svc.data.zones, self.store)
 
-    def public(self) -> dict:
+    def public(self, *, operator: bool = True) -> dict:
         return {
             "name": "GeoMind Copilot",
             "dataset": self.svc.data.meta["dataset"],
-            "tools": [t.value for t in PRIMARY.values()],
+            "tools": [t.value for k, t in PRIMARY.items() if operator or k not in OPERATOR_ACTIONS],
             "analytics": self.svc.db.engine,
             "retrieval": self.store,
             "inference": self.provider.settings.public(),
-            "suggestions": SUGGESTIONS,
+            "suggestions": examples(operator),
             "notice": "Historical New York studies. All analytical values are computed by the tools. Follow-ups use the most recent successful scope.",
         }
 
@@ -192,12 +198,7 @@ class Copilot:
                 # Planning revalidates every invariant, including independent lexical support.
                 ctx = plan(q, self.svc.geo, self.svc.data, guess)
                 engine += " · model selected"
-            if not operator and ctx.intent in (
-                Intent.FLEET,
-                Intent.ROUTE,
-                Intent.SITE,
-                Intent.ACCESS,
-            ):
+            if not operator and ctx.intent in OPERATOR_ACTIONS:
                 raise Restricted
             refs = self.index.references(hits, ctx)
             steps.insert(
@@ -209,7 +210,9 @@ class Copilot:
                 ),
             )
             a = Analysis(self.svc, ctx)
-            result = guidance(a, refs) if ctx.intent == Intent.HELP else TOOLS[ctx.intent](a)
+            result = (
+                guidance(a, refs, operator) if ctx.intent == Intent.HELP else TOOLS[ctx.intent](a)
+            )
             if not result.sources or not any(t.tool == PRIMARY[ctx.intent] for t in result.calls):
                 raise Unavailable("Could not verify this result.")
             return versioned(

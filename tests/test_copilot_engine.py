@@ -5,7 +5,7 @@ import httpx
 import pytest
 
 from backend.copilot.base import Services
-from backend.copilot.engine import SUGGESTIONS, Copilot
+from backend.copilot.engine import EXAMPLES, SUGGESTIONS, Copilot
 from backend.snapshot import Snapshot
 from geomind.copilot.contracts import Chat, Intent, Tool
 from geomind.copilot.database import Unavailable
@@ -21,6 +21,7 @@ def engine():
 def test_all_suggestions_execute_and_serialize(engine, i):
     r = engine.answer(Chat(message=SUGGESTIONS[i], selected=(230,)))
     assert r.status == "answered", r.message
+    assert r.context.intent == EXAMPLES[i][0]
     assert r.primary in {s.tool for s in r.calls} and r.engine == "deterministic"
     assert r.references and r.calls[0].tool == Tool.METADATA
     assert all(row["url"].startswith("https://") for row in r.references)

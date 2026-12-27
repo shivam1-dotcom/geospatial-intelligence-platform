@@ -22,7 +22,7 @@ def routes(engine: Copilot) -> APIRouter:
     def context(request: Request) -> dict:
         """Available analytical tools, inference mode, storage and suggested questions."""
         operator = request.state.role == "operator"
-        return engine.public() | {"operator": operator}
+        return engine.public(operator=operator) | {"operator": operator}
 
     def run(request: Request, body: Chat, include_report: bool) -> Reply:
         if not slot.acquire(timeout=1.5):

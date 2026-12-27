@@ -93,7 +93,14 @@ def test_denied_paths_and_refusal_do_not_return_report(client):
         == 401
     )
     user = {"Authorization": "Bearer " + VIEW}
-    assert client.get(PREFIX + "/context", headers=user).json()["operator"] is False
+    caps = client.get(PREFIX + "/context", headers=user).json()
+    assert caps["operator"] is False
+    assert "optimize_vehicle_allocation" not in caps["tools"]
+    assert len(caps["suggestions"]) == 11
+    help_answer = client.post(
+        PREFIX + "/chat", headers=user, json={"message": "What is NDVI?"}
+    ).json()
+    assert help_answer["detail"]["suggestions"] == caps["suggestions"]
     for kind in ("report", "chat"):
         path = PREFIX + "/" + kind
         for text in (
