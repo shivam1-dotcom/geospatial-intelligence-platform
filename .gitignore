@@ -26,6 +26,8 @@ node_modules/
 .next/
 out/
 *.tsbuildinfo
+frontend/public/maplibre-gl-worker.mjs
+frontend/next-env.d.ts
 playwright-report/
 test-results/
 .terraform/

@@ -1,0 +1,470 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  ChartNoAxesCombined,
+  ChevronDown,
+  ChevronsLeft,
+  ChevronsRight,
+  Database,
+  Download,
+  FileText,
+  History,
+  LayoutDashboard,
+  Map as MapIcon,
+  MapPin,
+  PanelRightClose,
+  PanelRightOpen,
+  RefreshCcw,
+  Search,
+  Settings2,
+  X,
+} from "lucide-react";
+import {
+  api,
+  download,
+  values,
+  type Context,
+  type Focus,
+  type Frame,
+  type Geometry,
+  type Metric,
+  type Snapshot,
+  type Trend,
+  type View,
+  type Zone,
+} from "@/lib/data";
+import type { FeatureCollection } from "geojson";
+import { HOME } from "@/lib/map";
+import GeoMap from "@/components/GeoMap";
+import { Insights } from "@/components/Insights";
+import { Timing } from "@/components/Timeline";
+
+const pages: [View, typeof LayoutDashboard][] = [
+  ["Overview", LayoutDashboard],
+  ["Map explorer", MapIcon],
+  ["Mobility", ChartNoAxesCombined],
+  ["Reports", FileText],
+  ["Data", Database],
+  ["Settings", Settings2],
+];
+const layerList: Metric[] = ["actual", "arrivals", "balance", "hotspots"];
+
+export default function App() {
+  const [study, setStudy] = useState<Snapshot | null>(null);
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const [token, setToken] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    setError("");
+    Promise.all([
+      api<Context>("context", undefined, controller.signal),
+      api<Geometry>("geometries", undefined, controller.signal),
+      api<FeatureCollection>("geometries?layer=base", undefined, controller.signal).catch(() => ({
+        type: "FeatureCollection" as const,
+        features: [],
+      })),
+    ])
+      .then(([meta, geo, base]) => {
+        if (!controller.signal.aborted) setStudy({ meta, geo, base });
+      })
+      .catch((e) => {
+        if (!controller.signal.aborted) setError(e.message);
+      });
+    return () => controller.abort();
+  }, [attempt]);
+  if (study) return <Workspace study={study} />;
+  return (
+    <main className="boot">
+      <img src="/mark.svg" alt="" width="52" height="52" />
+      <h1>
+        GeoMind <span>AI</span>
+      </h1>
+      {error ? (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (token) sessionStorage.setItem("geomind-token", token);
+            setAttempt((n) => n + 1);
+          }}
+        >
+          <p role="alert">{error}</p>
+          {error === "Access key required" && (
+            <input
+              type="password"
+              aria-label="Access key"
+              placeholder="Enter workspace key"
+              value={token}
+              onChange={(e) => setToken(e.target.value)}
+            />
+          )}
+          <button className="primary">
+            <RefreshCcw size={16} />
+            {token ? "Sign in" : "Retry"}
+          </button>
+        </form>
+      ) : (
+        <p>
+          <i className="spinner" />
+          Loading the New York study
+        </p>
+      )}
+    </main>
+  );
+}
+
+function Workspace({ study }: { study: Snapshot }) {
+  const { meta } = study;
+  const [index, setIndex] = useState(meta.default_index);
+  const [horizon, setHorizon] = useState(60);
+  const [selection, setSelection] = useState<number[]>([]);
+  const [frame, setFrame] = useState<Frame>();
+  const [trend, setTrend] = useState<Trend>();
+  const [metric, setMetric] = useState<Metric>("actual");
+  const [view, setView] = useState<View>("Overview");
+  const [query, setQuery] = useState("");
+  const [searching, setSearching] = useState(false);
+  const [showCity, setShowCity] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [wide, setWide] = useState(false);
+  const [focus, setFocus] = useState<Focus | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(360);
+  const [failure, setFailure] = useState("");
+  const [retry, setRetry] = useState(0);
+  const [pending, setPending] = useState(false);
+  const search = useRef<HTMLInputElement>(null);
+  const zones = useMemo(() => study.geo.features.map((f) => f.properties), [study]);
+  const matches = zones
+    .filter((z) =>
+      [z.name, z.borough, String(z.zone_id)].some((v) =>
+        v.toLowerCase().includes(query.trim().toLowerCase()),
+      ),
+    )
+    .slice(0, 8);
+  const ids = selection.map((id) => "&ids=" + id).join("");
+  useEffect(() => {
+    const controller = new AbortController();
+    setPending(true);
+    setFailure("");
+    const args = "index=" + index + "&horizon=" + horizon;
+    Promise.all([
+      api<Frame>("mobility/statistics?" + args, undefined, controller.signal),
+      api<Trend>("mobility/trend?" + args + ids, undefined, controller.signal),
+    ])
+      .then(([current, day]) => {
+        if (!controller.signal.aborted) {
+          setFrame(current);
+          setTrend(day);
+        }
+      })
+      .catch((e) => {
+        if (!controller.signal.aborted) {
+          setFailure(e.message);
+          setPlaying(false);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setPending(false);
+      });
+    return () => controller.abort();
+  }, [index, horizon, ids, retry]);
+  const seek = useCallback(
+    (i: number) => setIndex(Math.max(0, Math.min(meta.bins - horizon / 15, i))),
+    [meta, horizon],
+  );
+  useEffect(() => {
+    if (!playing) return;
+    if (index >= meta.bins - horizon / 15) {
+      setPlaying(false);
+      return;
+    }
+    const handler = setTimeout(() => seek(index + 1), 900000 / speed);
+    return () => clearTimeout(handler);
+  }, [playing, speed, index, horizon, meta, seek]);
+  useEffect(() => {
+    function hotkey(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        search.current?.focus();
+      }
+      if (e.key === "Escape") {
+        setShowCity(false);
+        setSearching(false);
+        setWide(false);
+        search.current?.blur();
+      }
+      if (e.target !== document.body) return;
+      if (e.key === "ArrowRight") seek(index + 1);
+      if (e.key === "ArrowLeft") seek(index - 1);
+    }
+    window.addEventListener("keydown", hotkey);
+    return () => window.removeEventListener("keydown", hotkey);
+  }, [index, seek]);
+  const go = (v: View) => {
+    setView(v);
+    setExpanded(false);
+    setWide(false);
+    if (v === "Overview") setMetric("actual");
+    document.querySelector(".insights")?.scrollTo(0, 0);
+  };
+  const select = (z: number[]) => {
+    setSelection(z);
+    if (z.length) {
+      if (!["Overview", "Mobility"].includes(view)) go("Overview");
+      setExpanded(false);
+    }
+  };
+  const choose = (z: Zone) => {
+    select([z.zone_id]);
+    setFocus({
+      lon: z.lon,
+      lat: z.lat,
+      zoom: Math.max(11.2, 13.7 - Math.log2(1 + z.area_km2) * 0.63),
+    });
+    setQuery("");
+    setSearching(false);
+    search.current?.blur();
+    document.querySelector(".insights")?.scrollTo(0, 0);
+  };
+  const changeHorizon = (h: number) => {
+    setHorizon(h);
+    setIndex((n) => Math.min(n, meta.bins - h / 15));
+  };
+  const save = () => {
+    if (frame)
+      download(
+        "reports/zones.csv?index=" + frame.index + "&horizon=" + frame.horizon + ids,
+        "GeoMind-" + frame.issue.slice(0, 10) + "-" + frame.index + ".csv",
+      ).catch((e) => setFailure(e.message));
+  };
+  const nums = useMemo(() => (frame ? values(frame, zones, metric) : []), [frame, zones, metric]);
+  return (
+    <main className={"workspace " + (expanded ? "map-expanded " : "") + (wide ? "wide-nav" : "")}>
+      <header className="app-header">
+        <button
+          className="brand"
+          aria-label="GeoMind AI overview"
+          onClick={() => {
+            go("Overview");
+            setSelection([]);
+            setFocus({ ...HOME });
+          }}
+        >
+          <img src="/mark.svg" width="38" height="38" alt="" />
+          <strong>
+            GeoMind<span> AI</span>
+          </strong>
+        </button>
+        <div
+          className="city-wrap"
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) setShowCity(false);
+          }}
+        >
+          <button onClick={() => setShowCity(!showCity)} className="city">
+            <MapPin size={16} />
+            <span>New York City</span>
+            <ChevronDown size={13} />
+          </button>
+          {showCity && (
+            <div className="city-pop glass">
+              <small>Jump to a district</small>
+              <button
+                onClick={() => {
+                  setFocus({ ...HOME });
+                  setShowCity(false);
+                  select([]);
+                }}
+              >
+                Central New York
+              </button>
+              {["Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"].map((b) => (
+                <button
+                  key={b}
+                  onClick={() => {
+                    const all = zones.filter((z) => z.borough === b);
+                    if (!all.length) {
+                      setShowCity(false);
+                      return;
+                    }
+                    setFocus({
+                      lon: all.reduce((s, z) => s + z.lon, 0) / all.length,
+                      lat: all.reduce((s, z) => s + z.lat, 0) / all.length,
+                      zoom: 11.2,
+                    });
+                    select(all.map((z) => z.zone_id));
+                    setShowCity(false);
+                  }}
+                >
+                  {b}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="search">
+          <Search size={16} />
+          <input
+            ref={search}
+            value={query}
+            aria-label="Search zones"
+            placeholder="Search zones or boroughs"
+            onChange={(e) => setQuery(e.target.value)}
+            onFocus={() => setSearching(true)}
+            onBlur={() => setSearching(false)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && matches[0]) choose(matches[0]);
+            }}
+          />
+          <kbd>Ctrl K</kbd>
+          {searching && (
+            <div className="results glass">
+              <small>Taxi zones</small>
+              {matches.length === 0 && <p>No zones found. Try a borough or zone ID.</p>}
+              {matches.map((z) => (
+                <button
+                  onMouseDown={(e) => e.preventDefault()}
+                  key={z.zone_id}
+                  onClick={() => choose(z)}
+                >
+                  <MapPin size={14} />
+                  <span>
+                    {z.name}
+                    <em>{z.borough}</em>
+                  </span>
+                  <small>#{z.zone_id}</small>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="header-end">
+          <button className="replay-state" onClick={() => go("Data")} title="View study details">
+            <History size={15} />
+            <span>Historical replay</span>
+          </button>
+          <button
+            className="primary export"
+            aria-label="Export zone data"
+            onClick={save}
+            disabled={!frame || pending}
+          >
+            <Download size={16} />
+            <span>Export</span>
+          </button>
+          <button
+            className="panel-toggle"
+            onClick={() => setExpanded(!expanded)}
+            aria-label="Toggle insights"
+          >
+            {expanded ? <PanelRightOpen size={19} /> : <PanelRightClose size={19} />}
+          </button>
+        </div>
+      </header>
+      <aside className="sidebar">
+        <button
+          onClick={() => setWide(!wide)}
+          aria-label="Toggle navigation"
+          className="nav-toggle"
+        >
+          {wide ? <ChevronsLeft /> : <ChevronsRight />}
+          <span>Workspace</span>
+        </button>
+        <nav aria-label="Main navigation">
+          {pages.map(([v, Icon]) => (
+            <button
+              key={v}
+              title={v}
+              aria-label={v}
+              aria-current={view === v ? "page" : undefined}
+              className={v === "Settings" ? "settings-nav" : ""}
+              onClick={() => go(v)}
+            >
+              <Icon />
+              <span>{v}</span>
+            </button>
+          ))}
+        </nav>
+        <a
+          href={meta.source_url}
+          target="_blank"
+          rel="noreferrer"
+          title="NYC TLC data catalog"
+          aria-label="Source catalog"
+        >
+          <ArrowUpRight size={18} />
+          <span>Source catalog</span>
+        </a>
+      </aside>
+      <section className="viewport">
+        {frame && trend ? (
+          <>
+            <GeoMap
+              study={study}
+              values={nums}
+              metric={metric}
+              onMetric={setMetric}
+              available={layerList}
+              selected={selection}
+              select={select}
+              focus={focus}
+              expanded={expanded}
+              toggleExpand={() => setExpanded(!expanded)}
+            />
+            <Timing
+              frame={frame}
+              trend={trend}
+              meta={meta}
+              seek={seek}
+              playing={playing}
+              setPlay={setPlaying}
+              speed={speed}
+              setSpeed={setSpeed}
+            />
+          </>
+        ) : (
+          <div className="boot">
+            <i className="spinner" /> Reading pickup counts
+          </div>
+        )}
+        {pending && frame && <div className="loading-bar" />}
+        {failure && (
+          <div className="failure" role="alert">
+            {failure}
+            <button onClick={() => setRetry((n) => n + 1)}>Retry</button>
+            <button onClick={() => setFailure("")}>
+              <X size={15} />
+            </button>
+          </div>
+        )}
+      </section>
+      {!expanded && (
+        <aside className="insights" aria-label="Zone insights" aria-busy={pending}>
+          {frame && trend && (
+            <Insights
+              {...{
+                study,
+                frame,
+                trend,
+                view,
+                go,
+                horizon,
+                changeHorizon,
+                choose,
+                selected: selection,
+                clear: () => select([]),
+                metric,
+                nums,
+                seek,
+                save,
+              }}
+            />
+          )}
+        </aside>
+      )}
+    </main>
+  );
+}

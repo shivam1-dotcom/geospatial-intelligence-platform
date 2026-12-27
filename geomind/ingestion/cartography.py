@@ -2,6 +2,7 @@
 
 import gzip
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import geopandas as gpd
@@ -56,6 +57,8 @@ def inspect_cartography(path: Path) -> dict:
         if "roads" in path.name
         else {"GEOID", "STATEFP", "COUNTYFP"}
     )
+    if "areawater" in path.name:
+        required = {"HYDROID", "AWATER", "MTFCC"}
     if info["crs"] != "EPSG:4269" or not required <= set(info["fields"]):
         raise ValueError("Unexpected Census schema")
     return {"fields": list(info["fields"]), "rows": info["features"], "crs": info["crs"]}
@@ -92,8 +95,19 @@ def build_map(cfg: Settings, output: Path) -> dict:
             data = gpd.read_file(resolve(cfg.home, src), bbox=EXTENT.bounds).to_crs(4326)
             if not code:
                 land = data.geometry.make_valid().intersection(EXTENT).union_all().simplify(0.00008)
-                features.append(feature(land, {"kind": "land"}))
                 continue
+            water_name = f"tl_2024_{code}_areawater.zip"
+            water_src = replace(
+                src,
+                name=water_name,
+                url=f"{CENSUS}/TIGER2024/AREAWATER/{water_name}",
+                spatial_resolution="water polygon",
+            )
+            receipts.append(acquire(cfg.home, water_src, inspect_cartography, client))
+            water = gpd.read_file(resolve(cfg.home, water_src), bbox=EXTENT.bounds).to_crs(4326)
+            water = water[water.AWATER >= 100000]
+            if len(water):
+                land = land.difference(water.geometry.make_valid().union_all())
             data = data[data.MTFCC.isin(["S1100", "S1200", "S1400", "S1630"])]
             data = gpd.clip(data, EXTENT, keep_geom_type=True).to_crs(NY_METRIC)
             for category, group in data.groupby("MTFCC"):
@@ -116,6 +130,7 @@ def build_map(cfg: Settings, output: Path) -> dict:
                             {"kind": category},
                         )
                     )
+    features.insert(0, feature(land.simplify(0.00006), {"kind": "land"}))
     geojson_gzip(features, output / "base.geojson.gz")
     write_json(output / "cartography.json", receipts)
     return {"features": len(features), "size": (output / "base.geojson.gz").stat().st_size}

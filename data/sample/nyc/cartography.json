@@ -62,6 +62,37 @@
     "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_36005_roads.zip"
   },
   {
+    "acquired_at": "2026-12-27T06:30:28.066576+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 28876,
+    "license": "US government public data",
+    "name": "tl_2024_36005_areawater.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "ANSICODE",
+        "HYDROID",
+        "FULLNAME",
+        "MTFCC",
+        "ALAND",
+        "AWATER",
+        "INTPTLAT",
+        "INTPTLON"
+      ],
+      "rows": 25
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 1.341,
+    "sha256": "c87df952d2060836c946793e4e7e4269b1ea5011fb40ddfe37d4ca0da3721ba3",
+    "spatial_resolution": "water polygon",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_36005_areawater.zip"
+  },
+  {
     "acquired_at": "2026-12-27T06:16:55.237373+00:00",
     "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
     "bytes": 515847,
@@ -87,6 +118,37 @@
     "spatial_resolution": "street line",
     "temporal_resolution": "vintage",
     "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_36047_roads.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:30:29.069690+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 67085,
+    "license": "US government public data",
+    "name": "tl_2024_36047_areawater.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "ANSICODE",
+        "HYDROID",
+        "FULLNAME",
+        "MTFCC",
+        "ALAND",
+        "AWATER",
+        "INTPTLAT",
+        "INTPTLON"
+      ],
+      "rows": 38
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.461,
+    "sha256": "94c9743d1b482a62177a3ca81fed404d147f4e2d19da9ed11170fe78117f6a7b",
+    "spatial_resolution": "water polygon",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_36047_areawater.zip"
   },
   {
     "acquired_at": "2026-12-27T06:16:56.239782+00:00",
@@ -116,6 +178,37 @@
     "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_36061_roads.zip"
   },
   {
+    "acquired_at": "2026-12-27T06:30:30.057950+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 37215,
+    "license": "US government public data",
+    "name": "tl_2024_36061_areawater.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "ANSICODE",
+        "HYDROID",
+        "FULLNAME",
+        "MTFCC",
+        "ALAND",
+        "AWATER",
+        "INTPTLAT",
+        "INTPTLON"
+      ],
+      "rows": 13
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.419,
+    "sha256": "8d18d2586fa154c5fe8a30f8cff2c7bca8bbd6f860e21f2874ffb903232b72cc",
+    "spatial_resolution": "water polygon",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_36061_areawater.zip"
+  },
+  {
     "acquired_at": "2026-12-27T06:16:57.523906+00:00",
     "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
     "bytes": 1069115,
@@ -141,6 +234,37 @@
     "spatial_resolution": "street line",
     "temporal_resolution": "vintage",
     "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_36081_roads.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:30:31.284572+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 140107,
+    "license": "US government public data",
+    "name": "tl_2024_36081_areawater.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "ANSICODE",
+        "HYDROID",
+        "FULLNAME",
+        "MTFCC",
+        "ALAND",
+        "AWATER",
+        "INTPTLAT",
+        "INTPTLON"
+      ],
+      "rows": 71
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.596,
+    "sha256": "64b5d7fca0a31a1ea23546cdd3c3b4ca90cd0a7db7224b49ee033343acd7e325",
+    "spatial_resolution": "water polygon",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_36081_areawater.zip"
   },
   {
     "acquired_at": "2026-12-27T06:16:59.128202+00:00",
@@ -170,6 +294,37 @@
     "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_36085_roads.zip"
   },
   {
+    "acquired_at": "2026-12-27T06:30:33.109319+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 81535,
+    "license": "US government public data",
+    "name": "tl_2024_36085_areawater.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "ANSICODE",
+        "HYDROID",
+        "FULLNAME",
+        "MTFCC",
+        "ALAND",
+        "AWATER",
+        "INTPTLAT",
+        "INTPTLON"
+      ],
+      "rows": 152
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.441,
+    "sha256": "742732b50ae7c602307dedd94728035427c4523af54a53eff277eb983297d939",
+    "spatial_resolution": "water polygon",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_36085_areawater.zip"
+  },
+  {
     "acquired_at": "2026-12-27T06:17:00.063388+00:00",
     "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
     "bytes": 442530,
@@ -195,6 +350,37 @@
     "spatial_resolution": "street line",
     "temporal_resolution": "vintage",
     "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_34017_roads.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:30:34.111366+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 143614,
+    "license": "US government public data",
+    "name": "tl_2024_34017_areawater.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "ANSICODE",
+        "HYDROID",
+        "FULLNAME",
+        "MTFCC",
+        "ALAND",
+        "AWATER",
+        "INTPTLAT",
+        "INTPTLON"
+      ],
+      "rows": 127
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.534,
+    "sha256": "85f6131f1a8427b0bf9663dff6eef86a5629df266a46ed5e09ea722d78e0ea4e",
+    "spatial_resolution": "water polygon",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_34017_areawater.zip"
   },
   {
     "acquired_at": "2026-12-27T06:17:01.488117+00:00",
@@ -224,6 +410,37 @@
     "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_34003_roads.zip"
   },
   {
+    "acquired_at": "2026-12-27T06:30:35.473213+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 412564,
+    "license": "US government public data",
+    "name": "tl_2024_34003_areawater.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "ANSICODE",
+        "HYDROID",
+        "FULLNAME",
+        "MTFCC",
+        "ALAND",
+        "AWATER",
+        "INTPTLAT",
+        "INTPTLON"
+      ],
+      "rows": 515
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.806,
+    "sha256": "ed6579d80e7d659f384dd06c18597654e9b919ca0841ff443ea8f8d5dbecc9f8",
+    "spatial_resolution": "water polygon",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_34003_areawater.zip"
+  },
+  {
     "acquired_at": "2026-12-27T06:17:03.575775+00:00",
     "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
     "bytes": 976664,
@@ -249,6 +466,37 @@
     "spatial_resolution": "street line",
     "temporal_resolution": "vintage",
     "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_34039_roads.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:30:36.958580+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 105042,
+    "license": "US government public data",
+    "name": "tl_2024_34039_areawater.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "ANSICODE",
+        "HYDROID",
+        "FULLNAME",
+        "MTFCC",
+        "ALAND",
+        "AWATER",
+        "INTPTLAT",
+        "INTPTLON"
+      ],
+      "rows": 166
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.425,
+    "sha256": "0ab0647bf28ea87e3bbc17047475a7df7ae873a5fc09034ecfa6cd491dd80d67",
+    "spatial_resolution": "water polygon",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_34039_areawater.zip"
   },
   {
     "acquired_at": "2026-12-27T06:17:05.210767+00:00",
@@ -278,6 +526,37 @@
     "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_36059_roads.zip"
   },
   {
+    "acquired_at": "2026-12-27T06:30:38.364823+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 170595,
+    "license": "US government public data",
+    "name": "tl_2024_36059_areawater.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "ANSICODE",
+        "HYDROID",
+        "FULLNAME",
+        "MTFCC",
+        "ALAND",
+        "AWATER",
+        "INTPTLAT",
+        "INTPTLON"
+      ],
+      "rows": 262
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.673,
+    "sha256": "7c7542f5f454c71e29e11747a5509103a84a2b44f657a95797f3bf872838139d",
+    "spatial_resolution": "water polygon",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_36059_areawater.zip"
+  },
+  {
     "acquired_at": "2026-12-27T06:17:07.141383+00:00",
     "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
     "bytes": 3428490,
@@ -305,6 +584,37 @@
     "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_36119_roads.zip"
   },
   {
+    "acquired_at": "2026-12-27T06:30:40.129078+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 578048,
+    "license": "US government public data",
+    "name": "tl_2024_36119_areawater.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "ANSICODE",
+        "HYDROID",
+        "FULLNAME",
+        "MTFCC",
+        "ALAND",
+        "AWATER",
+        "INTPTLAT",
+        "INTPTLON"
+      ],
+      "rows": 597
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.837,
+    "sha256": "7404ffe376e9f6925451b532d1e405511378e32af64f301742c217eb1c8c3736",
+    "spatial_resolution": "water polygon",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_36119_areawater.zip"
+  },
+  {
     "acquired_at": "2026-12-27T06:17:08.302944+00:00",
     "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
     "bytes": 1177324,
@@ -330,5 +640,36 @@
     "spatial_resolution": "street line",
     "temporal_resolution": "vintage",
     "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_34013_roads.zip"
+  },
+  {
+    "acquired_at": "2026-12-27T06:30:41.185208+00:00",
+    "attribution": "US Census Bureau TIGER/Line and Cartographic Boundaries, 2024",
+    "bytes": 116578,
+    "license": "US government public data",
+    "name": "tl_2024_34013_areawater.zip",
+    "period": "2024",
+    "provider": "US Census Bureau",
+    "quality": "schema_verified",
+    "refresh": "annual",
+    "schema": {
+      "crs": "EPSG:4269",
+      "fields": [
+        "ANSICODE",
+        "HYDROID",
+        "FULLNAME",
+        "MTFCC",
+        "ALAND",
+        "AWATER",
+        "INTPTLAT",
+        "INTPTLON"
+      ],
+      "rows": 165
+    },
+    "schema_version": "tiger-2024-v1",
+    "seconds": 0.387,
+    "sha256": "eb4325ad7eb7a1fda4a53d563dd0712b20d2cb9d6cba8d6ad22b1d101857ffef",
+    "spatial_resolution": "water polygon",
+    "temporal_resolution": "vintage",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_34013_areawater.zip"
   }
 ]

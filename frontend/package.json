@@ -1,0 +1,43 @@
+{
+  "name": "geomind-console",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "prebuild": "node scripts/worker.mjs",
+    "predev": "node scripts/worker.mjs",
+    "dev": "next dev --webpack -H 127.0.0.1",
+    "build": "next build --webpack",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write app components lib e2e",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "maplibre-gl": "6.23.1",
+    "lucide-react": "1.96.0",
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@turf/area": "^7.2.0",
+    "@turf/boolean-intersects": "^7.2.0",
+    "@turf/circle": "^7.2.0",
+    "@turf/distance": "^7.2.0",
+    "@turf/helpers": "^7.2.0",
+    "echarts": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/node": "^24.2.0",
+    "@types/geojson": "^7946.0.16",
+    "typescript": "~5.9.3",
+    "@playwright/test": "1.66.1",
+    "prettier": "^3.6.0",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/postcss": "4.3.5"
+  }
+}

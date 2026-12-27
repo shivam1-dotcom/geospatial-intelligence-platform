@@ -34,3 +34,9 @@
 
 - Published a compact offline six-month study with 263 simplified shapes, 15-minute pickup and arrival matrices, flow summaries and Census backdrop. Source and transformations in [the sample](data/sample/nyc/README.md).
 - FastAPI supports geometry, search, intersection, nearest, history, time series, OD flows, hotspots, CSV, Prometheus, optional API keys with role checks and request throttling. Four API tests passed. Type and lint checks passed.
+
+## Phase 5 • Native browser interaction
+
+- Built the Next.js production export and exercised desktop and phone layouts in Chrome with Playwright. Verified map selection, geographic search, layer changes, linked timeline, play/pause and CSV export.
+- A missing WebGL worker delayed initial render. Bundled the worker and separated ordinary canvas navigation from opt-in MapLibre extrusion, keeping replay available on resource-constrained hardware. Do not infer hardware 3D performance from the canvas result.
+- Verified a real PostGIS full import, 4,594,084 quarter-hours by zone, and 47,866 daily rows across 263 zones. The integration test passed separately on a temporary Windows PostgreSQL 17.12/PostGIS 3.7 instance. The full transfer took minutes, particularly arrivals foreign key validation. Silver trip rows stayed in Parquet.

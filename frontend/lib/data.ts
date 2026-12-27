@@ -1,0 +1,181 @@
+import type { FeatureCollection, Polygon, MultiPolygon } from "geojson";
+
+export type Zone = {
+  key: number;
+  zone_id: number;
+  name: string;
+  borough: string;
+  lon: number;
+  lat: number;
+  area_km2: number;
+  arrivals: number;
+  pickups: number;
+  gi_z: number | null;
+  gi_q: number;
+  local_q: number;
+  fare_deciles?: number[];
+  distance_deciles?: number[];
+  mean_duration_min?: number;
+};
+export type Geometry = FeatureCollection<Polygon | MultiPolygon, Zone>;
+export type Metric =
+  "actual" | "arrivals" | "balance" | "hotspots" | "forecast" | "uncertainty" | "error" | "fleet";
+export type Counts = (number | null)[];
+export type View =
+  | "Overview"
+  | "Map explorer"
+  | "Mobility"
+  | "Forecast"
+  | "Fleet"
+  | "Simulator"
+  | "Models"
+  | "Reports"
+  | "Data"
+  | "Settings";
+export type Entry = { bins: number; mean_per_bin: number; total: number };
+export type Context = {
+  dataset: string;
+  city: string;
+  profile: string;
+  source: string;
+  source_url: string;
+  created: string;
+  timezone: string;
+  start_utc: string;
+  default_index: number;
+  test_start: number;
+  bins: number;
+  zone_ids: number[];
+  total: number;
+  missing_cells: number;
+  period: { start: string; validation: string; test: string; end: string };
+  sources: { month: string; accepted: number; raw: number; input: string }[];
+  spatial: Record<string, { moran_i: number; moran_p: number; geary_c: number; islands: number }>;
+  profiles: Record<"hour" | "weekday" | "weekend" | "holiday" | "day", Record<string, Entry>>;
+};
+export type Frame = {
+  index: number;
+  issue: string;
+  end: string;
+  horizon: number;
+  actual: Counts;
+  arrivals: Counts;
+  previous: Counts;
+  model: string | null;
+  forecast: Counts | null;
+  lower: Counts | null;
+  upper: Counts | null;
+};
+export type Trend = {
+  start: number;
+  length: number;
+  times: string[];
+  actual: Counts;
+  forecast: Counts | null;
+};
+export type Flow = {
+  origin: number;
+  destination: number;
+  trips: number;
+  mean_minutes: number;
+  mean_km: number;
+};
+export type Snapshot = { meta: Context; geo: Geometry; base: FeatureCollection };
+export type Focus = { lon: number; lat: number; zoom: number };
+export type Line = { coordinates: [number, number][]; label?: string; amount?: number };
+export const baseURL =
+  process.env.NEXT_PUBLIC_GEOMIND_API ??
+  (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8000" : "");
+export async function request(path: string, body?: unknown, signal?: AbortSignal) {
+  const token = sessionStorage.getItem("geomind-token");
+  const response = await fetch(baseURL + "/api/v1/" + path, {
+    method: body ? "POST" : "GET",
+    body: body ? JSON.stringify(body) : undefined,
+    signal,
+    headers: {
+      ...(body ? { "Content-Type": "application/json" } : {}),
+      ...(token ? { Authorization: "Bearer " + token } : {}),
+    },
+  });
+  if (!response.ok) {
+    const data = await response.json().catch(() => null);
+    throw new Error(
+      response.status === 401
+        ? "Access key required"
+        : typeof data?.detail === "string"
+          ? data.detail
+          : data?.detail?.[0]?.msg || "Service error " + response.status,
+    );
+  }
+  return response;
+}
+export async function api<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+  return (await request(path, body, signal)).json();
+}
+export async function download(path: string, name: string, body?: unknown) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(await (await request(path, body)).blob());
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+}
+export const fmt = (n: number | null | undefined, digits = 0) =>
+  n == null ? "—" : n.toLocaleString("en-US", { maximumFractionDigits: digits });
+export const clock = (stamp: string) => stamp.slice(11, 16);
+export const dateLabel = (stamp: string) =>
+  new Date(stamp).toLocaleDateString("en-US", {
+    timeZone: "America/New_York",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+export const timeStamp = (meta: Context, i: number) =>
+  new Date(Date.parse(meta.start_utc) + i * 900000);
+export function sum(nums: Counts | null, indices?: number[]) {
+  if (!nums) return null;
+  const vals = indices ? indices.map((k) => nums[k]) : nums;
+  if (vals.some((n) => n == null)) return null;
+  return (vals as number[]).reduce((a, b) => a + b, 0);
+}
+export const labels: Record<Metric, string> = {
+  actual: "Recorded pickups",
+  arrivals: "Recorded arrivals",
+  balance: "Net arrivals",
+  hotspots: "Hotspot score",
+  forecast: "Forecast pickups",
+  uncertainty: "Interval width",
+  error: "Forecast error",
+  fleet: "Allocated vehicles",
+};
+export function values(frame: Frame, zones: Zone[], metric: Metric, fleet?: Counts): Counts {
+  if (metric === "fleet" && fleet) return fleet;
+  if (metric === "hotspots") return zones.map((z) => z.gi_z);
+  if (metric === "arrivals") return frame.arrivals;
+  if (metric === "balance")
+    return frame.arrivals.map((n, i) =>
+      n != null && frame.actual[i] != null ? n - frame.actual[i] : null,
+    );
+  if (metric === "forecast" && frame.forecast) return frame.forecast;
+  if (metric === "error" && frame.forecast)
+    return frame.forecast.map((v, i) =>
+      v != null && frame.actual[i] != null ? v - frame.actual[i] : null,
+    );
+  if (metric === "uncertainty" && frame.upper && frame.lower)
+    return frame.upper.map((v, i) =>
+      v != null && frame.lower?.[i] != null ? v - frame.lower[i] : null,
+    );
+  return frame.actual;
+}
+export function colors(nums: Counts, metric: Metric) {
+  const diverge = ["error", "balance", "hotspots"].includes(metric);
+  const limit = Math.max(1, ...nums.map((n) => Math.abs(n || 0)));
+  const palette = diverge
+    ? ["#f99665", "#cf775a", "#94584e", "#2b364e", "#08758b", "#18c7cf", "#61ffe2"]
+    : ["#1c2b43", "#174068", "#135f99", "#0589b5", "#04afc2", "#0cddcf", "#9cf9cd"];
+  const color = (num: number | null) => {
+    if (num == null) return "#344056";
+    const f = diverge ? 0.5 + (0.5 * num) / limit : Math.pow(Math.max(num, 0) / limit, 0.47);
+    return palette[Math.min(palette.length - 1, Math.floor(f * palette.length))];
+  };
+  return { palette, limit, diverge, color };
+}
