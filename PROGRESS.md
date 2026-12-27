@@ -79,3 +79,7 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 
 - Built and checked real graphs for 58 and 263 zones. The [full graph receipt](reports/graph.json) records 12,294,229 qualifying inter-zone trips, the last ending at 03:44:58 UTC on May 1, two seconds before the exclusive embargo cutoff. Only January–April silver files are read for this graph.
 - Three tests passed, covering directionality, tie handling, row normalization, calendar bands, the exclusive cutoff and node alignment. Prepared optional CPU PyTorch and PyTorch Geometric dependencies. No forecast accuracy is implied by graph construction.
+
+### Historical weather input
+
+- Verified a 4,680-hour ECMWF IFS archive from Open-Meteo, including 712 nonzero rain hours and 91 nonzero snow hours. Checked UTC, units, range, coordinates and continuity. Two tests passed for the real join and delayed spring transition. A lagged observation proxy cannot certify an original issue vintage.

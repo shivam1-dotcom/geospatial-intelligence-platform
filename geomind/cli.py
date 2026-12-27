@@ -116,6 +116,14 @@ def download_data(
     emit([{k: r[k] for k in ("name", "bytes", "sha256", "quality")} for r in results])
 
 
+@data_app.command("weather")
+def weather_command(refresh: bool = False) -> None:
+    """Acquire non-commercial historical IFS estimates from Open-Meteo for the NYC study."""
+    from geomind.ingestion.weather import download
+
+    emit(download(Settings(), refresh))
+
+
 @data_app.command("validate")
 def validate_data(profile: str | None = None, kind: str = "yellow") -> None:
     """Recompute file hashes and inspect actual schema and zone archive."""
