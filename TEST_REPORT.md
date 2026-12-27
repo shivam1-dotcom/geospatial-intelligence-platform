@@ -165,3 +165,9 @@ Two container audit tests simulated changed bytes, missing files and missing ins
 ### Google Cloud templates
 
 Terraform 1.17.3 with the signed Google provider 8.12.0 passed validate and [six mock-provider tests](infra/gcp/tests/plans.tftest.hcl). Coverage includes the zero-service default, restricted foundation, full optional plan, public access rejection, digest pinning and an incomplete SQL credential configuration. These checks cannot establish live IAM, quotas, cost, API behavior or reachability.
+
+## Local deployment profiles
+
+The default Compose configuration and all eight profiles rendered with Docker Compose 5.8.1 on WSL2. `python -m scripts.check_compose` validated 17 services. A Kafka 4.3.0 KRaft container listened on loopback port 19092. With `GEOMIND_TEST_KAFKA=1`, running all four `tests/test_stream*.py` modules passed 24 tests, including real broker recovery, in 17.47 s with three binding deprecation warnings. The container was stopped after testing. See the [profile instructions](infra/containers/README.md#optional-pipeline-profiles).
+
+All six [Kubernetes objects](infra/kubernetes/README.md) rendered with kubectl 1.38.0 and Kustomize 5.8.3. The locked validator accepted the template and correctly failed on `--require-digest`. This is a local schema and configuration check. The six Terraform tests use mock-provider plans only. No live cloud environment or billable service was created.

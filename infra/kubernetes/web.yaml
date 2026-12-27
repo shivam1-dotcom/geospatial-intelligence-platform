@@ -1,0 +1,95 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: geomind-web
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: geomind-web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: geomind-web
+        app.kubernetes.io/part-of: geomind
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 40
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: web
+          image: geomind-cloud:local
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          ports:
+            - {name: http, containerPort: 8080}
+          envFrom:
+            - configMapRef: {name: geomind-jobs}
+          env:
+            - {name: GEOMIND_REQUIRE_AUTH, value: "true"}
+            - name: GEOMIND_REDIS_URL
+              valueFrom:
+                secretKeyRef: {name: geomind-web, key: GEOMIND_REDIS_URL}
+            - name: GEOMIND_S3_ENDPOINT
+              valueFrom:
+                secretKeyRef: {name: geomind-web, key: GEOMIND_S3_ENDPOINT}
+            - name: GEOMIND_S3_BUCKET
+              valueFrom:
+                secretKeyRef: {name: geomind-web, key: GEOMIND_S3_BUCKET}
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef: {name: geomind-web, key: AWS_ACCESS_KEY_ID}
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef: {name: geomind-web, key: AWS_SECRET_ACCESS_KEY}
+            - name: AWS_DEFAULT_REGION
+              valueFrom:
+                secretKeyRef: {name: geomind-web, key: AWS_DEFAULT_REGION}
+            - name: GEOMIND_VIEWER_KEY
+              valueFrom:
+                secretKeyRef: {name: geomind-web, key: GEOMIND_VIEWER_KEY}
+            - name: GEOMIND_OPERATOR_KEY
+              valueFrom:
+                secretKeyRef: {name: geomind-web, key: GEOMIND_OPERATOR_KEY}
+            - name: GEOMIND_METRICS_KEY
+              valueFrom:
+                secretKeyRef: {name: geomind-web, key: GEOMIND_METRICS_KEY}
+          resources:
+            requests: {cpu: "1", memory: 2Gi, ephemeral-storage: 1Gi}
+            limits: {cpu: "2", memory: 3Gi, ephemeral-storage: 1Gi}
+          volumeMounts:
+            - {name: scratch, mountPath: /tmp}
+            - {name: jobs, mountPath: /app/runs}
+          startupProbe:
+            httpGet: {path: /api/v1/health, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 6
+            failureThreshold: 24
+          readinessProbe:
+            httpGet: {path: /api/v1/health, port: http}
+            periodSeconds: 15
+            timeoutSeconds: 6
+            failureThreshold: 3
+          livenessProbe:
+            httpGet: {path: /api/v1/health, port: http}
+            periodSeconds: 30
+            timeoutSeconds: 6
+            failureThreshold: 4
+      volumes:
+        - name: scratch
+          emptyDir: {sizeLimit: 512Mi}
+        - name: jobs
+          emptyDir: {sizeLimit: 32Mi}

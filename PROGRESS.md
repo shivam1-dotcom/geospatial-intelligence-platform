@@ -333,3 +333,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - A local 120-round [candidate run](reports/candidate-local.json) reproduced the active model and its card byte for byte with no deployment. The [BigQuery import bundle](reports/bigquery-bundle.json) reconciled 47,866 local zone-days and 263 polygons to 20,254,960 pickups. Nine training and export tests passed. No data was uploaded.
 
 - Added isolated Compose profiles for Kafka, Spark/Sedona, a manual Airflow verification run and a CUDA benchmark worker. The [rendered configuration audit](scripts/check_compose.py) checked 17 services, ten in the default stack, and eight profiles. Two tests reject unsafe changes. Configuration checks alone do not exercise the optional images.
+
+- The Compose Kafka 4.3.0 broker served the live recovery test. All 24 streaming tests passed in 17.47 seconds. The [Kubernetes validator](infra/kubernetes/README.md) also accepted six local objects against the pinned v1.38.0 schema and rejected release mode without a real image digest. No cluster was contacted.

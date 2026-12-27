@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: geomind-worker
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: geomind-worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: geomind-worker
+        app.kubernetes.io/part-of: geomind
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 210
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: worker
+          image: geomind-cloud:local
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          command: ["python", "-m", "backend.worker"]
+          envFrom:
+            - configMapRef: {name: geomind-jobs}
+          env:
+            - {name: GEOMIND_WORKER_HEARTBEAT, value: /tmp/worker.heartbeat}
+            - name: GEOMIND_REDIS_URL
+              valueFrom:
+                secretKeyRef: {name: geomind-worker, key: GEOMIND_REDIS_URL}
+            - name: GEOMIND_S3_ENDPOINT
+              valueFrom:
+                secretKeyRef: {name: geomind-worker, key: GEOMIND_S3_ENDPOINT}
+            - name: GEOMIND_S3_BUCKET
+              valueFrom:
+                secretKeyRef: {name: geomind-worker, key: GEOMIND_S3_BUCKET}
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef: {name: geomind-worker, key: AWS_ACCESS_KEY_ID}
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef: {name: geomind-worker, key: AWS_SECRET_ACCESS_KEY}
+            - name: AWS_DEFAULT_REGION
+              valueFrom:
+                secretKeyRef: {name: geomind-worker, key: AWS_DEFAULT_REGION}
+          resources:
+            requests: {cpu: "1", memory: 2Gi, ephemeral-storage: 1Gi}
+            limits: {cpu: "2", memory: 3Gi, ephemeral-storage: 1Gi}
+          volumeMounts:
+            - {name: scratch, mountPath: /tmp}
+            - {name: jobs, mountPath: /app/runs}
+          startupProbe:
+            exec:
+              command: ["python", "-m", "backend.worker", "--check"]
+            periodSeconds: 10
+            timeoutSeconds: 6
+            failureThreshold: 24
+          readinessProbe:
+            exec:
+              command: ["python", "-m", "backend.worker", "--check"]
+            periodSeconds: 15
+            timeoutSeconds: 6
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command: ["python", "-m", "backend.worker", "--check"]
+            periodSeconds: 30
+            timeoutSeconds: 6
+            failureThreshold: 4
+      volumes:
+        - name: scratch
+          emptyDir: {sizeLimit: 512Mi}
+        - name: jobs
+          emptyDir: {sizeLimit: 32Mi}
