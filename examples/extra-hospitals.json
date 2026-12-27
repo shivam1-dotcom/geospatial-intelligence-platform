@@ -1,0 +1,7 @@
+{
+  "business": "hospital",
+  "minutes": 10,
+  "p": 3,
+  "objective": "max_cover",
+  "delay_factor": 1.25
+}

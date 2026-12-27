@@ -652,7 +652,7 @@ def sites_command(
     census: Path = Path("data/sample/census"),
     output: Path | None = None,
 ) -> None:
-    """Rank candidates or optimize a portfolio from a JSON scenario. Choose screen or allocate."""
+    """Use screen, allocate or expand to compare a proposed network with existing access."""
     from geomind.io import write_json
     from geomind.sites.contracts import Allocation, Screen
     from geomind.sites.service import Sites
@@ -662,8 +662,14 @@ def sites_command(
         result = service.screen(Screen.model_validate_json(request.read_bytes()))
     elif method == "allocate":
         result = service.allocate(Allocation.model_validate_json(request.read_bytes()))
+    elif method == "expand":
+        from geomind.facilities import Expansion, compare
+
+        result = compare(service, Expansion.model_validate_json(request.read_bytes())).model_dump(
+            mode="json"
+        )
     else:
-        raise typer.BadParameter("Choose screen or allocate")
+        raise typer.BadParameter("Choose screen, allocate or expand")
     if output:
         write_json(output, result)
     else:

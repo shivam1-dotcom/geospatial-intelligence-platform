@@ -1,0 +1,200 @@
+{
+  "archive": "a3d101431aaef4a7",
+  "assumptions": [
+    "Drive access to mapped hospitals excludes capacity and capability. This is unsuitable for clinical or emergency use.",
+    "Historical screening anchors at named junctions. No parcels, commercial lease quotes, pedestrian volumes, business outcomes or zoning permissions are observed. Road-class estimates exclude access from a location to its snapped junction.",
+    "Add sites to the mapped peer network. Count residents once using their fastest drive. Ignore queues and service capacity.",
+    "Candidate boroughs restrict additions only. Compare the same supported population across the city.",
+    "In the delay test, multiply all road times in both networks by the chosen factor. Keep the sites fixed.",
+    "Monthly costs are supplied scenarios in USD. No costs are inferred from census rents."
+  ],
+  "census": "5493ba985875a8c4",
+  "direction": "inbound",
+  "eligible": 40,
+  "feasible": true,
+  "id": "410c8d147ab0db77",
+  "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+  "mapped_peers": 104,
+  "reason": null,
+  "reference_junctions": 102,
+  "request": {
+    "areas": [],
+    "business": "hospital",
+    "delay_factor": 1.25,
+    "fixed": [],
+    "minutes": 10,
+    "monthly_budget": null,
+    "monthly_costs": {},
+    "objective": "max_cover",
+    "p": 3,
+    "unit_cost": null
+  },
+  "result": {
+    "admissible_sets": 9880,
+    "boroughs": {
+      "Bronx": {
+        "baseline": {
+          "mean_minutes": 4.307211296490999,
+          "outside": 17369.41815277934,
+          "share": 0.9879206198094973,
+          "within": 1420570.1018265544
+        },
+        "gained": 0.0,
+        "population": 1437939.5199793337,
+        "saved_minutes_per_person": 0.0,
+        "scenario": {
+          "mean_minutes": 4.307211296490999,
+          "outside": 17369.41815277934,
+          "share": 0.9879206198094973,
+          "within": 1420570.1018265544
+        }
+      },
+      "Brooklyn": {
+        "baseline": {
+          "mean_minutes": 4.317434522486513,
+          "outside": 22728.863522954285,
+          "share": 0.9915169197481326,
+          "within": 2656588.4184220117
+        },
+        "gained": 10117.933075077684,
+        "population": 2679317.281944966,
+        "saved_minutes_per_person": 0.012033588820073327,
+        "scenario": {
+          "mean_minutes": 4.30540093366644,
+          "outside": 12610.930447876453,
+          "share": 0.9952932299086572,
+          "within": 2666706.3514970895
+        }
+      },
+      "Manhattan": {
+        "baseline": {
+          "mean_minutes": 2.517725058927427,
+          "outside": 0.0,
+          "share": 1.0,
+          "within": 1645867.0
+        },
+        "gained": 0.0,
+        "population": 1645867.0,
+        "saved_minutes_per_person": 0.0,
+        "scenario": {
+          "mean_minutes": 2.517725058927427,
+          "outside": 0.0,
+          "share": 1.0,
+          "within": 1645867.0
+        }
+      },
+      "Queens": {
+        "baseline": {
+          "mean_minutes": 5.545963293779119,
+          "outside": 165283.9566804734,
+          "share": 0.9299797149768755,
+          "within": 2195231.3800664074
+        },
+        "gained": 25352.544516767302,
+        "population": 2360515.336746881,
+        "saved_minutes_per_person": 0.20653877067662485,
+        "scenario": {
+          "mean_minutes": 5.339424523102494,
+          "outside": 139931.41216370603,
+          "share": 0.9407199733103403,
+          "within": 2220583.9245831748
+        }
+      },
+      "Staten Island": {
+        "baseline": {
+          "mean_minutes": 9.716419161120086,
+          "outside": 233393.8677776382,
+          "share": 0.5258316371056421,
+          "within": 258823.42473210493
+        },
+        "gained": 166472.5173481529,
+        "population": 492217.2925097431,
+        "saved_minutes_per_person": 2.910003727436612,
+        "scenario": {
+          "mean_minutes": 6.806415433683474,
+          "outside": 66921.35042948532,
+          "share": 0.864041041532159,
+          "within": 425295.9420802578
+        }
+      }
+    },
+    "city": {
+      "baseline": {
+        "mean_minutes": 4.616958061634779,
+        "outside": 438776.10613384657,
+        "share": 0.9490734194982743,
+        "within": 8177080.325047078
+      },
+      "gained": 201942.99493999788,
+      "population": 8615856.431180924,
+      "saved_minutes_per_person": 0.22657456165956535,
+      "scenario": {
+        "mean_minutes": 4.390383499975214,
+        "outside": 236833.11119384877,
+        "share": 0.972511947815571,
+        "within": 8379023.319987075
+      }
+    },
+    "delayed": {
+      "baseline": {
+        "mean_minutes": 5.7711975770434725,
+        "outside": 927764.9720173515,
+        "share": 0.8923188914035574,
+        "within": 7688091.459163573
+      },
+      "gained": 223651.26058566038,
+      "population": 8615856.431180924,
+      "saved_minutes_per_person": 0.2832182020744547,
+      "scenario": {
+        "mean_minutes": 5.487979374969018,
+        "outside": 704113.7114316914,
+        "share": 0.9182769911435046,
+        "within": 7911742.719749233
+      }
+    },
+    "monthly_cost": null,
+    "overlap": 0.0,
+    "proposed": [
+      {
+        "area": "Queens",
+        "id": 42890657,
+        "name": "120th Street & 94th Avenue",
+        "point": [
+          -73.826804,
+          40.693995
+        ],
+        "unique_gain": 35470.47759184499,
+        "zone": 197
+      },
+      {
+        "area": "Staten Island",
+        "id": 42976511,
+        "name": "Abingdon Avenue & Katan Avenue",
+        "point": [
+          -74.156721,
+          40.551982
+        ],
+        "unique_gain": 76206.26125915683,
+        "zone": 109
+      },
+      {
+        "area": "Staten Island",
+        "id": 42981040,
+        "name": "Renfrew Place & Richmond Avenue",
+        "point": [
+          -74.1473396,
+          40.6256358
+        ],
+        "unique_gain": 90266.25608899607,
+        "zone": 156
+      }
+    ],
+    "sets_evaluated": 9880
+  },
+  "sources": [
+    "U.S. Census Bureau, 2018\u20132022 American Community Survey five-year estimates and 2022 TIGER/Line",
+    "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+    "Road and place snapshot 2024-01-01T21:21:15Z"
+  ],
+  "unsupported_people": 6610.568819076832
+}

@@ -335,3 +335,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Added isolated Compose profiles for Kafka, Spark/Sedona, a manual Airflow verification run and a CUDA benchmark worker. The [rendered configuration audit](scripts/check_compose.py) checked 17 services, ten in the default stack, and eight profiles. Two tests reject unsafe changes. Configuration checks alone do not exercise the optional images.
 
 - The Compose Kafka 4.3.0 broker served the live recovery test. All 24 streaming tests passed in 17.47 seconds. The [Kubernetes validator](infra/kubernetes/README.md) also accepted six local objects against the pinned v1.38.0 schema and rejected release mode without a real image digest. No cluster was contacted.
+
+- Extended the simulator with [facility additions](docs/SITES.md#comparing-facilities-with-the-mapped-network), independent city and borough coverage reconciliation, overlap accounting, user-entered prices and a matched slowdown test. Twelve site and expansion checks passed, including CLI and HTTP agreement on 9,880 candidate trios.

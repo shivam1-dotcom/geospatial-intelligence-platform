@@ -3,6 +3,7 @@
 import gzip
 import threading
 from collections.abc import Callable
+from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
@@ -10,6 +11,7 @@ from typing import Annotated
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
+from geomind.facilities import Expansion, Study, compare
 from geomind.io import read_json, verify_bundle
 from geomind.sites.contracts import Allocation, Screen
 from geomind.sites.service import Sites
@@ -89,16 +91,27 @@ def routes(path: Path, census: Path, *, load: Callable[[], Sites] | None = None)
         """Coverage on tract land support, existing service levels, incremental reach and nearby features."""
         return service().layer(query.business, query.ids, query.minutes, query.include_existing)
 
-    @api.post("/sites/allocate")
-    def allocate(request: Allocation) -> dict:
-        """Exact small-p maximal coverage or population-weighted p-median, with a same-size ranking comparison."""
+    @contextmanager
+    def solver():
         if not slot.acquire(timeout=0.4):
             raise HTTPException(
                 429, "Location solver busy. Retry shortly.", headers={"Retry-After": "2"}
             )
         try:
-            return service().allocate(request)
+            yield service()
         finally:
             slot.release()
+
+    @api.post("/sites/allocate")
+    def allocate(request: Allocation) -> dict:
+        """Exact small-p maximal coverage or population-weighted p-median, with a same-size ranking comparison."""
+        with solver() as sites:
+            return sites.allocate(request)
+
+    @api.post("/simulation/facilities", tags=["Simulation"])
+    def facilities(request: Expansion) -> Study:
+        """Compare simulated coverage, borough gains and travel delays on identical support."""
+        with solver() as sites:
+            return compare(sites, request)
 
     return api
