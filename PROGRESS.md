@@ -184,3 +184,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Verified both yearly AirData tables, inspected daily observations and cross-checked NOAA station files, sampled historical USGS elevation grids, and verified the municipal FloodNet exports against the official data dictionary. Recorded public access, vintages, source restrictions and the study protocol. Found 1,024 episodes at 68 of 257 deployed sensors in the historical selection. The tables contain no continuous uptime record.
 
 - Ran `geomind environment download` with the preflight federal files and live municipal queries. Validated [16 files](reports/environment-sources.json), 176,804,738 bytes. Cross-checked NOAA records and retained the two unreported days as genuine gaps.
+
+- Built the four [measurement tables](docs/ENVIRONMENT.md). The PM2.5 selection retained 8,274 unique site-days at 13 sites. Verified 1,024 UTC flood events and 257 deployment records. All matched by sensor ID and deployment dates. Twenty-one environmental tests passed.

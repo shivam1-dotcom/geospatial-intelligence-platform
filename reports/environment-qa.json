@@ -1,0 +1,134 @@
+{
+  "files": {
+    "deployments.parquet": "88b8ebe5f29202190399de747f750b9967ae52c97de6fb4b61a76ed1c4ddb19c",
+    "events.parquet": "806c68f415767fb5ccd4c328a0fd8b9cc7abe380fdd970e22e2af330a9be062f",
+    "pm25.parquet": "29b3143c080584cc17412910890d9cb8d8999895b30dc57b721d41b8a1f0bc84",
+    "precipitation.parquet": "f57875da956c6af79c136d1c041f2eed91f01a29c9cbaa55082cf43a1687daab"
+  },
+  "id": "3fcb875e55ebd707",
+  "period": "2023-01-01 through 2024-12-31",
+  "qa": {
+    "floods": {
+      "deployments": 257,
+      "events": 1024,
+      "events_by_utc_year": {
+        "2023": 362,
+        "2024": 662
+      },
+      "full_2024": 78,
+      "maximum_duration_difference_seconds": 1.200000000000614,
+      "reporting": 68,
+      "support": "Deployment windows only. No continuous heartbeat or verified dry intervals.",
+      "tidal": 45
+    },
+    "pm25": {
+      "audit": {
+        "2023": {
+          "exception_retained": 34,
+          "incoming": 847162,
+          "incomplete": 74,
+          "negative_retained": 0,
+          "other_duration": 5840,
+          "outside": 837219,
+          "superseded": 391
+        },
+        "2024": {
+          "exception_retained": 0,
+          "incoming": 740924,
+          "incomplete": 49,
+          "negative_retained": 1,
+          "other_duration": 6380,
+          "outside": 729859
+        }
+      },
+      "coverage_days": {
+        "340030010": 711,
+        "340170008": 721,
+        "340171003": 731,
+        "340230011": 685,
+        "340310005": 696,
+        "340390004": 681,
+        "340392003": 692,
+        "360050110": 717,
+        "360050112": 531,
+        "360470052": 533,
+        "360470118": 504,
+        "360810124": 726,
+        "360810125": 346
+      },
+      "daily_station_range": [
+        6,
+        13
+      ],
+      "grid_cells_without_readings": 1229,
+      "station_days": 8274,
+      "stations": 13,
+      "summary_min_median_max": [
+        -0.025,
+        6.516667,
+        201.716667
+      ]
+    },
+    "precipitation": {
+      "audit": {
+        "USW00014732": {
+          "missing_observation_time": 0,
+          "selected": 731,
+          "trace": 93
+        },
+        "USW00014734": {
+          "missing_observation_time": 0,
+          "selected": 731,
+          "trace": 104
+        },
+        "USW00094728": {
+          "missing_observation_time": 0,
+          "selected": 731,
+          "trace": 87
+        },
+        "USW00094741": {
+          "missing_observation_time": 729,
+          "selected": 729,
+          "trace": 123
+        },
+        "USW00094789": {
+          "missing_observation_time": 0,
+          "selected": 731,
+          "trace": 85
+        }
+      },
+      "coverage_days": {
+        "USW00014732": 731,
+        "USW00014734": 731,
+        "USW00094728": 731,
+        "USW00094741": 729,
+        "USW00094789": 731
+      },
+      "daily_station_range": [
+        4,
+        5
+      ],
+      "grid_cells_without_readings": 2,
+      "station_days": 3653,
+      "stations": 5,
+      "summary_min_median_max": [
+        0.0,
+        0.0,
+        204.5
+      ]
+    }
+  },
+  "seconds": 9.914311700000326,
+  "sources": {
+    "USW00014732.csv": "6803518518aaca44e3c379169f4e366a5cffcdae93a4888c628c554a7158e716",
+    "USW00014734.csv": "fcc2cefe84f944f2415ec12f60b1533bd6f53d70475fa3b04578fc8e3ce06516",
+    "USW00094728.csv": "336d5e3b4e5d50afce4378b5f3ffe66009c543d62cb0c1ebe41b819a298b8a2e",
+    "USW00094741.csv": "ea4e50faac9a6c0543411b7f9378538b431867bf25e4a9dff850eb73c6d45589",
+    "USW00094789.csv": "4ea4c60b29a7727a86e215f601b9941cf99a470716bfd61a3b519f475aab2ef9",
+    "daily_88101_2023.zip": "4b40502e8147419643a1120c666c4aa952633094f21f65475844172bcc78833b",
+    "daily_88101_2024.zip": "409c2d884935bd0a4099d640b7c526ecb0af1d3aac049697e34c2f9f69dbe91d",
+    "flood-events.csv.gz": "6cd2f4ccba450c77576d4decacd63e5b08dbd21c3b39e2941f4922ac42b5e91a",
+    "flood-locations.csv.gz": "f1b7a1a6d9b096cc40291d4acf90591621a74e88b7c74187746f275c3ccf2e40",
+    "ghcnd-stations.txt": "c0269123866a93632092b211a78aa8263a48ebcf8636e361b80351d1b6822056"
+  }
+}

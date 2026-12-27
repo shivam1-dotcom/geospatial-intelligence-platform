@@ -51,3 +51,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Satellite browser workflow · Production build succeeded. The initial desktop run began before the API accepted connections. Both tests passed against the ready server. Both passed again with an injected first-image failure, retry, divider manipulation, date placement assertion, cell export, model and change review, mobile date switching and overflow checks.
 
 - Environment ingestion · Five tests passed for the ZIP, fixed-width, CSV, DEM and source query contracts. Ruff and mypy passed. Local verification used the already downloaded national files via `--mirror`, plus fresh FloodNet metadata and extracts over HTTPS.
+
+- Environmental tables · 21 tests passed including monitor-method changes, duplicate observation rejection, invalid flags, traces, deployment timing, timezone conversion and impossible flood durations. [Reproduction](docs/ENVIRONMENT.md).

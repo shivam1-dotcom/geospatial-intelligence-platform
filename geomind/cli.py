@@ -92,6 +92,17 @@ def environment_data(
     emit(download(Settings(), output, refresh, mirror))
 
 
+@environment_app.command("prepare")
+def environment_prepare(output: Path = Path("reports/environment-qa.json")) -> None:
+    """Normalize monitor observations, precipitation gauges and street flooding summaries."""
+    from geomind.environment.observations import build
+    from geomind.io import write_json
+
+    result = build(Settings().home)
+    write_json(output, result)
+    emit(result["qa"])
+
+
 @satellite_app.command("download")
 def satellite_data(
     refresh: bool = False,
