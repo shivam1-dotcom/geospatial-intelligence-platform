@@ -85,6 +85,10 @@ def check(services: dict) -> dict:
     for name in ("migrate", "worker", "check-storage"):
         if services[name]["image"] != services["api"]["image"]:
             raise ValueError("Inconsistent worker and API images")
+    # Python cleanup can outlast the HTTP server. Compose normalizes duration strings.
+    for name in ("api", "worker", "tracking"):
+        if services[name].get("stop_grace_period") not in {"1m0s", "1m", "60s"}:
+            raise ValueError(f"{name} needs the tested one-minute shutdown window")
     return dict(
         services=len(services),
         core=len(CORE),
