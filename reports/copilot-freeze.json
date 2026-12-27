@@ -1,0 +1,33 @@
+{
+  "files": {
+    "backend/copilot/__init__.py": "890b43f709b76446bf929e012b5673d76c6f58301768d317d0b41e17ed9931c1",
+    "backend/copilot/api.py": "d1eb84f03527d85cf06e6181b877ebbc6e7c2c63297d2353bd8ec6bc9e2b06d0",
+    "backend/copilot/base.py": "03f15e4a194fa9bc7cc5d4c907631c86f75e7e3c2b991bdda393cb78542d0f6a",
+    "backend/copilot/dispatch.py": "6d68416a50a5929e0a79b88944909980dd4397db0eef410995a66a15532461c6",
+    "backend/copilot/engine.py": "938ebe6ac167be2ab806a609edb30722e877d78aeb67a86f66205dfbae8110b5",
+    "backend/copilot/forecast.py": "a79ff3c24adcd517f4028b5fb7a0bc8d8613ef17b4b77f44e196e3b339e3235e",
+    "backend/copilot/history.py": "b3420c0570eb0a6387ad388c2ee4c6c16fd3e1327fdfc7f687872b1b9df05929",
+    "backend/copilot/imagery.py": "1e153257051cae25cafa51401698cb7d59958c8051d2d3a88595e3593678cab1",
+    "backend/copilot/places.py": "8cc7f5ffcd2a177758f61720c93387604def20e6e7bc6284ed4aba059e20cedc",
+    "backend/copilot/report.py": "61f7dd96b099703667d8cc878b6c986700298466bc4b21fb0427f94f8ff6a1d8",
+    "backend/copilot/reviews.py": "f361fb1fdd7eea20dde8ed3cb58f8e2ce7c150261a24a93becd18863bc88a0de",
+    "backend/explain.py": "4ed5be4a7506d316d57532dead6adaf7389f15369104b1f6c3e9973092f17e21",
+    "backend/snapshot.py": "bdc56375d16b2e58374196647c2164e3dedec3918da2839c98ae87c2914eb3cb",
+    "database/migrations/003_analytics.sql": "75106931714edfbbf48f1e57cffc88bf812b82ca5f84f8702bd89af010607ed1",
+    "geomind/copilot/__init__.py": "da4e753d37c92bc6b01ab3ee9ce6ae027ed3b67a70a14cb9aaba2f27d6920644",
+    "geomind/copilot/contracts.py": "ea11cad69106cfacd6effc9e46ff1ebfae3981cad4b4182c933a365abe4d955a",
+    "geomind/copilot/database.py": "67ab5b45dfaf0e745e108d47f8d66de24f8b26fa2e6c296020ca8bb098bf02e9",
+    "geomind/copilot/documents.py": "860c9220a04a7b3ffe50f767e8fd54c68df1e5f2b782f964146aaebb9fe7bc56",
+    "geomind/copilot/geography.py": "49a1c41d1bf893fcb7f0f6a531c10b8ed28c8e33e478730e76f76719e8bfa33f",
+    "geomind/copilot/language.py": "bba3f15211ad3eee0c93669f8b9a72b3266c1fd4d0504d340fc83b118ea8d16b",
+    "geomind/copilot/periods.py": "6c8a2bbb114e221bfbfe4cc2e2a23659e5f82b87d2115d17fbd54549eab09054",
+    "geomind/copilot/planner.py": "bc4e7499a2bf68cc0a4c28937f8802bf68f3a3e7fc68744234350a44c1459098",
+    "geomind/copilot/provider.py": "b427122761c49957c8b2353931eef0daf802629d9a84740f6a152dc480a33dfd",
+    "geomind/copilot/queries.py": "db410825e6e2de2c23bc4250cb2cec1efb8e10acee305d2c1b86e1e6a746d8d7",
+    "geomind/copilot/reader.py": "62e3460987b35342b00ca493732d2022223366ba506056e8f33c215d8f8c7c15",
+    "geomind/copilot/retrieval.py": "cda856080b5043ff5aab123434a17b44f7a5609649458a055900d7e44160fa83",
+    "geomind/interpretation.py": "954f3e489e40daee9bfb6d97aa1514ff62de812dcd3108e6c45bf33dad438118"
+  },
+  "id": "f4f7df4d0a332c3f",
+  "implementation": "9c28f082bee3d139f946935d7c34a5b1aa5327e7"
+}

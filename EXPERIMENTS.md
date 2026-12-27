@@ -243,3 +243,13 @@ Verified [Qwen2.5 0.5B Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-0.5B
 [Numbered action choices](reports/copilot-local-numbered.json) gave the strongest development model result at 9/16, still below the top search label at 12/16. Median latency was 2.14 s on this run. The model still misrouted both unsupported prompts. Retain this variant only for explicitly requested assistance after validation. It has the highest raw accuracy among the four on the fixed development set. Protect the default application with deterministic plans and a domain gate. No final questions used in these trials.
 
 Nineteen development cases inspected elliptical follow-ups and malformed quantities. Fourteen failed on the initial development planner. The parser could carry an unrelated place into an earlier query, reset filters or drop punctuation in numeric inputs. Validate raw numeric slots and restrict changes to known modifiers. All nineteen passed after correction. These phrases remain in the test suite and are excluded from final evaluation.
+
+### Copilot first evaluation freeze
+
+The [manifest](reports/copilot-freeze.json) records the components at [9c28f08](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/commit/9c28f082bee3d139f946935d7c34a5b1aa5327e7). Hash the analytical tool implementations, vocabulary, database contracts, retrieval, evidence and proposal code. Record the evaluation files and configuration separately. Compare three configurations on identical questions, using the packaged releases throughout.
+
+1. Deterministic planning, NumPy retrieval, DuckDB spatial queries.
+2. Deterministic planning, Qdrant local retrieval, PostGIS with the restricted reader.
+3. Explicit local Qwen planner assistance, NumPy retrieval, DuckDB spatial queries.
+
+Use in-process FastAPI calls including validation, JSON, analytical tools and HTML rendering. Exclude application construction. Record the first request separately from all later calls, which include the first use of each specialized study. One sequential pass per configuration. Predeclare the complete question file with expected scope and required result classes before running. Include follow-up context as a fixed input to isolate errors. Use a wrong or missing answer as a failure for every applicable end-to-end correctness measure. Count answer coverage separately. Use exact calendar totals, a 0.00001 m distance tolerance and half of the final displayed unit for noninteger estimates. Verify citations against the expected source and release identifiers. Keep rejected and incorrect examples. This internal benchmark includes paraphrases written by the developer. It is separate from production usage and independent human assessment.
