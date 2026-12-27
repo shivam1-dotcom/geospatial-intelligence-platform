@@ -97,3 +97,21 @@ def test_model_failure_preserves_deterministic_mode(engine):
     r = engine.answer(Chat(message="Pickups in April", use_model=True))
     assert r.status == "answered" and "unavailable" in r.engine
     assert Tool.PROPOSE in {s.tool for s in r.calls}
+
+
+@pytest.mark.parametrize(
+    ("message", "key"),
+    [
+        ("Please define geodesic distance for me", "distance"),
+        ("Could you explain how prediction intervals work?", "uncertainty"),
+        ("Tell me what TOPSIS means", "sites"),
+        ("How does SHAP work?", "contributions"),
+        ("What's the definition of NDVI?", "ndvi"),
+        ("Explain the Gi* statistic", "spatial"),
+    ],
+)
+def test_definition_uses_requested_glossary_term(engine, message, key):
+    answer = engine.answer(Chat(message=message))
+    assert answer.status == "answered" and answer.evidence == "metadata"
+    assert answer.references[0]["key"] == key
+    assert answer.references[0]["excerpt"] == answer.message

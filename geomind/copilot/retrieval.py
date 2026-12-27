@@ -162,11 +162,13 @@ class Retriever:
             )
         )[:limit]
 
-    def references(self, hits: list[Hit], c: Context) -> list[dict]:
+    def references(self, hits: list[Hit], c: Context, subject: str | None = None) -> list[dict]:
         selected = [r for r in hits if self.registry.get(r.item.key) == r.item]
         methods = [r for r in selected if not r.item.zone_id]
         match = [r for r in methods if r.item.topic == c.intent]
-        if c.intent == Intent.HELP and methods:
+        if c.intent == Intent.HELP and subject:
+            match = [r for r in methods if r.item.key == subject]
+        elif c.intent == Intent.HELP and methods:
             match = (
                 methods[:2]
                 if methods[0].score >= 0.08

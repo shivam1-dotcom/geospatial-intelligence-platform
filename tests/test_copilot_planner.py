@@ -322,3 +322,60 @@ def test_short_followups_retain_filters_until_explicitly_changed(ask):
     assert ask("And on June 3rd at noon?", previous=forecast).horizon == 15
     assert ask("Now use LightGBM", previous=forecast).model == "lightgbm"
     assert ask("And May 1 to May 5", previous=prior).last == date(2024, 5, 5)
+
+
+# Follow-up checks use new phrasings after the first application evaluation.
+@pytest.mark.parametrize(
+    "text",
+    [
+        "How many requests were turned down by yellow taxis?",
+        "Give pickup counts for canceled journeys",
+        "How many trips did drivers decline to take?",
+        "Show pickup volume for requests that taxis refused.",
+        "What was taxi demand including no shows?",
+        "Where are the GPS positions for 4 taxis?",
+        "Where is the hospital with the shortest waiting time?",
+        "Rank the hospitals by wait times",
+        "How many drops or pickups in the fall of 2024?",
+        "How many of these pickups were booked in advance?",
+        "What is the busiest zone in Lima?",
+        "How many rides started in rural Australia?",
+    ],
+)
+def test_excluded_quantities_stay_outside_of_pickup_totals(ask, text):
+    with pytest.raises(Decline):
+        ask(text)
+
+
+@pytest.mark.parametrize(
+    ("text", "expected", "amount"),
+    [
+        ("List the five nearest taxi zones to JFK", Intent.SPATIAL, 5),
+        ("Nearest seven taxi zones to LaGuardia", Intent.SPATIAL, 7),
+        ("Show 5 EV charging locations", Intent.SITE, 5),
+        ("Shortlist 4 pharmacy sites around the city", Intent.SITE, 4),
+        ("Find three good retail stores in the Bronx", Intent.SITE, 3),
+        ("Rank the top two delivery hub sites in Queens", Intent.SITE, 2),
+        ("Recommend six hospital locations", Intent.SITE, 6),
+        ("Get 12 closest zones to Penn Station", Intent.SPATIAL, 12),
+        ("Where to park 525 taxis?", Intent.FLEET, 5),
+    ],
+)
+def test_rank_amount_may_precede_a_domain_noun(ask, text, expected, amount):
+    result = ask(text)
+    assert result.intent == expected and result.limit == amount
+
+
+def test_geographic_language_and_seasons(ask):
+    assert ask("Which zone does the point -73.968, 40.765 fall within?").spatial == "contains"
+    assert ask("How can I get from Midtown Center to DUMBO by car?").intent == Intent.ROUTE
+    assert ask("I need a projection for cabs in the Bronx.").intent == Intent.FORECAST
+    assert ask("Did greenness change across the entire scene?").intent == Intent.IMAGERY
+    assert ask("Could you please define AHP?").intent == Intent.HELP
+    for phrase in (
+        "Map pickup demand in the fall",
+        "How many rides fell between JFK and LGA?",
+        "Compare demand in spring and fall",
+    ):
+        with pytest.raises(Decline):
+            ask(phrase)

@@ -78,7 +78,7 @@ PREPOSITION = re.compile(
 )
 GENERAL = set(
     """georef selected highlighted chosen current my drawn this that these those other all both
-the each every which what a an no taxi nyc city town region study network dataset area zone zones
+full whole entire scene image footprint the each every which what a an no taxi taxis cabs cab riders nyc city town region study network dataset area zone zones
 borough boroughs location locations map replay archive coverage order ascending descending terms total
 general descending comparison first last past coming previous next recent quarter hour hours half day
 morning evening afternoon weekday weekdays weekend weekends local peak off time today january jan february

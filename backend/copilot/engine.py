@@ -19,7 +19,8 @@ from backend.explain import Explainer
 from backend.snapshot import Snapshot
 from geomind.copilot.contracts import PRIMARY, Call, Chat, Decline, Intent, Result, Tool
 from geomind.copilot.database import Unavailable
-from geomind.copilot.language import guard, normalize
+from geomind.copilot.geography import words
+from geomind.copilot.language import definition, guard, normalize
 from geomind.copilot.planner import plan
 from geomind.copilot.provider import InferenceError, Provider, ProviderSettings
 from geomind.copilot.retrieval import APPROVED, Retriever, Store
@@ -200,7 +201,9 @@ class Copilot:
                 engine += " · model selected"
             if not operator and ctx.intent in OPERATOR_ACTIONS:
                 raise Restricted
-            refs = self.index.references(hits, ctx)
+            refs = self.index.references(
+                hits, ctx, definition(words(q.message)) if ctx.intent == Intent.HELP else None
+            )
             steps.insert(
                 0,
                 Call(

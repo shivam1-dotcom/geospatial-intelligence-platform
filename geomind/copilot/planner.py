@@ -131,7 +131,7 @@ def domain(text: str, intent: Intent, area: Area, prior: Context | None) -> None
             "Provide the starting point first, followed by the destination.", clarify=True
         )
     if re.search(
-        r"\b(?:morning|evening|afternoon|night|rush hour|hourly|peak hours?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|q3|q4|winter|spring|summer|fall|autumn|last month|last week|next year|per capita|median|percentile|per square|lowest|least busy|slowest|month by month|monthly|year on year)\b",
+        r"\b(?:morning|evening|afternoon|night|rush hour|hourly|peak hours?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|q3|q4|winter|spring|summer|fall(?! (?:in|within|inside|into))|autumn|last month|last week|next year|per capita|median|percentile|per square|lowest|least busy|slowest|month by month|monthly|year on year)\b",
         text,
     ):
         raise Decline(

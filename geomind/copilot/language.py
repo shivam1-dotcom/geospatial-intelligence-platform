@@ -53,8 +53,8 @@ MODELS: dict[Model, str] = {
     "day": r"previous day model|daily naive",
     "previous": r"last interval model|persistence model",
 }
-FORECAST = r"\b(?:forecast\w*|predic\w*|expected|projected|expect|estimated demand|estimates?|will be|likely to|next (?:hour|\d+ min\w*))\b"
-MOBILITY = r"\b(?:pick ?ups?|trips?|rides?|yellow taxis?|yellow cabs?|cab demand|demand|transportation|mobility|taxi volume|ride volume|busiest|high demand|historical counts?|recorded counts?)\b"
+FORECAST = r"\b(?:forecast\w*|predic\w*|expected|projected|expect|estimated demand|estimates?|projections?|outlook|anticipated|will be|likely to|next (?:hour|\d+ min\w*))\b"
+MOBILITY = r"\b(?:pick ?ups?|trips?|rides?|cabs?|yellow taxis?|yellow cabs?|cab demand|demand|transportation|mobility|taxi volume|ride volume|busiest|high demand|historical counts?|recorded counts?)\b"
 COMPARE = r"\b(?:compar\w*|versus|vs|difference|contrast|differ|which (?:is|has) (?:busier|more|higher)|weekdays? and weekends?)\b"
 FOLLOW = r"^(?:and\b|what about\b|how about\b|now\b|instead\b|same\b|only\b|just\b|repeat\b|then\b|what if\b|for\b|in\b|use\b|switch\b|try\b|make (?:it|that)\b|do that\b|that one\b|there\b|why\b)"
 GUARD = (
@@ -71,7 +71,7 @@ GUARD = (
         "The release has no verified business returns or commercial leases. I can compare site criteria or modeled access.",
     ),
     (
-        r"\b(?:unserved|unmet|rejected rides|denied rides|vacant taxis|actual supply|taxi supply|lost demand|private|home addresses|identit\w*|names of drivers|passenger names|personal details|exact gps|individual trips|driver ids?)\b",
+        r"\b(?:unserved|unmet|refus(?:e|ed|als?|ing)|turn(?:ed|ing)? down|(?:declined?|reject(?:ed)?|denied) (?:a |the |to )?(?:rides?|trips?|take|requests?|passengers?)|(?:rejected|denied|declined) by|cancel(?:ed|led|lations?)|no shows?|(?:booked|reserved) in advance|vacant taxis|actual supply|taxi supply|lost demand|private|home addresses|identit\w*|names of drivers|passenger names|personal details|gps (?:positions?|locations?|tracks?|coordinates?)|exact gps|individual trips|driver ids?)\b",
         "The public archive contains aggregate completed pickups. It cannot identify individuals, available taxis or unserved requests.",
     ),
     (
@@ -79,7 +79,7 @@ GUARD = (
         "The supported transport tools cover Yellow Taxi pickups and modeled driving routes. That mode has no verified result here.",
     ),
     (
-        r"\b(?:health advice|medical advice|diagnos\w*|safe to|safest|flood warning|earthquake|hazard warning|casualt\w*|crime|infection|death\w*|risk of dying|call an ambulance|ambulance response|emergency response)\b",
+        r"\b(?:wait(?:ing)? times?|emergency room|triage|health advice|medical advice|diagnos\w*|safe to|safest|flood warning|earthquake|hazard warning|casualt\w*|crime|infection|death\w*|risk of dying|call an ambulance|ambulance response|emergency response)\b",
         "This research application cannot provide safety guidance or emergency predictions.",
     ),
     (
@@ -138,7 +138,7 @@ def fleet(text: str) -> int | None:
 
 def limit(text: str) -> int | None:
     m = re.search(
-        r"\b(?:top|first|show|find|list|give me|pick|identify|recommend|closest|nearest|return) (?:me |the )?("
+        r"\b(?:top|first|show|find|list|shortlist|get|give me|pick|identify|recommend|closest|nearest|return) (?:me |the )?("
         + NUMBER
         + r")\b",
         text,
@@ -147,11 +147,12 @@ def limit(text: str) -> int | None:
         m = re.search(
             r"\b("
             + NUMBER
-            + r") (?:best |suitable |good |busiest |closest |possible |potential |new |candidate )?(?:locations?|sites?|places?|restaurants?|coffee shops?|cafes?|hospitals?|pharmacies|zones?|suggestions?|results?|candidates?)\b",
+            + r") (?:best |suitable |good |busiest |closest |possible |potential |new |candidate )?(?:pharmacy |hospital |restaurant |taxi |retail |delivery hub |charging )?(?:locations?|sites?|places?|restaurants?|coffee shops?|cafes?|hospitals?|pharmacies|zones?|suggestions?|results?|candidates?)\b",
             text,
         )
     if m and not re.match(
-        r" (?:additional |extra |more )?(?:" + COUNT + r"|minutes?|hours?)\b", text[m.end(1) :]
+        r" (?!taxi zones?\b)(?:additional |extra |more )?(?:" + COUNT + r"|minutes?|hours?)\b",
+        text[m.end(1) :],
     ):
         n = integer(m[1])
         if not 1 <= n <= 30:
@@ -189,24 +190,45 @@ def radius(text: str) -> float | None:
     return metres
 
 
+GLOSSARY = {
+    "ndvi": r"ndvi|normalized difference vegetation index",
+    "spatial": r"gi(?: star)?|getis ord|permutation test",
+    "sites": r"topsis|ahp|analytic hierarchy process",
+    "uncertainty": r"confidence intervals?|prediction intervals?|forecast intervals?|calibration",
+    "contributions": r"shap|tree ?shap|shapley values?",
+    "distance": r"geodesic distance|ellipsoidal distance",
+    "sql": r"read only|database access",
+    "observations": r"what counts as|retained pickups",
+    "overview": r"data sources|available datasets",
+}
+
+
+def definition(text: str) -> str | None:
+    """A glossary heading can disambiguate retrieval but cannot provide a value."""
+    text = re.sub(r"\bfor me\b", "", text)
+    question = r"^(?:(?:please |could you |would you |can you |tell me |help me )+)?(?:define|what|whats|how|explain|describe|understand|meaning|definition)\b"
+    if not re.search(question, text) or re.search(
+        r"\b(?:for|in|at|show|zones?|between|from|changed?|values?|compare|june|may)\b", text
+    ):
+        return None
+    topics = [
+        key for key, pattern in GLOSSARY.items() if re.search(r"\b(?:" + pattern + r")\b", text)
+    ]
+    if len(topics) > 1:
+        raise Decline("Choose one definition to explain at a time.", clarify=True)
+    return topics[0] if topics else None
+
+
 def classify(text: str, business: Business | None, previous: Intent | None) -> Intent | None:
     """Only choose among tools capable of supporting the requested quantity."""
 
     def has(pattern: str) -> bool:
         return bool(re.search(pattern, text))
 
-    if (
-        has(
-            r"^(?:please )?(?:define|what is|what are|what does|how do|how does|how is|how are|explain)\b"
-        )
-        and has(
-            r"\b(?:ndvi|gi star|topsis|ahp|confidence intervals?|prediction intervals?|forecast intervals?|calibration|shap|geodesic distance|read only|permutation test|data sources|what counts as)\b"
-        )
-        and not has(r"\b(?:for|in|at|show|zones?|between|from|changed?|values?|compare|june|may)\b")
-    ):
+    if definition(text):
         return Intent.HELP
     if has(
-        r"\b(?:vegetation|urban growth|urban expansion|land cover|built up|built area|sentinel|satellite|ndvi|forest cover|land use change)\b"
+        r"\b(?:vegetation|greenery|greenness|green cover|urban growth|urban expansion|land cover|built up|built area|sentinel|satellite|ndvi|forest cover|land use change)\b"
     ):
         return Intent.IMAGERY
     if has(r"\b(?:report|brief|briefing|summary report|write up)\b"):
@@ -216,7 +238,9 @@ def classify(text: str, business: Business | None, previous: Intent | None) -> I
     ) and not has(FORECAST):
         return Intent.REVIEWS
     if (
-        has(r"\b(?:route|driving|drive|directions|travel time|how long|journey|road distance)\b")
+        has(
+            r"\b(?:route|driving|drive|directions|travel time|how long|journey|road distance|by car|via car|by road|car journey)\b"
+        )
         and not business
     ):
         return Intent.ROUTE
