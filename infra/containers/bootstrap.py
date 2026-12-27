@@ -11,6 +11,7 @@ LENGTHS = {
     "owner/password": 32,
     "reader/password": 32,
     "broker/password": 32,
+    "metrics/token": 32,
     "objects/access": 9,
     "objects/secret": 24,
 }

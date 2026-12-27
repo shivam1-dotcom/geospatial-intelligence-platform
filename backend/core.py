@@ -28,6 +28,7 @@ class Access(BaseSettings):
     )
     viewer_key: SecretStr | None = None
     operator_key: SecretStr | None = None
+    metrics_key: SecretStr | None = None
     requests_minute: int = Field(default=360, ge=1, le=100000)
     require_auth: bool = False
 
@@ -36,13 +37,21 @@ class Access(BaseSettings):
         keys = [k.get_secret_value() for k in (self.viewer_key, self.operator_key) if k]
         if self.require_auth and not keys:
             raise ValueError("Configure a viewer or operator key when requiring auth")
+        if self.metrics_key:
+            keys.append(self.metrics_key.get_secret_value())
         if any(len(key) < 20 for key in keys) or len(set(keys)) != len(keys):
             raise ValueError("Use distinct high-entropy keys (at least 20 characters)")
         return self
 
     def role(self, request: Request) -> str | None:
         auth = request.headers.get("authorization", "")
-        return self.role_for(auth[7:] if auth[:7].lower() == "bearer " else "")
+        token = auth[7:] if auth[:7].lower() == "bearer " else ""
+        if request.scope["path"] == "/metrics" and self.metrics_key:
+            if hmac.compare_digest(token.encode(), self.metrics_key.get_secret_value().encode()):
+                return "metrics"
+            if not (self.operator_key or self.viewer_key):
+                return None
+        return self.role_for(token)
 
     def role_for(self, token: str) -> str | None:
         if not self.require_auth and not self.viewer_key and not self.operator_key:

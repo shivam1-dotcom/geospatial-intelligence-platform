@@ -1,0 +1,47 @@
+rule_files:
+  - /etc/prometheus/alerts.yml
+evaluation_interval: 15s
+
+tests:
+  - name: Reachable process with no successful worker cycle
+    interval: 15s
+    input_series:
+      - series: 'up{job="geomind-worker",instance="worker:9102"}'
+        values: '1+0x24'
+      - series: 'geomind_worker_last_poll_seconds{job="geomind-worker",instance="worker:9102"}'
+        values: '5+0x24'
+      - series: 'geomind_worker_lease_seconds{job="geomind-worker",instance="worker:9102"}'
+        values: '180+0x24'
+    alert_rule_test:
+      - alertname: GeoMindWorkerStalled
+        eval_time: 3m
+        exp_alerts: []
+      - alertname: GeoMindWorkerStalled
+        eval_time: 4m
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              job: geomind-worker
+              instance: worker:9102
+            exp_annotations:
+              summary: "No worker cycle completed within the job lease"
+              description: "Check Redis, bucket health and worker load. Confirm job status before retrying."
+  - name: Scrape failures followed by recovery
+    interval: 15s
+    input_series:
+      - series: 'up{job="geomind-api",instance="api:8000"}'
+        values: '0+0x5 1+0x8'
+    alert_rule_test:
+      - alertname: GeoMindUnreachable
+        eval_time: 1m
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              job: geomind-api
+              instance: api:8000
+            exp_annotations:
+              summary: "Prometheus could not reach geomind-api for a minute"
+              description: "Check container health, DNS, and the collector credential."
+      - alertname: GeoMindUnreachable
+        eval_time: 2m
+        exp_alerts: []

@@ -185,3 +185,7 @@ The [job service](docs/JOBS.md) validates a discriminated union of forecast, rep
 ### Replay response cache
 
 The application validates the complete frame before serializing it into a process-local cache. Each immutable data snapshot gets its own cache of up to 256 entries and 4 MiB of response bodies. The key identifies the issue, horizon and requested model. Authorization and rate limiting precede conditional GET handling. Statistics, demand and uncertainty can share the same bytes. The forecast endpoints still require a prediction. The response includes an ETag and `X-GeoMind-Cache`. Promotions, native inference, user queries and jobs are outside this cache.
+
+## Deployment boundary
+
+[Compose](infra/containers/README.md) publishes the nginx origin and MLflow on loopback. An isolated initializer creates independent owner, reader, queue, object and monitoring credentials. Migration is the only application task with the warehouse owner key. The API uses the read-only SQL connection. API and worker use the same immutable image with identical prediction contracts. The offline processes use DuckDB, SQLite and a local artifact folder. The networked deployment substitutes PostGIS, Redis and a private S3-compatible bucket. Optional [monitoring](infra/monitoring/README.md) uses a separate API credential with no user role in authenticated mode. Monitoring and experiment tracking are outside the request path.

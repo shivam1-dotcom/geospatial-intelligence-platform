@@ -1,0 +1,32 @@
+groups:
+  - name: geomind.availability
+    rules:
+      - alert: GeoMindUnreachable
+        expr: up{job=~"geomind-api|geomind-worker"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Prometheus could not reach {{ $labels.job }} for a minute"
+          description: "Check container health, DNS, and the collector credential."
+      - alert: GeoMindWorkerStalled
+        expr: time() - geomind_worker_last_poll_seconds{job="geomind-worker"} > geomind_worker_lease_seconds{job="geomind-worker"} + 10
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "No worker cycle completed within the job lease"
+          description: "Check Redis, bucket health and worker load. Confirm job status before retrying."
+      - alert: GeoMindServerErrors
+        expr: |
+          sum(increase(geomind_http_requests_total{job="geomind-api",code=~"5.."}[5m])) >= 3
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "Estimated server errors reached three in five minutes"
+          description: "Filter structured API logs by status and request ID."
+      - alert: GeoMindFailedJobs
+        expr: |
+          sum by (kind) (increase(geomind_jobs_total{job="geomind-worker",outcome="failed"}[5m])) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Failures recorded for {{ $labels.kind }} jobs"
+          description: "Review job receipts for incompatible constraints or exhausted retries."

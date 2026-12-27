@@ -96,6 +96,7 @@ def run(target: Literal["api", "worker"]) -> None:
     connect_services()
     if target == "api":
         os.environ["GEOMIND_ANALYTICS_DSN"] = reader_dsn()
+        os.environ["GEOMIND_METRICS_KEY"] = read("metrics/token")
         for role in ("viewer", "operator"):
             key = Path("/run/secrets") / role
             if key.is_file():

@@ -7,7 +7,7 @@ from functools import cached_property
 from pathlib import Path
 from typing import Annotated, Literal
 
-from prometheus_client import Counter, Histogram
+from prometheus_client import Counter, Gauge, Histogram
 from pydantic import BaseModel, ConfigDict, Field, RootModel, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -23,6 +23,8 @@ from .queue import Conflict, Job, Queue, RedisStore, SQLiteStore, Store
 LOG = logging.getLogger("geomind.work")
 COUNT = Counter("geomind_jobs", "Background job outcomes", ["kind", "outcome"])
 DURATION = Histogram("geomind_job_duration_seconds", "Analytical worker duration", ["kind"])
+POLL = Gauge("geomind_worker_last_poll_seconds", "Unix time of last successful worker cycle")
+LEASE = Gauge("geomind_worker_lease_seconds", "Duration of an analytical job lease")
 
 
 class JobSettings(BaseSettings):
@@ -213,12 +215,14 @@ class Runner:
         return True
 
     def serve(self, heartbeat: Path | None = None) -> None:
+        LEASE.set(self.options.lease_seconds)
         while not self.done.is_set():
             try:
                 self.wake.clear()
                 worked = self.once()
                 if heartbeat:
                     heartbeat.touch()
+                POLL.set_to_current_time()
                 if not worked:
                     self.wake.wait(1)
             except Exception as exc:

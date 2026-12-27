@@ -43,6 +43,7 @@ services:
       - reader-key:/run/geomind/reader
       - broker-key:/run/geomind/broker
       - storage-key:/run/geomind/objects
+      - metrics-key:/run/geomind/metrics
 
   warehouse:
     image: postgis/postgis:17-3.6-alpine@sha256:cd2ae468934722d6f61691198ab29d4d2fd94f3a8684bc3ee6f79459e374c1b0
@@ -132,6 +133,7 @@ services:
       - reader-key:/run/geomind/reader:ro
       - broker-key:/run/geomind/broker:ro
       - storage-key:/run/geomind/objects:ro
+      - metrics-key:/run/geomind/metrics:ro
     depends_on:
       migrate: {condition: service_completed_successfully}
       check-storage: {condition: service_completed_successfully}
@@ -197,8 +199,74 @@ services:
       start_period: 90s
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:5000/health',timeout=4)"]
 
+  prometheus:
+    profiles: [monitoring, prometheus, grafana]
+    image: prom/prometheus:latest@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+    command:
+      - --config.file=/etc/prometheus/geomind.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=3d
+      - --storage.tsdb.retention.size=192MB
+    logging: *limited
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    ports: ["127.0.0.1:${GEOMIND_PROMETHEUS_PORT:-9090}:9090"]
+    depends_on:
+      api: {condition: service_healthy}
+      worker: {condition: service_healthy}
+    volumes:
+      - ./infra/monitoring/prometheus.yml:/etc/prometheus/geomind.yml:ro
+      - ./infra/monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - metrics-key:/run/geomind/metrics:ro
+      - metrics-data:/prometheus
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/ready"]
+
+  grafana:
+    profiles: [monitoring, grafana]
+    image: grafana/grafana:latest@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
+    ports: ["127.0.0.1:${GEOMIND_GRAFANA_PORT:-3001}:3000"]
+    logging: *limited
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    environment:
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/geomind/health.json
+    depends_on:
+      prometheus: {condition: service_healthy}
+    volumes:
+      - ./infra/monitoring/health.json:/var/lib/geomind/health.json:ro
+      - ./infra/monitoring/datasources.yaml:/etc/grafana/provisioning/datasources/geomind.yaml:ro
+      - ./infra/monitoring/dashboards.yaml:/etc/grafana/provisioning/dashboards/geomind.yaml:ro
+    healthcheck:
+      <<: *health
+      start_period: 90s
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/health"]
+
+  tracing:
+    profiles: [monitoring, tracing]
+    image: jaegertracing/jaeger:latest@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e
+    ports: ["127.0.0.1:${GEOMIND_JAEGER_PORT:-16686}:16686"]
+    logging: *limited
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    environment:
+      GOMAXPROCS: "2"
+      GOMEMLIMIT: 160MiB
+
 volumes:
+  metrics-data:
   owner-key:
+  metrics-key:
   reader-key:
   broker-key:
   storage-key:

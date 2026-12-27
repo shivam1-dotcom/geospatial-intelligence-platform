@@ -323,3 +323,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Retested Windows with all eight CPU paths, including Polars and BallTree, in the small automatic benchmark. Zero failed checks. Six CUDA paths were unavailable there. [Compose](infra/containers/README.md) now packages the frontend, API, PostGIS, object store, queue, worker and tracking UI. The [deployment check](scripts/check_stack.py) passed end to end on the single-process Windows path.
 
 - [PostGIS recovery](infra/containers/README.md#back-up-and-rehearse-recovery) verified through the Compose warehouse. Migrations 001–004 and seeding succeeded on a clean database. A separate database restored from a custom archive reproduced the restricted daily and geometry views [byte for byte](reports/compose-restore.json).
+
+- Integrated a [local monitoring profile](infra/monitoring/README.md), worker completion timestamps and a distinct metrics credential. The collector path needs no job access. Added checks for the stored alerts, dashboard queries and correlation between an HTTP request and an exported trace.

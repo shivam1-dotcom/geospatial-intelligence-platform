@@ -102,3 +102,24 @@ def test_otlp_http_export_has_allowlisted_attributes_only(monkeypatch):
         assert not s.events
     for secret in (OP, "private-body", "private-state", "private-baggage", "73.98498765"):
         assert secret.encode() not in b"".join(packets)
+
+
+def test_dedicated_collector_token_cannot_authorize_api_or_socket():
+    token = "example-observer-token-11111"
+    metrics = {"Authorization": "Bearer " + token}
+    with pytest.raises(ValueError, match="viewer or operator"):
+        Access(metrics_key=SecretStr(token), require_auth=True)
+    with pytest.raises(ValueError, match="distinct"):
+        Access(metrics_key=SecretStr(OP), operator_key=SecretStr(OP))
+    access = Access(metrics_key=SecretStr(token), operator_key=SecretStr(OP))
+    assert access.role_for(token) is None
+    with TestClient(create_app(access=access)) as client:
+        assert client.get("/metrics").status_code == 401
+        assert client.get("/metrics", headers=metrics).status_code == 200
+        assert client.get("/metrics", headers=AUTH).status_code == 200
+        assert client.get("/api/v1/jobs", headers=metrics).status_code == 401
+        assert client.post("/api/v1/jobs", headers=metrics, json={}).status_code == 401
+    with TestClient(create_app(access=Access(metrics_key=SecretStr(token)))) as client:
+        assert client.get("/metrics").status_code == 401
+        assert client.get("/metrics", headers=metrics).status_code == 200
+        assert client.get("/api/v1/zones").status_code == 200
