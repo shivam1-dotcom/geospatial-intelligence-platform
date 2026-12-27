@@ -17,3 +17,5 @@ Use [release gates](ROADMAP.md) for scope, [progress](PROGRESS.md) for the imple
 | Independent extensions | In progress following the first end-to-end workflow |
 
 The mobility demo is local and historical. Fleet outcomes are simulations. No live or cloud deployment is implied by these checks.
+
+The independent [traffic experiment](models/traffic/README.md) and [historical archive](data/sample/traffic) are available at `/api/v1/traffic` with context, snapshot, shock and recorder endpoints.

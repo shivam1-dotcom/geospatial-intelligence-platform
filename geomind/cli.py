@@ -155,6 +155,17 @@ def traffic_study_command(
     emit({"id": result["id"], "output": output, "samples": result["samples"]})
 
 
+@app.command("publish-traffic")
+def publish_traffic_command(
+    study: Path = Path("reports/traffic-study.json"),
+    dest: Path = Path("data/sample/traffic"),
+) -> None:
+    """Verify DOT metrics, derive corridor profiles and publish offline replay data."""
+    from geomind.traffic.publish import publish
+
+    emit(publish(Settings(), study, dest))
+
+
 @data_app.command("weather")
 def weather_command(refresh: bool = False) -> None:
     """Acquire non-commercial historical IFS estimates from Open-Meteo for the NYC study."""

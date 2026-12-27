@@ -44,3 +44,16 @@ def write_json(path: Path, data: Any) -> None:
 
 def read_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def verify_bundle(root: Path, required: tuple[str, ...]) -> dict:
+    """Verify a content-addressed manifest against an explicit set of expected filenames."""
+    meta = read_json(root / "manifest.json")
+    if meta.get("id") != fingerprint({k: v for k, v in meta.items() if k != "id"}):
+        raise ValueError("Bundle manifest changed")
+    if set(meta.get("files", {})) != set(required):
+        raise ValueError("Unexpected bundle members")
+    for name in required:
+        if Path(name).name != name or checksum(root / name) != meta["files"][name]:
+            raise ValueError(f"Integrity check failed for {name}")
+    return meta

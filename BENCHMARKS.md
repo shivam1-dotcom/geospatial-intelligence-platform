@@ -44,3 +44,5 @@ The [example tour](examples/tour.json) has two active vehicles at distinct depot
 | Greedy insertion | 18.458 | 2,459 | 3,398 | 0 | 1.732 |
 
 The randomized route exceeded capacity at four stops and missed one service window. Only feasible proposals were eligible. The search budget and these four proposals do not certify global optimality or predict operational savings.
+
+- The second complete [DOT study](reports/traffic-study.json) took 141.49 seconds on the shared two-thread CPU configuration, including data verification, all fits, test inference and serialization. XGBoost with endpoint neighbours averaged 42.18 s absolute error versus 45.61 s for the previous quarter. Measurements cover 114,387 paired observations across 76 links on 16 dates.
