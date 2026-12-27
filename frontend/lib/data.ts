@@ -29,6 +29,7 @@ export type View =
   | "Fleet"
   | "Simulator"
   | "Routes"
+  | "Traffic"
   | "Models"
   | "Reports"
   | "Data"

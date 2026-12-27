@@ -23,3 +23,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - DOT quality checks cover polyline decoding, corroborated escape repair, coordinate mismatch, proximity weights, out-of-period perturbation, time bins, conflicting observations, duplicate handling, valid zeros and the spring clock gap. All five tests in `tests/test_dot.py` passed.
 
 - Four traffic learning tests and six replay tests passed on CPU. Checked causal lags, unchanging historical features and calibration under later perturbation, partial-neighbour support, training-only clustering, effect decay, both neural weight reloads, hourly coverage, hash failures, API validation and numerical agreement on all published sensor series. The only cross-run difference in scores was at most 5.83e-11 seconds in daily forest sums. The FastAPI test client emitted an upstream HTTPX deprecation warning.
+
+- `frontend/e2e/traffic.spec.ts` passed against the local production export with Chrome. Manually reviewed the [rendered screen](docs/screens/traffic.png) and the linked sensor's interval, model and geography.

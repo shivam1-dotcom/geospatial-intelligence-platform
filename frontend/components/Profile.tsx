@@ -1,0 +1,95 @@
+"use client";
+import { useState } from "react";
+import { fmt } from "@/lib/data";
+import { palette, type Values } from "@/lib/study";
+
+type Series = { name: string; values: Values; color?: string };
+export function Profile({
+  series,
+  labels,
+  unit,
+  aria,
+  seek,
+}: {
+  series: Series[];
+  labels: string[];
+  unit: string;
+  aria: string;
+  seek?: (i: number) => void;
+}) {
+  const [hover, inspect] = useState<number | null>(null);
+  const n = labels.length;
+  if (!n) return null;
+  const at = Math.max(0, Math.min(hover ?? n - 1, n - 1));
+  const all = series.flatMap((s) => s.values.map((v) => v ?? 0));
+  const max = Math.max(1, ...all),
+    min = Math.min(0, ...all);
+  const x = (i: number) => (n === 1 ? 150 : 4 + (292 * i) / (n - 1));
+  const y = (v: number) => 87 - (80 * (v - min)) / (max - min);
+  const path = (s: Values) =>
+    s
+      .map((v, i) =>
+        v == null ? "" : (s[i - 1] == null ? "M" : "L") + x(i).toFixed(1) + " " + y(v).toFixed(1),
+      )
+      .join(" ");
+  return (
+    <div className="profile">
+      <div className="row">
+        <span>
+          {labels[at]} · {unit}
+        </span>
+        <span>
+          {series.map((s, i) => (
+            <strong key={s.name} style={{ color: s.color || palette[i] }}>
+              {s.name} {fmt(s.values[at], 1)}{" "}
+            </strong>
+          ))}
+        </span>
+      </div>
+      <svg
+        width="100%"
+        viewBox="0 0 300 92"
+        role="img"
+        aria-label={aria}
+        style={{ cursor: seek ? "pointer" : "crosshair" }}
+        onPointerLeave={() => inspect(null)}
+        onPointerMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          inspect(Math.round(((e.clientX - rect.left) / rect.width) * (n - 1)));
+        }}
+        onClick={seek ? () => seek(at) : undefined}
+      >
+        {[7, 47, 87].map((pos) => (
+          <path key={pos} d={"M3 " + pos + "h294"} stroke="#304355" strokeDasharray="2 4" />
+        ))}
+        <path d={"M" + x(at) + " 2v89"} stroke="#637a91" />
+        {series.map((s, i) => (
+          <g key={s.name}>
+            <path
+              d={path(s.values)}
+              fill="none"
+              stroke={s.color || palette[i]}
+              strokeWidth={1.9}
+              strokeLinejoin="round"
+              strokeDasharray={i ? "4 3" : undefined}
+            />
+            {s.values[at] != null && (
+              <circle
+                cx={x(at)}
+                cy={y(s.values[at]!)}
+                r={3.7}
+                fill={s.color || palette[i]}
+                stroke="#0e1824"
+              />
+            )}
+          </g>
+        ))}
+      </svg>
+      <div className="row">
+        <span>{labels[0]}</span>
+        <span>{labels[Math.floor(n / 2)]}</span>
+        <span>{labels[n - 1]}</span>
+      </div>
+    </div>
+  );
+}

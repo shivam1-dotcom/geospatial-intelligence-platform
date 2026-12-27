@@ -127,9 +127,47 @@ export function MapOverlay({ layer, map }: { layer: Overlay; map: Engine }) {
               fill="none"
               opacity={r.primary ? 1 : 0.78}
             >
-              <polyline points={points} stroke="#071121" strokeWidth={r.primary ? 8 : 6} />
-              <polyline points={points} stroke={r.color} strokeWidth={r.primary ? 4.75 : 3} />
+              <polyline
+                points={points}
+                stroke={r.primary && r.pick ? "#f2ffff" : "#071121"}
+                strokeWidth={r.width ? r.width + 3 : r.primary ? 8 : 6}
+              />
+              <polyline
+                points={points}
+                stroke={r.color}
+                strokeWidth={r.width ?? (r.primary ? 4.75 : 3)}
+              />
+              {r.pick && (
+                <polyline
+                  points={points}
+                  className="hit-line"
+                  stroke="transparent"
+                  strokeWidth={12}
+                  onClick={r.pick}
+                >
+                  {r.title && <title>{r.title}</title>}
+                </polyline>
+              )}
             </g>
+          );
+        })}
+        {layer.dots?.map((dot, i) => {
+          const [cx, cy] = map.project(dot.point);
+          return (
+            <circle
+              key={"pt" + i}
+              cx={cx}
+              cy={cy}
+              r={dot.radius}
+              fill={dot.color}
+              fillOpacity={dot.selected ? 1 : 0.8}
+              stroke={dot.selected ? "white" : "#081422"}
+              strokeWidth={dot.selected ? 2.5 : 1}
+              className={dot.pick ? "can-pick" : undefined}
+              onClick={dot.pick}
+            >
+              {dot.title && <title>{dot.title}</title>}
+            </circle>
           );
         })}
       </svg>

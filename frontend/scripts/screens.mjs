@@ -17,6 +17,9 @@ try {
    await page.screenshot({path:path.join(dir,name+".png"),animations:"disabled"});
    console.log(name);
  };
+ const only=process.argv.slice(2);
+ const requested=(name)=>!only.length||only.includes(name);
+ if(requested("routes")){
  await click("Routes");
  await click("Find routes");
  await page.getByText("Best path").waitFor();
@@ -25,5 +28,12 @@ try {
  await click("Map reach");
  await page.getByText(/H3 cells/).waitFor();
  await save("reach");
+ }
+ if(requested("traffic")){
+ await click("Traffic");
+ await page.getByText(/test coverage/).first().waitFor();
+ await page.waitForTimeout(600);
+ await save("traffic");
+ }
  await page.close();
 } finally {await browser.close();}

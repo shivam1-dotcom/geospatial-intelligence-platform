@@ -3,7 +3,22 @@ import type { Focus } from "./data";
 import type { Point } from "./map";
 
 export type Pin = { point: Point; label: string; color: string; title?: string; pick?: () => void };
-export type Stroke = { geometry: LineString; color: string; primary?: boolean };
+export type Stroke = {
+  geometry: LineString;
+  color: string;
+  primary?: boolean;
+  title?: string;
+  pick?: () => void;
+  width?: number;
+};
+export type Dot = {
+  point: Point;
+  radius: number;
+  color: string;
+  title?: string;
+  pick?: () => void;
+  selected?: boolean;
+};
 export type Region = {
   geometry: Polygon | MultiPolygon;
   color: string;
@@ -17,6 +32,7 @@ export type Overlay = {
   legend?: [string, string][];
   pins?: Pin[];
   routes?: Stroke[];
+  dots?: Dot[];
   regions?: Region[];
   onPick?: (point: Point) => void;
   osm?: boolean;

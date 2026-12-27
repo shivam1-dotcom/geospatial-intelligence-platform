@@ -22,6 +22,7 @@ import {
   PanelRightOpen,
   RefreshCcw,
   Route,
+  TrafficCone,
   Search,
   Settings2,
   X,
@@ -48,6 +49,7 @@ import { Timing } from "@/components/Timeline";
 import { ForecastPanel } from "@/components/ForecastPanel";
 import { FleetPanel } from "@/components/FleetPanel";
 import { RoutePanel } from "@/components/RoutePanel";
+import { TrafficPanel } from "@/components/TrafficPanel";
 import { saveObject, type Overlay } from "@/lib/overlay";
 import { defaults, flowLines, type Controls, type Plan } from "@/lib/fleet";
 
@@ -56,6 +58,7 @@ const pages: [View, typeof LayoutDashboard][] = [
   ["Map explorer", MapIcon],
   ["Mobility", ChartNoAxesCombined],
   ["Forecast", TrendingUp],
+  ["Traffic", TrafficCone],
   ["Fleet", CarFront],
   ["Simulator", PlayCircle],
   ["Routes", Route],
@@ -65,6 +68,7 @@ const pages: [View, typeof LayoutDashboard][] = [
   ["Settings", Settings2],
 ];
 const layerList: Metric[] = ["actual", "arrivals", "balance", "hotspots"];
+const studyViews: View[] = ["Routes", "Traffic"];
 
 export default function App() {
   const [study, setStudy] = useState<Snapshot | null>(null);
@@ -143,7 +147,7 @@ function Workspace({ study }: { study: Snapshot }) {
   const [metric, setMetric] = useState<Metric>("actual");
   const [view, setView] = useState<View>("Overview");
   const [overlay, setOverlay] = useState<Overlay>();
-  const specialized = view === "Routes";
+  const specialized = studyViews.includes(view);
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
   const [showCity, setShowCity] = useState(false);
@@ -239,10 +243,10 @@ function Workspace({ study }: { study: Snapshot }) {
   }, [index, seek]);
   const go = (v: View) => {
     if (v !== view) setOverlay(undefined);
-    if (v === "Routes") {
+    if (studyViews.includes(v)) {
       setPlaying(false);
       setSelection([]);
-      if (v !== view) setFocus({ lon: -73.985, lat: 40.749, zoom: 13 });
+      if (v !== view) setFocus(v === "Routes" ? { lon: -73.985, lat: 40.749, zoom: 13 } : HOME);
     }
     setView(v);
     setExpanded(false);
@@ -540,7 +544,9 @@ function Workspace({ study }: { study: Snapshot }) {
         >
           {frame &&
             trend &&
-            (view === "Routes" ? (
+            (view === "Traffic" ? (
+              <TrafficPanel show={setOverlay} focus={setFocus} />
+            ) : view === "Routes" ? (
               <RoutePanel show={setOverlay} focus={setFocus} zones={zones} />
             ) : view === "Fleet" || view === "Simulator" ? (
               <FleetPanel
