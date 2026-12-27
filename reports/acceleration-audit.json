@@ -1,0 +1,40 @@
+{
+  "all_equivalent": false,
+  "engines": 14,
+  "gpu_pairs": 24,
+  "host": "1c03a021ea430aff8c527af062dcd77ba3774fd63103e036c0400a48b02fd9e4",
+  "ineligible": [
+    {
+      "base": "xgb-cpu",
+      "other": "xgb-cuda",
+      "size": 8192,
+      "task": "boost"
+    }
+  ],
+  "measurements": 42,
+  "pairs": 30,
+  "raw_checks": {
+    "nearest_ties": {
+      "104035": {
+        "exact": 0,
+        "min_gap_m": 0.0028247647405051013,
+        "within_mm": 0
+      },
+      "32768": {
+        "exact": 0,
+        "min_gap_m": 0.10944349543133673,
+        "within_mm": 0
+      },
+      "4096": {
+        "exact": 0,
+        "min_gap_m": 0.614919068611971,
+        "within_mm": 0
+      }
+    },
+    "recomputed_comparisons": 30,
+    "verified_outputs": 42
+  },
+  "receipt": "2432b74d49c955eb136cf556a297ea4587533c9e9c5cbf0c0a60224f61a2113c",
+  "spec": "2d5715ffca7e2991b8bbe124bad712b48460a77e9a555946f4dc2f44ad4fec31",
+  "warm_calls": 210
+}

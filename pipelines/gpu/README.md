@@ -36,3 +36,16 @@ Activate that virtual environment or use its Python executable directly. A small
 - Model samples are for timing and prediction consistency. The regular forecasting and deployment modules own operational accuracy and calibration.
 
 The [CuPy performance guide](https://docs.cupy.dev/en/stable/user_guide/performance.html) explains why explicit synchronization matters. The training implementations use [cuML Ridge](https://docs.nvidia.com/cuml/latest/api/generated/cuml.linear_model.Ridge/) and the [XGBoost histogram algorithm](https://xgboost.readthedocs.io/en/stable/gpu/). Torch fits start from the same seeded CPU initialization. The phase called compute includes any additional framework-managed transfers and training setup within a fit.
+
+## Reading the recorded run
+
+[Results and exclusions](../../BENCHMARKS.md#accelerator-study) accompany a [timing receipt](../../reports/acceleration.json) and its [array audit](../../reports/acceleration-audit.json). The recorded run collected every timing but failed one prediction gate. Leave its exit status visible. A successful audit means the result and its exclusion are internally consistent.
+
+```bash
+# Check hardware and code fingerprints, timing summaries, ratios and exclusions on CPU.
+python -m scripts.check_acceleration
+# After a fresh run, rebuild inputs, compare saved arrays, re-score labels and count near-ties.
+"$GPU_PYTHON" -m scripts.check_acceleration --source reports/acceleration.json --work runs/acceleration --output runs/acceleration/audit.json
+```
+
+Run the second command in the same locked environment that generated the arrays. The repository holds digests and measurements. The intermediate arrays stay with the operator.

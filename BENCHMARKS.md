@@ -151,3 +151,28 @@ Two tracked LightGBM fits, 80 and 120 rounds, met the [readiness gates](models/o
 | 29-30 | 3.523 | 88.95% | 76.54% | 121 | +1.342, insufficient dates |
 
 None of the nine sampled column distances reached 0.10. Yet three full weeks met the conditional error review rule, with a reversal of sign. Citywide thresholds alone missed local problems. In June 1-7, LaGuardia covered 66.96% of 672 forecasts. High zero frequency can make aggregate coverage look satisfactory. The windows are short, the intervals are exploratory and no causal explanation is implied. See [model operations](docs/OPERATIONS.md).
+
+## Accelerator study
+
+[Registered protocol](pipelines/gpu/PROTOCOL.md) · [All timings, memory and errors](reports/acceleration.json) · [Independent output checks](reports/acceleration-audit.json) · [How to run](pipelines/gpu/README.md)
+
+On 27 December 2026 the six NYC workloads ran from 16:47:02 to 17:00:05 UTC. All 14 engine processes used CPython 3.12.16 under WSL2, Core i5-12450H with a two-thread cap, 3.66 GiB RAM visible to Linux and a 4 GiB GeForce GTX 1650 (7.5, driver 610.91). These timings include host conversions, fit or index construction, synchronization and return of results to host memory. They exclude loading files and preparing shared arrays. The JSON separately records setup, worker wall time, first calls, range and all five warm repetitions for every size. Maximum sampled worker RSS was 1,221 MiB. Peak device-wide use was 1,533 MiB including other graphics users.
+
+Largest input of each kind, warm median milliseconds [minimum, maximum]. Ratio divides CPU time by GPU time. Numbers near 1 (within 5%) are similar under the protocol.
+
+| Work | CPU | CUDA | Ratio |
+|---|---:|---:|---:|
+| Group 4,594,084 rows | pandas 291.36 [188.83, 311.37] | cuDF 146.04 [126.41, 176.06] | 2.00 |
+| Same groups | Polars 271.92 [198.15, 338.70] | cuDF 146.04 [126.41, 176.06] | 1.86 |
+| Trailing sums, 17,468 frames | NumPy 425.63 [142.77, 1115.96] | CuPy 224.89 [100.05, 520.49] | 1.89 |
+| 104,035 junctions × 40 sites | NumPy 168.75 [146.99, 183.35] | CuPy 38.27 [32.54, 49.48] | 4.41 |
+| Same search | BallTree 114.02 [110.36, 122.12] | CuPy 38.27 [32.54, 49.48] | 2.98 |
+| Ridge, 262,144 rows | sklearn 36.88 [34.85, 39.44] | cuML 814.38 [809.14, 880.65] | 0.045 |
+| XGBoost, 262,144 rows | 1351.74 [1335.11, 2127.16] | 1103.10 [1049.23, 1138.39] | 1.23 |
+| PyTorch MLP, 262,144 rows | 2252.91 [1364.04, 2477.56] | 1615.58 [1501.50, 2150.99] | 1.39 |
+
+Grouped and rolling results matched exactly. Nearest sites agreed across all engines with no ties within 1 mm. The smallest separation between first and second place was 2.825 mm. At 32,768 junctions the 1,024, 4,096 and 8,192 point CUDA batches took median 60.97, 19.11 and 12.32 ms respectively, selecting 8,192 before the main measurements.
+
+Small groups and the 256-frame rolling case favored the CPU. The large rolling case had a median output phase of 144.66 ms and substantial timing variation. Ridge favored the CPU at every size. At 65,536 rows XGBoost favored CPU. Both smaller Torch fits were similar. The host was also running desktop, build and download tasks. With five repeats, overlapping ranges and no replication across hosts, treat ordering as descriptive. Do not infer service latency or a universal crossover.
+
+**One exclusion.** The audit reproduced all 30 pair checks from the 42 saved arrays. Six CPU comparisons and 23 of 24 CPU–GPU comparisons qualified. The 8,192-row XGBoost run moved MAE by −0.00856 pickup but mean absolute prediction difference was 0.30110, above the 0.25 limit. The largest individual change was 53.99. It has no reported speed ratio. The strict command exits 1 and records `complete=false` even though all timings were captured. Passing the average-error check at 262,144 rows still permits individual differences up to 26.71 pickups for XGBoost and 23.06 for the MLP. Do a separate calibration and serving validation before switching devices.

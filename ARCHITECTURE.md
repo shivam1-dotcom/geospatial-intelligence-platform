@@ -189,3 +189,7 @@ The application validates the complete frame before serializing it into a proces
 ## Deployment boundary
 
 [Compose](infra/containers/README.md) publishes the nginx origin and MLflow on loopback. An isolated initializer creates independent owner, reader, queue, object and monitoring credentials. Migration is the only application task with the warehouse owner key. The API uses the read-only SQL connection. API and worker use the same immutable image with identical prediction contracts. The offline processes use DuckDB, SQLite and a local artifact folder. The networked deployment substitutes PostGIS, Redis and a private S3-compatible bucket. Optional [monitoring](infra/monitoring/README.md) uses a separate API credential with no user role in authenticated mode. Monitoring and experiment tracking are outside the request path.
+
+### Hardware experiments
+
+[Isolated workers](pipelines/gpu/README.md) materialize identical host arrays, check device choice and return typed NumPy outputs. A separate [audit](scripts/check_acceleration.py) reconstructs inputs from the sample release, compares digests, recomputes error and suppresses ineligible timing ratios. Only the two JSON records are published. The production serving path needs no CUDA runtime.

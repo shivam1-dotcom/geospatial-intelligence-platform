@@ -23,7 +23,8 @@ Use [release gates](ROADMAP.md) for scope, [progress](PROGRESS.md) for the imple
 | Event processing | [Replay](docs/STREAMING.md) over HTTP and WebSockets, SQLite and Kafka recovery, two full-day reconciliations, desktop and phone checks |
 | Independent data pipelines | [Spark and Sedona](pipelines/spark/README.md), [incremental dbt](pipelines/dbt/README.md) and [Airflow release audit](pipelines/airflow/README.md) executed locally |
 | Model operations | [MLflow rehearsal](models/operations/README.md) and [serving checks](reports/rollout-parity.json) complete. [Zone-level monitoring](docs/screens/monitoring.png) and [native replay](docs/screens/registry.png) tested on the local service |
-| Deployment and hardware | In progress following the first end-to-end workflow |
+| Hardware | [Six workloads](BENCHMARKS.md#accelerator-study) measured on CPU and CUDA. One of 24 device comparisons disqualified for prediction divergence |
+| Deployment | [Local services](infra/containers/README.md) tested in stages. [Cloud infrastructure](infra/gcp/README.md) validated offline. No paid resources provisioned |
 
 The mobility demo is local and historical. Fleet outcomes are simulations. No live or cloud deployment is implied by these checks.
 
