@@ -159,6 +159,22 @@ def environment_terrain(output: Path = Path("reports/terrain.json")) -> None:
     emit(build(Settings().home, output))
 
 
+@environment_app.command("heat")
+def environment_heat(output: Path = Path("reports/heat.json")) -> None:
+    """Measure land cover, paired urban surface contrasts and gridded exposure."""
+    from geomind.environment.heat import build
+
+    emit(build(Settings().home, output))
+
+
+@environment_app.command("regress")
+def environment_regress(output: Path = Path("reports/spatial-error.json")) -> None:
+    """Fit tract spatial error models and check coefficients against PySAL."""
+    from geomind.environment.regression import run
+
+    emit(run(Settings().home, output))
+
+
 @satellite_app.command("download")
 def satellite_data(
     refresh: bool = False,

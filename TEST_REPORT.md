@@ -63,3 +63,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Parks · Four tests verified fragmented rings and interior holes, overlapping records, nested reweighting and a 144-tract comparison against direct geometry intersections. Confirmed that the published map includes Central Park, Prospect Park, Van Cortlandt Park and Flushing Meadows-Corona Park.
 
 - Terrain · Four tests passed for missing-cell arithmetic, conservation, ties, high/low score direction, shoreline distances, GeoTIFF metadata and AUC. Recomputed 512 direct source interpolations. Maximum storage and lookup error was below 0.000004 m. [Receipt](reports/terrain-check.json).
+
+- 52 environmental tests passed, including cloud and water masks, aligned blocks, maximum pair distance, sparse versus dense log determinants and agreement with PySAL. [Independent heat checks](reports/heat-check.json) sampled 128 tracts using explicit cell centre containment. All 1,152 distributions matched. Maximum absolute mean error over 811 nonempty cases was below 0.000002°C. Ruff and mypy passed.

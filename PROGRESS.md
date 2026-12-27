@@ -196,3 +196,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Resolved 1,946 park ways and 108 multipolygons. Verified nested area overlays and compared two residential masks and a 400 m integration approximation. [500 m green-space study](reports/parks.json).
 
 - Projected two USGS terrain grids over 864,138 land cells. Tested 512 direct source reads and shifted the boundary both ways. Checked [the terrain screen](reports/terrain.json) against the 78 continuously deployed locations by dates. Weak inland ranking, strong dependence on tidal site mix and no justification for an operational warning.
+
+- Paired 300 m built and vegetated blocks, counted support for three overpasses at three quality cutoffs and [checked the 2023 regression](reports/spatial-error.json) against PySAL. A separate point-in-polygon implementation matched all 1,152 tested histograms. The two spectral indices are strongly correlated and unstable when included together.

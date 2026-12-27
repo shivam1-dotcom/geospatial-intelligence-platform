@@ -41,7 +41,9 @@ deep = ["torch>=2.10,<2.13", "torch-geometric>=2.7,<3", "safetensors>=0.6,<1"]
 warehouse = ["psycopg[binary]>=3.2.5,<4", "sqlalchemy>=2.0.39,<2.2", "geoalchemy2>=0.17,<1", "alembic>=1.15,<2"]
 research = [
     "catboost>=1.2.8,<1.4",
+    "libpysal>=4.13,<5",
     "optuna>=4.5,<5",
+    "spreg>=1.8,<2",
     "statsmodels>=0.14.4,<0.16",
     "xgboost>=3.0,<4",
 ]

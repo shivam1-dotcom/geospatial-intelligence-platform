@@ -1,0 +1,9 @@
+{
+  "histograms_matched": 1152,
+  "maximum_mean_error_c": 1.8974478876998546e-06,
+  "n_tracts": 128,
+  "nonempty": 811,
+  "sampling": "Positive support in 2023 at 5 K",
+  "seed": 42,
+  "sha256": "39bfa3b5e42c43a2b77f715572e5f3a7c8613db5649dc32614a2826bce0c8ea0"
+}

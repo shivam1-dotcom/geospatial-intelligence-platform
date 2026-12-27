@@ -109,3 +109,37 @@ Compare sensor scores with 2024 recorded episodes at sites present for the entir
 **Decision** · Keep the [screen](../reports/terrain.json) exploratory. Most episodes came from tidal sites. Inland agreement was weak even when using a simpler low-elevation rank. The test cannot establish citywide predictive accuracy.
 
 The source editions differ in 5,530 overlapping land cells, with absolute discrepancies of 0.50 m at the median and 2.44 m at the 95th percentile. Moving the join by ±0.001° changed the tract mean by up to 2.91 points. The map exposes the largest change from either variant. The independent [bilinear check](../reports/terrain-check.json) verifies the computation against each selected source. It cannot establish the accuracy of the underlying heights.
+
+## Land surface heat
+
+Run these after the [imagery analysis](IMAGERY.md), Census preparation and terrain screen. Install the `raster` extra for the grid work and `research` for the regression.
+
+```sh
+geomind environment heat
+python -m scripts.check_heat
+geomind environment regress
+```
+
+**What the readings mean** · These are daytime Landsat surface temperatures in degrees Celsius. Thermal observations have roughly 100 m native support and are distributed on a 30 m grid. A roof, pavement or tree canopy can have a very different temperature from the surrounding air. The scenes differ in weather and visibility. Three snapshots cannot establish a warming trend or personal heat exposure.
+
+### Regional comparison
+
+The [design](../EXPERIMENTS.md#urban-surface-heat-protocol) pairs dense built and vegetated blocks within 3 km in the full 30.72 km image square, including land outside NYC. The trailing 120 m along the east and south edges do not form whole 300 m blocks. Require valid cloud, water and uncertainty masks. The table uses the main 4 K quality cutoff. The last column instead refers to the NYC land and ACS overlay, which covers only a portion of the thermal grid.
+
+| Overpass | Matched built blocks | Distinct vegetated blocks | Mean difference, °C | 2.5–97.5% resampling range | NYC population with support |
+|---|---:|---:|---:|---:|---:|
+| Sep 3, 2018 | 1,635 | 126 | +6.41 | 6.07 to 6.75 | 57.3% |
+| Sep 1, 2023 | 1,513 | 129 | +6.20 | 5.88 to 6.53 | 46.6% |
+| Sep 3, 2024 | 1,602 | 137 | +5.55 | 5.18 to 5.90 | 54.8% |
+
+Use 2023 optical and annual classes for the 2024 contrast. Resample 1.5 km groups of built blocks together over 1,000 draws. Reused comparisons, spatial dependence between groups, weather, land classification and sensor error limit interpretation of this range. The [3 to 5 K sensitivity runs](../reports/heat.json) matter. For 2023 the supported population varies from 10.2% to 63.7%, while the mean difference ranges from 5.84 to 6.20°C.
+
+**Scenario** · Distribute tract residents uniformly across all land cell centres. For each temperature bin multiply its fraction of all tract land by the ACS population estimate. Keep missing land unknown. In the 2023 scene, 166,121 modeled residents coincide with measured surfaces of 35°C or more, among 4.02 million with support. Adding 2°C uniformly to the observed grid raises the count to about 1.05 million. This operation simply moves the cutoff. It has no weather dynamics or health interpretation.
+
+### Why a spatial error model?
+
+A linear regression of mean temperature against NDVI, NDBI, log(1 + population density) and projected coordinates left geographically clustered errors. On 1,129 eligible tracts, Moran's I was 0.450. A spatial error fit with six neighbours reduced filtered residual I to −0.029 (499 permutations, descriptive p = 0.098). AIC fell from 3,415 to 2,897 on the same observations.
+
+Use standardized predictors, a symmetrized nearest-neighbour graph with row normalization and a Gaussian error u = λWu + ε. The graph has three components. The likelihood includes a sparse log determinant as in the [PySAL spatial error discussion](https://pysal.org/spreg/notebooks/15_ML_estimation_spatial_error.html). A separate [spreg.ML_Error](https://pysal.org/spreg/generated/spreg.ML_Error.html) fit on 200 sampled tracts with rebuilt weights agreed to better than 10⁻⁸ across all parameters. Reported standard errors condition on the estimated λ. Permutations after fitting are diagnostics and do not give exact tests of model validity.
+
+[Specification checks](../reports/spatial-error.json) show why individual coefficients call for caution. With both indices, 0.1 higher NDVI is associated with 1.23°C lower surface temperature, ranging from 1.15 to 1.25°C lower for four to eight neighbours. Adding mean tract elevation changes this to 1.16°C lower. NDVI and NDBI correlate at −0.971. Removing NDVI flips the NDBI coefficient from −0.56 to +1.71°C per 0.1. Avoid using these unstable associations as intervention effects.

@@ -1,0 +1,322 @@
+{
+  "archive": "8405d1af89f0fdf8",
+  "census": "bf0ef4ebd2fe44df",
+  "cover_id": "0ee1af4bb1513420",
+  "dates": {
+    "2018": "2018-09-03",
+    "2023": "2023-09-01",
+    "2024": "2024-09-03"
+  },
+  "grids": {
+    "20": {
+      "cells": 1944234,
+      "empty_population": 0.0,
+      "empty_tracts": 0,
+      "land_km2": 777.6936,
+      "p01_p50_p99_area_ratio": [
+        0.9858376946589343,
+        0.9999888646528031,
+        1.0136712315913
+      ],
+      "relative_area_error": -2.9171797437554936e-05,
+      "tracts": 2324
+    },
+    "30": {
+      "cells": 864138,
+      "empty_population": 0.0,
+      "empty_tracts": 0,
+      "land_km2": 777.7242,
+      "p01_p50_p99_area_ratio": [
+        0.976376659468376,
+        1.000018133005812,
+        1.0273927963946545
+      ],
+      "relative_area_error": 1.0174170361310075e-05,
+      "tracts": 2324
+    }
+  },
+  "heat_sha256": "39bfa3b5e42c43a2b77f715572e5f3a7c8613db5649dc32614a2826bce0c8ea0",
+  "notice": "Surface snapshots at the satellite overpass, not air temperature. Exposure assumes uniform tract residents. Missing land has unknown temperature. Urban blocks use nearby vegetated comparisons with replacement. The 2024 scene uses 2023 land context.",
+  "optical": {
+    "2018": {
+      "annual_reference_fraction_of_supported": 0.06736083813985576,
+      "land_cells": 1128941,
+      "median_ndvi": 0.21899999678134918,
+      "vegetation_cells": 107081,
+      "vegetation_fraction": 0.09485083808631274
+    },
+    "2023": {
+      "annual_reference_fraction_of_supported": 0.06784162390977724,
+      "land_cells": 1129938,
+      "median_ndvi": 0.21959999203681946,
+      "vegetation_cells": 90989,
+      "vegetation_fraction": 0.08052565715995037
+    }
+  },
+  "primary": 4,
+  "qa": [
+    3,
+    4,
+    5
+  ],
+  "seconds": 4.586230999997497,
+  "thermal": {
+    "2018_3": {
+      "at_least_35_c": 1215116.8924350413,
+      "at_least_35_c_after_uniform_2_c": 1215221.483590641,
+      "cells": 87783,
+      "context": 2018,
+      "contrast": {
+        "donors": 28,
+        "green": 103,
+        "matched": 295,
+        "mean_difference_c": 6.501090706517596,
+        "median_difference_c": 6.771899999999995,
+        "median_distance_m": 1341.640786499874,
+        "origin_groups": 51,
+        "q025_q975_by_origin_group": [
+          5.804815230009406,
+          7.25192758319053
+        ],
+        "urban": 462,
+        "urban_mean_c": 41.978082334038106,
+        "vegetated_mean_c": 35.47699162752051
+      },
+      "mean_c": 40.65611075037308,
+      "missing_population": 7407242.235510669,
+      "population_fraction": 0.14093701541442044,
+      "qa_cap_k": 3,
+      "supported_population": 1215224.7644893315,
+      "year": 2018
+    },
+    "2018_4": {
+      "at_least_35_c": 4914920.4283507345,
+      "at_least_35_c_after_uniform_2_c": 4931987.024553133,
+      "cells": 350642,
+      "context": 2018,
+      "contrast": {
+        "donors": 126,
+        "green": 280,
+        "matched": 1635,
+        "mean_difference_c": 6.4115102414211975,
+        "median_difference_c": 6.031568686868688,
+        "median_distance_m": 1500.0,
+        "origin_groups": 242,
+        "q025_q975_by_origin_group": [
+          6.070190791672229,
+          6.752571527910282
+        ],
+        "urban": 1968,
+        "urban_mean_c": 42.07513992220302,
+        "vegetated_mean_c": 35.663629680781824
+      },
+      "mean_c": 40.15278543357613,
+      "missing_population": 3685446.6023763204,
+      "population_fraction": 0.5725763169199348,
+      "qa_cap_k": 4,
+      "supported_population": 4937020.39762368,
+      "year": 2018
+    },
+    "2018_5": {
+      "at_least_35_c": 6244153.908370383,
+      "at_least_35_c_after_uniform_2_c": 6284630.911768958,
+      "cells": 461315,
+      "context": 2018,
+      "contrast": {
+        "donors": 166,
+        "green": 381,
+        "matched": 2069,
+        "mean_difference_c": 6.687313606944588,
+        "median_difference_c": 6.43813673469387,
+        "median_distance_m": 1500.0,
+        "origin_groups": 283,
+        "q025_q975_by_origin_group": [
+          6.391328066229731,
+          6.9975440150830535
+        ],
+        "urban": 2568,
+        "urban_mean_c": 42.073592366764,
+        "vegetated_mean_c": 35.38627875981942
+      },
+      "mean_c": 39.91240456087488,
+      "missing_population": 2319991.098760085,
+      "population_fraction": 0.7309365059025352,
+      "qa_cap_k": 5,
+      "supported_population": 6302475.901239915,
+      "year": 2018
+    },
+    "2023_3": {
+      "at_least_35_c": 72899.58538059355,
+      "at_least_35_c_after_uniform_2_c": 421589.8978019315,
+      "cells": 87593,
+      "context": 2023,
+      "contrast": {
+        "donors": 42,
+        "green": 104,
+        "matched": 427,
+        "mean_difference_c": 5.844881457397601,
+        "median_difference_c": 5.541147474747476,
+        "median_distance_m": 1697.0562748477141,
+        "origin_groups": 90,
+        "q025_q975_by_origin_group": [
+          5.100941631136768,
+          6.678685412066339
+        ],
+        "urban": 587,
+        "urban_mean_c": 35.163092894568265,
+        "vegetated_mean_c": 29.318211437170667
+      },
+      "mean_c": 32.967476282351335,
+      "missing_population": 7746130.825602632,
+      "population_fraction": 0.10163404213635933,
+      "qa_cap_k": 3,
+      "supported_population": 876336.1743973679,
+      "year": 2023
+    },
+    "2023_4": {
+      "at_least_35_c": 166120.54152185962,
+      "at_least_35_c_after_uniform_2_c": 1048593.0088849023,
+      "cells": 342326,
+      "context": 2023,
+      "contrast": {
+        "donors": 129,
+        "green": 338,
+        "matched": 1513,
+        "mean_difference_c": 6.198849324806545,
+        "median_difference_c": 5.8903999999999925,
+        "median_distance_m": 1529.7058540778353,
+        "origin_groups": 240,
+        "q025_q975_by_origin_group": [
+          5.883050096651396,
+          6.525113313829502
+        ],
+        "urban": 1943,
+        "urban_mean_c": 34.2735964981489,
+        "vegetated_mean_c": 28.074747173342352
+      },
+      "mean_c": 31.816661749326666,
+      "missing_population": 4603780.9854745185,
+      "population_fraction": 0.4660714867943805,
+      "qa_cap_k": 4,
+      "supported_population": 4018686.0145254815,
+      "year": 2023
+    },
+    "2023_5": {
+      "at_least_35_c": 186845.76084582394,
+      "at_least_35_c_after_uniform_2_c": 1196398.4482221866,
+      "cells": 437244,
+      "context": 2023,
+      "contrast": {
+        "donors": 158,
+        "green": 396,
+        "matched": 1919,
+        "mean_difference_c": 6.092463630803545,
+        "median_difference_c": 5.856099999999998,
+        "median_distance_m": 1529.7058540778353,
+        "origin_groups": 275,
+        "q025_q975_by_origin_group": [
+          5.80700982458779,
+          6.3861530156576
+        ],
+        "urban": 2417,
+        "urban_mean_c": 33.8567936829262,
+        "vegetated_mean_c": 27.764330052122666
+      },
+      "mean_c": 31.561105218139073,
+      "missing_population": 3129944.1310005756,
+      "population_fraction": 0.6370013209675867,
+      "qa_cap_k": 5,
+      "supported_population": 5492522.868999424,
+      "year": 2023
+    },
+    "2024_3": {
+      "at_least_35_c": 12529.326064817862,
+      "at_least_35_c_after_uniform_2_c": 199265.1893469274,
+      "cells": 112687,
+      "context": 2023,
+      "contrast": {
+        "donors": 45,
+        "green": 107,
+        "matched": 437,
+        "mean_difference_c": 5.713863239215241,
+        "median_difference_c": 5.748820202020202,
+        "median_distance_m": 1697.0562748477141,
+        "origin_groups": 99,
+        "q025_q975_by_origin_group": [
+          5.067176235114314,
+          6.3669018382198646
+        ],
+        "urban": 609,
+        "urban_mean_c": 33.529681561561134,
+        "vegetated_mean_c": 27.815818322345898
+      },
+      "mean_c": 31.67700968168467,
+      "missing_population": 7505825.357026577,
+      "population_fraction": 0.12950373054178385,
+      "qa_cap_k": 3,
+      "supported_population": 1116641.6429734235,
+      "year": 2024
+    },
+    "2024_4": {
+      "at_least_35_c": 43490.69164833633,
+      "at_least_35_c_after_uniform_2_c": 482625.0243657768,
+      "cells": 386111,
+      "context": 2023,
+      "contrast": {
+        "donors": 137,
+        "green": 351,
+        "matched": 1602,
+        "mean_difference_c": 5.551831471929633,
+        "median_difference_c": 5.3030576675257795,
+        "median_distance_m": 1529.7058540778353,
+        "origin_groups": 247,
+        "q025_q975_by_origin_group": [
+          5.176059925501758,
+          5.8960145030312185
+        ],
+        "urban": 2115,
+        "urban_mean_c": 32.85974806206268,
+        "vegetated_mean_c": 27.307916590133043
+      },
+      "mean_c": 30.890890650616015,
+      "missing_population": 3894888.5396703314,
+      "population_fraction": 0.5482860601646453,
+      "qa_cap_k": 4,
+      "supported_population": 4727578.460329669,
+      "year": 2024
+    },
+    "2024_5": {
+      "at_least_35_c": 49088.816936273346,
+      "at_least_35_c_after_uniform_2_c": 530942.2304483964,
+      "cells": 458884,
+      "context": 2023,
+      "contrast": {
+        "donors": 163,
+        "green": 398,
+        "matched": 1988,
+        "mean_difference_c": 5.465773049738344,
+        "median_difference_c": 5.254024271079597,
+        "median_distance_m": 1529.7058540778353,
+        "origin_groups": 277,
+        "q025_q975_by_origin_group": [
+          5.175539069087991,
+          5.779526812510349
+        ],
+        "urban": 2517,
+        "urban_mean_c": 32.56529931375174,
+        "vegetated_mean_c": 27.099526264013402
+      },
+      "mean_c": 30.7074295464649,
+      "missing_population": 2699676.0286600813,
+      "population_fraction": 0.6869021326889299,
+      "qa_cap_k": 5,
+      "supported_population": 5922790.971339919,
+      "year": 2024
+    }
+  },
+  "years": [
+    2018,
+    2023,
+    2024
+  ]
+}

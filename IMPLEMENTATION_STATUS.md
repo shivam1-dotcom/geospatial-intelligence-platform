@@ -17,6 +17,7 @@ Use [release gates](ROADMAP.md) for scope, [progress](PROGRESS.md) for the imple
 | Traffic intelligence | Historical speed archive, June test, shock analysis and [sparse road matching](docs/ROUTING.md) |
 | Location and infrastructure | ACS land overlay, public PLUTO screening, eight adjustable profiles, exact one-to-three facility optimization and [sensitivity study](reports/site-study.json) |
 | Regional imagery | [Optical and thermal workflows](docs/IMAGERY.md), five model fits, four change methods, paired inspection and 30 image layers |
+| Urban environment | [Air and precipitation experiments](models/environment/README.md), terrain screen, green-space buffers, thermal contrasts and [spatial regression](docs/ENVIRONMENT.md) executed on real observations |
 | Independent extensions | In progress following the first end-to-end workflow |
 
 The mobility demo is local and historical. Fleet outcomes are simulations. No live or cloud deployment is implied by these checks.
