@@ -189,6 +189,14 @@ def street_extract(force: bool = False) -> None:
     emit(extract(Settings(), force))
 
 
+@spatial_app.command("build-streets")
+def compile_streets(output: Path = Path("data/sample/osm-nyc")) -> None:
+    """Compile a directed offline motorcar graph with turn restrictions."""
+    from geomind.transport.network import build
+
+    emit(build(Settings().home / "silver" / "osm", output))
+
+
 @spatial_app.command("build-graph")
 def graph_command(profile: str | None = None, top_k: int = typer.Option(8, min=1, max=100)) -> None:
     """Build static, directed and time-varying graphs from the training prefix."""

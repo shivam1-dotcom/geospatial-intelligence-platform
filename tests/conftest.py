@@ -30,3 +30,49 @@ def panel() -> Panel:
         .astype("float32")
     )
     return Panel(times, zones, values, values.copy(), study, "toy")
+
+
+@pytest.fixture
+def streets(tmp_path):
+    """Small directed fixture with a bend, an access barrier and two types of turn rules."""
+    import gzip
+    import json
+
+    from geomind.ingestion.osm import SHA256
+    from geomind.io import checksum, write_json
+    from geomind.transport.network import Network, build
+
+    pts = [(0, 0), (2, 0), (4, 0), (0, 2), (2, 2), (4, 2), (1, 1), (6, 2), (4, 4), (8, 2)]
+
+    def point(i):
+        x, y = pts[i]
+        return [i, -739900000 + x * 5000, 407500000 + y * 5000]
+
+    with gzip.open(tmp_path / "ways.jsonl.gz", "wt") as file:
+        for k, kind, v, dir_, indices in [
+            (11, "primary", 10, 0, [0, 6, 1]),
+            (12, "primary", 10, 0, [1, 2]),
+            (13, "residential", 32, 0, [0, 3]),
+            (14, "motorway", 72, 1, [3, 4, 5]),
+            (15, "residential", 32, 0, [5, 2]),
+            (16, "primary", 28, 0, [1, 4]),
+            (17, "service", 12, -1, [7, 5]),
+            (18, "primary", 40, 0, [5, 8]),
+            (19, "primary", 35, 0, [7, 9]),
+        ]:
+            file.write(
+                json.dumps([k, kind, dir_, v, "Street " + str(k), [point(i) for i in indices]])
+                + "\n"
+            )
+    (tmp_path / "controls.jsonl").write_text(
+        '[ "turn",11,1,16,"no_left_turn"]\n["turn",14,5,15,"only_right_turn"]\n["barrier",8]\n'
+    )
+    write_json(
+        tmp_path / "extract.json",
+        {
+            "source": SHA256,
+            "files": {k: checksum(tmp_path / k) for k in ("ways.jsonl.gz", "controls.jsonl")},
+        },
+    )
+    build(tmp_path, tmp_path)
+    return Network(tmp_path)

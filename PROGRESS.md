@@ -113,3 +113,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 
 - Inspected the actual New York Geofabrik PBF, verified header, extent, SHA-256, node/way coordinates, access tags and relation roles. Added pinned acquisition and local import with a copy isolated from later edits. Cache reuse passed. Kept OSM derivatives separately attributed.
 - Six acquisition and extraction tests passed. A tiny deterministic OSM file checks node IDs and E7 coordinates, one-way handling, building summaries, a hospital marker and a turn relation. Started the statewide extract with a disk-backed location cache.
+
+- Compiled compact directed arrays, one copy of each physical shape, ordered forbidden turns, junction snapping and scenario costs. Tested Dijkstra, A* and bidirectional Dijkstra on all ordered junction pairs in a directed fixture with disconnected components. Three algorithms × 64 pairs × two objectives × four scenarios agreed with NetworkX, including unreachable cases. Seven road and extraction tests passed.

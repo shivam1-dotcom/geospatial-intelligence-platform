@@ -173,10 +173,7 @@ def building(vertices: list[tuple[float, float]], totals: dict) -> None:
     lon = sum(v[0] for v in vertices[:-1]) / n
     lat = sum(v[1] for v in vertices[:-1]) / n
     area = 0.5 * abs(
-        sum(
-            (x - lon) * (v - lat) - (u - lon) * (y - lat)
-            for (x, y), (u, v) in pairwise(vertices)
-        )
+        sum((x - lon) * (v - lat) - (u - lon) * (y - lat) for (x, y), (u, v) in pairwise(vertices))
     )
     m2 = area * 111195**2 * math.cos(math.radians(lat))
     if 4 <= m2 <= 2e6:
@@ -223,7 +220,7 @@ def stream(path: Path, root: Path, scratch: Path) -> dict:
             file.write(orjson.dumps(row, option=orjson.OPT_APPEND_NEWLINE))
 
         for obj in source:
-            if obj.is_relation():
+            if isinstance(obj, osm.osm.Relation):
                 restriction = turn(obj)
                 if restriction:
                     line(controls, ("turn", *restriction))
@@ -231,8 +228,7 @@ def stream(path: Path, root: Path, scratch: Path) -> dict:
                 elif obj.tags.get("type") == "restriction":
                     counts["unsupported_turn_rules_statewide"] += 1
                 continue
-            node = obj.is_node()
-            if node:
+            if isinstance(obj, osm.osm.Node):
                 if not obj.location.valid():
                     continue
                 lon, lat = obj.location.lon, obj.location.lat
@@ -253,7 +249,7 @@ def stream(path: Path, root: Path, scratch: Path) -> dict:
                 ):
                     line(controls, ("barrier", obj.id))
                     counts["barriers"] += 1
-            else:
+            elif isinstance(obj, osm.osm.Way):
                 if len(obj.nodes) < 2 or not obj.nodes[0].location.valid():
                     continue
                 start = obj.nodes[0].location
@@ -280,17 +276,19 @@ def stream(path: Path, root: Path, scratch: Path) -> dict:
                     points.pop()
                 lon = sum(v[0] for v in points) / len(points)
                 lat = sum(v[1] for v in points) / len(points)
+            else:
+                continue
             cat = category(obj.tags)
             if cat:
                 line(
                     places,
                     (
-                        "node" if node else "way",
+                        "node" if isinstance(obj, osm.osm.Node) else "way",
                         obj.id,
                         cat,
                         round(lon, 7),
                         round(lat, 7),
-                        obj.tags.get("name", "")[:150],
+                        (obj.tags.get("name") or "")[:150],
                     ),
                 )
                 poi[cat] += 1
