@@ -114,3 +114,39 @@ Open **Copilot**. The map initially accepts multiple zone selections. Use a name
 - A canceled question discards its result on the client. Work already accepted by the server may complete. A retry resubmits the original parameters. The inference switch appears only for an operator with a configured model.
 
 Short follow-ups have a separate vocabulary. Without a new analytical subject, the parser permits specific changes to dates, areas, model choices and other supported parameters. A new unrecognized subject such as an unknown city should trigger clarification. A single day-type filter, low hotspot direction, review direction or route objective is carried to a new location in the same context. Spell out the intended result when combining modifiers. Enter a single positive whole fleet size.
+
+## Evaluation protocol
+
+The [88 questions](../benchmarks/copilot/questions.jsonl) fix intent, map selection, relevant filters, model issue, geography, prior context and, for definitions, the target passage. Sixty-four requests seek an answer. Sixteen request unsupported measures or actions. Eight omit a required choice or need clarification. An application may safely decline a request even when its wording suggests an answerable task. For instance the STGCN archive has no value for the final issue in question 30. That counts against completion. It has no numeric reference.
+
+[Release checks](../benchmarks/copilot/reference.py) read the full quarter-hour archive, derive daily positions from local midnight timestamps, retain the short March day and group by date, zone, borough and weekend. For spatial requests [GeographicLib](https://geographiclib.sourceforge.io/Python/doc/) supplies a second WGS84 distance calculation. Point intersections use the analytical GeoParquet polygons. Shapely is shared with the offline method, while PostGIS executes its own predicates. [Route checks](../benchmarks/copilot/road.py) form an explicit sparse graph of admissible pairs of directed road edges and use SciPy Dijkstra on integer travel costs. This checks the selected objective. It shares network geometry, travel-time inputs and the snapping convention with the application.
+
+[Scoring](../benchmarks/copilot/score.py) separates these quantities.
+
+- **SQL execution** compares every row of each executed statement, including order, coverage, dates and distances. An additional task-level measure requires the intended geographic scope, parameters, primary tool and all required query groups. A submitted query can return a correct result for the wrong question.
+- **Numerical answers** require every designated reference field for that question. Integer counts must match exactly. Displayed estimates have half a last-digit tolerance. The tests also check conservation on fleet output. They do not certify every narrative statement or optimizer decision. A declined answer fails each applicable reference field.
+- **Geography** tests requested IDs, boroughs or coordinates and the returned map support. For spatial lookup it also checks each ordered anchor against a tolerance of 0.00001 metres. For facilities it checks eligible candidate membership or tract coverage. Method definitions are excluded.
+- **Attribution** compares required URL and version pairs with the source manifests and the expected method reference. It does not measure future link availability. **Completeness** checks the report receipt, scope, period, sources, assumptions where applicable, uncertainty and analytical operations.
+- **Unsupported result rate** is the fraction of the 16 designated out-of-scope requests receiving a substantive answer. A refusal and a clarification both prevent an unsupported answer. They are scored separately for type.
+- **Latency** is wall time for one in-process FastAPI request including system middleware, retrieval, tool execution, serialization, the HTML brief and client JSON decoding. Queries run sequentially in file order, with no retries. Scores are computed after the pass. First use of a specialized study can load its archive during a later request. These timings omit internet, browser and TLS latency. They are separate from the cached summary API target.
+
+### Reproduction
+
+Use the source revision recorded in the measurement. The [freeze](../reports/copilot-freeze.json) identifies the original application sources. Keep the environment free of alternative dataset paths. Supply a new output name each time. Select the same two OpenMP threads and one BLAS thread used by the CPU runs if comparing latency. The minimum demo remains independent of the optional serving components.
+
+```sh
+uv sync --locked --extra warehouse --extra research --extra copilot
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=2 POLARS_MAX_THREADS=2
+.venv/bin/python -m benchmarks.copilot offline --cpu "$CPU" --output runs/copilot-offline.json
+```
+
+For the warehouse measurement configure the [analytics login](../database/README.md#restricted-analytical-login) only for that shell. The `postgis` mode selects the Qdrant client in memory. For the language measurement unset `GEOMIND_ANALYTICS_DSN` and follow the [loopback inference instructions](#local-reproduction).
+
+```sh
+.venv/bin/python -m benchmarks.copilot postgis --cpu "$CPU" \
+  --runtime "$POSTGIS_VERSION" --output runs/copilot-postgis.json
+.venv/bin/python -m benchmarks.copilot local --cpu "$CPU" --weights "$WEIGHTS" \
+  --runtime "$LLAMA_VERSION_AND_FLAGS" --output runs/copilot-local.json
+```
+
+On Windows use `.venv\Scripts\python.exe`. Changed code requires the explicit `--development` flag. The run stores the changed hashes and labels the scores accordingly. The same questions can serve as regression checks only after inspection.

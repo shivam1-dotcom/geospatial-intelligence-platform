@@ -91,3 +91,7 @@ Eleven replay, scenario and report tests passed with the two research challenger
 ### Copilot console
 
 The production static build passed TypeScript validation. Chrome exercised selecting a forecast zone, generating a neighbourhood report, changing only its period, matching the printable report and JSON, changing views, restoring history and clearing chat. A separate path checked failed configuration and request retries, cancellation, refusals, editable text and a citation-backed definition. A 390 × 844 viewport exercised the access field, map return and satellite divider. The first cancellation run caught the submit button taking over a cancel click. Distinct button identities and explicit default prevention passed the delayed-response test. Run `npm test -- e2e/copilot.spec.ts` from `frontend` against the running demo.
+
+### Analytical benchmark
+
+The first 88-case run revealed two inaccurate SQL equality flags for augmented comparison rows. Added a raw-row copy and mutation test. The corrected frozen evaluations passed 47/47 statement checks in each of three environments. See [accuracy and failure details](BENCHMARKS.md#geomind-copilot). All 26 dedicated warehouse integration checks passed against PostgreSQL 17.12 and PostGIS 3.7 using separate loader and restricted reader credentials. The benchmark separately covers calendar counts, candidate selection, actual and perturbed metadata, and sparse route costs.

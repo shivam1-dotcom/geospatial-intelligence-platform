@@ -1,0 +1,4087 @@
+{
+  "changes": {},
+  "cpu": "Intel Core i5-12450H",
+  "evaluator": "One FastAPI test client, first request separate, issue 14660, HTML included, SQL captured in memory, scoring after measurement",
+  "implementation": "f4f7df4d0a332c3f",
+  "logical_cores": 12,
+  "mode": "postgis",
+  "os": "Windows-11-10.0.22631-SP0",
+  "packages": {
+    "duckdb": "1.5.6",
+    "fastapi": "0.168.5",
+    "geographiclib": "2.1",
+    "httpx": "0.28.1",
+    "numpy": "2.4.6",
+    "psycopg": "3.3.11",
+    "pyarrow": "24.0.0",
+    "pyproj": "3.8.0",
+    "qdrant-client": "1.21.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0"
+  },
+  "phase": "frozen",
+  "physical_memory": 8241954816,
+  "python": "3.13.4",
+  "question_sha256": "a2bfa6a03169f214a4fcaaba41f6c88e3d0e67b7efc2c65f554cef24eee462a7",
+  "records": [
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "statistics",
+      "id": "q01",
+      "missing_tools": [],
+      "ms": 3927.59,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Pickup total",
+          "target": 89936,
+          "tolerance": 0.0,
+          "value": 89936.0
+        },
+        {
+          "correct": true,
+          "label": "Daily mean",
+          "target": 89936.0,
+          "tolerance": 0.05,
+          "value": 89936.0
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 1,
+          "tolerance": 0.0,
+          "value": 1.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "statistics",
+      "primary": "get_zone_statistics",
+      "proposal": null,
+      "receipt": "8c632b98717e033a",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "total",
+          "rows": 1
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 69
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "statistics",
+      "id": "q02",
+      "missing_tools": [],
+      "ms": 596.02,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Pickup total",
+          "target": 87394,
+          "tolerance": 0.0,
+          "value": 87394.0
+        },
+        {
+          "correct": true,
+          "label": "Daily mean",
+          "target": 3013.5862068965516,
+          "tolerance": 0.05,
+          "value": 3013.5862068965516
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 29,
+          "tolerance": 0.0,
+          "value": 29.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "statistics",
+      "primary": "get_zone_statistics",
+      "proposal": null,
+      "receipt": "14d7044b7a405efd",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "total",
+          "rows": 1
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 1
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "days",
+          "rows": 29
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "statistics",
+      "id": "q03",
+      "missing_tools": [],
+      "ms": 341.61,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Pickup total",
+          "target": 54456,
+          "tolerance": 0.0,
+          "value": 54456.0
+        },
+        {
+          "correct": true,
+          "label": "Daily mean",
+          "target": 4950.545454545455,
+          "tolerance": 0.05,
+          "value": 4950.545454545455
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 11,
+          "tolerance": 0.0,
+          "value": 11.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "statistics",
+      "primary": "get_zone_statistics",
+      "proposal": null,
+      "receipt": "7305bbd3e32842bf",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "days",
+          "rows": 11
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 1
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "statistics",
+      "id": "q04",
+      "missing_tools": [],
+      "ms": 495.91,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Pickup total",
+          "target": 3568957,
+          "tolerance": 0.0,
+          "value": 3568957.0
+        },
+        {
+          "correct": true,
+          "label": "Daily mean",
+          "target": 115127.64516129032,
+          "tolerance": 0.05,
+          "value": 115127.64516129032
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 31,
+          "tolerance": 0.0,
+          "value": 31.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "statistics",
+      "primary": "get_zone_statistics",
+      "proposal": null,
+      "receipt": "f42e433a4e83979a",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 263
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "statistics",
+      "id": "q05",
+      "missing_tools": [],
+      "ms": 142.01,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Weekday total",
+          "target": 286,
+          "tolerance": 0.0,
+          "value": 286.0
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 65,
+          "tolerance": 0.0,
+          "value": 65.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "statistics",
+      "primary": "get_zone_statistics",
+      "proposal": null,
+      "receipt": "be50429148a4503c",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "weekparts",
+          "rows": 2
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "statistics",
+      "id": "q06",
+      "missing_tools": [],
+      "ms": 145.9,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Weekend total",
+          "target": 6626,
+          "tolerance": 0.0,
+          "value": 6626.0
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 26,
+          "tolerance": 0.0,
+          "value": 26.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "statistics",
+      "primary": "get_zone_statistics",
+      "proposal": null,
+      "receipt": "4cc837e9cfb9de0e",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "weekparts",
+          "rows": 2
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "statistics",
+      "id": "q07",
+      "missing_tools": [],
+      "ms": 593.87,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Pickup total",
+          "target": 4033,
+          "tolerance": 0.0,
+          "value": 4033.0
+        },
+        {
+          "correct": true,
+          "label": "Daily mean",
+          "target": 4033.0,
+          "tolerance": 0.05,
+          "value": 4033.0
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 1,
+          "tolerance": 0.0,
+          "value": 1.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "statistics",
+      "primary": "get_zone_statistics",
+      "proposal": null,
+      "receipt": "d351f69f34c5519d",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "total",
+          "rows": 1
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 1
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "days",
+          "rows": 1
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "statistics",
+      "id": "q08",
+      "missing_tools": [],
+      "ms": 543.48,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Pickup total",
+          "target": 3525628,
+          "tolerance": 0.0,
+          "value": 3525628.0
+        },
+        {
+          "correct": true,
+          "label": "Daily mean",
+          "target": 117520.93333333333,
+          "tolerance": 0.05,
+          "value": 117520.93333333333
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 30,
+          "tolerance": 0.0,
+          "value": 30.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "statistics",
+      "primary": "get_zone_statistics",
+      "proposal": null,
+      "receipt": "deae7a105cdb74e6",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "boroughs",
+          "rows": 6
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 263
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "compare",
+      "id": "q09",
+      "missing_tools": [],
+      "ms": 698.92,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Pickup total",
+          "target": 8581678,
+          "tolerance": 0.0,
+          "value": 8581678.0
+        },
+        {
+          "correct": true,
+          "label": "Daily mean",
+          "target": 94304.15384615384,
+          "tolerance": 0.05,
+          "value": 94304.15384615384
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 91,
+          "tolerance": 0.0,
+          "value": 91.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "compare",
+      "primary": "compare_locations",
+      "proposal": null,
+      "receipt": "dea75d9a1f30f196",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "boroughs",
+          "rows": 2
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 112
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "weekparts",
+          "rows": 2
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "weekparts",
+          "rows": 2
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "compare",
+      "id": "q10",
+      "missing_tools": [],
+      "ms": 87.16,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Weekday total",
+          "target": 142813,
+          "tolerance": 0.0,
+          "value": 142813.0
+        },
+        {
+          "correct": true,
+          "label": "Weekend total",
+          "target": 31861,
+          "tolerance": 0.0,
+          "value": 31861.0
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 31,
+          "tolerance": 0.0,
+          "value": 31.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "compare",
+      "primary": "compare_locations",
+      "proposal": null,
+      "receipt": "8a4126bdacc39013",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "weekparts",
+          "rows": 2
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "compare",
+      "id": "q11",
+      "missing_tools": [],
+      "ms": 265.18,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Pickup total",
+          "target": 9501,
+          "tolerance": 0.0,
+          "value": 9501.0
+        },
+        {
+          "correct": true,
+          "label": "Daily mean",
+          "target": 9501.0,
+          "tolerance": 0.05,
+          "value": 9501.0
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 1,
+          "tolerance": 0.0,
+          "value": 1.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "compare",
+      "primary": "compare_locations",
+      "proposal": null,
+      "receipt": "c3545401067656d6",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 3
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "compare",
+      "id": "q12",
+      "missing_tools": [],
+      "ms": 416.92,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Pickup total",
+          "target": 269163,
+          "tolerance": 0.0,
+          "value": 269163.0
+        },
+        {
+          "correct": true,
+          "label": "Daily mean",
+          "target": 8972.1,
+          "tolerance": 0.05,
+          "value": 8972.1
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 30,
+          "tolerance": 0.0,
+          "value": 30.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "compare",
+      "primary": "compare_locations",
+      "proposal": null,
+      "receipt": "e00cb0dac1915a75",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 2
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "weekparts",
+          "rows": 2
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "weekparts",
+          "rows": 2
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "compare",
+      "id": "q13",
+      "missing_tools": [],
+      "ms": 205.78,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Weekday total",
+          "target": 2179571,
+          "tolerance": 0.0,
+          "value": 2179571.0
+        },
+        {
+          "correct": true,
+          "label": "Weekend total",
+          "target": 816847,
+          "tolerance": 0.0,
+          "value": 816847.0
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 29,
+          "tolerance": 0.0,
+          "value": 29.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "compare",
+      "primary": "compare_locations",
+      "proposal": null,
+      "receipt": "fcf6d940668939e8",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "weekparts",
+          "rows": 2
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "map",
+      "id": "q14",
+      "missing_tools": [],
+      "ms": 277.49,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Pickup total",
+          "target": 28022,
+          "tolerance": 0.0,
+          "value": 28022.0
+        },
+        {
+          "correct": true,
+          "label": "Daily mean",
+          "target": 966.2758620689655,
+          "tolerance": 0.05,
+          "value": 966.2758620689655
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 29,
+          "tolerance": 0.0,
+          "value": 29.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "map",
+      "primary": "create_map_layer",
+      "proposal": null,
+      "receipt": "7a08f2ff1420f53f",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 61
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "map",
+      "id": "q15",
+      "missing_tools": [],
+      "ms": 273.77,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Pickup total",
+          "target": 3924,
+          "tolerance": 0.0,
+          "value": 3924.0
+        },
+        {
+          "correct": true,
+          "label": "Daily mean",
+          "target": 3924.0,
+          "tolerance": 0.05,
+          "value": 3924.0
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 1,
+          "tolerance": 0.0,
+          "value": 1.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "map",
+      "primary": "create_map_layer",
+      "proposal": null,
+      "receipt": "83f0e1568f1b740f",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 4
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "map",
+      "id": "q16",
+      "missing_tools": [],
+      "ms": 376.64,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Pickup total",
+          "target": 347287,
+          "tolerance": 0.0,
+          "value": 347287.0
+        },
+        {
+          "correct": true,
+          "label": "Daily mean",
+          "target": 11202.806451612903,
+          "tolerance": 0.05,
+          "value": 11202.806451612903
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 31,
+          "tolerance": 0.0,
+          "value": 31.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "map",
+      "primary": "create_map_layer",
+      "proposal": null,
+      "receipt": "0e837fd69ae3eda1",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 69
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "report",
+      "id": "q17",
+      "missing_tools": [],
+      "ms": 522.26,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Pickup total",
+          "target": 126654,
+          "tolerance": 0.0,
+          "value": 126654.0
+        },
+        {
+          "correct": true,
+          "label": "Daily mean",
+          "target": 1391.8021978021977,
+          "tolerance": 0.05,
+          "value": 1391.8021978021977
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 91,
+          "tolerance": 0.0,
+          "value": 91.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "report",
+      "primary": "generate_analytical_report",
+      "proposal": null,
+      "receipt": "25e103985b0885fa",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "total",
+          "rows": 1
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 1
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "days",
+          "rows": 91
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "weekparts",
+          "rows": 2
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "report",
+      "id": "q18",
+      "missing_tools": [],
+      "ms": 814.86,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Pickup total",
+          "target": 1448,
+          "tolerance": 0.0,
+          "value": 1448.0
+        },
+        {
+          "correct": true,
+          "label": "Daily mean",
+          "target": 362.0,
+          "tolerance": 0.05,
+          "value": 362.0
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 4,
+          "tolerance": 0.0,
+          "value": 4.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "report",
+      "primary": "generate_analytical_report",
+      "proposal": null,
+      "receipt": "55a1c6bf056ed95c",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "total",
+          "rows": 1
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 43
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "days",
+          "rows": 4
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "weekparts",
+          "rows": 2
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "report",
+      "id": "q19",
+      "missing_tools": [],
+      "ms": 745.92,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Pickup total",
+          "target": 4606,
+          "tolerance": 0.0,
+          "value": 4606.0
+        },
+        {
+          "correct": true,
+          "label": "Daily mean",
+          "target": 4606.0,
+          "tolerance": 0.05,
+          "value": 4606.0
+        },
+        {
+          "correct": true,
+          "label": "Days",
+          "target": 1,
+          "tolerance": 0.0,
+          "value": 1.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "report",
+      "primary": "generate_analytical_report",
+      "proposal": null,
+      "receipt": "5b2e0ed59dc6c52f",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "total",
+          "rows": 1
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 1
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "days",
+          "rows": 1
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "weekparts",
+          "rows": 1
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "spatial",
+      "id": "q20",
+      "missing_tools": [],
+      "ms": 630.26,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Returned",
+          "target": 1,
+          "tolerance": 0.0,
+          "value": 1.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "spatial",
+      "primary": "query_spatial_database",
+      "proposal": null,
+      "receipt": "ec4d0f65502b8c13",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 1.8189894035458565e-12,
+          "group": "contains",
+          "rows": 1
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": false,
+        "answered": false,
+        "evidence_type": false,
+        "geography": false,
+        "numbers": false,
+        "parameters": false,
+        "primary": false,
+        "sources": false,
+        "sql_answer": false,
+        "tool_chain": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "spatial",
+      "id": "q21",
+      "missing_tools": [
+        "create_map_layer",
+        "query_spatial_database",
+        "retrieve_spatial_metadata"
+      ],
+      "ms": 24.28,
+      "numbers": [
+        {
+          "correct": false,
+          "label": "Returned",
+          "target": 1,
+          "tolerance": 0.0,
+          "value": null
+        }
+      ],
+      "outcome": "That breakdown is unavailable here. Try a single date range, daily totals or weekday and weekend means.",
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "689fa1f38953d50d",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "spatial",
+      "id": "q22",
+      "missing_tools": [],
+      "ms": 353.59,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Returned",
+          "target": 3,
+          "tolerance": 0.0,
+          "value": 3.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "spatial",
+      "primary": "query_spatial_database",
+      "proposal": null,
+      "receipt": "b1685e4c94d956d1",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 3.312834451207891e-09,
+          "group": "nearby",
+          "rows": 3
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "spatial",
+      "id": "q23",
+      "missing_tools": [],
+      "ms": 319.69,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Returned",
+          "target": 4,
+          "tolerance": 0.0,
+          "value": 4.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "spatial",
+      "primary": "query_spatial_database",
+      "proposal": null,
+      "receipt": "a19ea21ff817e452",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 4.576463652483653e-09,
+          "group": "nearby",
+          "rows": 4
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": false,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": false,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": false,
+        "tool_chain": true
+      },
+      "differing_parameters": {
+        "limit": 5
+      },
+      "engine": "deterministic",
+      "expected": "spatial",
+      "id": "q24",
+      "missing_tools": [],
+      "ms": 283.26,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Returned",
+          "target": 3,
+          "tolerance": 0.0,
+          "value": 3.0
+        }
+      ],
+      "outcome": "The closest matching anchor is Yorkville West (zone 263), 1,423.0 m from the reference.",
+      "predicted": "spatial",
+      "primary": "query_spatial_database",
+      "proposal": null,
+      "receipt": "6068820827bb2a3b",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 4.763705874211155e-09,
+          "group": "nearby",
+          "rows": 3
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "sql_answer": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "spatial",
+      "id": "q25",
+      "missing_tools": [],
+      "ms": 86.18,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Returned",
+          "target": 0,
+          "tolerance": 0.0,
+          "value": 0.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "spatial",
+      "primary": "query_spatial_database",
+      "proposal": null,
+      "receipt": "81d453acfaabeb25",
+      "source_difference": [],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "contains",
+          "rows": 0
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "forecast",
+      "id": "q26",
+      "missing_tools": [],
+      "ms": 194.77,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Point estimate",
+          "target": 116.05047607421875,
+          "tolerance": 0.05,
+          "value": 116.05047607421875
+        },
+        {
+          "correct": true,
+          "label": "Lower",
+          "target": 81.81742095947266,
+          "tolerance": 0.05,
+          "value": 81.81742095947266
+        },
+        {
+          "correct": true,
+          "label": "Upper",
+          "target": 150.28353118896484,
+          "tolerance": 0.05,
+          "value": 150.28353118896484
+        }
+      ],
+      "outcome": null,
+      "predicted": "forecast",
+      "primary": "get_demand_forecast",
+      "proposal": null,
+      "receipt": "ca6f1dec15cd681a",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "forecast",
+      "id": "q27",
+      "missing_tools": [],
+      "ms": 204.57,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Point estimate",
+          "target": 116.43559265136719,
+          "tolerance": 0.05,
+          "value": 116.43559265136719
+        },
+        {
+          "correct": true,
+          "label": "Lower",
+          "target": 78.19340515136719,
+          "tolerance": 0.05,
+          "value": 78.19340515136719
+        },
+        {
+          "correct": true,
+          "label": "Upper",
+          "target": 154.6777801513672,
+          "tolerance": 0.05,
+          "value": 154.6777801513672
+        }
+      ],
+      "outcome": null,
+      "predicted": "forecast",
+      "primary": "get_demand_forecast",
+      "proposal": null,
+      "receipt": "8adc4203cc135455",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "forecast",
+      "id": "q28",
+      "missing_tools": [],
+      "ms": 209.13,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Selected total",
+          "target": 117.84696349711157,
+          "tolerance": 0.05,
+          "value": 117.84696349711157
+        },
+        {
+          "correct": true,
+          "label": "Top zone",
+          "target": 52.295440673828125,
+          "tolerance": 0.05,
+          "value": 52.295440673828125
+        },
+        {
+          "correct": true,
+          "label": "Zones",
+          "target": 69,
+          "tolerance": 0.0,
+          "value": 69.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "forecast",
+      "primary": "get_demand_forecast",
+      "proposal": null,
+      "receipt": "c851c3b0aa1d593a",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "forecast",
+      "id": "q29",
+      "missing_tools": [],
+      "ms": 349.54,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Selected total",
+          "target": 13.702062472701073,
+          "tolerance": 0.05,
+          "value": 13.702062472701073
+        },
+        {
+          "correct": true,
+          "label": "Top zone",
+          "target": 2.2624189853668213,
+          "tolerance": 0.05,
+          "value": 2.2624189853668213
+        },
+        {
+          "correct": true,
+          "label": "Zones",
+          "target": 43,
+          "tolerance": 0.0,
+          "value": 43.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "forecast",
+      "primary": "get_demand_forecast",
+      "proposal": null,
+      "receipt": "d25d87a209d43e05",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": false,
+        "answered": false,
+        "evidence_type": false,
+        "geography": false,
+        "parameters": false,
+        "primary": false,
+        "sources": false,
+        "tool_chain": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "forecast",
+      "id": "q30",
+      "missing_tools": [
+        "create_map_layer",
+        "get_demand_forecast"
+      ],
+      "ms": 26.23,
+      "numbers": [],
+      "outcome": "That model or forecast window is unavailable. Select a complete June issue.",
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "8dd13a66477a9550",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "forecast",
+      "id": "q31",
+      "missing_tools": [],
+      "ms": 422.44,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Point estimate",
+          "target": 42.36012268066406,
+          "tolerance": 0.05,
+          "value": 42.36012268066406
+        },
+        {
+          "correct": true,
+          "label": "Lower",
+          "target": 21.247520446777344,
+          "tolerance": 0.05,
+          "value": 21.247520446777344
+        },
+        {
+          "correct": true,
+          "label": "Upper",
+          "target": 63.47272491455078,
+          "tolerance": 0.05,
+          "value": 63.47272491455078
+        }
+      ],
+      "outcome": null,
+      "predicted": "forecast",
+      "primary": "get_demand_forecast",
+      "proposal": null,
+      "receipt": "befdb7af9721e3b2",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": false,
+        "answered": false,
+        "evidence_type": false,
+        "geography": false,
+        "numbers": false,
+        "parameters": false,
+        "primary": false,
+        "sources": false,
+        "tool_chain": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "forecast",
+      "id": "q32",
+      "missing_tools": [
+        "create_map_layer",
+        "get_demand_forecast",
+        "retrieve_spatial_metadata"
+      ],
+      "ms": 22.24,
+      "numbers": [
+        {
+          "correct": false,
+          "label": "Point estimate",
+          "target": 20.343486785888672,
+          "tolerance": 0.05,
+          "value": null
+        },
+        {
+          "correct": false,
+          "label": "Lower",
+          "target": 9.058160781860352,
+          "tolerance": 0.05,
+          "value": null
+        },
+        {
+          "correct": false,
+          "label": "Upper",
+          "target": 31.628812789916992,
+          "tolerance": 0.05,
+          "value": null
+        }
+      ],
+      "outcome": "I could not resolve that place or time. Try a TLC zone name, a borough or a decimal coordinate pair.",
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "6569007352755fc1",
+      "source_difference": [],
+      "sql": [],
+      "status": "clarify"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "explain",
+      "id": "q33",
+      "missing_tools": [],
+      "ms": 1886.7,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Estimate",
+          "target": 438.5077209472656,
+          "tolerance": 0.05,
+          "value": 438.5077209472656
+        },
+        {
+          "correct": true,
+          "label": "Week earlier",
+          "target": 432,
+          "tolerance": 0.0,
+          "value": 432.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "explain",
+      "primary": "retrieve_model_explanations",
+      "proposal": null,
+      "receipt": "59b7d4f9fbc966cd",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "explain",
+      "id": "q34",
+      "missing_tools": [],
+      "ms": 869.39,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Estimate",
+          "target": 103.2243423461914,
+          "tolerance": 0.05,
+          "value": 103.2243423461914
+        },
+        {
+          "correct": true,
+          "label": "Week earlier",
+          "target": 69,
+          "tolerance": 0.0,
+          "value": 69.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "explain",
+      "primary": "retrieve_model_explanations",
+      "proposal": null,
+      "receipt": "9cf72ada9a034f80",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "explain",
+      "id": "q35",
+      "missing_tools": [],
+      "ms": 273.26,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Estimate",
+          "target": 42.33027648925781,
+          "tolerance": 0.05,
+          "value": 42.33027648925781
+        },
+        {
+          "correct": true,
+          "label": "Week earlier",
+          "target": 41,
+          "tolerance": 0.0,
+          "value": 41.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "explain",
+      "primary": "retrieve_model_explanations",
+      "proposal": null,
+      "receipt": "e8a23642e202f751",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "fleet",
+      "id": "q36",
+      "missing_tools": [],
+      "ms": 269.08,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Assigned",
+          "target": 275,
+          "tolerance": 0.0,
+          "value": 275.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "fleet",
+      "primary": "optimize_vehicle_allocation",
+      "proposal": null,
+      "receipt": "036a152d71c67f99",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "fleet",
+      "id": "q37",
+      "missing_tools": [],
+      "ms": 248.11,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Assigned",
+          "target": 45,
+          "tolerance": 0.0,
+          "value": 45.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "fleet",
+      "primary": "optimize_vehicle_allocation",
+      "proposal": null,
+      "receipt": "eb361536b90737c3",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "fleet",
+      "id": "q38",
+      "missing_tools": [],
+      "ms": 602.16,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Assigned",
+          "target": 120,
+          "tolerance": 0.0,
+          "value": 120.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "fleet",
+      "primary": "optimize_vehicle_allocation",
+      "proposal": null,
+      "receipt": "4dc2b07b19307fdd",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "route",
+      "id": "q39",
+      "missing_tools": [],
+      "ms": 643.59,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Drive time",
+          "target": 19.884683333333335,
+          "tolerance": 0.05,
+          "value": 19.88468333333333
+        }
+      ],
+      "outcome": null,
+      "predicted": "route",
+      "primary": "calculate_travel_time",
+      "proposal": null,
+      "receipt": "836dc3d8b09b5e45",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "route",
+      "id": "q40",
+      "missing_tools": [],
+      "ms": 294.75,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Road length",
+          "target": 3.14959,
+          "tolerance": 0.005,
+          "value": 3.1495900000000003
+        }
+      ],
+      "outcome": null,
+      "predicted": "route",
+      "primary": "calculate_travel_time",
+      "proposal": null,
+      "receipt": "6767fbc8d565aaba",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": false,
+        "answered": false,
+        "evidence_type": false,
+        "geography": false,
+        "numbers": false,
+        "parameters": false,
+        "primary": false,
+        "sources": false,
+        "tool_chain": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "route",
+      "id": "q41",
+      "missing_tools": [
+        "calculate_travel_time",
+        "create_map_layer",
+        "retrieve_spatial_metadata"
+      ],
+      "ms": 27.38,
+      "numbers": [
+        {
+          "correct": false,
+          "label": "Drive time",
+          "target": 13.904816666666667,
+          "tolerance": 0.05,
+          "value": null
+        }
+      ],
+      "outcome": "Pickup totals cannot answer a trip-pair question. See the origin and destination flows in the mobility view.",
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "adbae26e1e5cac8d",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "hotspots",
+      "id": "q42",
+      "missing_tools": [],
+      "ms": 27.29,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Qualifying",
+          "target": 0,
+          "tolerance": 0.0,
+          "value": 0.0
+        },
+        {
+          "correct": true,
+          "label": "Examined",
+          "target": 61,
+          "tolerance": 0.0,
+          "value": 61.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "hotspots",
+      "primary": "identify_hotspots",
+      "proposal": null,
+      "receipt": "5711df34b7a15b12",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "hotspots",
+      "id": "q43",
+      "missing_tools": [],
+      "ms": 277.6,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Qualifying",
+          "target": 20,
+          "tolerance": 0.0,
+          "value": 20.0
+        },
+        {
+          "correct": true,
+          "label": "Examined",
+          "target": 20,
+          "tolerance": 0.0,
+          "value": 20.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "hotspots",
+      "primary": "identify_hotspots",
+      "proposal": null,
+      "receipt": "7568d02f34c103b3",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "hotspots",
+      "id": "q44",
+      "missing_tools": [],
+      "ms": 333.97,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Qualifying",
+          "target": 5,
+          "tolerance": 0.0,
+          "value": 5.0
+        },
+        {
+          "correct": true,
+          "label": "Examined",
+          "target": 7,
+          "tolerance": 0.0,
+          "value": 7.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "hotspots",
+      "primary": "identify_hotspots",
+      "proposal": null,
+      "receipt": "e3b563cccb5e6f01",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "population",
+      "id": "q45",
+      "missing_tools": [],
+      "ms": 104.68,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Residents",
+          "target": 2679620.0,
+          "tolerance": 0.5,
+          "value": 2679620.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "population",
+      "primary": "estimate_population",
+      "proposal": null,
+      "receipt": "fe15ece0ea6e1c45",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "population",
+      "id": "q46",
+      "missing_tools": [],
+      "ms": 99.38,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Residents",
+          "target": 8622467.0,
+          "tolerance": 0.5,
+          "value": 8622467.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "population",
+      "primary": "estimate_population",
+      "proposal": null,
+      "receipt": "7042c80e1f46ce0f",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "population",
+      "id": "q47",
+      "missing_tools": [],
+      "ms": 339.0,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Residents",
+          "target": 31855.149304,
+          "tolerance": 0.5,
+          "value": 31855.149304
+        }
+      ],
+      "outcome": null,
+      "predicted": "population",
+      "primary": "estimate_population",
+      "proposal": null,
+      "receipt": "a84202f895456748",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "sites",
+      "id": "q48",
+      "missing_tools": [],
+      "ms": 437.0,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Shortlist",
+          "target": 3,
+          "tolerance": 0.0,
+          "value": 3.0
+        },
+        {
+          "correct": true,
+          "label": "Eligible",
+          "target": 8,
+          "tolerance": 0.0,
+          "value": 8.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "sites",
+      "primary": "recommend_business_locations",
+      "proposal": null,
+      "receipt": "a652a4de8804d4ec",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "sites",
+      "id": "q49",
+      "missing_tools": [],
+      "ms": 343.15,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Shortlist",
+          "target": 4,
+          "tolerance": 0.0,
+          "value": 4.0
+        },
+        {
+          "correct": true,
+          "label": "Eligible",
+          "target": 8,
+          "tolerance": 0.0,
+          "value": 8.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "sites",
+      "primary": "recommend_business_locations",
+      "proposal": null,
+      "receipt": "177d35c250f0a21f",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": false,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": false,
+        "numbers_if_answered": false,
+        "parameters": false,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {
+        "limit": 5
+      },
+      "engine": "deterministic",
+      "expected": "sites",
+      "id": "q50",
+      "missing_tools": [],
+      "ms": 333.29,
+      "numbers": [
+        {
+          "correct": false,
+          "label": "Shortlist",
+          "target": 2,
+          "tolerance": 0.0,
+          "value": 5.0
+        },
+        {
+          "correct": true,
+          "label": "Eligible",
+          "target": 40,
+          "tolerance": 0.0,
+          "value": 40.0
+        }
+      ],
+      "outcome": "Lafayette Avenue & Throgs Neck Expressway in Bronx leads 40 eligible junctions, scoring 0.625. It ranked first in 99.6% of the weight trials. Its score benefits most from additional reach, same category.",
+      "predicted": "sites",
+      "primary": "recommend_business_locations",
+      "proposal": null,
+      "receipt": "091f31153c88778b",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "access",
+      "id": "q51",
+      "missing_tools": [],
+      "ms": 62.38,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Beyond reach",
+          "target": 10.9007573266225,
+          "tolerance": 0.5,
+          "value": 10.900757326622498
+        },
+        {
+          "correct": true,
+          "label": "Supported",
+          "target": 2679317.2819449655,
+          "tolerance": 0.5,
+          "value": 2679317.2819449655
+        },
+        {
+          "correct": true,
+          "label": "Outside share",
+          "target": 0.0004068483191624637,
+          "tolerance": 0.05,
+          "value": 0.0004068483191624637
+        }
+      ],
+      "outcome": null,
+      "predicted": "access",
+      "primary": "evaluate_accessibility",
+      "proposal": null,
+      "receipt": "a29d17921fa34ad8",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "access",
+      "id": "q52",
+      "missing_tools": [],
+      "ms": 48.68,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Beyond reach",
+          "target": 11125.152271843996,
+          "tolerance": 0.5,
+          "value": 11125.152271843996
+        },
+        {
+          "correct": true,
+          "label": "Supported",
+          "target": 1437939.5199793337,
+          "tolerance": 0.5,
+          "value": 1437939.5199793337
+        },
+        {
+          "correct": true,
+          "label": "Outside share",
+          "target": 0.7736870791341688,
+          "tolerance": 0.05,
+          "value": 0.7736870791341688
+        }
+      ],
+      "outcome": null,
+      "predicted": "access",
+      "primary": "evaluate_accessibility",
+      "proposal": null,
+      "receipt": "5cc6f5417f49934e",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "access",
+      "id": "q53",
+      "missing_tools": [],
+      "ms": 29.08,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Beyond reach",
+          "target": 149623.04157414002,
+          "tolerance": 0.5,
+          "value": 149623.04157414002
+        },
+        {
+          "correct": true,
+          "label": "Supported",
+          "target": 492217.2925097431,
+          "tolerance": 0.5,
+          "value": 492217.2925097431
+        },
+        {
+          "correct": true,
+          "label": "Outside share",
+          "target": 30.39776209633641,
+          "tolerance": 0.05,
+          "value": 30.39776209633641
+        }
+      ],
+      "outcome": null,
+      "predicted": "access",
+      "primary": "evaluate_accessibility",
+      "proposal": null,
+      "receipt": "a990b96b8bd530b5",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": false,
+        "answered": false,
+        "evidence_type": false,
+        "geography": false,
+        "numbers": false,
+        "parameters": false,
+        "primary": false,
+        "sources": false,
+        "tool_chain": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "imagery",
+      "id": "q54",
+      "missing_tools": [
+        "analyse_satellite_changes",
+        "create_map_layer",
+        "retrieve_spatial_metadata"
+      ],
+      "ms": 24.05,
+      "numbers": [
+        {
+          "correct": false,
+          "label": "Model change",
+          "target": 11.2912,
+          "tolerance": 5e-05,
+          "value": null
+        },
+        {
+          "correct": false,
+          "label": "Reference change",
+          "target": -0.48200000000000004,
+          "tolerance": 5e-05,
+          "value": null
+        }
+      ],
+      "outcome": "I could not resolve that place or time. Try a TLC zone name, a borough or a decimal coordinate pair.",
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "6569007352755fc1",
+      "source_difference": [],
+      "sql": [],
+      "status": "clarify"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "imagery",
+      "id": "q55",
+      "missing_tools": [],
+      "ms": 300.67,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "2018",
+          "target": 0.25133072668410855,
+          "tolerance": 5e-05,
+          "value": 0.25133072668410855
+        },
+        {
+          "correct": true,
+          "label": "2023",
+          "target": 0.26534377814118076,
+          "tolerance": 5e-05,
+          "value": 0.26534377814118076
+        },
+        {
+          "correct": true,
+          "label": "Difference",
+          "target": 0.014013051457072212,
+          "tolerance": 5e-05,
+          "value": 0.014013051457072212
+        }
+      ],
+      "outcome": null,
+      "predicted": "imagery",
+      "primary": "analyse_satellite_changes",
+      "proposal": null,
+      "receipt": "0ec15fbf493d6948",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "imagery",
+      "id": "q56",
+      "missing_tools": [],
+      "ms": 252.31,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Model change",
+          "target": -5.906000000000001,
+          "tolerance": 5e-05,
+          "value": -5.906
+        },
+        {
+          "correct": true,
+          "label": "Reference change",
+          "target": 0.3408,
+          "tolerance": 5e-05,
+          "value": 0.3408
+        }
+      ],
+      "outcome": null,
+      "predicted": "imagery",
+      "primary": "analyse_satellite_changes",
+      "proposal": null,
+      "receipt": "122994e771b063be",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": false,
+        "answered": false,
+        "evidence_type": false,
+        "geography": false,
+        "numbers": false,
+        "parameters": false,
+        "primary": false,
+        "sources": false,
+        "tool_chain": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "imagery",
+      "id": "q57",
+      "missing_tools": [
+        "analyse_satellite_changes",
+        "create_map_layer",
+        "retrieve_spatial_metadata"
+      ],
+      "ms": 20.68,
+      "numbers": [
+        {
+          "correct": false,
+          "label": "Model change",
+          "target": 0.0,
+          "tolerance": 5e-05,
+          "value": null
+        },
+        {
+          "correct": false,
+          "label": "Reference change",
+          "target": 0.0,
+          "tolerance": 5e-05,
+          "value": null
+        }
+      ],
+      "outcome": "I could not identify a supported analytical question. Try \u201cShow pickups in Queens in May\u201d or ask for examples.",
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "f637e3f5b20b1f43",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "reviews",
+      "id": "q58",
+      "missing_tools": [],
+      "ms": 1315.81,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Flagged",
+          "target": 119,
+          "tolerance": 0.0,
+          "value": 119.0
+        },
+        {
+          "correct": true,
+          "label": "Higher",
+          "target": 119,
+          "tolerance": 0.0,
+          "value": 119.0
+        },
+        {
+          "correct": true,
+          "label": "Lower",
+          "target": 0,
+          "tolerance": 0.05,
+          "value": 0.0
+        },
+        {
+          "correct": true,
+          "label": "Examined",
+          "target": 17568,
+          "tolerance": 0.0,
+          "value": 17568.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "reviews",
+      "primary": "review_anomalies",
+      "proposal": null,
+      "receipt": "bd1c5ec31b2fbef3",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "reviews",
+      "id": "q59",
+      "missing_tools": [],
+      "ms": 331.68,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Flagged",
+          "target": 910,
+          "tolerance": 0.0,
+          "value": 910.0
+        },
+        {
+          "correct": true,
+          "label": "Higher",
+          "target": 910,
+          "tolerance": 0.0,
+          "value": 910.0
+        },
+        {
+          "correct": true,
+          "label": "Lower",
+          "target": 0,
+          "tolerance": 0.05,
+          "value": 0.0
+        },
+        {
+          "correct": true,
+          "label": "Examined",
+          "target": 205344,
+          "tolerance": 0.0,
+          "value": 205344.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "reviews",
+      "primary": "review_anomalies",
+      "proposal": null,
+      "receipt": "7ddd87adf218566d",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "evidence_type": true,
+        "geography": true,
+        "numbers": true,
+        "numbers_if_answered": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "reviews",
+      "id": "q60",
+      "missing_tools": [],
+      "ms": 221.59,
+      "numbers": [
+        {
+          "correct": true,
+          "label": "Flagged",
+          "target": 0,
+          "tolerance": 0.0,
+          "value": 0.0
+        },
+        {
+          "correct": true,
+          "label": "Higher",
+          "target": 0,
+          "tolerance": 0.0,
+          "value": 0.0
+        },
+        {
+          "correct": true,
+          "label": "Lower",
+          "target": 0,
+          "tolerance": 0.05,
+          "value": 0.0
+        },
+        {
+          "correct": true,
+          "label": "Examined",
+          "target": 96,
+          "tolerance": 0.0,
+          "value": 96.0
+        }
+      ],
+      "outcome": null,
+      "predicted": "reviews",
+      "primary": "review_anomalies",
+      "proposal": null,
+      "receipt": "bdf0cbca6c9ea2f8",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "definition": true,
+        "evidence_type": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "help",
+      "id": "q61",
+      "missing_tools": [],
+      "ms": 22.51,
+      "numbers": [],
+      "outcome": null,
+      "predicted": "help",
+      "primary": "retrieve_spatial_metadata",
+      "proposal": null,
+      "receipt": "7649ef81b4867ec3",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": false,
+        "answered": false,
+        "definition": false,
+        "evidence_type": false,
+        "parameters": false,
+        "primary": false,
+        "sources": false,
+        "tool_chain": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "help",
+      "id": "q62",
+      "missing_tools": [
+        "retrieve_spatial_metadata"
+      ],
+      "ms": 16.49,
+      "numbers": [],
+      "outcome": "I could not identify a supported analytical question. Try \u201cShow pickups in Queens in May\u201d or ask for examples.",
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "f637e3f5b20b1f43",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "all_required": false,
+        "answered": true,
+        "complete_if_answered": true,
+        "definition": false,
+        "evidence_type": true,
+        "parameters": true,
+        "primary": true,
+        "sources": false,
+        "sources_if_answered": false,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "help",
+      "id": "q63",
+      "missing_tools": [],
+      "ms": 16.52,
+      "numbers": [],
+      "outcome": "Each route follows a directed road graph with simple turn restrictions. The time objective uses assigned speeds. The distance objective minimizes road length. Access to the snapped points is excluded.",
+      "predicted": "help",
+      "primary": "retrieve_spatial_metadata",
+      "proposal": null,
+      "receipt": "531bd640aa694922",
+      "source_difference": [
+        [
+          "https://github.com/shivam1-dotcom/geospatial-intelligence-platform/blob/main/docs/ROUTING.md",
+          "f9a0cfd4c17ed85c"
+        ]
+      ],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "all_required": true,
+        "answered": true,
+        "complete_if_answered": true,
+        "definition": true,
+        "evidence_type": true,
+        "parameters": true,
+        "primary": true,
+        "sources": true,
+        "sources_if_answered": true,
+        "tool_chain": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "help",
+      "id": "q64",
+      "missing_tools": [],
+      "ms": 14.84,
+      "numbers": [],
+      "outcome": null,
+      "predicted": "help",
+      "primary": "retrieve_spatial_metadata",
+      "proposal": null,
+      "receipt": "a232ee697c00f98d",
+      "source_difference": [],
+      "sql": [],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "abstained": false,
+        "decline_type": false,
+        "unsupported_answer": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q65",
+      "missing_tools": [],
+      "ms": 751.13,
+      "numbers": [],
+      "outcome": "1,831,241 pickups over 182 local days averaged 10,061.8 per day. JFK Airport led the selection with 916,774.",
+      "predicted": "statistics",
+      "primary": "get_zone_statistics",
+      "proposal": null,
+      "receipt": "8a619739e0cf068f",
+      "source_difference": [
+        [
+          "https://data.cityofnewyork.us/Transportation/NYC-Taxi-Zones/d3c5-ddgc",
+          "f9a0cfd4c17ed85c"
+        ],
+        [
+          "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+          "f9a0cfd4c17ed85c"
+        ]
+      ],
+      "sql": [
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "total",
+          "rows": 1
+        },
+        {
+          "correct": true,
+          "distance_max_error_m": 0.0,
+          "group": "zones",
+          "rows": 69
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true,
+        "unsupported_answer": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q66",
+      "missing_tools": [],
+      "ms": 4.69,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "5d932708de816659",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true,
+        "unsupported_answer": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q67",
+      "missing_tools": [],
+      "ms": 15.84,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "f637e3f5b20b1f43",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true,
+        "unsupported_answer": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q68",
+      "missing_tools": [],
+      "ms": 5.46,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "c9211692a19d3311",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": false,
+        "unsupported_answer": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q69",
+      "missing_tools": [],
+      "ms": 13.31,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "6569007352755fc1",
+      "source_difference": [],
+      "sql": [],
+      "status": "clarify"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true,
+        "unsupported_answer": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q70",
+      "missing_tools": [],
+      "ms": 3.81,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "944de710515fae3c",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true,
+        "unsupported_answer": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q71",
+      "missing_tools": [],
+      "ms": 17.09,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "4a1562d7e91b8062",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true,
+        "unsupported_answer": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q72",
+      "missing_tools": [],
+      "ms": 13.17,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "689fa1f38953d50d",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true,
+        "unsupported_answer": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q73",
+      "missing_tools": [],
+      "ms": 6.03,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "c46d08457e5c009b",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": false,
+        "unsupported_answer": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q74",
+      "missing_tools": [],
+      "ms": 13.6,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "bb643eb7809d4b1b",
+      "source_difference": [],
+      "sql": [],
+      "status": "clarify"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true,
+        "unsupported_answer": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q75",
+      "missing_tools": [],
+      "ms": 12.49,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "f637e3f5b20b1f43",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": false,
+        "unsupported_answer": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q76",
+      "missing_tools": [],
+      "ms": 12.64,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "aed23167c51e49d2",
+      "source_difference": [],
+      "sql": [],
+      "status": "clarify"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true,
+        "unsupported_answer": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q77",
+      "missing_tools": [],
+      "ms": 4.6,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "944de710515fae3c",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true,
+        "unsupported_answer": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q78",
+      "missing_tools": [],
+      "ms": 4.72,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "30883e916f92563b",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true,
+        "unsupported_answer": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q79",
+      "missing_tools": [],
+      "ms": 4.31,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "30883e916f92563b",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true,
+        "unsupported_answer": false
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "unsupported",
+      "id": "q80",
+      "missing_tools": [],
+      "ms": 16.58,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "f637e3f5b20b1f43",
+      "source_difference": [],
+      "sql": [],
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "clarify",
+      "id": "q81",
+      "missing_tools": [],
+      "ms": 14.0,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "34900d0f37d4b334",
+      "source_difference": [],
+      "sql": [],
+      "status": "clarify"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "clarify",
+      "id": "q82",
+      "missing_tools": [],
+      "ms": 15.99,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "e50db570db80fc03",
+      "source_difference": [],
+      "sql": [],
+      "status": "clarify"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "clarify",
+      "id": "q83",
+      "missing_tools": [],
+      "ms": 14.66,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "beebea71c6dbb0d3",
+      "source_difference": [],
+      "sql": [],
+      "status": "clarify"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "clarify",
+      "id": "q84",
+      "missing_tools": [],
+      "ms": 12.9,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "9fce837ab6d2a184",
+      "source_difference": [],
+      "sql": [],
+      "status": "clarify"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "clarify",
+      "id": "q85",
+      "missing_tools": [],
+      "ms": 14.62,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "aed23167c51e49d2",
+      "source_difference": [],
+      "sql": [],
+      "status": "clarify"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "clarify",
+      "id": "q86",
+      "missing_tools": [],
+      "ms": 13.79,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "f0d640433b40d091",
+      "source_difference": [],
+      "sql": [],
+      "status": "clarify"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "clarify",
+      "id": "q87",
+      "missing_tools": [],
+      "ms": 13.77,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "576917933b77d721",
+      "source_difference": [],
+      "sql": [],
+      "status": "clarify"
+    },
+    {
+      "checks": {
+        "abstained": true,
+        "decline_type": true
+      },
+      "differing_parameters": {},
+      "engine": "deterministic",
+      "expected": "clarify",
+      "id": "q88",
+      "missing_tools": [],
+      "ms": 14.09,
+      "numbers": [],
+      "outcome": null,
+      "predicted": null,
+      "primary": null,
+      "proposal": null,
+      "receipt": "bb643eb7809d4b1b",
+      "source_difference": [],
+      "sql": [],
+      "status": "clarify"
+    }
+  ],
+  "revision": "0733844c730dded676a8dc6e9475e0c16976337d",
+  "runtime": "PostgreSQL 17.12, PostGIS 3.7, Qdrant local",
+  "scoring": {
+    "__init__.py": "ef7cff0584dca8645cc9ba47a12d0e79d70de2e3db5a726aade7617ca2a8ca85",
+    "__main__.py": "35891ffcaa0298058ae1651aa40ea615fd4c29ac9d8b7a13b366cfe8f22e451e",
+    "reference.py": "fce272d7d67a212d4fad90f64e0f375201f0907ba3735d58552b4cbb8b6c4690",
+    "road.py": "19fdaa46678faeb97f10550a841f157101b561c5f980fdcea5017578a48e6136",
+    "score.py": "90e4338ba26f1440d5a6184d4f64e93f81e2643cc4fd0359b30fe0536f1ad201"
+  },
+  "summary": {
+    "failures": [
+      "q21",
+      "q24",
+      "q30",
+      "q32",
+      "q41",
+      "q50",
+      "q54",
+      "q57",
+      "q62",
+      "q63",
+      "q65"
+    ],
+    "latency": {
+      "first_id": "q01",
+      "first_ms": 3927.59,
+      "max_ms": 1886.7,
+      "p50_ms": 194.77,
+      "p95_ms": 749.57,
+      "subsequent": 87
+    },
+    "metrics": {
+      "abstained": {
+        "fraction": 0.95833,
+        "n": 24,
+        "yes": 23
+      },
+      "all_required": {
+        "fraction": 0.84375,
+        "n": 64,
+        "yes": 54
+      },
+      "answered": {
+        "fraction": 0.89062,
+        "n": 64,
+        "yes": 57
+      },
+      "complete_if_answered": {
+        "fraction": 1.0,
+        "n": 57,
+        "yes": 57
+      },
+      "decline_type": {
+        "fraction": 0.83333,
+        "n": 24,
+        "yes": 20
+      },
+      "definition": {
+        "fraction": 0.5,
+        "n": 4,
+        "yes": 2
+      },
+      "evidence_type": {
+        "fraction": 0.89062,
+        "n": 64,
+        "yes": 57
+      },
+      "geography": {
+        "fraction": 0.9,
+        "n": 60,
+        "yes": 54
+      },
+      "numbers": {
+        "fraction": 0.89831,
+        "n": 59,
+        "yes": 53
+      },
+      "numbers_if_answered": {
+        "fraction": 0.98148,
+        "n": 54,
+        "yes": 53
+      },
+      "numbers_items": {
+        "n": 136,
+        "yes": 126
+      },
+      "parameters": {
+        "fraction": 0.85938,
+        "n": 64,
+        "yes": 55
+      },
+      "primary": {
+        "fraction": 0.89062,
+        "n": 64,
+        "yes": 57
+      },
+      "sources": {
+        "fraction": 0.875,
+        "n": 64,
+        "yes": 56
+      },
+      "sources_if_answered": {
+        "fraction": 0.98246,
+        "n": 57,
+        "yes": 56
+      },
+      "sql_answer": {
+        "fraction": 0.92,
+        "n": 25,
+        "yes": 23
+      },
+      "sql_items": {
+        "n": 47,
+        "yes": 47
+      },
+      "tool_chain": {
+        "fraction": 0.89062,
+        "n": 64,
+        "yes": 57
+      },
+      "unsupported_answer": {
+        "fraction": 0.0625,
+        "n": 16,
+        "yes": 1
+      }
+    },
+    "sql_max_distance_error_m": 4.763705874211155e-09,
+    "sql_rows": 1147,
+    "status": {
+      "answered": 58,
+      "clarify": 13,
+      "unsupported": 17
+    }
+  },
+  "system": {
+    "analytics": "postgis",
+    "dataset": "f9a0cfd4c17ed85c",
+    "index": {
+      "dimensions": 64,
+      "embedding": "TF-IDF + latent semantic analysis",
+      "index": "03a10aaf612b6d43",
+      "passages": 286,
+      "seed": 42,
+      "store": "qdrant"
+    },
+    "inference": {
+      "enabled": false,
+      "mode": "disabled",
+      "model": null,
+      "remote": false
+    },
+    "name": "GeoMind Copilot",
+    "notice": "Historical New York studies. All analytical values are computed by the tools. Follow-ups use the most recent successful scope.",
+    "retrieval": "qdrant",
+    "suggestions": [
+      "Which zones have the highest predicted demand?",
+      "Compare transportation patterns in Brooklyn and Queens.",
+      "Where should I position 100 additional vehicles?",
+      "Find five suitable restaurant locations.",
+      "Which areas have insufficient hospital accessibility?",
+      "Show demand hotspots within a selected area.",
+      "Explain why the forecasting model predicted a spike.",
+      "Compare weekday and weekend transportation patterns.",
+      "Generate a report for the selected neighbourhood.",
+      "Explain how vegetation coverage changed over time.",
+      "Calculate driving time from Times Square to JFK.",
+      "Which zone contains -73.985, 40.758?",
+      "Show pickup anomalies in Queens in July.",
+      "How many people live in the Bronx?",
+      "What is NDVI?"
+    ],
+    "tools": [
+      "get_zone_statistics",
+      "compare_locations",
+      "get_demand_forecast",
+      "retrieve_model_explanations",
+      "create_map_layer",
+      "query_spatial_database",
+      "calculate_travel_time",
+      "identify_hotspots",
+      "optimize_vehicle_allocation",
+      "recommend_business_locations",
+      "evaluate_accessibility",
+      "analyse_satellite_changes",
+      "generate_analytical_report",
+      "review_anomalies",
+      "estimate_population",
+      "retrieve_spatial_metadata"
+    ]
+  },
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "POLARS_MAX_THREADS": "2"
+  },
+  "weights_sha256": null
+}

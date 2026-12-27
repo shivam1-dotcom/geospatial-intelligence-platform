@@ -68,3 +68,36 @@ The [nine-method run](reports/anomaly-fit.json) scored 1,540,128 May–June zone
 - **Anomaly review** · [June](reports/anomaly-evaluation.json) and [July](reports/anomaly-july.json) span 1,540,128 recorded quarters by zone. The original ensemble identified 2,390 June and 1,836 July reviews. Conditional July detection of isolated injected doublings reached 66.7% at 2,422 reviews and 59.8% at a [retrospectively matched](reports/anomaly-workload.json) 1,636 reviews. The independent unit for paired resampling was the date. These checks do not estimate incident precision.
 
 - **Local forecast explanations** · In 26.253 seconds with two threads, the [verification script](scripts/check_explanations.py) loaded the release, rebuilt inputs, checked 6,813,804 native predictions and validated 9,216 explanations. All predictions matched at archive precision. [Full run with software, hardware, errors and per-feature summaries](reports/forecast-explanations.json). This is a batch audit, not service latency.
+
+## GeoMind Copilot
+
+[Evaluation protocol and reproduction](docs/COPILOT.md#evaluation-protocol) · [Question set](benchmarks/copilot/questions.jsonl) · [Pinned implementation](reports/copilot-freeze.json) · [Scoring revision](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/commit/0733844)
+
+All three runs issued the same 88 sequential, in-process requests with HTML reports. The host used a 12-thread Intel Core i5-12450H, 7.68 GiB usable memory, Python 3.13.4 and the published NYC studies. Each column links to the measured run with case outcomes, revision, model and library versions. First-use costs include initializing the retrieval index. Later requests can still pay one-time study load costs.
+
+| First evaluation | [Offline](reports/copilot-frozen-offline.json) | [PostGIS + Qdrant](reports/copilot-frozen-postgis.json) | [Offline + local Qwen](reports/copilot-frozen-local.json) |
+|---|---:|---:|---:|
+| Requested results returned | 57/64 | 57/64 | 58/64 |
+| Correct primary and required tools | 57/64 | 57/64 | 58/64 |
+| Every applicable answer check passed | 54/64 | 54/64 | 55/64 |
+| Correct answers to SQL tasks | 23/25 | 23/25 | 23/25 |
+| Executed queries matching independent rows | 47/47 | 47/47 | 47/47 |
+| Correct numeric answers including missing results | 53/59 | 53/59 | 54/59 |
+| Individual numeric fields within tolerance | 126/136 | 126/136 | 128/136 |
+| Requested geography and map support correct | 54/60 | 54/60 | 55/60 |
+| Exact sources and versions among requested results returned | 56/57 | 56/57 | 57/58 |
+| Substantive answers on unsupported requests | 1/16 | 1/16 | 1/16 |
+| Clarifications on ambiguous prompts | 8/8 | 8/8 | 8/8 |
+| First request | 1,004 ms | 3,928 ms | 4,760 ms |
+| Subsequent median, 87 requests | 73 ms | 195 ms | 1,632 ms |
+| Subsequent p95 | 494 ms | 750 ms | 2,758 ms |
+
+Database measurements checked 1,147 rows per run. Maximum discrepancy in returned anchor distances was below 0.00001 m in every configuration. The two deterministic runs agreed on all scored flags. Their setup changes both storage and retrieval, so the latency difference cannot be attributed to one component.
+
+Qwen 2.5 0.5B Instruct Q4_K_M ran at loopback with llama.cpp b13368, two CPU threads, three prompt threads and a 1,536-token context. Seven questions stopped at the independent guard. Of the other 81 requests, only 40 initial model choices matched the target tool or abstention. The orchestrator overruled 22 proposals on completed requests. The model recovered the question about greenery, producing one additional fully correct result. The added cost and poor unaided routing support the deterministic default.
+
+### Where answers failed
+
+Question 65 asked about refused rides. All modes supplied completed pickups instead, an unsupported answer. The appropriate response is that the public records cannot measure refused requests. Two ranking counts were misread, five geography or subject phrasings went unrecognized in the offline path, two glossary requests missed and the final STGCN issue was outside archive support. See the individual records for these failures. Query execution, conversational interpretation and truthfulness require separate checks.
+
+The [original auditor result](reports/copilot-auditor-v1.json) is retained for transparency. The [measurement correction](EXPERIMENTS.md#copilot-measurement-correction) concerned reported SQL equality only. All three columns above use the corrected boundary capture. This small internal evaluation does not establish accuracy on unrestricted user questions.
