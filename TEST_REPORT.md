@@ -37,3 +37,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - All 30 site, access, Census and PLUTO tests passed together. The eight land-use cases check input exclusions, provenance, positive industrial floor area, radius counting, unknowns and category consistency across ranking, map and optimization.
 
 - Locations production build and TypeScript check passed. Two Chrome tests passed after switching exact select matching to accessible combobox names. Verified reranking, profile changes, radius observations, radar, export ordering and a phone scenario where a three-site plan fails just below its entered budget and succeeds at equality. The separate traffic case passed after sharing the debounced request hook.
+
+- Seven satellite input tests passed. They exercise all nine contracts, unsafe URLs, ephemeral access redaction, outward extent rounding, type and CRS validation, no interpolation, and deliberate pixel checksum mismatch. Static checks passed for the new package.

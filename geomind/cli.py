@@ -70,6 +70,22 @@ data_app = typer.Typer(help="Acquire, validate and process official data.", no_a
 app.add_typer(data_app, name="data")
 spatial_app = typer.Typer(help="Build and inspect geographic dimensions.", no_args_is_help=True)
 app.add_typer(spatial_app, name="spatial")
+satellite_app = typer.Typer(
+    help="Georeferenced optical and thermal imagery studies.", no_args_is_help=True
+)
+app.add_typer(satellite_app, name="satellite")
+
+
+@satellite_app.command("download")
+def satellite_data(
+    refresh: bool = False,
+    metadata_only: bool = False,
+    output: Path = Path("reports/satellite-sources.json"),
+) -> None:
+    """Check all nine STAC records, then retain the native windows needed for the study."""
+    from geomind.satellite.acquire import download
+
+    emit(download(Settings(), refresh, metadata_only, output))
 
 
 @spatial_app.command("build-zones")

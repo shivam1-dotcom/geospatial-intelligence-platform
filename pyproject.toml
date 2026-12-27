@@ -48,6 +48,10 @@ streets = [
     "osmium>=4.0,<5",
     "osmnx>=2.0.2,<3",
 ]
+raster = [
+    "pillow>=11.2,<13",
+    "rasterio>=1.4.4,<1.6",
+]
 
 [project.scripts]
 geomind = "geomind.cli:app"

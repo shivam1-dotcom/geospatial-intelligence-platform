@@ -162,3 +162,7 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Inspected and pinned PLUTO 23v3.1. The updated warehouse screen admits 28 of 40 junctions and uses observed industrial storage or loft space. Refreshed the [sensitivity study](reports/site-study.json) and independently checked 24 road paths. Both scoring methods now share five warehouse leaders with different orderings. No parcel, demand or profit inference.
 
 - Completed the Locations workspace. Inspect catchments by tract, click through population estimates and margins, compare two sites with radar and raw values, inspect peers and complementary uses, adjust costs and weights and solve a network. Verified the [desktop](docs/screens/locations.png) and phone interactions and the linked export.
+
+## Phase 14 · Regional imagery
+
+- Inspected real STAC items, licenses, live byte-range responses and native pixel samples from Element 84 and Microsoft Planetary Computer. The USGS Annual NLCD bucket required requester billing, so no requests were authorized there beyond an anonymous catalog check. Chose the licensed 2018 and 2023 Impact Observatory annual maps as **model-derived reference labels**. Validated all nine item contracts and started downloading 42 native windows. Seven source tests passed.
