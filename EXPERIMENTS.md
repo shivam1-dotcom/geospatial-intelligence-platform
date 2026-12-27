@@ -128,3 +128,18 @@ Fit a non-negative first-order autoregression on log deviations from the trainin
 [Study](reports/site-study.json) · [Assumptions](docs/SITES.md). With the ten-minute TOPSIS screen, Bowery and Hester Street led restaurant candidates in roughly 68% of 512 priority perturbations. East 23rd Street and Madison Avenue led cafés in roughly 91%. The five leading locations for both dining profiles persisted at five and fifteen minutes, with order changes possible. The hospital weighted-sum and TOPSIS lists shared just one of five. Prompt decision-makers to review the objective and sensitivity before selecting sites.
 
 The [initial warehouse screen](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/blob/14de1b5/reports/site-study.json) ranked an Upper East Side intersection first despite no mapped warehouse evidence nearby. After reviewing this failure, I added a PLUTO storage criterion and required positive local evidence. Among the 28 remaining candidates, 4th Avenue and Baltic Street in Brooklyn led the revised TOPSIS screen in 410 of 512 perturbations. The surrounding 800 m included 25 industrial lots reporting 467,510 ft² of storage or loft space. The weighted sum led with East 183rd Street and Tiebout Avenue in the Bronx. Both methods selected the same five leaders. This is an exploratory specification change, with no independent market outcome verification.
+
+## Experiment 8 · imagery protocol
+
+Choose two late-August scenes four calendar days apart across 2018 and 2023. Use a later fill date in each year only when the primary is invalid. Preserve the contributing-date map. The 20 m grid is 1,536 cells per side. Split it before fitting into a 4 by 4 array of 384-cell squares. The following rows run north to south. T denotes training, V validation and H the held-out target. Both dates of a pixel always remain together.
+
+```
+H T T V
+T V H T
+T H V T
+V T T H
+```
+
+Remove a 32-cell border from each square for development and evaluation. The resulting gap between neighbouring cores is 1.28 km. Fit normalization on training cores only and evaluate the identical retained reference pixels for every model. Select segmentation models by macro IoU on validation, then report test confusion, per-class precision, recall, F1, IoU and Dice by year and pooled. For paired change use only co-observed cells with supported reference in both years. Tune thresholds on validation. Include unchanged and post-classification baselines. These are spatial transfer experiments against annual map labels.
+
+The initial Landsat uncertainty cap of 3 K retained 14.8%, 29.5% and 29.7% of the respective grids. Inspecting the QA bands showed the losses came largely from the product uncertainty threshold. Preserve uncapped QA-passing samples and their uncertainty. For exploratory exposure use 4 K as a middle sensitivity setting and report 3 and 5 K separately. This choice is informed by observed coverage. It is neither an accuracy guarantee nor an operational standard.

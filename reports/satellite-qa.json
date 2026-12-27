@@ -1,0 +1,326 @@
+{
+  "affine": [
+    20.0,
+    0.0,
+    571660.0,
+    0.0,
+    -20.0,
+    4528340.0
+  ],
+  "attribution": [
+    "Contains modified Copernicus Sentinel data 2018, 2023",
+    "Land cover from Impact Observatory, Microsoft and Esri, CC BY 4.0 (2018 and 2023)",
+    "Landsat imagery courtesy of the U.S. Geological Survey"
+  ],
+  "elapsed_seconds": 27.719593700001496,
+  "epsg": 32618,
+  "files": {
+    "optical-2018.tif": "ed0bba10960d64a836f10e617c51e375fb2f847a3f395657202b1e0dc1cde8be",
+    "optical-2023.tif": "ddba2bdefcfac616e38dc10fb1992777b8ecc9e25f2f3c9201f264fccb335f96",
+    "reference-2018.tif": "a8ad215c42b0ebf2cc19a37de73b14c055cfdce1b69f905ad5a2db9d06160de6",
+    "reference-2023.tif": "8903bd098e78ac302cfb679e16f8d6e1209c7f6e53c38690de0aa26667a48f18",
+    "source-2018.tif": "f4f9f9c41d3d2c21f3f4d110ed909195019892d8fd536b663a7f52868f95e01d",
+    "source-2023.tif": "b4446f3b2331bf51f8e23e04d9102ca4a98713d045e7c38d6bab83ef8e488c9d",
+    "thermal-2018.tif": "33ecf849639bc230c76ccedcded71341605d5e740ab1b03b16a98385022e9a2a",
+    "thermal-2023.tif": "81b8f7a893bc912c697202e7f228a54289ac109d769f0afd32c34309d9c79cd0",
+    "thermal-2024.tif": "972be6dec0539af6de491cfde46b8798ab63d81a0684be7b60d9fce3fcf342a1"
+  },
+  "id": "8405d1af89f0fdf8",
+  "optical": {
+    "2018": {
+      "clear_after_buffer": [
+        2306267,
+        2129025
+      ],
+      "dates": [
+        "2018-08-16",
+        "2018-08-24"
+      ],
+      "fill": 15440,
+      "missing": 37589,
+      "nodata": {
+        "blue": 37589,
+        "evi": 37758,
+        "green": 37589,
+        "ndbi": 37589,
+        "ndvi": 37589,
+        "ndwi": 37589,
+        "nir": 37589,
+        "red": 37589,
+        "swir16": 37589,
+        "swir22": 37589
+      },
+      "primary": 2306267,
+      "scene_class_histogram": [
+        [
+          0,
+          0,
+          8244,
+          5872,
+          461169,
+          1437757,
+          437354,
+          7615,
+          628,
+          656,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          30044,
+          49605,
+          582929,
+          1192766,
+          429090,
+          7153,
+          21642,
+          45983,
+          64,
+          20
+        ]
+      ],
+      "scenes": [
+        "S2A_T18TWL_20180816T154006_L2A",
+        "S2B_T18TWL_20180824T155324_L2A"
+      ],
+      "valid_fraction": 0.9840677049424913
+    },
+    "2023": {
+      "clear_after_buffer": [
+        2318323,
+        2284652
+      ],
+      "dates": [
+        "2023-08-20",
+        "2023-08-23"
+      ],
+      "fill": 5889,
+      "missing": 35084,
+      "nodata": {
+        "blue": 35084,
+        "evi": 35228,
+        "green": 35084,
+        "ndbi": 35084,
+        "ndvi": 35084,
+        "ndwi": 35084,
+        "nir": 35084,
+        "red": 35084,
+        "swir16": 35084,
+        "swir22": 35084
+      },
+      "primary": 2318323,
+      "scene_class_histogram": [
+        [
+          0,
+          0,
+          7883,
+          635,
+          571714,
+          1333347,
+          438983,
+          6481,
+          130,
+          120,
+          1,
+          2
+        ],
+        [
+          6912,
+          0,
+          13326,
+          3899,
+          615247,
+          1274829,
+          433146,
+          9662,
+          1142,
+          1124,
+          5,
+          4
+        ]
+      ],
+      "scenes": [
+        "S2A_T18TWL_20230820T154817_L2A",
+        "S2A_T18TWL_20230823T155606_L2A"
+      ],
+      "valid_fraction": 0.9851294623480903
+    }
+  },
+  "reference": {
+    "2018": {
+      "original": {
+        "Bare ground": 5820,
+        "Built area": 7032668,
+        "Clouds": 4,
+        "Crops": 11790,
+        "Flooded vegetation": 63504,
+        "No Data": 0,
+        "Rangeland": 332015,
+        "Snow/ice": 0,
+        "Trees": 222815,
+        "Water": 1768568
+      },
+      "regrouped": {
+        "built": 1751636,
+        "omitted": 17054,
+        "vegetation": 153051,
+        "water": 437555
+      },
+      "scene": "18T-2018"
+    },
+    "2023": {
+      "original": {
+        "Bare ground": 6960,
+        "Built area": 7021565,
+        "Clouds": 0,
+        "Crops": 13999,
+        "Flooded vegetation": 65069,
+        "No Data": 0,
+        "Rangeland": 294617,
+        "Snow/ice": 0,
+        "Trees": 251940,
+        "Water": 1783034
+      },
+      "regrouped": {
+        "built": 1748945,
+        "omitted": 17134,
+        "vegetation": 151958,
+        "water": 441259
+      },
+      "scene": "18T-2023"
+    }
+  },
+  "shape": [
+    1536,
+    1536
+  ],
+  "source_objects": {
+    "18T-2018_data.tif": "6c9707df81cb64461d52f2a49534fbbbfeca2b2166e4a9f10654fc9a842bdd7e",
+    "18T-2023_data.tif": "7690a39c8a014e38527342e5468da8bd16f44bd1a334c2f6b5233618da9e6b49",
+    "LC08_L2SP_014032_20180903_02_T1_lwir11.tif": "f3951a087ceea4c67c05220192875b989ea687cedca43f7f29c246d456c9abf9",
+    "LC08_L2SP_014032_20180903_02_T1_qa.tif": "9b93401b121d6d71dabd89711b9425be51633676f41a4112f6eb27e8fc93ce94",
+    "LC08_L2SP_014032_20180903_02_T1_qa_pixel.tif": "4a69592233ae7ae8f59246e36fc844b6f260f49266afd7e77e31cdf298b5aaff",
+    "LC08_L2SP_014032_20180903_02_T1_qa_radsat.tif": "948aed2ac73fa6e3ca910ee25314cb0e9769edcfb57d51e5e5193b5d2ae6dc4d",
+    "LC08_L2SP_014032_20230901_02_T1_lwir11.tif": "e1272746c843022ec5e4a749678593a81ea7acff78099097c3a1639104832a83",
+    "LC08_L2SP_014032_20230901_02_T1_qa.tif": "8c1089732ff5e99a6eaa182e286e62b2113c931ce296c393dfc7c471be11fb89",
+    "LC08_L2SP_014032_20230901_02_T1_qa_pixel.tif": "7ffecd5bbb5a3a145d64303397be23b022f54dc4d209cef43085b8c94b4332f4",
+    "LC08_L2SP_014032_20230901_02_T1_qa_radsat.tif": "19aaf6fa07f6081ffc5115f0e3918077fde6b5915294f45c088f72dce831f406",
+    "LC08_L2SP_014032_20240903_02_T1_lwir11.tif": "938bc04ac49a5f585999c3123d8ff1707914055937d01a93da7cd1e20d1110b3",
+    "LC08_L2SP_014032_20240903_02_T1_qa.tif": "5a1c568135c59f6f0279e17fd4af7ecd057e70bd50492479e1a97ff04915aa92",
+    "LC08_L2SP_014032_20240903_02_T1_qa_pixel.tif": "77ae32347be1678e0b7494d5d11c6f4bb1c600d830a906782b5e93301061411c",
+    "LC08_L2SP_014032_20240903_02_T1_qa_radsat.tif": "2b2824674bfcac90b7a980fa43c71bf4a1be110f1fcfd1486f4268142af0cabd",
+    "S2A_T18TWL_20180816T154006_L2A_blue.tif": "98666dbaa4550721e1580802eca01159c771a6d9651005a79fb9758b792749d3",
+    "S2A_T18TWL_20180816T154006_L2A_green.tif": "234bab34d29969813cf9b64e9c637941d7f939ec300f114fa78b259fb2d85f12",
+    "S2A_T18TWL_20180816T154006_L2A_nir.tif": "923470a44108cc5398be1bb724a2fe631a241c61c704e8c21cdfac0d7f4a4cb4",
+    "S2A_T18TWL_20180816T154006_L2A_red.tif": "808cec457a80d78beaed5f65b35bd6a1ac0ec60611203d8cfed88be6b8104b7c",
+    "S2A_T18TWL_20180816T154006_L2A_scl.tif": "c7140944e3955eae386e35d9412f33743b4482ae78662e5e2089ac7f2a3459b5",
+    "S2A_T18TWL_20180816T154006_L2A_swir16.tif": "a7eb8156b09a01458b585f1f1612955724f61fcd1bc83f9cd7f553d3f7d6a9a9",
+    "S2A_T18TWL_20180816T154006_L2A_swir22.tif": "38b511e751619b652a2c180d9f81c25e7bc3bc5fdda311f0cec31e9c3a461318",
+    "S2A_T18TWL_20230820T154817_L2A_blue.tif": "8a22ed1606634427dcf7b81681468fb4477ce6737c9098c47e1e55fe46172fcf",
+    "S2A_T18TWL_20230820T154817_L2A_green.tif": "02c8b496b35612888f6871710baaca7451be44397a80be71ede7a69744f71d2c",
+    "S2A_T18TWL_20230820T154817_L2A_nir.tif": "521ba5fcd1778b24741a8eceb4af1f4b5ebddfca22d432afb0d5ad0c9b318211",
+    "S2A_T18TWL_20230820T154817_L2A_red.tif": "4532a44cc418dbf1ab3317e5150eac82198a288dd93c0d796071938948f1c073",
+    "S2A_T18TWL_20230820T154817_L2A_scl.tif": "d3387f1fd5d9aba26bd48eff49319ad30bd9d5df32e0c2179c73a4fb713d1c12",
+    "S2A_T18TWL_20230820T154817_L2A_swir16.tif": "70c22c4ce2035461a92ad52ef69ad69c066cb2f4674807540d09da44dc0db177",
+    "S2A_T18TWL_20230820T154817_L2A_swir22.tif": "ee96a93b472ebf6ba81d6687390bfcebc9d5a2a7ddda7d2c8caed420335ea079",
+    "S2A_T18TWL_20230823T155606_L2A_blue.tif": "3a869a73c160d6dca159612662c79f2fc2e42cae5f834763be7231e94b8e56b0",
+    "S2A_T18TWL_20230823T155606_L2A_green.tif": "4f060db10ec95f5959aef0d8cb8cefa266a091c643fb373f70e7763a66f5a0ef",
+    "S2A_T18TWL_20230823T155606_L2A_nir.tif": "11b6aaef24ff73a79956c7625e92b973586f1213a054a4d9839c7a8d3b01f988",
+    "S2A_T18TWL_20230823T155606_L2A_red.tif": "e904cf727549f8cc4260f2ca0ffe1b5700e45515632b28884ed47f2108b6616b",
+    "S2A_T18TWL_20230823T155606_L2A_scl.tif": "e95b201ea11b49ab069a621e3a4ca7c6bd73a5b6ec28716900a212584a09dd3c",
+    "S2A_T18TWL_20230823T155606_L2A_swir16.tif": "69de516959926707f3557a5345bc27dd972daedc8f3ab624bdd4c1ad24f2a225",
+    "S2A_T18TWL_20230823T155606_L2A_swir22.tif": "5e8e72bffa718e9fd80ebfd0f398a5b56101bb7c34df2d2402e2a812308cc857",
+    "S2B_T18TWL_20180824T155324_L2A_blue.tif": "6312f045a566f1780509d79eb13fa3464c4ab7b66a67303fdb7921083ec43da6",
+    "S2B_T18TWL_20180824T155324_L2A_green.tif": "dfccab16e88b2f77eb121e45bc888d0f6380ebdfd4f4123200c7f584648b58a7",
+    "S2B_T18TWL_20180824T155324_L2A_nir.tif": "cb2fd86c01e6cdf49a71e3200b88aff84e6233136a4353bca1d13e63dbb221b6",
+    "S2B_T18TWL_20180824T155324_L2A_red.tif": "1bd2e27a06bd722f44d4be00bc52248ccfcfeb33821076813d750a9a2edd34d3",
+    "S2B_T18TWL_20180824T155324_L2A_scl.tif": "d9a24c86216cc7cb4d74ee6e8481b048ce55cc8f2633afd2cf7ef044d1bd6e57",
+    "S2B_T18TWL_20180824T155324_L2A_swir16.tif": "a16a773f0becab09aebba1a737162d84c4faae712ca94e3def1152f764d13d67",
+    "S2B_T18TWL_20180824T155324_L2A_swir22.tif": "7ced38609745203869b6165e5ce5c3f257fef57267c74d1495c0229caaebe75b"
+  },
+  "thermal": {
+    "2018": {
+      "date": "2018-09-03",
+      "land": 858202,
+      "median_uncertainty_k": 3.7099997997283936,
+      "scene": "LC08_L2SP_014032_20180903_02_T1",
+      "share": 0.9922800064086914,
+      "surface_c_p05_p50_p95": [
+        27.049530029296875,
+        39.826080322265625,
+        45.462432861328125
+      ],
+      "uncertainty_sensitivity": {
+        "3": {
+          "fraction": 0.14810466766357422,
+          "land": 149560
+        },
+        "4": {
+          "fraction": 0.6493453979492188,
+          "land": 637887
+        },
+        "5": {
+          "fraction": 0.8926267623901367,
+          "land": 805689
+        }
+      },
+      "valid": 1040481
+    },
+    "2023": {
+      "date": "2023-09-01",
+      "land": 833235,
+      "median_uncertainty_k": 3.3299999237060547,
+      "scene": "LC08_L2SP_014032_20230901_02_T1",
+      "share": 0.9761438369750977,
+      "surface_c_p05_p50_p95": [
+        22.896636962890625,
+        31.469024658203125,
+        37.1839599609375
+      ],
+      "uncertainty_sensitivity": {
+        "3": {
+          "fraction": 0.29471397399902344,
+          "land": 284177
+        },
+        "4": {
+          "fraction": 0.7714366912841797,
+          "land": 671824
+        },
+        "5": {
+          "fraction": 0.9159107208251953,
+          "land": 785198
+        }
+      },
+      "valid": 1023561
+    },
+    "2024": {
+      "date": "2024-09-03",
+      "land": 842389,
+      "median_uncertainty_k": 3.2799999713897705,
+      "scene": "LC08_L2SP_014032_20240903_02_T1",
+      "share": 0.9839305877685547,
+      "surface_c_p05_p50_p95": [
+        22.804351806640625,
+        30.563262939453125,
+        35.492034912109375
+      ],
+      "uncertainty_sensitivity": {
+        "3": {
+          "fraction": 0.29659175872802734,
+          "land": 285401
+        },
+        "4": {
+          "fraction": 0.8214244842529297,
+          "land": 714727
+        },
+        "5": {
+          "fraction": 0.9387626647949219,
+          "land": 806578
+        }
+      },
+      "valid": 1031726
+    }
+  }
+}

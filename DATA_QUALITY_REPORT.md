@@ -52,3 +52,7 @@ Approximate the margin of error on weighted sums as the square root of the sum o
 ## Land-use filter
 
 The [23v3.1 receipt](reports/land-use.json) pins the archive digest, dictionary and nine retained fields. Of 858,598 NYC lots, 1,049 lacked mapped locations. Among the 857,549 mapped records, 2,658 had no land-use label. Of 9,485 industrial or manufacturing records (code 06), 9,479 had coordinates and 3,266 of those reported positive storage or loft space. Negative or infinite floor areas are rejected. Unknown and zero values cannot establish suitability. Aggregate in EPSG:32618 around junctions. Overlapping disks mean their sums cannot measure citywide supply.
+
+## Earth observation
+
+The [ingestion log](reports/satellite-sources.json) records nine items and 42 verified native windows. The [derived grids](reports/satellite-qa.json) total 82,329,897 bytes. Out of 2,359,296 optical cells in each mosaic, the August 2018 primary provided 2,306,267 and its fallback supplied 15,440, leaving 37,589 missing. The August 2023 primary provided 2,318,323, fallback 5,889 and 35,084 remained missing. Annual reference exclusions numbered 17,054 and 17,134 before optical masking. Thermal scene QA retained 99.2%, 97.6% and 98.4% across the three dates. A separate uncertainty cap of 4 K reduces full-grid coverage to 64.9%, 77.1% and 82.1%. The uncapped thermal values and uncertainty remain paired. [Methods and data dictionary](docs/IMAGERY.md).

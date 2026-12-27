@@ -39,3 +39,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Locations production build and TypeScript check passed. Two Chrome tests passed after switching exact select matching to accessible combobox names. Verified reranking, profile changes, radius observations, radar, export ordering and a phone scenario where a three-site plan fails just below its entered budget and succeeds at equality. The separate traffic case passed after sharing the debounced request hook.
 
 - Seven satellite input tests passed. They exercise all nine contracts, unsafe URLs, ephemeral access redaction, outward extent rounding, type and CRS validation, no interpolation, and deliberate pixel checksum mismatch. Static checks passed for the new package.
+
+- All 12 satellite tests passed together. The five grid cases cover normalized difference calculations, small denominators, a complete-spectrum mosaic, cloud expansion, missing native cells, voting, QA bit flags and a named-band polygon clip. The documented Central Park rectangle also produced a real 160 × 208 three-band EPSG:32618 raster.

@@ -1,0 +1,3199 @@
+{
+  "epsg": 32618,
+  "extent": [
+    571660,
+    4497620,
+    602380,
+    4528340
+  ],
+  "items": [
+    {
+      "acquired_at": "2026-12-27T09:27:15.532672+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 17463,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20180816T154006_L2A.json",
+      "period": "2018-08-16",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "bands": [
+          "scl",
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir16",
+          "swir22"
+        ],
+        "bbox": [
+          -74.88419,
+          40.555482,
+          -73.683812,
+          41.551064
+        ],
+        "collection": "sentinel-2-c1-l2a",
+        "epsg": 32618,
+        "item": "S2A_T18TWL_20180816T154006_L2A",
+        "tile_cloud_pct": 0.412669,
+        "when": "2018-08-16T15:51:50.132000Z"
+      },
+      "schema_version": "sentinel-2-c1-l2a-stac-v1",
+      "seconds": 1.206,
+      "sha256": "cd0220fd8b091b5facb2e0a84c35d2061bcef396e09dcab52aa481c0fe74d67c",
+      "spatial_resolution": "10 or 20 m",
+      "temporal_resolution": "overpass",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20180816T154006_L2A"
+    },
+    {
+      "acquired_at": "2026-12-27T09:27:16.447003+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 17469,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230820T154817_L2A.json",
+      "period": "2023-08-20",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "bands": [
+          "scl",
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir16",
+          "swir22"
+        ],
+        "bbox": [
+          -74.893404,
+          40.555482,
+          -73.683812,
+          41.551097
+        ],
+        "collection": "sentinel-2-c1-l2a",
+        "epsg": 32618,
+        "item": "S2A_T18TWL_20230820T154817_L2A",
+        "tile_cloud_pct": 0.035443,
+        "when": "2023-08-20T15:51:57.162000Z"
+      },
+      "schema_version": "sentinel-2-c1-l2a-stac-v1",
+      "seconds": 0.89,
+      "sha256": "e3ad8fab8846f0c632f1e34aee052fef8b79bf79e65447771a0729c5c767d022",
+      "spatial_resolution": "10 or 20 m",
+      "temporal_resolution": "overpass",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230820T154817_L2A"
+    },
+    {
+      "acquired_at": "2026-12-27T09:27:17.231066+00:00",
+      "attribution": "Land cover from Impact Observatory, Microsoft and Esri, CC BY 4.0 (2018 and 2023)",
+      "bytes": 4527,
+      "license": "Creative Commons Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "name": "18T-2018.json",
+      "period": "2018",
+      "provider": "Impact Observatory via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "annual series",
+      "schema": {
+        "bands": [
+          "data"
+        ],
+        "bbox": [
+          -78.43245,
+          39.96123,
+          -71.56755,
+          48.03902
+        ],
+        "collection": "io-lulc-annual-v02",
+        "epsg": 32618,
+        "item": "18T-2018",
+        "tile_cloud_pct": null,
+        "when": "2018-01-01T00:00:00.000000Z"
+      },
+      "schema_version": "io-lulc-annual-v02-stac-v1",
+      "seconds": 0.766,
+      "sha256": "6bd9cb3a716f5e68d6aa5cd3682ed91dcab9eaada959149fcdba6df445800a7e",
+      "spatial_resolution": "10 m",
+      "temporal_resolution": "annual composite",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/io-lulc-annual-v02/items/18T-2018"
+    },
+    {
+      "acquired_at": "2026-12-27T09:27:17.506212+00:00",
+      "attribution": "Land cover from Impact Observatory, Microsoft and Esri, CC BY 4.0 (2018 and 2023)",
+      "bytes": 6113,
+      "license": "Creative Commons Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "name": "18T-2023.json",
+      "period": "2023",
+      "provider": "Impact Observatory via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "annual series",
+      "schema": {
+        "bands": [
+          "data"
+        ],
+        "bbox": [
+          -78.43245355127013,
+          39.96123233663804,
+          -71.56754644872989,
+          48.03901913096203
+        ],
+        "collection": "io-lulc-annual-v02",
+        "epsg": 32618,
+        "item": "18T-2023",
+        "tile_cloud_pct": null,
+        "when": "2023-01-01T00:00:00.000000Z"
+      },
+      "schema_version": "io-lulc-annual-v02-stac-v1",
+      "seconds": 0.254,
+      "sha256": "e8891eb0e844a8e367b1a342dd0411df02e63a619257ac892d5761b833183733",
+      "spatial_resolution": "10 m",
+      "temporal_resolution": "annual composite",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/io-lulc-annual-v02/items/18T-2023"
+    },
+    {
+      "acquired_at": "2026-12-27T09:27:17.920901+00:00",
+      "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+      "bytes": 22726,
+      "license": "USGS public domain https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+      "name": "LC08_L2SP_014032_20180903_02_T1.json",
+      "period": "2018-09-03",
+      "provider": "USGS via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "Landsat 8 16-day repeat",
+      "schema": {
+        "bands": [
+          "lwir11",
+          "qa_pixel",
+          "qa_radsat",
+          "qa"
+        ],
+        "bbox": [
+          -76.24402379,
+          39.25466493,
+          -73.47022067,
+          41.38474507
+        ],
+        "collection": "landsat-c2-l2",
+        "epsg": 32618,
+        "item": "LC08_L2SP_014032_20180903_02_T1",
+        "tile_cloud_pct": 7.85,
+        "when": "2018-09-03T15:39:26.402097Z"
+      },
+      "schema_version": "landsat-c2-l2-stac-v1",
+      "seconds": 0.387,
+      "sha256": "a3ea33584a1fca8bf52d17ef457833b9c5e3eab9d4396c2289f7c300db898913",
+      "spatial_resolution": "30 m grid, thermal acquired at 100 m",
+      "temporal_resolution": "overpass",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_014032_20180903_02_T1"
+    },
+    {
+      "acquired_at": "2026-12-27T09:27:18.256067+00:00",
+      "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+      "bytes": 22726,
+      "license": "USGS public domain https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+      "name": "LC08_L2SP_014032_20230901_02_T1.json",
+      "period": "2023-09-01",
+      "provider": "USGS via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "Landsat 8 16-day repeat",
+      "schema": {
+        "bands": [
+          "lwir11",
+          "qa_pixel",
+          "qa_radsat",
+          "qa"
+        ],
+        "bbox": [
+          -76.2583738,
+          39.25750493,
+          -73.48098067,
+          41.38458507
+        ],
+        "collection": "landsat-c2-l2",
+        "epsg": 32618,
+        "item": "LC08_L2SP_014032_20230901_02_T1",
+        "tile_cloud_pct": 1.11,
+        "when": "2023-09-01T15:39:51.842713Z"
+      },
+      "schema_version": "landsat-c2-l2-stac-v1",
+      "seconds": 0.309,
+      "sha256": "9aa0183650a32ffb5134c8c9c8c8a0770cb9a72b57baee1ecff1ed049b28acb3",
+      "spatial_resolution": "30 m grid, thermal acquired at 100 m",
+      "temporal_resolution": "overpass",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_014032_20230901_02_T1"
+    },
+    {
+      "acquired_at": "2026-12-27T09:27:18.565876+00:00",
+      "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+      "bytes": 22817,
+      "license": "USGS public domain https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+      "name": "LC08_L2SP_014032_20240903_02_T1.json",
+      "period": "2024-09-03",
+      "provider": "USGS via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "Landsat 8 16-day repeat",
+      "schema": {
+        "bands": [
+          "lwir11",
+          "qa_pixel",
+          "qa_radsat",
+          "qa"
+        ],
+        "bbox": [
+          -76.27989379264409,
+          39.2550649282318,
+          -73.50250066616364,
+          41.3843450717682
+        ],
+        "collection": "landsat-c2-l2",
+        "epsg": 32618,
+        "item": "LC08_L2SP_014032_20240903_02_T1",
+        "tile_cloud_pct": 0.05,
+        "when": "2024-09-03T15:39:44.650124Z"
+      },
+      "schema_version": "landsat-c2-l2-stac-v1",
+      "seconds": 0.281,
+      "sha256": "9175bcbac1f3ebdb1f3bc63a1af213debbecf05848af88713c2a9f34b1a7fbee",
+      "spatial_resolution": "30 m grid, thermal acquired at 100 m",
+      "temporal_resolution": "overpass",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_014032_20240903_02_T1"
+    },
+    {
+      "acquired_at": "2026-12-27T09:27:19.418535+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 17501,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2B_T18TWL_20180824T155324_L2A.json",
+      "period": "2018-08-24",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "bands": [
+          "scl",
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir16",
+          "swir22"
+        ],
+        "bbox": [
+          -75.000228,
+          40.557658,
+          -73.683812,
+          41.551836
+        ],
+        "collection": "sentinel-2-c1-l2a",
+        "epsg": 32618,
+        "item": "S2B_T18TWL_20180824T155324_L2A",
+        "tile_cloud_pct": 1.224567,
+        "when": "2018-08-24T16:01:39.140000Z"
+      },
+      "schema_version": "sentinel-2-c1-l2a-stac-v1",
+      "seconds": 0.828,
+      "sha256": "4d4048f80859e59149f937ed3bf89b3a22ec62e5cc84a482a6d55524a091b642",
+      "spatial_resolution": "10 or 20 m",
+      "temporal_resolution": "overpass",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T18TWL_20180824T155324_L2A"
+    },
+    {
+      "acquired_at": "2026-12-27T09:27:20.285132+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 17506,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230823T155606_L2A.json",
+      "period": "2023-08-23",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "bands": [
+          "scl",
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir16",
+          "swir22"
+        ],
+        "bbox": [
+          -75.000228,
+          40.558258,
+          -73.683812,
+          41.551836
+        ],
+        "collection": "sentinel-2-c1-l2a",
+        "epsg": 32618,
+        "item": "S2A_T18TWL_20230823T155606_L2A",
+        "tile_cloud_pct": 7.95764,
+        "when": "2023-08-23T16:01:53.366000Z"
+      },
+      "schema_version": "sentinel-2-c1-l2a-stac-v1",
+      "seconds": 0.843,
+      "sha256": "c6ccef0a647b683585844e549ae33eb174940dca19d26da4c630b9461bfdfe45",
+      "spatial_resolution": "10 or 20 m",
+      "temporal_resolution": "overpass",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230823T155606_L2A"
+    }
+  ],
+  "windows": [
+    {
+      "acquired_at": "2026-12-27T09:27:23.749803+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 226508,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20180816T154006_L2A_scl.tif",
+      "period": "2018-08-16",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          20.0,
+          0.0,
+          571660.0,
+          0.0,
+          -20.0,
+          4528340.0
+        ],
+        "band": "scl",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20180816T154006_L2A",
+        "max": 11,
+        "min": 2,
+        "native_nodata": 0.0,
+        "native_sha256": "f8f1cfa6ac467095bd62207a5ec34361e80cabc7e3321577ebf93a824bb3307f",
+        "read_seconds": 3.389,
+        "scene": "S2A_T18TWL_20180816T154006_L2A",
+        "shape": [
+          1536,
+          1536
+        ],
+        "source_affine": [
+          20.0,
+          0.0,
+          499980.0,
+          0.0,
+          -20.0,
+          4600020.0
+        ],
+        "source_bytes": 1755101,
+        "source_multihash": "122020621beddb12337f1624cec1d4db02227e30db384f11a80a6b29acc7a31017f4",
+        "source_shape": [
+          5490,
+          5490
+        ],
+        "spec": {
+          "dtype": "uint8",
+          "nodata": 0,
+          "offset": 0.0,
+          "resolution": 20,
+          "scale": 1.0
+        },
+        "window": [
+          3584,
+          3584,
+          1536,
+          1536
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.038,
+      "sha256": "c7140944e3955eae386e35d9412f33743b4482ae78662e5e2089ac7f2a3459b5",
+      "spatial_resolution": "20 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2018/8/S2A_T18TWL_20180816T154006_L2A/SCL.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:27:30.257450+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 13771248,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20180816T154006_L2A_blue.tif",
+      "period": "2018-08-16",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "blue",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20180816T154006_L2A",
+        "max": 25136,
+        "min": 521,
+        "native_nodata": 0.0,
+        "native_sha256": "d615e8919f19534169007b48ea7bef7a3eb180a238b916a59c50b7ecd253322f",
+        "read_seconds": 6.225,
+        "scene": "S2A_T18TWL_20180816T154006_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 169987918,
+        "source_multihash": "12207c8f042e537fe1c68e02b41414e0bc670e587a40f50ff42aba12b38a6106fc69",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.272,
+      "sha256": "98666dbaa4550721e1580802eca01159c771a6d9651005a79fb9758b792749d3",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2018/8/S2A_T18TWL_20180816T154006_L2A/B02.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:27:36.736463+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 13619788,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20180816T154006_L2A_green.tif",
+      "period": "2018-08-16",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "green",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20180816T154006_L2A",
+        "max": 16352,
+        "min": 1086,
+        "native_nodata": 0.0,
+        "native_sha256": "bcf846ebb284a0fef33520ee8a0174ae6709acd753ac455b05cd6cc9093a2536",
+        "read_seconds": 6.184,
+        "scene": "S2A_T18TWL_20180816T154006_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 173571535,
+        "source_multihash": "1220cd909eaa31524e6358b26c336960e43f45dcb90cbf0b58d83e0ffde7fc71b79a",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.286,
+      "sha256": "234bab34d29969813cf9b64e9c637941d7f939ec300f114fa78b259fb2d85f12",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2018/8/S2A_T18TWL_20180816T154006_L2A/B03.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:27:45.834426+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 13727182,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20180816T154006_L2A_red.tif",
+      "period": "2018-08-16",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "red",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20180816T154006_L2A",
+        "max": 20928,
+        "min": 750,
+        "native_nodata": 0.0,
+        "native_sha256": "205212b2eac532868df5ddc45645a5737cce3499a22c792a95b0b89e3a0e3286",
+        "read_seconds": 8.645,
+        "scene": "S2A_T18TWL_20180816T154006_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 171724859,
+        "source_multihash": "1220d641fee09c09d492e3bf875df744a0050d496e1d481c5f1085edca81cd15f989",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.444,
+      "sha256": "808cec457a80d78beaed5f65b35bd6a1ac0ec60611203d8cfed88be6b8104b7c",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2018/8/S2A_T18TWL_20180816T154006_L2A/B04.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:27:53.848972+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 13683594,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20180816T154006_L2A_nir.tif",
+      "period": "2018-08-16",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "nir",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20180816T154006_L2A",
+        "max": 19248,
+        "min": 1052,
+        "native_nodata": 0.0,
+        "native_sha256": "ad912c59cf4e5d07e79a9900b1f812a508541f5a8daff94cbff275efe045b382",
+        "read_seconds": 7.577,
+        "scene": "S2A_T18TWL_20180816T154006_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 188741807,
+        "source_multihash": "12202b299ccd18bdfec98c1c182138bc504e0a7754d47efff1f8d3aa6fb39b20a466",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.418,
+      "sha256": "923470a44108cc5398be1bb724a2fe631a241c61c704e8c21cdfac0d7f4a4cb4",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2018/8/S2A_T18TWL_20180816T154006_L2A/B08.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:28:01.676186+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 3523736,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20180816T154006_L2A_swir16.tif",
+      "period": "2018-08-16",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          20.0,
+          0.0,
+          571660.0,
+          0.0,
+          -20.0,
+          4528340.0
+        ],
+        "band": "swir16",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20180816T154006_L2A",
+        "max": 16799,
+        "min": 1013,
+        "native_nodata": 0.0,
+        "native_sha256": "4b7855d88443f8f959fd72795f340b40524debdf9d74b6326eb1ed7610590172",
+        "read_seconds": 7.639,
+        "scene": "S2A_T18TWL_20180816T154006_L2A",
+        "shape": [
+          1536,
+          1536
+        ],
+        "source_affine": [
+          20.0,
+          0.0,
+          499980.0,
+          0.0,
+          -20.0,
+          4600020.0
+        ],
+        "source_bytes": 47192381,
+        "source_multihash": "1220ce1c1af03a8ac44eb6c819333752e6b7894e4b53649e928f64664a36031bd93d",
+        "source_shape": [
+          5490,
+          5490
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 20,
+          "scale": 0.0001
+        },
+        "window": [
+          3584,
+          3584,
+          1536,
+          1536
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.137,
+      "sha256": "a7eb8156b09a01458b585f1f1612955724f61fcd1bc83f9cd7f553d3f7d6a9a9",
+      "spatial_resolution": "20 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2018/8/S2A_T18TWL_20180816T154006_L2A/B11.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:28:05.646675+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 3537520,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20180816T154006_L2A_swir22.tif",
+      "period": "2018-08-16",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          20.0,
+          0.0,
+          571660.0,
+          0.0,
+          -20.0,
+          4528340.0
+        ],
+        "band": "swir22",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20180816T154006_L2A",
+        "max": 16541,
+        "min": 927,
+        "native_nodata": 0.0,
+        "native_sha256": "21104619e012b0da8e157c1ac7405f60b62a7e1470ad901937b57c92150bd6db",
+        "read_seconds": 3.813,
+        "scene": "S2A_T18TWL_20180816T154006_L2A",
+        "shape": [
+          1536,
+          1536
+        ],
+        "source_affine": [
+          20.0,
+          0.0,
+          499980.0,
+          0.0,
+          -20.0,
+          4600020.0
+        ],
+        "source_bytes": 45888610,
+        "source_multihash": "12209e9e1d1765e53c994a7d316de44a30eaf6f51a4f422ba4bdc1b8cd4c3b20ea8e",
+        "source_shape": [
+          5490,
+          5490
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 20,
+          "scale": 0.0001
+        },
+        "window": [
+          3584,
+          3584,
+          1536,
+          1536
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.137,
+      "sha256": "38b511e751619b652a2c180d9f81c25e7bc3bc5fdda311f0cec31e9c3a461318",
+      "spatial_resolution": "20 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2018/8/S2A_T18TWL_20180816T154006_L2A/B12.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:28:07.233478+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 255228,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230820T154817_L2A_scl.tif",
+      "period": "2023-08-20",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          20.0,
+          0.0,
+          571660.0,
+          0.0,
+          -20.0,
+          4528340.0
+        ],
+        "band": "scl",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230820T154817_L2A",
+        "max": 11,
+        "min": 2,
+        "native_nodata": 0.0,
+        "native_sha256": "d8ae6b97a04e947b5e4f38734acd6732c11d16b1138857dc835977f346e85017",
+        "read_seconds": 1.373,
+        "scene": "S2A_T18TWL_20230820T154817_L2A",
+        "shape": [
+          1536,
+          1536
+        ],
+        "source_affine": [
+          20.0,
+          0.0,
+          499980.0,
+          0.0,
+          -20.0,
+          4600020.0
+        ],
+        "source_bytes": 1777982,
+        "source_multihash": "1220729855057e4b3e643fb2f28dcc07df56d82dcc939288b62174596ea88f6be286",
+        "source_shape": [
+          5490,
+          5490
+        ],
+        "spec": {
+          "dtype": "uint8",
+          "nodata": 0,
+          "offset": 0.0,
+          "resolution": 20,
+          "scale": 1.0
+        },
+        "window": [
+          3584,
+          3584,
+          1536,
+          1536
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.075,
+      "sha256": "d3387f1fd5d9aba26bd48eff49319ad30bd9d5df32e0c2179c73a4fb713d1c12",
+      "spatial_resolution": "20 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2023/8/S2A_T18TWL_20230820T154817_L2A/SCL.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:28:20.252876+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 13689332,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230820T154817_L2A_blue.tif",
+      "period": "2023-08-20",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "blue",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230820T154817_L2A",
+        "max": 19168,
+        "min": 292,
+        "native_nodata": 0.0,
+        "native_sha256": "0600dfa1f66b85af468e14446e74279c533c2ab8c24a39b95c7aa9508e913594",
+        "read_seconds": 12.686,
+        "scene": "S2A_T18TWL_20230820T154817_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 169300410,
+        "source_multihash": "1220d08539561ce2872d92c2b679b9477f3e193ddc2517286c3b243b99aaafb65a90",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.305,
+      "sha256": "8a22ed1606634427dcf7b81681468fb4477ce6737c9098c47e1e55fe46172fcf",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2023/8/S2A_T18TWL_20230820T154817_L2A/B02.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:28:37.059899+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 13580118,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230820T154817_L2A_green.tif",
+      "period": "2023-08-20",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "green",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230820T154817_L2A",
+        "max": 17584,
+        "min": 242,
+        "native_nodata": 0.0,
+        "native_sha256": "d841a6208e9b6892923fc50fc6d0a9d59b57d87139b575b3221739c09f6c017f",
+        "read_seconds": 16.394,
+        "scene": "S2A_T18TWL_20230820T154817_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 175819526,
+        "source_multihash": "1220021ebebff2f4a547ee1100aa72e7f38c2616ea340a4a28a4e7ce0c83d8c245ae",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.395,
+      "sha256": "02c8b496b35612888f6871710baaca7451be44397a80be71ede7a69744f71d2c",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2023/8/S2A_T18TWL_20230820T154817_L2A/B03.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:28:53.211709+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 13672158,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230820T154817_L2A_red.tif",
+      "period": "2023-08-20",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "red",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230820T154817_L2A",
+        "max": 17504,
+        "min": 691,
+        "native_nodata": 0.0,
+        "native_sha256": "b83383a051f711a6a122a035aeca756157c2c31ca53d7731599a21eac88bf209",
+        "read_seconds": 15.852,
+        "scene": "S2A_T18TWL_20230820T154817_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 172989387,
+        "source_multihash": "122074b6069761e75e60fd49801fd4b0d18ef838b2c3818c72656c19e1ca1d68ed1c",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.279,
+      "sha256": "4532a44cc418dbf1ab3317e5150eac82198a288dd93c0d796071938948f1c073",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2023/8/S2A_T18TWL_20230820T154817_L2A/B04.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:29:27.380243+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 13608510,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230820T154817_L2A_nir.tif",
+      "period": "2023-08-20",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "nir",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230820T154817_L2A",
+        "max": 16832,
+        "min": 1075,
+        "native_nodata": 0.0,
+        "native_sha256": "cccdc60b14ce384b2384989174aa7fa65588332afec695c83ce42d34b7870af1",
+        "read_seconds": 33.775,
+        "scene": "S2A_T18TWL_20230820T154817_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 190194322,
+        "source_multihash": "1220a25c4a6256bfdf840c6486222806b357422e6b7d7125093d6dee54c047da5c91",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.383,
+      "sha256": "521ba5fcd1778b24741a8eceb4af1f4b5ebddfca22d432afb0d5ad0c9b318211",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2023/8/S2A_T18TWL_20230820T154817_L2A/B08.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:29:31.504391+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 3514660,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230820T154817_L2A_swir16.tif",
+      "period": "2023-08-20",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          20.0,
+          0.0,
+          571660.0,
+          0.0,
+          -20.0,
+          4528340.0
+        ],
+        "band": "swir16",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230820T154817_L2A",
+        "max": 16202,
+        "min": 976,
+        "native_nodata": 0.0,
+        "native_sha256": "b5f8ef4e9b793479e17cfe1567d45a8857e46c9d4c4cdd54cb939320bd54092f",
+        "read_seconds": 3.951,
+        "scene": "S2A_T18TWL_20230820T154817_L2A",
+        "shape": [
+          1536,
+          1536
+        ],
+        "source_affine": [
+          20.0,
+          0.0,
+          499980.0,
+          0.0,
+          -20.0,
+          4600020.0
+        ],
+        "source_bytes": 47370804,
+        "source_multihash": "1220bbdc66bc62956e3b2a210a5c15ba2f0665674a4676bbb0d2ead82b95f34a0c7f",
+        "source_shape": [
+          5490,
+          5490
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 20,
+          "scale": 0.0001
+        },
+        "window": [
+          3584,
+          3584,
+          1536,
+          1536
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.155,
+      "sha256": "70c22c4ce2035461a92ad52ef69ad69c066cb2f4674807540d09da44dc0db177",
+      "spatial_resolution": "20 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2023/8/S2A_T18TWL_20230820T154817_L2A/B11.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:29:34.634711+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 3530530,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230820T154817_L2A_swir22.tif",
+      "period": "2023-08-20",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          20.0,
+          0.0,
+          571660.0,
+          0.0,
+          -20.0,
+          4528340.0
+        ],
+        "band": "swir22",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230820T154817_L2A",
+        "max": 16111,
+        "min": 989,
+        "native_nodata": 0.0,
+        "native_sha256": "01aa2dd21c37e2d1747df4f7e89da244994708bde219e0a3cb707257805f1338",
+        "read_seconds": 2.954,
+        "scene": "S2A_T18TWL_20230820T154817_L2A",
+        "shape": [
+          1536,
+          1536
+        ],
+        "source_affine": [
+          20.0,
+          0.0,
+          499980.0,
+          0.0,
+          -20.0,
+          4600020.0
+        ],
+        "source_bytes": 46201364,
+        "source_multihash": "1220f3e8a3ce9359f1cc4256c7562c19f050193695c6bc6f5f34d089196be5ba8277",
+        "source_shape": [
+          5490,
+          5490
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 20,
+          "scale": 0.0001
+        },
+        "window": [
+          3584,
+          3584,
+          1536,
+          1536
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.135,
+      "sha256": "ee96a93b472ebf6ba81d6687390bfcebc9d5a2a7ddda7d2c8caed420335ea079",
+      "spatial_resolution": "20 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2023/8/S2A_T18TWL_20230820T154817_L2A/B12.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:29:42.081448+00:00",
+      "attribution": "Land cover from Impact Observatory, Microsoft and Esri, CC BY 4.0 (2018 and 2023)",
+      "bytes": 188286,
+      "license": "Creative Commons Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "name": "18T-2018_data.tif",
+      "period": "2018",
+      "provider": "Impact Observatory via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "annual series",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "data",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/io-lulc-annual-v02/items/18T-2018",
+        "max": 11,
+        "min": 1,
+        "native_nodata": 0.0,
+        "native_sha256": "3313424cb8466ecf7653ffdc65de08c6769176ee0754fa6ced4939ad17268cce",
+        "read_seconds": 7.252,
+        "scene": "18T-2018",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          243910.0,
+          0.0,
+          -10.0,
+          5320650.0
+        ],
+        "source_bytes": 198178739,
+        "source_multihash": null,
+        "source_shape": [
+          89289,
+          51218
+        ],
+        "spec": {
+          "dtype": "uint8",
+          "nodata": 0,
+          "offset": 0.0,
+          "resolution": 10,
+          "scale": 1.0
+        },
+        "window": [
+          32775,
+          79231,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "io-lulc-annual-v02-utm18-window-v1",
+      "seconds": 0.12,
+      "sha256": "6c9707df81cb64461d52f2a49534fbbbfeca2b2166e4a9f10654fc9a842bdd7e",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "annual composite",
+      "url": "https://ai4edataeuwest.blob.core.windows.net/io-lulc/io-annual-lulc-v02/18T_20180101-20190101.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:29:43.690393+00:00",
+      "attribution": "Land cover from Impact Observatory, Microsoft and Esri, CC BY 4.0 (2018 and 2023)",
+      "bytes": 187512,
+      "license": "Creative Commons Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "name": "18T-2023_data.tif",
+      "period": "2023",
+      "provider": "Impact Observatory via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "annual series",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "data",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/io-lulc-annual-v02/items/18T-2023",
+        "max": 11,
+        "min": 1,
+        "native_nodata": 0.0,
+        "native_sha256": "efde7beb45aba5685d55b7bd92fb1f6e9c3bedccfab12f9da90543cdf2668c2b",
+        "read_seconds": 1.489,
+        "scene": "18T-2023",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          243910.0,
+          0.0,
+          -10.0,
+          5320650.0
+        ],
+        "source_bytes": 177898586,
+        "source_multihash": null,
+        "source_shape": [
+          89289,
+          51218
+        ],
+        "spec": {
+          "dtype": "uint8",
+          "nodata": 0,
+          "offset": 0.0,
+          "resolution": 10,
+          "scale": 1.0
+        },
+        "window": [
+          32775,
+          79231,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "io-lulc-annual-v02-utm18-window-v1",
+      "seconds": 0.099,
+      "sha256": "7690a39c8a014e38527342e5468da8bd16f44bd1a334c2f6b5233618da9e6b49",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "annual composite",
+      "url": "https://ai4edataeuwest.blob.core.windows.net/io-lulc/io-annual-lulc-v02/18T_20230101-20240101.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:29:47.501901+00:00",
+      "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+      "bytes": 1515817,
+      "license": "USGS public domain https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+      "name": "LC08_L2SP_014032_20180903_02_T1_lwir11.tif",
+      "period": "2018-09-03",
+      "provider": "USGS via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "Landsat 8 16-day repeat",
+      "schema": {
+        "affine": [
+          30.0,
+          0.0,
+          571635.0,
+          0.0,
+          -30.0,
+          4528365.0
+        ],
+        "band": "lwir11",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_014032_20180903_02_T1",
+        "max": 54496,
+        "min": 42221,
+        "native_nodata": 0.0,
+        "native_sha256": "72c88d406d8bcf404bebf3fa0999e61e2adf0e5eeb2449de63cc365989c581c1",
+        "read_seconds": 3.662,
+        "scene": "LC08_L2SP_014032_20180903_02_T1",
+        "shape": [
+          1025,
+          1025
+        ],
+        "source_affine": [
+          30.0,
+          0.0,
+          395985.0,
+          0.0,
+          -30.0,
+          4582215.0
+        ],
+        "source_bytes": null,
+        "source_multihash": null,
+        "source_shape": [
+          7871,
+          7731
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": 149,
+          "resolution": 30,
+          "scale": 0.00341802
+        },
+        "window": [
+          5855,
+          1795,
+          1025,
+          1025
+        ]
+      },
+      "schema_version": "landsat-c2-l2-utm18-window-v1",
+      "seconds": 0.124,
+      "sha256": "f3951a087ceea4c67c05220192875b989ea687cedca43f7f29c246d456c9abf9",
+      "spatial_resolution": "30 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/014/032/LC08_L2SP_014032_20180903_20200831_02_T1/LC08_L2SP_014032_20180903_20200831_02_T1_ST_B10.TIF"
+    },
+    {
+      "acquired_at": "2026-12-27T09:29:49.219065+00:00",
+      "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+      "bytes": 66955,
+      "license": "USGS public domain https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+      "name": "LC08_L2SP_014032_20180903_02_T1_qa_pixel.tif",
+      "period": "2018-09-03",
+      "provider": "USGS via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "Landsat 8 16-day repeat",
+      "schema": {
+        "affine": [
+          30.0,
+          0.0,
+          571635.0,
+          0.0,
+          -30.0,
+          4528365.0
+        ],
+        "band": "qa_pixel",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_014032_20180903_02_T1",
+        "max": 24144,
+        "min": 21762,
+        "native_nodata": null,
+        "native_sha256": "128b3c3c3100b0a7cb77154250f75f199718355d605c46f5af304b4c2c0bb03a",
+        "read_seconds": 1.634,
+        "scene": "LC08_L2SP_014032_20180903_02_T1",
+        "shape": [
+          1025,
+          1025
+        ],
+        "source_affine": [
+          30.0,
+          0.0,
+          395985.0,
+          0.0,
+          -30.0,
+          4582215.0
+        ],
+        "source_bytes": null,
+        "source_multihash": null,
+        "source_shape": [
+          7871,
+          7731
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 1,
+          "offset": 0.0,
+          "resolution": 30,
+          "scale": 1.0
+        },
+        "window": [
+          5855,
+          1795,
+          1025,
+          1025
+        ]
+      },
+      "schema_version": "landsat-c2-l2-utm18-window-v1",
+      "seconds": 0.052,
+      "sha256": "4a69592233ae7ae8f59246e36fc844b6f260f49266afd7e77e31cdf298b5aaff",
+      "spatial_resolution": "30 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/014/032/LC08_L2SP_014032_20180903_20200831_02_T1/LC08_L2SP_014032_20180903_20200831_02_T1_QA_PIXEL.TIF"
+    },
+    {
+      "acquired_at": "2026-12-27T09:29:50.837050+00:00",
+      "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+      "bytes": 5211,
+      "license": "USGS public domain https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+      "name": "LC08_L2SP_014032_20180903_02_T1_qa_radsat.tif",
+      "period": "2018-09-03",
+      "provider": "USGS via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "Landsat 8 16-day repeat",
+      "schema": {
+        "affine": [
+          30.0,
+          0.0,
+          571635.0,
+          0.0,
+          -30.0,
+          4528365.0
+        ],
+        "band": "qa_radsat",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_014032_20180903_02_T1",
+        "max": 96,
+        "min": 0,
+        "native_nodata": null,
+        "native_sha256": "8ec6a5f641f7b33541ab277dd2c6f8e24199ff1683bddd5bcea66fcb08b13815",
+        "read_seconds": 1.543,
+        "scene": "LC08_L2SP_014032_20180903_02_T1",
+        "shape": [
+          1025,
+          1025
+        ],
+        "source_affine": [
+          30.0,
+          0.0,
+          395985.0,
+          0.0,
+          -30.0,
+          4582215.0
+        ],
+        "source_bytes": null,
+        "source_multihash": null,
+        "source_shape": [
+          7871,
+          7731
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": null,
+          "offset": 0.0,
+          "resolution": 30,
+          "scale": 1.0
+        },
+        "window": [
+          5855,
+          1795,
+          1025,
+          1025
+        ]
+      },
+      "schema_version": "landsat-c2-l2-utm18-window-v1",
+      "seconds": 0.046,
+      "sha256": "948aed2ac73fa6e3ca910ee25314cb0e9769edcfb57d51e5e5193b5d2ae6dc4d",
+      "spatial_resolution": "30 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/014/032/LC08_L2SP_014032_20180903_20200831_02_T1/LC08_L2SP_014032_20180903_20200831_02_T1_QA_RADSAT.TIF"
+    },
+    {
+      "acquired_at": "2026-12-27T09:29:53.665210+00:00",
+      "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+      "bytes": 488779,
+      "license": "USGS public domain https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+      "name": "LC08_L2SP_014032_20180903_02_T1_qa.tif",
+      "period": "2018-09-03",
+      "provider": "USGS via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "Landsat 8 16-day repeat",
+      "schema": {
+        "affine": [
+          30.0,
+          0.0,
+          571635.0,
+          0.0,
+          -30.0,
+          4528365.0
+        ],
+        "band": "qa",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_014032_20180903_02_T1",
+        "max": 866,
+        "min": 278,
+        "native_nodata": -9999.0,
+        "native_sha256": "b952a491f771a1bdf2da52051c50d49fbf70da476e0e00629460f4961eb78ab9",
+        "read_seconds": 2.745,
+        "scene": "LC08_L2SP_014032_20180903_02_T1",
+        "shape": [
+          1025,
+          1025
+        ],
+        "source_affine": [
+          30.0,
+          0.0,
+          395985.0,
+          0.0,
+          -30.0,
+          4582215.0
+        ],
+        "source_bytes": null,
+        "source_multihash": null,
+        "source_shape": [
+          7871,
+          7731
+        ],
+        "spec": {
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0,
+          "resolution": 30,
+          "scale": 0.01
+        },
+        "window": [
+          5855,
+          1795,
+          1025,
+          1025
+        ]
+      },
+      "schema_version": "landsat-c2-l2-utm18-window-v1",
+      "seconds": 0.069,
+      "sha256": "9b93401b121d6d71dabd89711b9425be51633676f41a4112f6eb27e8fc93ce94",
+      "spatial_resolution": "30 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/014/032/LC08_L2SP_014032_20180903_20200831_02_T1/LC08_L2SP_014032_20180903_20200831_02_T1_ST_QA.TIF"
+    },
+    {
+      "acquired_at": "2026-12-27T09:29:56.419646+00:00",
+      "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+      "bytes": 1496823,
+      "license": "USGS public domain https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+      "name": "LC08_L2SP_014032_20230901_02_T1_lwir11.tif",
+      "period": "2023-09-01",
+      "provider": "USGS via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "Landsat 8 16-day repeat",
+      "schema": {
+        "affine": [
+          30.0,
+          0.0,
+          571635.0,
+          0.0,
+          -30.0,
+          4528365.0
+        ],
+        "band": "lwir11",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_014032_20230901_02_T1",
+        "max": 52703,
+        "min": 42284,
+        "native_nodata": 0.0,
+        "native_sha256": "6ee360cd55d5a1f36f7864dd6beceaccea4716e60a5e205f3f26a5947f6a4cfe",
+        "read_seconds": 2.65,
+        "scene": "LC08_L2SP_014032_20230901_02_T1",
+        "shape": [
+          1025,
+          1025
+        ],
+        "source_affine": [
+          30.0,
+          0.0,
+          394785.0,
+          0.0,
+          -30.0,
+          4582215.0
+        ],
+        "source_bytes": null,
+        "source_multihash": null,
+        "source_shape": [
+          7861,
+          7741
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": 149,
+          "resolution": 30,
+          "scale": 0.00341802
+        },
+        "window": [
+          5895,
+          1795,
+          1025,
+          1025
+        ]
+      },
+      "schema_version": "landsat-c2-l2-utm18-window-v1",
+      "seconds": 0.079,
+      "sha256": "e1272746c843022ec5e4a749678593a81ea7acff78099097c3a1639104832a83",
+      "spatial_resolution": "30 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2023/014/032/LC08_L2SP_014032_20230901_20230911_02_T1/LC08_L2SP_014032_20230901_20230911_02_T1_ST_B10.TIF"
+    },
+    {
+      "acquired_at": "2026-12-27T09:29:58.333102+00:00",
+      "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+      "bytes": 91239,
+      "license": "USGS public domain https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+      "name": "LC08_L2SP_014032_20230901_02_T1_qa_pixel.tif",
+      "period": "2023-09-01",
+      "provider": "USGS via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "Landsat 8 16-day repeat",
+      "schema": {
+        "affine": [
+          30.0,
+          0.0,
+          571635.0,
+          0.0,
+          -30.0,
+          4528365.0
+        ],
+        "band": "qa_pixel",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_014032_20230901_02_T1",
+        "max": 24144,
+        "min": 21762,
+        "native_nodata": null,
+        "native_sha256": "b89516bc7464b51235ed8cdf377ad59d3e2834d63d833c61b6c5db8573e99541",
+        "read_seconds": 1.783,
+        "scene": "LC08_L2SP_014032_20230901_02_T1",
+        "shape": [
+          1025,
+          1025
+        ],
+        "source_affine": [
+          30.0,
+          0.0,
+          394785.0,
+          0.0,
+          -30.0,
+          4582215.0
+        ],
+        "source_bytes": null,
+        "source_multihash": null,
+        "source_shape": [
+          7861,
+          7741
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 1,
+          "offset": 0.0,
+          "resolution": 30,
+          "scale": 1.0
+        },
+        "window": [
+          5895,
+          1795,
+          1025,
+          1025
+        ]
+      },
+      "schema_version": "landsat-c2-l2-utm18-window-v1",
+      "seconds": 0.112,
+      "sha256": "7ffecd5bbb5a3a145d64303397be23b022f54dc4d209cef43085b8c94b4332f4",
+      "spatial_resolution": "30 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2023/014/032/LC08_L2SP_014032_20230901_20230911_02_T1/LC08_L2SP_014032_20230901_20230911_02_T1_QA_PIXEL.TIF"
+    },
+    {
+      "acquired_at": "2026-12-27T09:29:59.992186+00:00",
+      "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+      "bytes": 5311,
+      "license": "USGS public domain https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+      "name": "LC08_L2SP_014032_20230901_02_T1_qa_radsat.tif",
+      "period": "2023-09-01",
+      "provider": "USGS via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "Landsat 8 16-day repeat",
+      "schema": {
+        "affine": [
+          30.0,
+          0.0,
+          571635.0,
+          0.0,
+          -30.0,
+          4528365.0
+        ],
+        "band": "qa_radsat",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_014032_20230901_02_T1",
+        "max": 112,
+        "min": 0,
+        "native_nodata": null,
+        "native_sha256": "4976043b3deeffc4b0d68faa8a2b6028338548d46b54e55a55115a6b00c05277",
+        "read_seconds": 1.568,
+        "scene": "LC08_L2SP_014032_20230901_02_T1",
+        "shape": [
+          1025,
+          1025
+        ],
+        "source_affine": [
+          30.0,
+          0.0,
+          394785.0,
+          0.0,
+          -30.0,
+          4582215.0
+        ],
+        "source_bytes": null,
+        "source_multihash": null,
+        "source_shape": [
+          7861,
+          7741
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": null,
+          "offset": 0.0,
+          "resolution": 30,
+          "scale": 1.0
+        },
+        "window": [
+          5895,
+          1795,
+          1025,
+          1025
+        ]
+      },
+      "schema_version": "landsat-c2-l2-utm18-window-v1",
+      "seconds": 0.053,
+      "sha256": "19aaf6fa07f6081ffc5115f0e3918077fde6b5915294f45c088f72dce831f406",
+      "spatial_resolution": "30 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2023/014/032/LC08_L2SP_014032_20230901_20230911_02_T1/LC08_L2SP_014032_20230901_20230911_02_T1_QA_RADSAT.TIF"
+    },
+    {
+      "acquired_at": "2026-12-27T09:30:02.546960+00:00",
+      "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+      "bytes": 541029,
+      "license": "USGS public domain https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+      "name": "LC08_L2SP_014032_20230901_02_T1_qa.tif",
+      "period": "2023-09-01",
+      "provider": "USGS via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "Landsat 8 16-day repeat",
+      "schema": {
+        "affine": [
+          30.0,
+          0.0,
+          571635.0,
+          0.0,
+          -30.0,
+          4528365.0
+        ],
+        "band": "qa",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_014032_20230901_02_T1",
+        "max": 833,
+        "min": 202,
+        "native_nodata": -9999.0,
+        "native_sha256": "0383220cf6be3a918e346028ed508645d6a8c12fb8800d7bce39f9d56ff4a83f",
+        "read_seconds": 2.452,
+        "scene": "LC08_L2SP_014032_20230901_02_T1",
+        "shape": [
+          1025,
+          1025
+        ],
+        "source_affine": [
+          30.0,
+          0.0,
+          394785.0,
+          0.0,
+          -30.0,
+          4582215.0
+        ],
+        "source_bytes": null,
+        "source_multihash": null,
+        "source_shape": [
+          7861,
+          7741
+        ],
+        "spec": {
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0,
+          "resolution": 30,
+          "scale": 0.01
+        },
+        "window": [
+          5895,
+          1795,
+          1025,
+          1025
+        ]
+      },
+      "schema_version": "landsat-c2-l2-utm18-window-v1",
+      "seconds": 0.091,
+      "sha256": "8c1089732ff5e99a6eaa182e286e62b2113c931ce296c393dfc7c471be11fb89",
+      "spatial_resolution": "30 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2023/014/032/LC08_L2SP_014032_20230901_20230911_02_T1/LC08_L2SP_014032_20230901_20230911_02_T1_ST_QA.TIF"
+    },
+    {
+      "acquired_at": "2026-12-27T09:30:05.200510+00:00",
+      "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+      "bytes": 1493079,
+      "license": "USGS public domain https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+      "name": "LC08_L2SP_014032_20240903_02_T1_lwir11.tif",
+      "period": "2024-09-03",
+      "provider": "USGS via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "Landsat 8 16-day repeat",
+      "schema": {
+        "affine": [
+          30.0,
+          0.0,
+          571635.0,
+          0.0,
+          -30.0,
+          4528365.0
+        ],
+        "band": "lwir11",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_014032_20240903_02_T1",
+        "max": 51263,
+        "min": 41893,
+        "native_nodata": 0.0,
+        "native_sha256": "e08986d95bf11a6fcd2d61ae2bcd79a137e6b689600a29a10ce67e65019a73dc",
+        "read_seconds": 2.519,
+        "scene": "LC08_L2SP_014032_20240903_02_T1",
+        "shape": [
+          1025,
+          1025
+        ],
+        "source_affine": [
+          30.0,
+          0.0,
+          392985.0,
+          0.0,
+          -30.0,
+          4582215.0
+        ],
+        "source_bytes": null,
+        "source_multihash": null,
+        "source_shape": [
+          7871,
+          7741
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": 149,
+          "resolution": 30,
+          "scale": 0.00341802
+        },
+        "window": [
+          5955,
+          1795,
+          1025,
+          1025
+        ]
+      },
+      "schema_version": "landsat-c2-l2-utm18-window-v1",
+      "seconds": 0.094,
+      "sha256": "938bc04ac49a5f585999c3123d8ff1707914055937d01a93da7cd1e20d1110b3",
+      "spatial_resolution": "30 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/014/032/LC08_L2SP_014032_20240903_20240906_02_T1/LC08_L2SP_014032_20240903_20240906_02_T1_ST_B10.TIF"
+    },
+    {
+      "acquired_at": "2026-12-27T09:30:06.890034+00:00",
+      "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+      "bytes": 82005,
+      "license": "USGS public domain https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+      "name": "LC08_L2SP_014032_20240903_02_T1_qa_pixel.tif",
+      "period": "2024-09-03",
+      "provider": "USGS via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "Landsat 8 16-day repeat",
+      "schema": {
+        "affine": [
+          30.0,
+          0.0,
+          571635.0,
+          0.0,
+          -30.0,
+          4528365.0
+        ],
+        "band": "qa_pixel",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_014032_20240903_02_T1",
+        "max": 24144,
+        "min": 21762,
+        "native_nodata": null,
+        "native_sha256": "7d7855907d6dbe7d527407f938193d77a17ca96f14b9d05ebd28d8d91ef13cc6",
+        "read_seconds": 1.636,
+        "scene": "LC08_L2SP_014032_20240903_02_T1",
+        "shape": [
+          1025,
+          1025
+        ],
+        "source_affine": [
+          30.0,
+          0.0,
+          392985.0,
+          0.0,
+          -30.0,
+          4582215.0
+        ],
+        "source_bytes": null,
+        "source_multihash": null,
+        "source_shape": [
+          7871,
+          7741
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 1,
+          "offset": 0.0,
+          "resolution": 30,
+          "scale": 1.0
+        },
+        "window": [
+          5955,
+          1795,
+          1025,
+          1025
+        ]
+      },
+      "schema_version": "landsat-c2-l2-utm18-window-v1",
+      "seconds": 0.045,
+      "sha256": "77ae32347be1678e0b7494d5d11c6f4bb1c600d830a906782b5e93301061411c",
+      "spatial_resolution": "30 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/014/032/LC08_L2SP_014032_20240903_20240906_02_T1/LC08_L2SP_014032_20240903_20240906_02_T1_QA_PIXEL.TIF"
+    },
+    {
+      "acquired_at": "2026-12-27T09:30:08.523201+00:00",
+      "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+      "bytes": 5291,
+      "license": "USGS public domain https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+      "name": "LC08_L2SP_014032_20240903_02_T1_qa_radsat.tif",
+      "period": "2024-09-03",
+      "provider": "USGS via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "Landsat 8 16-day repeat",
+      "schema": {
+        "affine": [
+          30.0,
+          0.0,
+          571635.0,
+          0.0,
+          -30.0,
+          4528365.0
+        ],
+        "band": "qa_radsat",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_014032_20240903_02_T1",
+        "max": 96,
+        "min": 0,
+        "native_nodata": null,
+        "native_sha256": "e38fe48c43b6fd8f2c2213cffdcb275c11eaaf12dbdf4fc983d3c2af0b9a6ade",
+        "read_seconds": 1.569,
+        "scene": "LC08_L2SP_014032_20240903_02_T1",
+        "shape": [
+          1025,
+          1025
+        ],
+        "source_affine": [
+          30.0,
+          0.0,
+          392985.0,
+          0.0,
+          -30.0,
+          4582215.0
+        ],
+        "source_bytes": null,
+        "source_multihash": null,
+        "source_shape": [
+          7871,
+          7741
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": null,
+          "offset": 0.0,
+          "resolution": 30,
+          "scale": 1.0
+        },
+        "window": [
+          5955,
+          1795,
+          1025,
+          1025
+        ]
+      },
+      "schema_version": "landsat-c2-l2-utm18-window-v1",
+      "seconds": 0.054,
+      "sha256": "2b2824674bfcac90b7a980fa43c71bf4a1be110f1fcfd1486f4268142af0cabd",
+      "spatial_resolution": "30 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/014/032/LC08_L2SP_014032_20240903_20240906_02_T1/LC08_L2SP_014032_20240903_20240906_02_T1_QA_RADSAT.TIF"
+    },
+    {
+      "acquired_at": "2026-12-27T09:30:11.048923+00:00",
+      "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+      "bytes": 532183,
+      "license": "USGS public domain https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+      "name": "LC08_L2SP_014032_20240903_02_T1_qa.tif",
+      "period": "2024-09-03",
+      "provider": "USGS via Microsoft Planetary Computer",
+      "quality": "schema_verified",
+      "refresh": "Landsat 8 16-day repeat",
+      "schema": {
+        "affine": [
+          30.0,
+          0.0,
+          571635.0,
+          0.0,
+          -30.0,
+          4528365.0
+        ],
+        "band": "qa",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_014032_20240903_02_T1",
+        "max": 836,
+        "min": 203,
+        "native_nodata": -9999.0,
+        "native_sha256": "02ac3e065f4834c96bfc5f771cf87616e4dfb3c48f8bdac458a111d52976d6ea",
+        "read_seconds": 2.452,
+        "scene": "LC08_L2SP_014032_20240903_02_T1",
+        "shape": [
+          1025,
+          1025
+        ],
+        "source_affine": [
+          30.0,
+          0.0,
+          392985.0,
+          0.0,
+          -30.0,
+          4582215.0
+        ],
+        "source_bytes": null,
+        "source_multihash": null,
+        "source_shape": [
+          7871,
+          7741
+        ],
+        "spec": {
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0,
+          "resolution": 30,
+          "scale": 0.01
+        },
+        "window": [
+          5955,
+          1795,
+          1025,
+          1025
+        ]
+      },
+      "schema_version": "landsat-c2-l2-utm18-window-v1",
+      "seconds": 0.058,
+      "sha256": "5a1c568135c59f6f0279e17fd4af7ecd057e70bd50492479e1a97ff04915aa92",
+      "spatial_resolution": "30 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/014/032/LC08_L2SP_014032_20240903_20240906_02_T1/LC08_L2SP_014032_20240903_20240906_02_T1_ST_QA.TIF"
+    },
+    {
+      "acquired_at": "2026-12-27T09:30:14.059830+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 275222,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2B_T18TWL_20180824T155324_L2A_scl.tif",
+      "period": "2018-08-24",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          20.0,
+          0.0,
+          571660.0,
+          0.0,
+          -20.0,
+          4528340.0
+        ],
+        "band": "scl",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T18TWL_20180824T155324_L2A",
+        "max": 11,
+        "min": 2,
+        "native_nodata": 0.0,
+        "native_sha256": "6a306114f18832b68e9997cac89e176af01a4ae7b35bfa029aac5c6c126b1063",
+        "read_seconds": 2.933,
+        "scene": "S2B_T18TWL_20180824T155324_L2A",
+        "shape": [
+          1536,
+          1536
+        ],
+        "source_affine": [
+          20.0,
+          0.0,
+          499980.0,
+          0.0,
+          -20.0,
+          4600020.0
+        ],
+        "source_bytes": 2014503,
+        "source_multihash": "1220d9ce96255bc2799d13a11e79b4c14f371060623849599f611cc99c38deb3d7cd",
+        "source_shape": [
+          5490,
+          5490
+        ],
+        "spec": {
+          "dtype": "uint8",
+          "nodata": 0,
+          "offset": 0.0,
+          "resolution": 20,
+          "scale": 1.0
+        },
+        "window": [
+          3584,
+          3584,
+          1536,
+          1536
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.058,
+      "sha256": "d9a24c86216cc7cb4d74ee6e8481b048ce55cc8f2633afd2cf7ef044d1bd6e57",
+      "spatial_resolution": "20 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2018/8/S2B_T18TWL_20180824T155324_L2A/SCL.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:30:23.297476+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 13799204,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2B_T18TWL_20180824T155324_L2A_blue.tif",
+      "period": "2018-08-24",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "blue",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T18TWL_20180824T155324_L2A",
+        "max": 18912,
+        "min": 1,
+        "native_nodata": 0.0,
+        "native_sha256": "8a8fac605b2464e1650298fb95361ae1c515e5f002f142217b2432895e0398e1",
+        "read_seconds": 8.797,
+        "scene": "S2B_T18TWL_20180824T155324_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 203986148,
+        "source_multihash": "1220bec6348886660d6c226597fdaf765dae0fc5514bbfbf4b1efcf8becc12372086",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.428,
+      "sha256": "6312f045a566f1780509d79eb13fa3464c4ab7b66a67303fdb7921083ec43da6",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2018/8/S2B_T18TWL_20180824T155324_L2A/B02.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:30:32.635262+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 13807466,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2B_T18TWL_20180824T155324_L2A_green.tif",
+      "period": "2018-08-24",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "green",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T18TWL_20180824T155324_L2A",
+        "max": 18000,
+        "min": 372,
+        "native_nodata": 0.0,
+        "native_sha256": "804c9762a66a0af006588001250e0fb4bcfe6dd340dfdee64c19dff334e59660",
+        "read_seconds": 8.971,
+        "scene": "S2B_T18TWL_20180824T155324_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 215324086,
+        "source_multihash": "1220c37cccc581bca57d86c896917f32d50e1f66fd392a4b10586048c72725e62753",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.352,
+      "sha256": "dfccab16e88b2f77eb121e45bc888d0f6380ebdfd4f4123200c7f584648b58a7",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2018/8/S2B_T18TWL_20180824T155324_L2A/B03.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:30:43.536729+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 13880148,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2B_T18TWL_20180824T155324_L2A_red.tif",
+      "period": "2018-08-24",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "red",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T18TWL_20180824T155324_L2A",
+        "max": 17376,
+        "min": 623,
+        "native_nodata": 0.0,
+        "native_sha256": "f2adeba4d7dee77c50c3d69a97a5ac642515c21a3b801069e42d2c1aad0be226",
+        "read_seconds": 10.361,
+        "scene": "S2B_T18TWL_20180824T155324_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 207788720,
+        "source_multihash": "12202d24d072d450af5abcb8ee05941532f507279f732d36092a6127d9156593e613",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.53,
+      "sha256": "1bd2e27a06bd722f44d4be00bc52248ccfcfeb33821076813d750a9a2edd34d3",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2018/8/S2B_T18TWL_20180824T155324_L2A/B04.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:30:52.438586+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 14568952,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2B_T18TWL_20180824T155324_L2A_nir.tif",
+      "period": "2018-08-24",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "nir",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T18TWL_20180824T155324_L2A",
+        "max": 16799,
+        "min": 760,
+        "native_nodata": 0.0,
+        "native_sha256": "ed8f1fd3eabc6f3634c97af81c7f943251d1581aca20a43a77cee5ff86999605",
+        "read_seconds": 8.485,
+        "scene": "S2B_T18TWL_20180824T155324_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 249993796,
+        "source_multihash": "122060016ac9877959b3f8dec5ca8cf088ae002cc3a874cec80c704a73b182db8bc8",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.399,
+      "sha256": "cb2fd86c01e6cdf49a71e3200b88aff84e6233136a4353bca1d13e63dbb221b6",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2018/8/S2B_T18TWL_20180824T155324_L2A/B08.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:30:56.989374+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 3598902,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2B_T18TWL_20180824T155324_L2A_swir16.tif",
+      "period": "2018-08-24",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          20.0,
+          0.0,
+          571660.0,
+          0.0,
+          -20.0,
+          4528340.0
+        ],
+        "band": "swir16",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T18TWL_20180824T155324_L2A",
+        "max": 16172,
+        "min": 977,
+        "native_nodata": 0.0,
+        "native_sha256": "b0c59c7dcecf7f9baf40250010ca298b8b063abe9497e2798f899fcf1afb7af9",
+        "read_seconds": 4.39,
+        "scene": "S2B_T18TWL_20180824T155324_L2A",
+        "shape": [
+          1536,
+          1536
+        ],
+        "source_affine": [
+          20.0,
+          0.0,
+          499980.0,
+          0.0,
+          -20.0,
+          4600020.0
+        ],
+        "source_bytes": 58610527,
+        "source_multihash": "12208a50e38d9157121787eb307ca026d5667f57260216599c1b2dc611f9a898d5dd",
+        "source_shape": [
+          5490,
+          5490
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 20,
+          "scale": 0.0001
+        },
+        "window": [
+          3584,
+          3584,
+          1536,
+          1536
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.129,
+      "sha256": "a16a773f0becab09aebba1a737162d84c4faae712ca94e3def1152f764d13d67",
+      "spatial_resolution": "20 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2018/8/S2B_T18TWL_20180824T155324_L2A/B11.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:30:59.101562+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 3593932,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2B_T18TWL_20180824T155324_L2A_swir22.tif",
+      "period": "2018-08-24",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          20.0,
+          0.0,
+          571660.0,
+          0.0,
+          -20.0,
+          4528340.0
+        ],
+        "band": "swir22",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T18TWL_20180824T155324_L2A",
+        "max": 16090,
+        "min": 992,
+        "native_nodata": 0.0,
+        "native_sha256": "4231fd1712988dc78b38e41402bd1169f5ff0788c8cada097c9503d0aaa113b5",
+        "read_seconds": 1.956,
+        "scene": "S2B_T18TWL_20180824T155324_L2A",
+        "shape": [
+          1536,
+          1536
+        ],
+        "source_affine": [
+          20.0,
+          0.0,
+          499980.0,
+          0.0,
+          -20.0,
+          4600020.0
+        ],
+        "source_bytes": 56468554,
+        "source_multihash": "1220f490f4ddc694bf17d79997a16cdc695110d58f6ec78781233d308f66ebcd39b4",
+        "source_shape": [
+          5490,
+          5490
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 20,
+          "scale": 0.0001
+        },
+        "window": [
+          3584,
+          3584,
+          1536,
+          1536
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.129,
+      "sha256": "7ced38609745203869b6165e5ce5c3f257fef57267c74d1495c0229caaebe75b",
+      "spatial_resolution": "20 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2018/8/S2B_T18TWL_20180824T155324_L2A/B12.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:31:00.467526+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 270816,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230823T155606_L2A_scl.tif",
+      "period": "2023-08-23",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          20.0,
+          0.0,
+          571660.0,
+          0.0,
+          -20.0,
+          4528340.0
+        ],
+        "band": "scl",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230823T155606_L2A",
+        "max": 11,
+        "min": 0,
+        "native_nodata": 0.0,
+        "native_sha256": "75aa7d3057a14361df80e16495f0a291d0159be26b9544c29c66c6d3794dbd6a",
+        "read_seconds": 1.233,
+        "scene": "S2A_T18TWL_20230823T155606_L2A",
+        "shape": [
+          1536,
+          1536
+        ],
+        "source_affine": [
+          20.0,
+          0.0,
+          499980.0,
+          0.0,
+          -20.0,
+          4600020.0
+        ],
+        "source_bytes": 2030442,
+        "source_multihash": "1220b940df70759c0a236aba9b7f740442efe80e9237043813a27d7e202ccc4df03d",
+        "source_shape": [
+          5490,
+          5490
+        ],
+        "spec": {
+          "dtype": "uint8",
+          "nodata": 0,
+          "offset": 0.0,
+          "resolution": 20,
+          "scale": 1.0
+        },
+        "window": [
+          3584,
+          3584,
+          1536,
+          1536
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.092,
+      "sha256": "e95b201ea11b49ab069a621e3a4ca7c6bd73a5b6ec28716900a212584a09dd3c",
+      "spatial_resolution": "20 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2023/8/S2A_T18TWL_20230823T155606_L2A/SCL.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:31:07.575122+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 14151184,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230823T155606_L2A_blue.tif",
+      "period": "2023-08-23",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "blue",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230823T155606_L2A",
+        "max": 18640,
+        "min": 0,
+        "native_nodata": 0.0,
+        "native_sha256": "972573abc248524e9491754cb8ddb36b70ece9c0e12ea2b4407e1d43021a025c",
+        "read_seconds": 6.743,
+        "scene": "S2A_T18TWL_20230823T155606_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 207224276,
+        "source_multihash": "12205f6e5d365d38188b3538c3c734f1cc299195c05e90d2e9aee3aa1a8021356917",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.34,
+      "sha256": "3a869a73c160d6dca159612662c79f2fc2e42cae5f834763be7231e94b8e56b0",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2023/8/S2A_T18TWL_20230823T155606_L2A/B02.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:31:15.783199+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 14114266,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230823T155606_L2A_green.tif",
+      "period": "2023-08-23",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "green",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230823T155606_L2A",
+        "max": 17712,
+        "min": 0,
+        "native_nodata": 0.0,
+        "native_sha256": "832541ba52256d8752326bad3a9dab7c78f8db80a029c9eed58bf75f7a222e5b",
+        "read_seconds": 7.795,
+        "scene": "S2A_T18TWL_20230823T155606_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 217471649,
+        "source_multihash": "122059dfcab763adc753710f3170b2c57ec858846355b5437c781a0bd2757da82b26",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.396,
+      "sha256": "4f060db10ec95f5959aef0d8cb8cefa266a091c643fb373f70e7763a66f5a0ef",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2023/8/S2A_T18TWL_20230823T155606_L2A/B03.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:31:26.871611+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 14129882,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230823T155606_L2A_red.tif",
+      "period": "2023-08-23",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "red",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230823T155606_L2A",
+        "max": 17152,
+        "min": 0,
+        "native_nodata": 0.0,
+        "native_sha256": "db35a24d5ab65e8aa32c6dfebffe756a68426fdb1063c734c0ddfcb4ecf6190d",
+        "read_seconds": 10.643,
+        "scene": "S2A_T18TWL_20230823T155606_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 210257387,
+        "source_multihash": "12203f76129727c3f40ccf800c64f431a149d5e818e2393350a0a5f0ccdcaa741185",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.416,
+      "sha256": "e904cf727549f8cc4260f2ca0ffe1b5700e45515632b28884ed47f2108b6616b",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2023/8/S2A_T18TWL_20230823T155606_L2A/B04.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:31:36.627727+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 14635880,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230823T155606_L2A_nir.tif",
+      "period": "2023-08-23",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          10.0,
+          0.0,
+          571660.0,
+          0.0,
+          -10.0,
+          4528340.0
+        ],
+        "band": "nir",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230823T155606_L2A",
+        "max": 16656,
+        "min": 0,
+        "native_nodata": 0.0,
+        "native_sha256": "dba0046a172dc69c109acb58419a6a80bd0720a1d716afa26f008098f5cac965",
+        "read_seconds": 9.363,
+        "scene": "S2A_T18TWL_20230823T155606_L2A",
+        "shape": [
+          3072,
+          3072
+        ],
+        "source_affine": [
+          10.0,
+          0.0,
+          499980.0,
+          0.0,
+          -10.0,
+          4600020.0
+        ],
+        "source_bytes": 248769555,
+        "source_multihash": "1220268a4a9d77b947d695938a9a2d7ea57a71ea005cd88cc5e29c225cdce0891878",
+        "source_shape": [
+          10980,
+          10980
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 10,
+          "scale": 0.0001
+        },
+        "window": [
+          7168,
+          7168,
+          3072,
+          3072
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.367,
+      "sha256": "11b6aaef24ff73a79956c7625e92b973586f1213a054a4d9839c7a8d3b01f988",
+      "spatial_resolution": "10 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2023/8/S2A_T18TWL_20230823T155606_L2A/B08.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:31:41.098321+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 3593676,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230823T155606_L2A_swir16.tif",
+      "period": "2023-08-23",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          20.0,
+          0.0,
+          571660.0,
+          0.0,
+          -20.0,
+          4528340.0
+        ],
+        "band": "swir16",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230823T155606_L2A",
+        "max": 16127,
+        "min": 0,
+        "native_nodata": 0.0,
+        "native_sha256": "f98ddd2b19706aa2ad0b4595f2fa2260dcb3feb4a3aa6f9481106fe055e4b816",
+        "read_seconds": 4.305,
+        "scene": "S2A_T18TWL_20230823T155606_L2A",
+        "shape": [
+          1536,
+          1536
+        ],
+        "source_affine": [
+          20.0,
+          0.0,
+          499980.0,
+          0.0,
+          -20.0,
+          4600020.0
+        ],
+        "source_bytes": 57948709,
+        "source_multihash": "122032019747019e7a53e75b68896e060c2287de1374646d71e07d0f4bedc8c937f8",
+        "source_shape": [
+          5490,
+          5490
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 20,
+          "scale": 0.0001
+        },
+        "window": [
+          3584,
+          3584,
+          1536,
+          1536
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.132,
+      "sha256": "69de516959926707f3557a5345bc27dd972daedc8f3ab624bdd4c1ad24f2a225",
+      "spatial_resolution": "20 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2023/8/S2A_T18TWL_20230823T155606_L2A/B11.tif"
+    },
+    {
+      "acquired_at": "2026-12-27T09:31:43.205437+00:00",
+      "attribution": "Contains modified Copernicus Sentinel data 2018, 2023",
+      "bytes": 3584822,
+      "license": "Copernicus Sentinel legal notice https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "name": "S2A_T18TWL_20230823T155606_L2A_swir22.tif",
+      "period": "2023-08-23",
+      "provider": "ESA / Copernicus via Element 84 Earth Search",
+      "quality": "schema_verified",
+      "refresh": "nominal five-day constellation revisit",
+      "schema": {
+        "affine": [
+          20.0,
+          0.0,
+          571660.0,
+          0.0,
+          -20.0,
+          4528340.0
+        ],
+        "band": "swir22",
+        "encoding": "Native cells in a lossless GeoTIFF window. No scaling, interpolation or filtering.",
+        "epsg": 32618,
+        "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18TWL_20230823T155606_L2A",
+        "max": 16064,
+        "min": 0,
+        "native_nodata": 0.0,
+        "native_sha256": "104addd9cb0ed6883dce44e7a881cda64512e6c2deb41ca47c7f2174ca595041",
+        "read_seconds": 1.996,
+        "scene": "S2A_T18TWL_20230823T155606_L2A",
+        "shape": [
+          1536,
+          1536
+        ],
+        "source_affine": [
+          20.0,
+          0.0,
+          499980.0,
+          0.0,
+          -20.0,
+          4600020.0
+        ],
+        "source_bytes": 55772240,
+        "source_multihash": "12206d47600d8b4f78712f832c04ae7031c99f08b65d24a10c968700011688e7d1d6",
+        "source_shape": [
+          5490,
+          5490
+        ],
+        "spec": {
+          "dtype": "uint16",
+          "nodata": 0,
+          "offset": -0.1,
+          "resolution": 20,
+          "scale": 0.0001
+        },
+        "window": [
+          3584,
+          3584,
+          1536,
+          1536
+        ]
+      },
+      "schema_version": "sentinel-2-c1-l2a-utm18-window-v1",
+      "seconds": 0.095,
+      "sha256": "5e8e72bffa718e9fd80ebfd0f398a5b56101bb7c34df2d2402e2a812308cc857",
+      "spatial_resolution": "20 m grid",
+      "temporal_resolution": "overpass",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/18/T/WL/2023/8/S2A_T18TWL_20230823T155606_L2A/B12.tif"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "type":"Feature",
+  "properties":{"description":"Example selection around Central Park, a study rectangle rather than a park boundary."},
+  "geometry":{"type":"Polygon","coordinates":[[[-73.985,40.764],[-73.948,40.764],[-73.948,40.801],[-73.985,40.801],[-73.985,40.764]]]}
+}

@@ -166,3 +166,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 ## Phase 14 · Regional imagery
 
 - Inspected real STAC items, licenses, live byte-range responses and native pixel samples from Element 84 and Microsoft Planetary Computer. The USGS Annual NLCD bucket required requester billing, so no requests were authorized there beyond an anonymous catalog check. Chose the licensed 2018 and 2023 Impact Observatory annual maps as **model-derived reference labels**. Validated all nine item contracts and started downloading 42 native windows. Seven source tests passed.
+
+- Ingested all 42 native raster windows (258,643,984 bytes) and rebuilt nine georeferenced analytical products. Resolved a dataset-writer annotation failure, ran the 12 tests and clipped a real three-band example. Recorded the uncertainty sensitivity decision and geographic split before fitting. [Imagery guide](docs/IMAGERY.md).

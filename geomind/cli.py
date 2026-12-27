@@ -88,6 +88,28 @@ def satellite_data(
     emit(download(Settings(), refresh, metadata_only, output))
 
 
+@satellite_app.command("prepare")
+def prepare_imagery(output: Path = Path("reports/satellite-qa.json")) -> None:
+    """Generate clear mosaics, indices, labels and QA-masked temperature grids."""
+    from geomind.io import write_json
+    from geomind.satellite.prepare import build
+
+    report = build(Settings().home)
+    write_json(output, report)
+    emit({k: report[k] for k in ("id", "shape", "reference", "thermal", "elapsed_seconds")})
+
+
+@satellite_app.command("clip")
+def imagery_clip(
+    raster: Path, area: Path, out: Path, band: list[str] | None = typer.Option(None)
+) -> None:
+    """Clip a local GeoTIFF to a WGS84 GeoJSON polygon. Repeat --band to select layers."""
+    from geomind.io import read_json
+    from geomind.satellite.grid import clip
+
+    emit(clip(raster, read_json(area), out, band or []))
+
+
 @spatial_app.command("build-zones")
 def zone_command() -> None:
     """Repair, join and project authentic taxi zone boundaries to GeoParquet."""
