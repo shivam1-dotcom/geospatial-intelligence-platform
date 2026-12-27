@@ -78,6 +78,31 @@ environment_app = typer.Typer(
     help="Historical air, rain, terrain and exposure studies.", no_args_is_help=True
 )
 app.add_typer(environment_app, name="environment")
+anomalies_app = typer.Typer(help="Calibrated retrospective anomaly analysis.", no_args_is_help=True)
+app.add_typer(anomalies_app, name="anomalies")
+
+
+@anomalies_app.command("fit")
+def anomalies_fit(
+    model_dir: Path = Path("models/anomalies"),
+    output: Path = Path("reports/anomaly-fit.json"),
+) -> None:
+    """Fit nine retrospective detectors and score the May and June quarters."""
+    from geomind.anomalies.fit import fit
+
+    emit(fit(settings("full"), model_dir, output))
+
+
+@anomalies_app.command("publish")
+def anomalies_publish(
+    model_dir: Path = Path("models/anomalies"),
+    target: Path = Path("data/sample/anomalies/demand"),
+    output: Path = Path("reports/anomaly-evaluation.json"),
+) -> None:
+    """Calibrate on two May periods and evaluate unchanged observations and isolated challenges separately."""
+    from geomind.anomalies.publish import publish
+
+    emit(publish(settings("full"), model_dir, target, output))
 
 
 @environment_app.command("download")

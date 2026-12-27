@@ -69,3 +69,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - 82 targeted environment and API tests passed. Coverage includes authenticated viewer queries, offline availability, missing predictions, all temperature and timing variants, land masks and traceable event counts. Four dependency deprecation warnings, no failure. Ruff and mypy passed.
 
 - The initial browser run reproduced a direct chart click selecting the last hovered day. Chart selection now derives the index from the event position. Added arrow, Home, End and Enter keyboard navigation. Rebuilt and ran `e2e/environment.spec.ts` and `e2e/traffic.spec.ts` in Chrome. All four passed, including the 390 px mobile layout, transient HTTP failure, exact export comparison and a calendar boundary.
+
+- Nine pickup anomaly tests passed with PyTorch installed. Checked exact held-out reload on 128 observations and numerical consistency across inference batches. The separate replay on 2,048 sampled real June quarters matched ranks exactly using saved scores. Recomputed scores had maximum absolute difference 4.77 × 10⁻⁷. Ruff and mypy passed.

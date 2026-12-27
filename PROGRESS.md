@@ -210,3 +210,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Defined [historical comparison and perturbation tests](EXPERIMENTS.md#anomaly-review-protocol) before scoring. Verified two external dates. The event comparisons use preselected time bands and taxi zones. The sources contain no labels of operational incidents.
 
 - Implemented calendar-aware weekly comparisons, spatial residuals, Page CUSUM, trailing sequence construction and conservative dual calibration. Six component tests passed, including the March clock jump, Sunday-to-Monday wrapping, tie handling, future independence and full recomputation of isolated perturbations.
+
+- Ran all nine detectors. Published the [model weights and fit sample](models/anomalies), [evaluation](reports/anomaly-evaluation.json) and [June ranks](data/sample/anomalies/demand). At the frozen threshold, 2,390 reviewed cells of 757,440, 1,712 episodes. Weak sensitivity to moderate individual changes. All nine tests passed.

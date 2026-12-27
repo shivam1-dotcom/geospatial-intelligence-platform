@@ -1,0 +1,1138 @@
+{
+  "challenges": {
+    "day_count": 30,
+    "eligible": 50026,
+    "maximum_raw_replay_error": 4.76837158203125e-07,
+    "mean_reference": 31.108367919921875,
+    "n": 2048,
+    "natural_rank_alignment": "exact",
+    "notice": "Single-cell stress tests on separate copies. Each change leaves all other readings fixed. The results do not estimate precision or recall on real incidents.",
+    "seed": 42,
+    "tests": {
+      "double": {
+        "frequency": {
+          "cusum": {
+            "down": 0,
+            "rate": 0.39453125,
+            "reviews": 808,
+            "tail_count": 877,
+            "tail_rate": 0.42822265625,
+            "up": 808
+          },
+          "dense": {
+            "down": 0,
+            "rate": 0.02685546875,
+            "reviews": 55,
+            "tail_count": 56,
+            "tail_rate": 0.02734375,
+            "up": 55
+          },
+          "ensemble": {
+            "down": 0,
+            "rate": 0.2861328125,
+            "reviews": 586,
+            "tail_count": 586,
+            "tail_rate": 0.2861328125,
+            "up": 586
+          },
+          "isolation": {
+            "down": 0,
+            "rate": 0.27587890625,
+            "reviews": 565,
+            "tail_count": 565,
+            "tail_rate": 0.27587890625,
+            "up": 565
+          },
+          "lof": {
+            "down": 0,
+            "rate": 0.0,
+            "reviews": 0,
+            "tail_count": 1,
+            "tail_rate": 0.00048828125,
+            "up": 0
+          },
+          "lstm": {
+            "down": 0,
+            "rate": 0.04150390625,
+            "reviews": 85,
+            "tail_count": 85,
+            "tail_rate": 0.04150390625,
+            "up": 85
+          },
+          "mad": {
+            "down": 0,
+            "rate": 0.33349609375,
+            "reviews": 683,
+            "tail_count": 684,
+            "tail_rate": 0.333984375,
+            "up": 683
+          },
+          "spatial": {
+            "down": 0,
+            "rate": 0.48095703125,
+            "reviews": 985,
+            "tail_count": 985,
+            "tail_rate": 0.48095703125,
+            "up": 985
+          },
+          "svm": {
+            "down": 0,
+            "rate": 0.19384765625,
+            "reviews": 397,
+            "tail_count": 399,
+            "tail_rate": 0.19482421875,
+            "up": 397
+          },
+          "z": {
+            "down": 0,
+            "rate": 0.38134765625,
+            "reviews": 781,
+            "tail_count": 781,
+            "tail_rate": 0.38134765625,
+            "up": 781
+          }
+        },
+        "mean": 63.7451171875
+      },
+      "half": {
+        "frequency": {
+          "cusum": {
+            "down": 436,
+            "rate": 0.212890625,
+            "reviews": 436,
+            "tail_count": 864,
+            "tail_rate": 0.421875,
+            "up": 0
+          },
+          "dense": {
+            "down": 325,
+            "rate": 0.15869140625,
+            "reviews": 325,
+            "tail_count": 390,
+            "tail_rate": 0.1904296875,
+            "up": 0
+          },
+          "ensemble": {
+            "down": 239,
+            "rate": 0.11669921875,
+            "reviews": 239,
+            "tail_count": 258,
+            "tail_rate": 0.1259765625,
+            "up": 0
+          },
+          "isolation": {
+            "down": 743,
+            "rate": 0.36279296875,
+            "reviews": 743,
+            "tail_count": 805,
+            "tail_rate": 0.39306640625,
+            "up": 0
+          },
+          "lof": {
+            "down": 0,
+            "rate": 0.0,
+            "reviews": 0,
+            "tail_count": 0,
+            "tail_rate": 0.0,
+            "up": 0
+          },
+          "lstm": {
+            "down": 132,
+            "rate": 0.064453125,
+            "reviews": 132,
+            "tail_count": 174,
+            "tail_rate": 0.0849609375,
+            "up": 0
+          },
+          "mad": {
+            "down": 1,
+            "rate": 0.00048828125,
+            "reviews": 1,
+            "tail_count": 1,
+            "tail_rate": 0.00048828125,
+            "up": 0
+          },
+          "spatial": {
+            "down": 225,
+            "rate": 0.10986328125,
+            "reviews": 225,
+            "tail_count": 250,
+            "tail_rate": 0.1220703125,
+            "up": 0
+          },
+          "svm": {
+            "down": 425,
+            "rate": 0.20751953125,
+            "reviews": 425,
+            "tail_count": 454,
+            "tail_rate": 0.2216796875,
+            "up": 0
+          },
+          "z": {
+            "down": 2,
+            "rate": 0.0009765625,
+            "reviews": 2,
+            "tail_count": 2,
+            "tail_rate": 0.0009765625,
+            "up": 0
+          }
+        },
+        "mean": 16.18896484375
+      },
+      "plus_half": {
+        "frequency": {
+          "cusum": {
+            "down": 0,
+            "rate": 0.2802734375,
+            "reviews": 574,
+            "tail_count": 874,
+            "tail_rate": 0.4267578125,
+            "up": 574
+          },
+          "dense": {
+            "down": 0,
+            "rate": 0.01171875,
+            "reviews": 24,
+            "tail_count": 30,
+            "tail_rate": 0.0146484375,
+            "up": 24
+          },
+          "ensemble": {
+            "down": 0,
+            "rate": 0.017578125,
+            "reviews": 36,
+            "tail_count": 36,
+            "tail_rate": 0.017578125,
+            "up": 36
+          },
+          "isolation": {
+            "down": 0,
+            "rate": 0.01318359375,
+            "reviews": 27,
+            "tail_count": 27,
+            "tail_rate": 0.01318359375,
+            "up": 27
+          },
+          "lof": {
+            "down": 0,
+            "rate": 0.0,
+            "reviews": 0,
+            "tail_count": 9,
+            "tail_rate": 0.00439453125,
+            "up": 0
+          },
+          "lstm": {
+            "down": 0,
+            "rate": 0.0107421875,
+            "reviews": 22,
+            "tail_count": 26,
+            "tail_rate": 0.0126953125,
+            "up": 22
+          },
+          "mad": {
+            "down": 0,
+            "rate": 0.02001953125,
+            "reviews": 41,
+            "tail_count": 41,
+            "tail_rate": 0.02001953125,
+            "up": 41
+          },
+          "spatial": {
+            "down": 0,
+            "rate": 0.05810546875,
+            "reviews": 119,
+            "tail_count": 120,
+            "tail_rate": 0.05859375,
+            "up": 119
+          },
+          "svm": {
+            "down": 0,
+            "rate": 0.0205078125,
+            "reviews": 42,
+            "tail_count": 50,
+            "tail_rate": 0.0244140625,
+            "up": 42
+          },
+          "z": {
+            "down": 0,
+            "rate": 0.0185546875,
+            "reviews": 38,
+            "tail_count": 38,
+            "tail_rate": 0.0185546875,
+            "up": 38
+          }
+        },
+        "mean": 48.0615234375
+      },
+      "unchanged": {
+        "frequency": {
+          "cusum": {
+            "down": 0,
+            "rate": 0.0,
+            "reviews": 0,
+            "tail_count": 870,
+            "tail_rate": 0.4248046875,
+            "up": 0
+          },
+          "dense": {
+            "down": 0,
+            "rate": 0.0,
+            "reviews": 0,
+            "tail_count": 17,
+            "tail_rate": 0.00830078125,
+            "up": 0
+          },
+          "ensemble": {
+            "down": 0,
+            "rate": 0.0,
+            "reviews": 0,
+            "tail_count": 1,
+            "tail_rate": 0.00048828125,
+            "up": 0
+          },
+          "isolation": {
+            "down": 0,
+            "rate": 0.0,
+            "reviews": 0,
+            "tail_count": 0,
+            "tail_rate": 0.0,
+            "up": 0
+          },
+          "lof": {
+            "down": 0,
+            "rate": 0.0,
+            "reviews": 0,
+            "tail_count": 46,
+            "tail_rate": 0.0224609375,
+            "up": 0
+          },
+          "lstm": {
+            "down": 0,
+            "rate": 0.0,
+            "reviews": 0,
+            "tail_count": 19,
+            "tail_rate": 0.00927734375,
+            "up": 0
+          },
+          "mad": {
+            "down": 0,
+            "rate": 0.0,
+            "reviews": 0,
+            "tail_count": 0,
+            "tail_rate": 0.0,
+            "up": 0
+          },
+          "spatial": {
+            "down": 0,
+            "rate": 0.0,
+            "reviews": 0,
+            "tail_count": 2,
+            "tail_rate": 0.0009765625,
+            "up": 0
+          },
+          "svm": {
+            "down": 0,
+            "rate": 0.0,
+            "reviews": 0,
+            "tail_count": 14,
+            "tail_rate": 0.0068359375,
+            "up": 0
+          },
+          "z": {
+            "down": 0,
+            "rate": 0.0,
+            "reviews": 0,
+            "tail_count": 0,
+            "tail_rate": 0.0,
+            "up": 0
+          }
+        },
+        "mean": 31.87255859375
+      },
+      "zero": {
+        "frequency": {
+          "cusum": {
+            "down": 836,
+            "rate": 0.408203125,
+            "reviews": 836,
+            "tail_count": 859,
+            "tail_rate": 0.41943359375,
+            "up": 0
+          },
+          "dense": {
+            "down": 1340,
+            "rate": 0.654296875,
+            "reviews": 1340,
+            "tail_count": 1344,
+            "tail_rate": 0.65625,
+            "up": 0
+          },
+          "ensemble": {
+            "down": 1418,
+            "rate": 0.6923828125,
+            "reviews": 1418,
+            "tail_count": 1421,
+            "tail_rate": 0.69384765625,
+            "up": 0
+          },
+          "isolation": {
+            "down": 1798,
+            "rate": 0.8779296875,
+            "reviews": 1798,
+            "tail_count": 1805,
+            "tail_rate": 0.88134765625,
+            "up": 0
+          },
+          "lof": {
+            "down": 5,
+            "rate": 0.00244140625,
+            "reviews": 5,
+            "tail_count": 5,
+            "tail_rate": 0.00244140625,
+            "up": 0
+          },
+          "lstm": {
+            "down": 788,
+            "rate": 0.384765625,
+            "reviews": 788,
+            "tail_count": 792,
+            "tail_rate": 0.38671875,
+            "up": 0
+          },
+          "mad": {
+            "down": 420,
+            "rate": 0.205078125,
+            "reviews": 420,
+            "tail_count": 420,
+            "tail_rate": 0.205078125,
+            "up": 0
+          },
+          "spatial": {
+            "down": 1358,
+            "rate": 0.6630859375,
+            "reviews": 1358,
+            "tail_count": 1362,
+            "tail_rate": 0.6650390625,
+            "up": 0
+          },
+          "svm": {
+            "down": 1699,
+            "rate": 0.82958984375,
+            "reviews": 1699,
+            "tail_count": 1701,
+            "tail_rate": 0.83056640625,
+            "up": 0
+          },
+          "z": {
+            "down": 590,
+            "rate": 0.2880859375,
+            "reviews": 590,
+            "tail_count": 590,
+            "tail_rate": 0.2880859375,
+            "up": 0
+          }
+        },
+        "mean": 0.0
+      }
+    },
+    "zones": 49
+  },
+  "dataset": "f9a0cfd4c17ed85c",
+  "model": "66c20446ff34b386",
+  "observations": {
+    "by_day": [
+      {
+        "day": 1,
+        "declines": 1,
+        "reviews": 78,
+        "spikes": 77
+      },
+      {
+        "day": 2,
+        "declines": 3,
+        "reviews": 86,
+        "spikes": 83
+      },
+      {
+        "day": 3,
+        "declines": 0,
+        "reviews": 45,
+        "spikes": 45
+      },
+      {
+        "day": 4,
+        "declines": 1,
+        "reviews": 30,
+        "spikes": 29
+      },
+      {
+        "day": 5,
+        "declines": 2,
+        "reviews": 42,
+        "spikes": 40
+      },
+      {
+        "day": 6,
+        "declines": 2,
+        "reviews": 64,
+        "spikes": 62
+      },
+      {
+        "day": 7,
+        "declines": 1,
+        "reviews": 87,
+        "spikes": 86
+      },
+      {
+        "day": 8,
+        "declines": 3,
+        "reviews": 159,
+        "spikes": 156
+      },
+      {
+        "day": 9,
+        "declines": 6,
+        "reviews": 156,
+        "spikes": 150
+      },
+      {
+        "day": 10,
+        "declines": 0,
+        "reviews": 55,
+        "spikes": 55
+      },
+      {
+        "day": 11,
+        "declines": 2,
+        "reviews": 33,
+        "spikes": 31
+      },
+      {
+        "day": 12,
+        "declines": 4,
+        "reviews": 46,
+        "spikes": 42
+      },
+      {
+        "day": 13,
+        "declines": 1,
+        "reviews": 39,
+        "spikes": 38
+      },
+      {
+        "day": 14,
+        "declines": 4,
+        "reviews": 120,
+        "spikes": 116
+      },
+      {
+        "day": 15,
+        "declines": 1,
+        "reviews": 99,
+        "spikes": 98
+      },
+      {
+        "day": 16,
+        "declines": 1,
+        "reviews": 152,
+        "spikes": 151
+      },
+      {
+        "day": 17,
+        "declines": 1,
+        "reviews": 36,
+        "spikes": 35
+      },
+      {
+        "day": 18,
+        "declines": 0,
+        "reviews": 85,
+        "spikes": 85
+      },
+      {
+        "day": 19,
+        "declines": 12,
+        "reviews": 171,
+        "spikes": 159
+      },
+      {
+        "day": 20,
+        "declines": 1,
+        "reviews": 25,
+        "spikes": 24
+      },
+      {
+        "day": 21,
+        "declines": 1,
+        "reviews": 43,
+        "spikes": 42
+      },
+      {
+        "day": 22,
+        "declines": 1,
+        "reviews": 48,
+        "spikes": 47
+      },
+      {
+        "day": 23,
+        "declines": 2,
+        "reviews": 67,
+        "spikes": 65
+      },
+      {
+        "day": 24,
+        "declines": 0,
+        "reviews": 110,
+        "spikes": 110
+      },
+      {
+        "day": 25,
+        "declines": 2,
+        "reviews": 72,
+        "spikes": 70
+      },
+      {
+        "day": 26,
+        "declines": 2,
+        "reviews": 114,
+        "spikes": 112
+      },
+      {
+        "day": 27,
+        "declines": 9,
+        "reviews": 88,
+        "spikes": 79
+      },
+      {
+        "day": 28,
+        "declines": 13,
+        "reviews": 71,
+        "spikes": 58
+      },
+      {
+        "day": 29,
+        "declines": 8,
+        "reviews": 66,
+        "spikes": 58
+      },
+      {
+        "day": 30,
+        "declines": 32,
+        "reviews": 103,
+        "spikes": 71
+      }
+    ],
+    "by_hour": [
+      183,
+      154,
+      119,
+      83,
+      61,
+      30,
+      36,
+      33,
+      39,
+      49,
+      55,
+      50,
+      68,
+      59,
+      93,
+      62,
+      73,
+      73,
+      85,
+      125,
+      115,
+      147,
+      293,
+      305
+    ],
+    "by_mean_from": {
+      "0": {
+        "n": 603237,
+        "rate": 0.0012631851162975747,
+        "reviews": 762
+      },
+      "1": {
+        "n": 50787,
+        "rate": 0.01604741370823242,
+        "reviews": 815
+      },
+      "20": {
+        "n": 53580,
+        "rate": 0.005543113101903695,
+        "reviews": 297
+      },
+      "5": {
+        "n": 49836,
+        "rate": 0.010353960992053936,
+        "reviews": 516
+      }
+    },
+    "episodes": 1712,
+    "event_windows": [
+      {
+        "area": "Fifth Avenue",
+        "comparisons": [
+          {
+            "day": "2024-06-02",
+            "declines": 1,
+            "pickups": 7541,
+            "reviews": 2,
+            "spikes": 1,
+            "window_count": 168
+          },
+          {
+            "day": "2024-06-16",
+            "declines": 0,
+            "pickups": 7739,
+            "reviews": 0,
+            "spikes": 0,
+            "window_count": 168
+          },
+          {
+            "day": "2024-06-23",
+            "declines": 0,
+            "pickups": 8918,
+            "reviews": 0,
+            "spikes": 0,
+            "window_count": 168
+          },
+          {
+            "day": "2024-06-30",
+            "declines": 2,
+            "pickups": 7573,
+            "reviews": 3,
+            "spikes": 1,
+            "window_count": 168
+          }
+        ],
+        "date": "2024-06-09",
+        "event": {
+          "day": "2024-06-09",
+          "declines": 6,
+          "pickups": 6420,
+          "reviews": 6,
+          "spikes": 0,
+          "window_count": 168
+        },
+        "other_sundays_mean": {
+          "declines": 0.75,
+          "pickups": 7942.75,
+          "reviews": 1.25,
+          "spikes": 0.5
+        },
+        "source": "https://ny1.com/nyc/all-boroughs/news/2024/06/09/new-yorkers-celebrate-at-annual-puerto-rican-day-parade",
+        "zone_ids": [
+          43,
+          161,
+          162,
+          163,
+          236,
+          237
+        ]
+      },
+      {
+        "area": "Lower Fifth Avenue and Village",
+        "comparisons": [
+          {
+            "day": "2024-06-02",
+            "declines": 0,
+            "pickups": 3661,
+            "reviews": 0,
+            "spikes": 0,
+            "window_count": 168
+          },
+          {
+            "day": "2024-06-09",
+            "declines": 0,
+            "pickups": 3656,
+            "reviews": 0,
+            "spikes": 0,
+            "window_count": 168
+          },
+          {
+            "day": "2024-06-16",
+            "declines": 0,
+            "pickups": 3674,
+            "reviews": 0,
+            "spikes": 0,
+            "window_count": 168
+          },
+          {
+            "day": "2024-06-23",
+            "declines": 0,
+            "pickups": 3600,
+            "reviews": 0,
+            "spikes": 0,
+            "window_count": 168
+          }
+        ],
+        "date": "2024-06-30",
+        "event": {
+          "day": "2024-06-30",
+          "declines": 23,
+          "pickups": 1740,
+          "reviews": 23,
+          "spikes": 0,
+          "window_count": 168
+        },
+        "other_sundays_mean": {
+          "declines": 0.0,
+          "pickups": 3647.75,
+          "reviews": 0.0,
+          "spikes": 0.0
+        },
+        "source": "https://www.nyc.gov/assets/cecm/downloads/pdf/june-2024-pride-street-closures-info.pdf",
+        "zone_ids": [
+          90,
+          113,
+          114,
+          158,
+          234,
+          249
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "expected": 52.45000076293945,
+        "observed": 156,
+        "start": "2024-06-14T19:00:00-04:00",
+        "tail": 0.0006939625260235947,
+        "z": 12.29601001739502,
+        "zone_id": 230
+      },
+      {
+        "expected": 21.899999618530273,
+        "observed": 115,
+        "start": "2024-06-23T22:45:00-04:00",
+        "tail": 0.0006939625260235947,
+        "z": 7.297552108764648,
+        "zone_id": 186
+      },
+      {
+        "expected": 53.54999923706055,
+        "observed": 143,
+        "start": "2024-06-14T18:45:00-04:00",
+        "tail": 0.0006939625260235947,
+        "z": 9.924917221069336,
+        "zone_id": 230
+      },
+      {
+        "expected": 8.777777671813965,
+        "observed": 97,
+        "start": "2024-06-12T22:30:00-04:00",
+        "tail": 0.0006939625260235947,
+        "z": 18.850196838378906,
+        "zone_id": 43
+      },
+      {
+        "expected": 20.377777099609375,
+        "observed": 104,
+        "start": "2024-06-12T22:30:00-04:00",
+        "tail": 0.0006939625260235947,
+        "z": 9.690312385559082,
+        "zone_id": 236
+      },
+      {
+        "expected": 50.400001525878906,
+        "observed": 132,
+        "start": "2024-06-14T19:00:00-04:00",
+        "tail": 0.0006939625260235947,
+        "z": 8.546061515808105,
+        "zone_id": 68
+      },
+      {
+        "expected": 19.22222137451172,
+        "observed": 100,
+        "start": "2024-06-24T23:15:00-04:00",
+        "tail": 0.0006939625260235947,
+        "z": 12.060606002807617,
+        "zone_id": 230
+      },
+      {
+        "expected": 28.266666412353516,
+        "observed": 105,
+        "start": "2024-06-24T22:30:00-04:00",
+        "tail": 0.0006939625260235947,
+        "z": 9.146476745605469,
+        "zone_id": 230
+      },
+      {
+        "expected": 23.422222137451172,
+        "observed": 13,
+        "start": "2024-06-26T14:00:00-04:00",
+        "tail": 0.0006939625260235947,
+        "z": -2.1535069942474365,
+        "zone_id": 100
+      },
+      {
+        "expected": 9.774999618530273,
+        "observed": 4,
+        "start": "2024-06-08T17:30:00-04:00",
+        "tail": 0.0006939625260235947,
+        "z": -1.7746895551681519,
+        "zone_id": 75
+      },
+      {
+        "expected": 36.974998474121094,
+        "observed": 4,
+        "start": "2024-06-30T13:15:00-04:00",
+        "tail": 0.0013879250520471894,
+        "z": -4.36374568939209,
+        "zone_id": 234
+      },
+      {
+        "expected": 36.775001525878906,
+        "observed": 5,
+        "start": "2024-06-30T13:30:00-04:00",
+        "tail": 0.0013879250520471894,
+        "z": -4.118913173675537,
+        "zone_id": 234
+      },
+      {
+        "expected": 38.349998474121094,
+        "observed": 7,
+        "start": "2024-06-30T15:00:00-04:00",
+        "tail": 0.0013879250520471894,
+        "z": -3.4788761138916016,
+        "zone_id": 234
+      },
+      {
+        "expected": 35.07500076293945,
+        "observed": 4,
+        "start": "2024-06-30T13:00:00-04:00",
+        "tail": 0.0013879250520471894,
+        "z": -4.5330328941345215,
+        "zone_id": 234
+      },
+      {
+        "expected": 37.17499923706055,
+        "observed": 8,
+        "start": "2024-06-30T13:45:00-04:00",
+        "tail": 0.0013879250520471894,
+        "z": -3.940598249435425,
+        "zone_id": 234
+      },
+      {
+        "expected": 37.525001525878906,
+        "observed": 10,
+        "start": "2024-06-30T17:15:00-04:00",
+        "tail": 0.0013879250520471894,
+        "z": -3.3379125595092773,
+        "zone_id": 234
+      }
+    ],
+    "max_simultaneous": 34,
+    "n": 757440,
+    "raw_tail_jaccard": {
+      "cusum": {
+        "cusum": 1.0,
+        "dense": 0.02186758816242218,
+        "ensemble": 0.04440265893936157,
+        "isolation": 0.038656070828437805,
+        "lof": 0.010166297666728497,
+        "lstm": 0.02405417151749134,
+        "mad": 0.027147209271788597,
+        "spatial": 0.027422845363616943,
+        "svm": 0.036214474588632584,
+        "z": 0.0317283533513546
+      },
+      "dense": {
+        "cusum": 0.02186758816242218,
+        "dense": 1.0,
+        "ensemble": 0.14555427432060242,
+        "isolation": 0.1137731596827507,
+        "lof": 0.0027678681071847677,
+        "lstm": 0.21174943447113037,
+        "mad": 0.03374594822525978,
+        "spatial": 0.09272171556949615,
+        "svm": 0.11451240628957748,
+        "z": 0.03959188982844353
+      },
+      "ensemble": {
+        "cusum": 0.04440265893936157,
+        "dense": 0.14555427432060242,
+        "ensemble": 1.0,
+        "isolation": 0.44434884190559387,
+        "lof": 0.009270429611206055,
+        "lstm": 0.14498025178909302,
+        "mad": 0.343127578496933,
+        "spatial": 0.40813034772872925,
+        "svm": 0.27325236797332764,
+        "z": 0.40095803141593933
+      },
+      "isolation": {
+        "cusum": 0.038656070828437805,
+        "dense": 0.1137731596827507,
+        "ensemble": 0.44434884190559387,
+        "isolation": 1.0,
+        "lof": 0.004662004765123129,
+        "lstm": 0.1229354590177536,
+        "mad": 0.35055282711982727,
+        "spatial": 0.39393019676208496,
+        "svm": 0.35107091069221497,
+        "z": 0.4192150831222534
+      },
+      "lof": {
+        "cusum": 0.010166297666728497,
+        "dense": 0.0027678681071847677,
+        "ensemble": 0.009270429611206055,
+        "isolation": 0.004662004765123129,
+        "lof": 1.0,
+        "lstm": 0.0021126335486769676,
+        "mad": 0.0027656720485538244,
+        "spatial": 0.0045136683620512486,
+        "svm": 0.013887301087379456,
+        "z": 0.0022688598837703466
+      },
+      "lstm": {
+        "cusum": 0.02405417151749134,
+        "dense": 0.21174943447113037,
+        "ensemble": 0.14498025178909302,
+        "isolation": 0.1229354590177536,
+        "lof": 0.0021126335486769676,
+        "lstm": 1.0,
+        "mad": 0.04104911535978317,
+        "spatial": 0.10823012888431549,
+        "svm": 0.13108298182487488,
+        "z": 0.045627377927303314
+      },
+      "mad": {
+        "cusum": 0.027147209271788597,
+        "dense": 0.03374594822525978,
+        "ensemble": 0.343127578496933,
+        "isolation": 0.35055282711982727,
+        "lof": 0.0027656720485538244,
+        "lstm": 0.04104911535978317,
+        "mad": 1.0,
+        "spatial": 0.31787627935409546,
+        "svm": 0.2021450251340866,
+        "z": 0.5346701145172119
+      },
+      "spatial": {
+        "cusum": 0.027422845363616943,
+        "dense": 0.09272171556949615,
+        "ensemble": 0.40813034772872925,
+        "isolation": 0.39393019676208496,
+        "lof": 0.0045136683620512486,
+        "lstm": 0.10823012888431549,
+        "mad": 0.31787627935409546,
+        "spatial": 1.0,
+        "svm": 0.24125514924526215,
+        "z": 0.4159826934337616
+      },
+      "svm": {
+        "cusum": 0.036214474588632584,
+        "dense": 0.11451240628957748,
+        "ensemble": 0.27325236797332764,
+        "isolation": 0.35107091069221497,
+        "lof": 0.013887301087379456,
+        "lstm": 0.13108298182487488,
+        "mad": 0.2021450251340866,
+        "spatial": 0.24125514924526215,
+        "svm": 1.0,
+        "z": 0.19594548642635345
+      },
+      "z": {
+        "cusum": 0.0317283533513546,
+        "dense": 0.03959188982844353,
+        "ensemble": 0.40095803141593933,
+        "isolation": 0.4192150831222534,
+        "lof": 0.0022688598837703466,
+        "lstm": 0.045627377927303314,
+        "mad": 0.5346701145172119,
+        "spatial": 0.4159826934337616,
+        "svm": 0.19594548642635345,
+        "z": 1.0
+      }
+    },
+    "reviews": {
+      "cusum": {
+        "down": 839,
+        "rate": 0.02355434093789607,
+        "reviews": 17841,
+        "tail_count": 116192,
+        "tail_rate": 0.1534009294465568,
+        "up": 17002
+      },
+      "dense": {
+        "down": 230,
+        "rate": 0.0011538867765103506,
+        "reviews": 874,
+        "tail_count": 9184,
+        "tail_rate": 0.012125052809463455,
+        "up": 644
+      },
+      "ensemble": {
+        "down": 116,
+        "rate": 0.0031553654414871145,
+        "reviews": 2390,
+        "tail_count": 8776,
+        "tail_rate": 0.011586396282213772,
+        "up": 2274
+      },
+      "isolation": {
+        "down": 740,
+        "rate": 0.003909220532319391,
+        "reviews": 2961,
+        "tail_count": 9690,
+        "tail_rate": 0.012793092522179975,
+        "up": 2221
+      },
+      "lof": {
+        "down": 0,
+        "rate": 6.205111956062527e-05,
+        "reviews": 47,
+        "tail_count": 7119,
+        "tail_rate": 0.009398764258555133,
+        "up": 47
+      },
+      "lstm": {
+        "down": 39,
+        "rate": 0.0008251478664976764,
+        "reviews": 625,
+        "tail_count": 9483,
+        "tail_rate": 0.012519803548795944,
+        "up": 586
+      },
+      "mad": {
+        "down": 9,
+        "rate": 0.0033850866075200675,
+        "reviews": 2564,
+        "tail_count": 4846,
+        "tail_rate": 0.006397866497676384,
+        "up": 2555
+      },
+      "spatial": {
+        "down": 97,
+        "rate": 0.0031830904098014362,
+        "reviews": 2411,
+        "tail_count": 8682,
+        "tail_rate": 0.011462294043092522,
+        "up": 2314
+      },
+      "svm": {
+        "down": 786,
+        "rate": 0.0036715779467680607,
+        "reviews": 2781,
+        "tail_count": 10622,
+        "tail_rate": 0.01402355302070131,
+        "up": 1995
+      },
+      "z": {
+        "down": 8,
+        "rate": 0.0036042458808618503,
+        "reviews": 2730,
+        "tail_count": 7017,
+        "tail_rate": 0.009264100126742713,
+        "up": 2722
+      }
+    },
+    "zones_with_reviews": 119
+  },
+  "release": "af30b605ee2be461",
+  "seconds": 18.973531299998285
+}
