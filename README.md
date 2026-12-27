@@ -59,7 +59,7 @@ Open the [dashboard](http://127.0.0.1:8080), [API reference](http://127.0.0.1:80
 
 ### Reproduce the recording
 
-After cloning, open [docs/demo/index.html](docs/demo/index.html) directly in your browser. It plays the video and compares all five policies offline. The full dashboard runs separately.
+After cloning, open [docs/demo/index.html](docs/demo/index.html) directly in your browser. It plays the video and compares all five policies offline. You can also [build a portable ZIP](docs/DEMO.md#build-the-offline-review) with the reports and original export. The full dashboard runs separately.
 
 During this one-hour simulation, the risk-adjusted policy serves 6,360 trips with 1,500 available vehicles. It serves 5,687 after a 20% fleet reduction. Both scenarios use the same generated requests. Open the downloaded [printable brief](docs/demo/GeoMind-Scenario.html) or rebuild it from the [browser export](docs/demo/GeoMind-Scenario.json) after installing the Python environment.
 

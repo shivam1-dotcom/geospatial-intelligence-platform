@@ -7,6 +7,7 @@ The [verification workflow](../.github/workflows/verify.yml) runs on pull reques
 | Environment | Python 3.13, uv 0.14.0, Node 24, locked Python and npm packages | Install step and `uv pip check` |
 | Code | Ruff formatting and lint, mypy, Prettier, Compose model, GPU receipt arithmetic | Check step. The receipt check requires no GPU and cannot reproduce device timings |
 | Unit and packaged data | Python suite excluding the `real` marker, line coverage strictly above 80% for the entire backend package | JUnit XML and JSON coverage artifact |
+| Portable demonstration | Start without development dependencies, run the recorded sequence, rebuild the browser result and verify the six-file [offline review](DEMO.md#build-the-offline-review) | Base probe JSON and GeoMind-Demo.zip |
 | Browser | Production export and type check, Playwright Chromium, HTTP, WebSocket, SQL, digest and queued result checks | Browser JUnit, local probe JSON, any failed browser screenshots |
 | Separate evidence | Locally acquired source files, GPU training and external-service tests | [Test report](../TEST_REPORT.md), [benchmarks](../BENCHMARKS.md) |
 

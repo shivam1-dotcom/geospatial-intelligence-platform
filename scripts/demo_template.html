@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>GeoMind AI | An hour in New York</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--soft:#b0c7da;--rule:#284254;--blue:#102436;--accent:#5ae8db;--amber:#ffca86;font-family:Inter,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--paper);background:#09141f}
+body{margin:0;background:radial-gradient(65% 50% at 87% 5%,#10333c80,transparent);line-height:1.55}
+header,main,footer{width:min(1280px,91%);margin:auto}
+header,footer,.row,.brand,nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:19px 0;border-bottom:1px solid var(--rule)}
+.brand{gap:10px;font-weight:700;letter-spacing:-.04em;font-size:1.3rem}
+b,dt{color:var(--accent)}
+a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+nav a, .links a{font-size:.91rem;text-decoration:none;font-weight:600}
+nav a:first-child{color:var(--soft)}
+nav a:last-child{border:1px solid #3d8286;border-radius:7px;padding:8px 14px}
+main{padding-top:clamp(26px,3vw,52px)}
+.kicker,small,dt{font:600 .74rem/1.5 Consolas,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.kicker{color:var(--accent);margin:0}
+h1,h2,p,figure,dl,dd{margin:0}
+h1{font-size:clamp(2.1rem,3.9vw,3.7rem);line-height:1.12;letter-spacing:-.048em;margin:10px 0 13px;max-width:22em;text-wrap:balance}
+h2{font-size:clamp(1.4rem,2vw,2rem);line-height:1.2;letter-spacing:-.035em;font-weight:650}
+p,dd{color:var(--soft)}
+.lead{max-width:73ch;font-size:1.06rem;margin:0 0 28px}
+strong{font-weight:650}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(348px,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#06111c;outline:1px solid #2f4b5e}
+figcaption{margin-top:13px;color:var(--soft);font-size:.9rem}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--accent);font-size:.9rem}
+dl{display:grid;gap:14px;grid-template-columns:max-content 1fr;margin-top:20px}
+dd{font-size:.94rem}
+aside{border-top:2px solid var(--accent);padding-top:18px}
+aside>p{margin:7px 0 16px;font-size:.96rem}
+.impact{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap}
+.impact strong{font-size:clamp(2.6rem,4.3vw,4.2rem);letter-spacing:-.05em;line-height:1.14}
+.impact span{color:var(--amber);font-size:.96rem}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:16px 0 0}
+.metrics div{border-top:1px solid var(--rule);padding-top:12px}
+small{font-size:.69rem;letter-spacing:.04em;display:block;color:var(--soft)}
+.metrics strong{display:block;font-size:clamp(1.1rem,1.52vw,1.38rem)}
+button{font:inherit;cursor:pointer;font-size:.88rem;border-radius:6px;background:transparent;color:var(--paper);border:1px solid #385064;padding:8px 12px}
+button[aria-pressed=true]{background:#184345;color:#9cfff5;border-color:#43dacc}
+button:hover,.links a:hover,nav a:hover{background-color:#193549}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.policies{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 18px}
+#story{color:var(--soft);font-size:.91rem;margin:13px 0 0;min-height:3em}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
+th,td{text-align:right;padding:8px 3px;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:30px}
+.links a{display:block;border-radius:9px;background-color:var(--blue);color:var(--paper);border:1px solid var(--rule);padding:16px 19px}
+.links a span{display:block;color:var(--accent);font-size:1.03rem;margin:4px 0 1px}
+.note{font-size:.9rem;max-width:99ch;margin-top:22px}
+footer{padding:20px 0 32px;margin-top:30px;color:var(--soft);font-size:.8rem;border-top:1px solid var(--rule)}
+code{overflow-wrap:anywhere}
+@media(max-width:990px){.grid{grid-template-columns:1fr}.links{grid-template-columns:1fr 1fr}.metrics strong{font-size:1.35rem}.lead{font-size:1rem}.impact strong{font-size:3rem}}
+@media(max-width:600px){nav a:first-child{display:none}.links{grid-template-columns:1fr}header{padding:14px 0}.brand{font-size:1.15rem}nav a:last-child{font-size:.82rem;padding:8px 10px}.row,footer{align-items:start;flex-direction:column;gap:6px}dl{grid-template-columns:1fr;gap:8px}dd{margin-bottom:12px}th,td{font-size:.77rem}small{font-size:.65rem}.metrics strong{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">@@mark@@<span>GeoMind <b>AI</b></span></div>
+  <nav aria-label="Project"><a href="https://github.com/shivam1-dotcom/geospatial-intelligence-platform">GitHub ↗</a><a href="http://127.0.0.1:8000/">Open local app ↗</a></nav>
+</header>
+<main>
+  <p class="kicker">New York City &nbsp; / &nbsp; June 1, 2024 &nbsp; / &nbsp; 6–7 pm EDT</p>
+  <h1>What if @@gap@@ fewer cars were available?</h1>
+  <p class="lead">With the risk-adjusted policy, the smaller fleet serves @@drop@@ fewer trips in this simulated hour. Watch the replay or explore how the five strategies trade off service and cost.</p>
+  <div class="grid">
+    <figure>
+      <video controls playsinline preload="metadata" src="GeoMind-Walkthrough.mp4" aria-label="Silent walkthrough with on-screen captions">Download the captioned video below.</video>
+      <figcaption class="row"><span>@@duration@@ &nbsp; · &nbsp; Captioned dashboard recording</span><a download href="GeoMind-Walkthrough.mp4">Save video</a></figcaption>
+      <details><summary>Read the walkthrough</summary><dl>@@transcript@@</dl></details>
+    </figure>
+    <aside aria-labelledby="policies">
+      <h2 id="policies">Strategies for @@cars@@ cars</h2>
+      <p>All five strategies face the same @@requests@@ simulated requests. Choose a strategy to see its result.</p>
+      <div id="switcher" hidden>
+        <div class="policies" role="group" aria-label="Allocation strategy">@@buttons@@</div>
+        <section aria-live="polite" aria-atomic="true">
+          <small id="selected"></small>
+          <div class="impact"><strong id="served"></strong><span id="change"></span></div>
+          <div class="metrics">
+            <div><small>Cars moved</small><strong id="moved"></strong></div>
+            <div><small>Empty km</small><strong id="km"></strong></div>
+            <div><small>Move cost</small><strong id="cost"></strong></div>
+          </div>
+          <p id="story"></p>
+        </section>
+      </div>
+      <details id="table" open>
+        <summary>View all five strategies</summary>
+        <table aria-label="Trips served and relocation by strategy"><thead><tr><th scope="col">Strategy</th><th scope="col">Served</th><th scope="col">Empty km</th><th scope="col">Cost</th></tr></thead><tbody>@@rows@@</tbody></table>
+      </details>
+    </aside>
+  </div>
+  <section class="links" aria-label="Downloads and reports">
+    <a href="../reports/GeoMind-Executive.pdf"><small>PDF &nbsp; / &nbsp; 5 pages</small><span>Executive brief ↗</span>Decisions and pilot design</a>
+    <a href="../reports/GeoMind-Technical.pdf"><small>PDF &nbsp; / &nbsp; 12 pages</small><span>Research paper ↗</span>Methods and validation</a>
+    <a href="GeoMind-Scenario.html"><small>HTML &nbsp; / &nbsp; Printable</small><span>Scenario report ↗</span>Zone results and assumptions</a>
+    <a href="GeoMind-Scenario.json" download><small>JSON &nbsp; / &nbsp; Reproducible</small><span>Download inputs ↓</span>Replay settings and results</a>
+  </section>
+  <p class="note">The @@base@@-car reference served @@before@@ trips under the risk-adjusted policy. The simulator uses recorded NYC Yellow Taxi pickup volumes and generates trips and vehicle availability. Costs cover modeled relocations. Real unmet demand, driver response and profit remain unknown.</p>
+  <footer>
+    <span>Report <code>@@id@@</code> &nbsp; · &nbsp; NYC TLC trip records</span>
+    <a href="https://github.com/shivam1-dotcom/geospatial-intelligence-platform#run-the-demo">How to start the local app ↗</a>
+  </footer>
+</main>
+<script>
+const policies = @@series@@;
+const buttons = Array.from(document.querySelectorAll(".policies button"));
+const put = (id,value) => { document.getElementById(id).textContent = value };
+const fmt = value => value.toLocaleString("en-US");
+function select(i) {
+  const entry = policies[i];
+  buttons.forEach((button,j) => button.setAttribute("aria-pressed",i===j ? "true":"false"));
+  put("selected",entry.label + " / trips served");
+  put("served",fmt(entry.served));
+  put("change",entry.vs ? (entry.vs>0 ? "+" : "−") + fmt(Math.abs(entry.vs)) + " vs. staying put" : "Baseline for comparison");
+  put("moved",fmt(entry.moved));
+  put("km",entry.km.toFixed(1));
+  put("cost",entry.cost.toLocaleString("en-US",{style:"currency",currency:"USD"}));
+  put("story",fmt(@@baseServed@@ - entry.served) + " fewer trips than the @@base@@-car risk-adjusted reference. " + (entry.label==="Risk adjusted" ? "Only fleet size changed." : "Both policy and fleet size changed."));
+}
+buttons.forEach((button,i) => button.addEventListener("click",() => select(i)));
+select(buttons.findIndex(button => button.getAttribute("aria-pressed")==="true"));
+document.getElementById("switcher").hidden = false;
+document.getElementById("table").open = false;
+</script>
+</body>
+</html>

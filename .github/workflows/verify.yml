@@ -97,6 +97,7 @@ jobs:
           "$python_base" -m scripts.check_stack --mode base --url "$GEOMIND_URL" --report runs/ci/base.json
           node frontend/scripts/tour.mjs --check --out runs/ci/base-tour
           "$python_base" -m geomind.cli report --request runs/ci/base-tour/GeoMind-Scenario.json --output runs/ci/rebuilt.html
+          "$python_base" -m scripts.demo_package --output runs/ci/GeoMind-Demo.zip
       - name: Verify HTTP, WebSocket, reports, jobs and browser flows
         env:
           GEOMIND_URL: http://127.0.0.1:8317
@@ -123,4 +124,5 @@ jobs:
           path: |
             runs/ci/*.xml
             runs/ci/*.json
+            runs/ci/GeoMind-Demo.zip
             frontend/test-results/**/*.png

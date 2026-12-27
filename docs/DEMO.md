@@ -6,6 +6,20 @@ Open [the offline review](demo/index.html) from a local checkout for the recordi
 
 For the longer session, start `uv run --no-sync geomind demo` after setup and open http://127.0.0.1:8000. Use the bundled full study. Expand the navigation with the two arrows to see page names.
 
+## Build the offline review
+
+From the repository root, after installing the Python environment, run the following command.
+
+```sh
+uv run --no-sync python -m scripts.demo_package
+```
+
+Extract `runs/GeoMind-Demo.zip` and open `GeoMind-Start.html` in a browser. The six files include the captioned video, the interactive five-policy comparison, both papers, the printable report and the original JSON export. Keep the files together. The optional `--port 8317` changes the link to a running dashboard. No dashboard is needed to use the archive itself.
+
+The [builder](../scripts/demo_package.py) runs the saved request against the packaged study. It compares all JSON fields, checks the HTML byte for byte, matches the recording IDs and verifies the five policies. It renders the comparison using the recorded values, checks the tracked review page and reads back every ZIP entry before publishing. With identical inputs and port the ZIP has a stable SHA-256. The hosted verification saves the ZIP with its test evidence.
+
+After an intentional [template](../scripts/demo_template.html) change, use `--update-index` to regenerate the tracked review. For a different study or scenario, review the narration and re-record the demonstration.
+
 ## Run the guided demonstration
 
 The [browser script](../frontend/scripts/tour.mjs) drives the actual local app. It searches Times Square, compares a held-out prediction with the recorded count, plans 1,500 cars, removes 20% of the fleet, evaluates the five policies and downloads the HTML and JSON. The [caption layer](../frontend/scripts/stage.html) frames the dashboard without substituting responses. Counts and intervals come from the running release.
