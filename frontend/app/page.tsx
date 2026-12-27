@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  CarFront,
+  PlayCircle,
   ChartNoAxesCombined,
   ChevronDown,
   ChevronsLeft,
@@ -43,12 +45,16 @@ import GeoMap from "@/components/GeoMap";
 import { Insights } from "@/components/Insights";
 import { Timing } from "@/components/Timeline";
 import { ForecastPanel } from "@/components/ForecastPanel";
+import { FleetPanel } from "@/components/FleetPanel";
+import { defaults, flowLines, type Controls, type Plan } from "@/lib/fleet";
 
 const pages: [View, typeof LayoutDashboard][] = [
   ["Overview", LayoutDashboard],
   ["Map explorer", MapIcon],
   ["Mobility", ChartNoAxesCombined],
   ["Forecast", TrendingUp],
+  ["Fleet", CarFront],
+  ["Simulator", PlayCircle],
   ["Models", FlaskConical],
   ["Reports", FileText],
   ["Data", Database],
@@ -125,6 +131,8 @@ function Workspace({ study }: { study: Snapshot }) {
   const [index, setIndex] = useState(meta.default_index);
   const [horizon, setHorizon] = useState(60);
   const [model, setModel] = useState("");
+  const [controls, setControls] = useState<Controls>(defaults);
+  const [published, setPublished] = useState<Plan>();
   const [selection, setSelection] = useState<number[]>([]);
   const [frame, setFrame] = useState<Frame>();
   const [trend, setTrend] = useState<Trend>();
@@ -143,6 +151,15 @@ function Workspace({ study }: { study: Snapshot }) {
   const [pending, setPending] = useState(false);
   const search = useRef<HTMLInputElement>(null);
   const zones = useMemo(() => study.geo.features.map((f) => f.properties), [study]);
+  const plan =
+    published &&
+    published.parameters.index === index &&
+    published.parameters.horizon === horizon &&
+    published.model === frame?.model &&
+    !pending
+      ? published
+      : undefined;
+  const lines = useMemo(() => flowLines(plan, zones, selection), [plan, zones, selection]);
   const matches = zones
     .filter((z) =>
       [z.name, z.borough, String(z.zone_id)].some((v) =>
@@ -219,16 +236,25 @@ function Workspace({ study }: { study: Snapshot }) {
     setExpanded(false);
     setWide(false);
     if (v === "Overview") setMetric("actual");
-    if (v === "Forecast") {
+    if (["Forecast", "Fleet", "Simulator"].includes(v)) {
+      setPlaying(false);
       if (index < meta.test_start) seek(meta.default_index);
-      setMetric("forecast");
+      setMetric(v !== "Forecast" && plan ? "fleet" : "forecast");
     }
     document.querySelector(".insights")?.scrollTo(0, 0);
+    if (window.matchMedia("(max-width: 880px)").matches) {
+      requestAnimationFrame(() =>
+        document
+          .querySelector(v === "Map explorer" || v === "Overview" ? ".viewport" : ".insights")
+          ?.scrollIntoView({ block: "start" }),
+      );
+    }
   };
   const select = (z: number[]) => {
     setSelection(z);
     if (z.length) {
-      if (!["Overview", "Mobility", "Forecast"].includes(view)) go("Overview");
+      if (!["Overview", "Mobility", "Forecast", "Fleet", "Simulator"].includes(view))
+        go("Overview");
       setExpanded(false);
     }
   };
@@ -261,10 +287,16 @@ function Workspace({ study }: { study: Snapshot }) {
       ).catch((e) => setFailure(e.message));
   };
   const activeMetric =
-    !frame?.forecast && ["forecast", "uncertainty", "error"].includes(metric) ? "actual" : metric;
+    metric === "fleet" && !plan
+      ? frame?.forecast
+        ? "forecast"
+        : "actual"
+      : !frame?.forecast && ["forecast", "uncertainty", "error"].includes(metric)
+        ? "actual"
+        : metric;
   const nums = useMemo(
-    () => (frame ? values(frame, zones, activeMetric) : []),
-    [frame, zones, activeMetric],
+    () => (frame ? values(frame, zones, activeMetric, plan?.allocation.allocated) : []),
+    [frame, zones, activeMetric, plan],
   );
   return (
     <main className={"workspace " + (expanded ? "map-expanded " : "") + (wide ? "wide-nav" : "")}>
@@ -433,8 +465,17 @@ function Workspace({ study }: { study: Snapshot }) {
               metric={activeMetric}
               onMetric={setMetric}
               available={
-                frame.forecast ? [...layerList, "forecast", "uncertainty", "error"] : layerList
+                frame.forecast
+                  ? [
+                      ...layerList,
+                      "forecast",
+                      "uncertainty",
+                      "error",
+                      ...(plan ? ["fleet" as const] : []),
+                    ]
+                  : layerList
               }
+              lines={activeMetric === "fleet" ? lines : undefined}
               selected={selection}
               select={select}
               focus={focus}
@@ -472,7 +513,30 @@ function Workspace({ study }: { study: Snapshot }) {
         <aside className="insights" aria-label="Zone insights" aria-busy={pending}>
           {frame &&
             trend &&
-            (view === "Forecast" || view === "Models" ? (
+            (view === "Fleet" || view === "Simulator" ? (
+              <FleetPanel
+                frame={frame}
+                zones={zones}
+                selected={selection}
+                simulation={view === "Simulator"}
+                pending={pending}
+                seek={() => seek(meta.default_index)}
+                changeHorizon={changeHorizon}
+                choose={choose}
+                config={controls}
+                setConfig={(s) => {
+                  setControls(s);
+                  setPublished(undefined);
+                }}
+                plan={plan}
+                apply={(p) => {
+                  setPublished(p);
+                  setMetric("fleet");
+                  setPlaying(false);
+                }}
+                open={go}
+              />
+            ) : view === "Forecast" || view === "Models" ? (
               <ForecastPanel
                 {...{
                   study,
@@ -508,6 +572,8 @@ function Workspace({ study }: { study: Snapshot }) {
                   nums,
                   seek,
                   save,
+                  plan,
+                  pending,
                 }}
               />
             ))}

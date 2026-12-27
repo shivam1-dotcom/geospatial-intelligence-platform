@@ -484,6 +484,22 @@ def demo(
     serve(bundle, host, port)
 
 
+@app.command("benchmark")
+def benchmark(
+    url: str = "http://127.0.0.1:8000",
+    samples: int = typer.Option(50, min=5, max=120),
+    workers: int = typer.Option(1, min=1, max=8),
+    output: Path = Path("reports/http.json"),
+) -> None:
+    """Time the running local API. Use a fresh test process with sufficient rate capacity."""
+    from geomind.benchmark import measure
+    from geomind.io import write_json
+
+    result = measure(url, samples, workers)
+    write_json(output, result)
+    emit({"report": output, "p95_ms": {k: v["p95_ms"] for k, v in result["results"].items()}})
+
+
 @app.command("test")
 def test_command() -> None:
     """Run the local Python suite with the current environment."""

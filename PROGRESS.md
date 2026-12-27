@@ -65,3 +65,8 @@
 
 - Added a standalone print-ready brief, JSON evidence and CLI replay with content verification. Exported a simulated Times Square analysis and regenerated it from JSON (same ID 418f08feedd43da1). The server validates scope and recomputes results. Viewer access cannot invoke restricted dispatch indirectly.
 - Added an unshocked reference for the selected policy to separate strategy choice from the effect of a stress scenario. Six API, replay and report tests passed, including mismatched input rejection.
+
+### Phase 10 • Dashboard integration
+
+- Connected planning and simulation to the time, model and horizon controls. Show directional movements, export data and separate the reference scenario from counterfactual policies. Invalidated stale outputs. All five Playwright cases passed on Chrome.
+- Executed the one-command development build. Loaded 58 zones and 2,840,334 pickups, then generated report 9c3508d78d28bb17. Collected repeatable browser and HTTP [measurements](BENCHMARKS.md).

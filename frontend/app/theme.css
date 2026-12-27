@@ -1737,3 +1737,106 @@ dd {
   color: #d9c3ab;
   margin: 5px 0 0;
 }
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+.field :is(input, select, textarea) {
+  min-width: 0;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  background: #152231;
+  color: var(--ink);
+  border: 1px solid #304257;
+}
+.field select {
+  padding-right: 2px;
+}
+.field :is(input, select):focus {
+  border-color: var(--cyan);
+}
+.options {
+  color: #bed0e2;
+  font-size: 12px;
+  margin-top: 16px;
+}
+.options summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 560;
+}
+.options summary::marker {
+  color: var(--cyan);
+}
+.options p,
+.results-area p,
+.section .caution {
+  margin-top: 10px;
+}
+.link-button {
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 560;
+}
+.highlight {
+  color: var(--cyan);
+  background: #12303d;
+}
+.section .stress {
+  margin-top: 9px;
+}
+.move-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  font-size: 12px;
+  color: #d6e2ee;
+}
+.move-row small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+.move-row strong {
+  font-family: var(--mono);
+  color: var(--amber);
+}
+.move-row:hover {
+  color: var(--cyan);
+}
+.results-area {
+  scroll-margin-top: 0;
+}
+@media (max-width: 880px) {
+  .viewport,
+  .insights,
+  .results-area {
+    scroll-margin-top: 109px;
+  }
+  .sidebar nav button {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+.section .full{margin-top:14px}
+.section .full+p{margin-top:10px}
+.options + .primary.full{margin-top:18px}
