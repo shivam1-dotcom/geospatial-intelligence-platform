@@ -5,6 +5,8 @@ import gzip
 import math
 import os
 import re
+import subprocess
+import sys
 import tempfile
 import time
 from collections import Counter, defaultdict
@@ -299,6 +301,17 @@ def stream(path: Path, root: Path, scratch: Path) -> dict:
     return {"counts": dict(counts), "places": dict(poi)}
 
 
+def run_stream(path: Path, scratch: Path) -> dict:
+    """Release the native memory map before the parent cleans temporary files on Windows."""
+    if os.name != "nt":
+        return stream(path, scratch, scratch)
+    subprocess.run(
+        [sys.executable, "-m", "geomind.transport.extract", str(path), str(scratch)],
+        check=True,
+    )
+    return read_json(scratch / "summary.json")
+
+
 def extract(cfg: Settings, force: bool = False) -> dict:
     cfg.init()
     os.environ.setdefault("OSMIUM_POOL_THREADS", str(cfg.threads))
@@ -320,7 +333,7 @@ def extract(cfg: Settings, force: bool = False) -> dict:
     start = time.perf_counter()
     with tempfile.TemporaryDirectory(dir=cfg.home / "tmp") as td:
         scratch = Path(td)
-        report = stream(path, scratch, scratch)
+        report = run_stream(path, scratch)
         if report["counts"].get("drivable_ways", 0) < 1000 or not report["places"].get("hospital"):
             raise ValueError("Incomplete New York street extraction")
         files = {}
@@ -341,3 +354,8 @@ def extract(cfg: Settings, force: bool = False) -> dict:
     }
     write_json(manifest, result)
     return result
+
+
+if __name__ == "__main__":
+    source_path, workspace = map(Path, sys.argv[1:])
+    write_json(workspace / "summary.json", stream(source_path, workspace, workspace))

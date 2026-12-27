@@ -199,6 +199,26 @@ def compile_streets(output: Path = Path("data/sample/osm-nyc")) -> None:
     emit({"network": build(src, output), "observations": publish(src, output)})
 
 
+@app.command("route")
+def route_command(
+    method: str,
+    request: Path,
+    streets: Path = Path("data/sample/osm-nyc"),
+    output: Path | None = None,
+) -> None:
+    """Use directions, nearest, isochrone or tour with a JSON request file."""
+    from geomind.io import write_json
+    from geomind.transport.service import MODELS, Streets
+
+    if method not in MODELS:
+        raise typer.BadParameter("Choose directions, nearest, isochrone or tour")
+    result = Streets(streets).execute(MODELS[method].model_validate_json(request.read_bytes()))
+    if output:
+        write_json(output, result)
+    else:
+        emit(result)
+
+
 @spatial_app.command("build-graph")
 def graph_command(profile: str | None = None, top_k: int = typer.Option(8, min=1, max=100)) -> None:
     """Build static, directed and time-varying graphs from the training prefix."""

@@ -1,0 +1,20 @@
+{
+  "stops": [
+    {"id":"Flatiron pickup","point":[-73.9896,40.7411],"units":2,"service_s":120,"close_s":1800},
+    {"id":"Grand Central","point":[-73.9772,40.7527],"delivery_of":"Flatiron pickup","units":2,"service_s":180,"close_s":3600},
+    {"id":"West Village pickup","point":[-74.0037,40.7336],"units":1,"service_s":180,"open_s":600},
+    {"id":"Washington Square","point":[-73.9974,40.7309],"units":2,"service_s":60},
+    {"id":"Chelsea","point":[-74.0021,40.7464],"units":2,"service_s":60},
+    {"id":"Union Square","point":[-73.9910,40.7359],"units":1,"service_s":120},
+    {"id":"Midtown West","point":[-73.9943,40.7576],"units":1,"service_s":60},
+    {"id":"Bryant Park","point":[-73.9835,40.7535],"units":1,"service_s":60}
+  ],
+  "vehicles": [
+    {"id":"South","start":[-74.0002,40.719],"capacity":4,"max_time_s":5400,"max_distance_m":40000},
+    {"id":"North","start":[-73.9857,40.758],"capacity":5,"max_time_s":5400,"max_distance_m":40000},
+    {"id":"Off shift","start":[-74,40.75],"available":false}
+  ],
+  "scenario":{"metric":"time"},
+  "budget_ms":800,
+  "seed":42
+}

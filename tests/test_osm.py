@@ -6,7 +6,7 @@ import httpx
 import pytest
 
 from geomind.ingestion.registry import Source, acquire, resolve
-from geomind.transport.extract import category, road, speed, stream
+from geomind.transport.extract import category, road, run_stream, speed
 
 
 def test_driving_semantics() -> None:
@@ -64,7 +64,8 @@ def test_stream_on_minimal_osm(tmp_path: Path) -> None:
     </osm>""",
         encoding="utf-8",
     )
-    record = stream(file, tmp_path, tmp_path)
+    record = run_stream(file, tmp_path)
+    (tmp_path / "locations.idx").unlink(missing_ok=True)
     assert record["counts"]["drivable_ways"] == 2
     assert record["counts"]["simple_turn_rules_statewide"] == 1
     assert record["places"]["hospital"] == 1 and record["counts"]["buildings"] == 1

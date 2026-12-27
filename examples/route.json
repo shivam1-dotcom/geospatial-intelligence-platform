@@ -1,0 +1,7 @@
+{
+  "start": [-73.9857,40.7484],
+  "end": [-73.9772,40.7527],
+  "algorithm": "bidirectional",
+  "count": 3,
+  "scenario": {"metric":"time","avoid_motorways":false,"closed":[],"delays":{}}
+}
