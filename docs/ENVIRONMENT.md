@@ -22,3 +22,22 @@ With an activated environment, these commands acquire all 16 files and build fou
 All published point coordinates use longitude, latitude. NAD83 monitor coordinates are transformed to WGS84. Air quality uses a regional rectangle between 74.50° and 73.48° W and 40.28° and 41.18° N. The final series include sites in New York and New Jersey. A site can switch methods. The pipeline rejects unreviewed simultaneous qualifying monitors at the same site. A gap can reflect installation dates, reporting or the completeness screen. Missing days remain missing.
 
 The study retains one slightly negative daily mean as published. It indicates measurement noise near zero. Displayed estimates and counts use explicit units. No individual health outcome or parcel-level flood diagnosis can be inferred from these data.
+
+## How much can monitors tell us between stations?
+
+Run `geomind environment interpolate`. The [study](../reports/interpolation.json) removes the target station and every other station within two kilometres. In particular, both Queens College records are removed together. It predicts the missing reading from the remaining **same-day** values. Separate next-day forecasts cannot use those contemporaneous values.
+
+For [ordinary kriging](https://pro.arcgis.com/en/pro-app/3.6/tool-reference/spatial-analyst/how-kriging-works.htm) GeoMind assumes an unknown constant daily mean and a stationary isotropic covariance. Fit an exponential spatial component and an independent nugget using 2023 only, omitting the entire withheld group. Pairs need 45 shared days. Estimate a robust semivariance as half the squared median absolute difference divided by 0.67449², a Gaussian scaling convention. Fit nonnegative components over 64 scale candidates, weighting each squared residual by overlap. Enforce weights summing to one. The model-based error variance assumes this covariance is correct. It does not include parameter or instrument bias uncertainty.
+
+Rank correlation of pair semivariance with distance on the full 2023 fit was 0.244. Permuting whole station locations 999 times with seed 42 gave a one-sided p of 0.116. The evidence fell short of the 0.05 gate for recommending kriging. Keep it as an experiment. The 2023 mean absolute error selected inverse distance with power 1. The frozen [configuration](../models/environment/pm25-spatial.json) includes that choice, geometry and input version.
+
+| Method | 2023 selection MAE | 2024 MAE | 2024 inside display support |
+|---|---:|---:|---:|
+| Other station mean | 1.548 | 1.200 | 1.312 |
+| Nearest | 1.875 | 1.323 | 1.438 |
+| IDW power 1 | **1.506** | 1.123 | 1.256 |
+| IDW power 2 | 1.530 | **1.091** | **1.250** |
+| IDW power 3 | 1.592 | 1.108 | 1.305 |
+| Ordinary kriging | 1.588 | 1.164 | 1.262 |
+
+Units are µg/m³. All 4,636 test site-days use the same cases. The last column restricts the test to 1,720 cases inside the remaining station hull, within 12 km of one station and 25 km of at least four. The displayed field uses these same geometry constraints. The higher test skill of power 2 is a finding for future trials. Selecting it with these test data would bias performance estimates.

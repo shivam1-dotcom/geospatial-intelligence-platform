@@ -186,3 +186,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Ran `geomind environment download` with the preflight federal files and live municipal queries. Validated [16 files](reports/environment-sources.json), 176,804,738 bytes. Cross-checked NOAA records and retained the two unreported days as genuine gaps.
 
 - Built the four [measurement tables](docs/ENVIRONMENT.md). The PM2.5 selection retained 8,274 unique site-days at 13 sites. Verified 1,024 UTC flood events and 257 deployment records. All matched by sensor ID and deployment dates. Twenty-one environmental tests passed.
+
+- Held out monitor neighbourhoods and compared [six spatial estimators](docs/ENVIRONMENT.md#how-much-can-monitors-tell-us-between-stations). IDW power 1 chosen on 2023 is deployable as a historical estimate inside spatial support. Kept kriging experimental. Tested that altering target observations, proximal stations and future data cannot change the corresponding fitted predictions.

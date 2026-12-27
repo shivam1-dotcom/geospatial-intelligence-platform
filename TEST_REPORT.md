@@ -53,3 +53,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Environment ingestion · Five tests passed for the ZIP, fixed-width, CSV, DEM and source query contracts. Ruff and mypy passed. Local verification used the already downloaded national files via `--mirror`, plus fresh FloodNet metadata and extracts over HTTPS.
 
 - Environmental tables · 21 tests passed including monitor-method changes, duplicate observation rejection, invalid flags, traces, deployment timing, timezone conversion and impossible flood durations. [Reproduction](docs/ENVIRONMENT.md).
+
+- Interpolation · 31 environmental tests passed. Checked constant reproduction, exact observations, independent conditional variance, collinearity, insufficient coverage, deterministic randomization, block resampling and a leakage test that replaces held-out and future readings.

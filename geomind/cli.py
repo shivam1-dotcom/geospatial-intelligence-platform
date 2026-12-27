@@ -103,6 +103,17 @@ def environment_prepare(output: Path = Path("reports/environment-qa.json")) -> N
     emit(result["qa"])
 
 
+@environment_app.command("interpolate")
+def environment_interpolate(
+    model_dir: Path = Path("models/environment"),
+    output: Path = Path("reports/interpolation.json"),
+) -> None:
+    """Hold out whole monitor neighbourhoods and compare daily spatial estimates."""
+    from geomind.environment.interpolation import run
+
+    emit(run(Settings().home, model_dir, output))
+
+
 @satellite_app.command("download")
 def satellite_data(
     refresh: bool = False,

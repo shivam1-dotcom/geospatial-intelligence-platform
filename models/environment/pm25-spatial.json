@@ -1,0 +1,119 @@
+{
+  "archive": "3fcb875e55ebd707",
+  "best_idw": "idw_1",
+  "id": "9bdb4c10f39e468e",
+  "model": {
+    "nugget": 0.0,
+    "partial_sill": 2.9210331714706936,
+    "scale_km": 4.833284363882533
+  },
+  "selected": "idw_1",
+  "selection_year": 2023,
+  "spatial_structure": false,
+  "station_order": [
+    {
+      "id": "340030010",
+      "name": "Fort Lee Near Road",
+      "point": [
+        -73.96618,
+        40.85355
+      ]
+    },
+    {
+      "id": "340170008",
+      "name": "Union City High School",
+      "point": [
+        -74.036218,
+        40.770908
+      ]
+    },
+    {
+      "id": "340171003",
+      "name": "Jersey City Firehouse",
+      "point": [
+        -74.052293,
+        40.725413
+      ]
+    },
+    {
+      "id": "340230011",
+      "name": "Rutgers University",
+      "point": [
+        -74.429439,
+        40.462182
+      ]
+    },
+    {
+      "id": "340310005",
+      "name": "Paterson",
+      "point": [
+        -74.168092,
+        40.918381
+      ]
+    },
+    {
+      "id": "340390004",
+      "name": "Elizabeth Lab",
+      "point": [
+        -74.208365,
+        40.64144
+      ]
+    },
+    {
+      "id": "340392003",
+      "name": "Rahway",
+      "point": [
+        -74.276174,
+        40.603943
+      ]
+    },
+    {
+      "id": "360050110",
+      "name": "IS 52",
+      "point": [
+        -73.902,
+        40.816
+      ]
+    },
+    {
+      "id": "360050112",
+      "name": "IS 74",
+      "point": [
+        -73.88553,
+        40.81551
+      ]
+    },
+    {
+      "id": "360470052",
+      "name": "PS 314",
+      "point": [
+        -74.01871,
+        40.64182
+      ]
+    },
+    {
+      "id": "360470118",
+      "name": "PS 274",
+      "point": [
+        -73.92769,
+        40.69454
+      ]
+    },
+    {
+      "id": "360810124",
+      "name": "QUEENS COLLEGE 2",
+      "point": [
+        -73.82153,
+        40.73614
+      ]
+    },
+    {
+      "id": "360810125",
+      "name": "Queens College Near Road",
+      "point": [
+        -73.817694,
+        40.739264
+      ]
+    }
+  ]
+}
