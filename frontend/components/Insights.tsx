@@ -5,7 +5,6 @@ import {
   ChartNoAxesCombined,
   ChevronRight,
   ClipboardList,
-  Database,
   Download,
   ExternalLink,
   MapPin,
@@ -29,6 +28,7 @@ import {
   type View,
   type Zone,
 } from "@/lib/data";
+import { SourcePanel } from "./SourcePanel";
 import { Chart } from "./Chart";
 import { JobPanel, type Analysis } from "./JobPanel";
 import { OverviewSignals } from "./OverviewSignals";
@@ -289,46 +289,7 @@ export function Insights(props: AnalysisProps) {
         </section>
       </>
     );
-  if (view === "Data")
-    return (
-      <>
-        <section className="section">
-          <div className="eyebrow">
-            <Database size={14} /> DATA REGISTER
-          </div>
-          <h2>{meta.source}</h2>
-          <p>Historical public records · monthly files · 15-minute derived panel</p>
-          <dl>
-            <dt>Study ID</dt>
-            <dd>{meta.dataset}</dd>
-            <dt>Built</dt>
-            <dd>{new Date(meta.created).toLocaleDateString("en-US")}</dd>
-            <dt>Recorded pickups</dt>
-            <dd>{fmt(meta.total)}</dd>
-            <dt>Missing zone intervals</dt>
-            <dd>{fmt(meta.missing_cells)}</dd>
-          </dl>
-          <a className="text-link" href={meta.source_url} rel="noreferrer" target="_blank">
-            Open the TLC catalog <ExternalLink size={14} />
-          </a>
-        </section>
-        <section className="section">
-          <h3>Monthly quality</h3>
-          <p>Mapped pickups and excluded records</p>
-          {meta.sources.map((s) => (
-            <div key={s.month} className="data-row">
-              <b>{s.month}</b>
-              <span>{fmt(s.accepted)}</span>
-              <span>{fmt(s.raw - s.accepted)} excluded</span>
-            </div>
-          ))}
-          <p>
-            Recorded pickups omit requests that never became trips. Citywide coverage does not
-            guarantee complete reporting.
-          </p>
-        </section>
-      </>
-    );
+  if (view === "Data") return <SourcePanel meta={meta} />;
   if (view === "Reports")
     return (
       <section className="section">

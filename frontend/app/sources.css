@@ -1,0 +1,245 @@
+.source-heading .segments {
+  margin-top: 16px;
+}
+.source-count {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  line-height: 1.45;
+  font-size: 12px;
+  color: var(--muted);
+}
+.source-count strong {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.source-coverage .source-count {
+  margin: 6px 0;
+}
+.source-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr 14px;
+  gap: 5px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  font: 11.5px var(--mono);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.source-grid b {
+  font-weight: 500;
+}
+.source-grid :nth-child(2),
+.source-grid :nth-child(3) {
+  text-align: right;
+}
+.source-grid :nth-child(3) {
+  color: var(--amber);
+}
+.source-grid svg,
+.source-months button:hover b,
+.source-match button,
+.source-digest button {
+  color: var(--cyan);
+}
+.source-grid-head,
+.source-grid-head :nth-child(3) {
+  font:
+    11px "Inter Variable",
+    sans-serif;
+  color: var(--muted);
+}
+.source-total,
+.source-total :nth-child(3) {
+  border: 0;
+  color: var(--ink);
+}
+.source-controls {
+  display: grid;
+  gap: 9px;
+  margin: 16px 0 10px;
+}
+.source-controls > div {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.source-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.source-search svg {
+  position: absolute;
+  left: 10px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.source-controls select,
+.source-search input {
+  width: 100%;
+  min-width: 0;
+  background-color: var(--elevated);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 12px;
+  height: 38px;
+  padding: 0 6px;
+}
+.source-search input[type="search"] {
+  padding-left: 32px;
+}
+.source-match {
+  margin-top: 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  padding-bottom: 9px;
+}
+.source-match button,
+.source-digest button,
+.source-pages button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--raised);
+  min-height: 30px;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+.source-match button:disabled,
+.source-pages button:disabled {
+  opacity: 0.45;
+}
+.source-file {
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+}
+.source-file > summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.source-file > summary > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.source-file summary::-webkit-details-marker {
+  display: none;
+}
+.source-file > summary > svg {
+  flex: none;
+  color: var(--muted);
+}
+.source-file > summary:hover strong,
+.source-file[open] > summary strong {
+  color: var(--cyan);
+}
+.source-file[open] > summary > svg {
+  transform: rotate(90deg);
+  color: var(--cyan);
+}
+.source-date,
+.source-filename,
+.source-fields summary,
+.source-browser .source-foot {
+  font-size: 11px;
+  color: var(--muted);
+}
+.source-date {
+  margin-bottom: 4px;
+}
+.source-filename,
+.source-browser .source-foot {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  margin-top: 4px;
+}
+.source-browser .source-foot {
+  overflow-wrap: anywhere;
+  margin-top: 13px;
+}
+.source-inside {
+  font-size: 12px;
+  padding-bottom: 16px;
+}
+.source-inside dl {
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: 11px;
+  margin: 12px 0;
+  line-height: 1.5;
+}
+.source-inside dd {
+  font: inherit;
+}
+.source-inside p,
+.source-inside dt,
+.source-inside dd {
+  overflow-wrap: anywhere;
+}
+.source-check,
+.source-digest {
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: var(--elevated);
+}
+.source-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cyan);
+}
+.source-fields summary {
+  cursor: pointer;
+  color: var(--cyan);
+}
+.source-fields p,
+.source-digest code {
+  font: 11px/1.6 var(--mono);
+}
+.source-digest {
+  margin-top: 14px;
+}
+.source-digest .row {
+  margin-bottom: 9px;
+  color: var(--muted);
+}
+.source-digest code {
+  display: block;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.source-digest > span {
+  display: block;
+  font-size: 11px;
+  color: var(--cyan);
+  margin-top: 9px;
+}
+.source-inside h4 {
+  margin-top: 14px;
+  font-weight: 600;
+}
+.source-inside p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0 10px;
+}
+.source-pages {
+  padding-top: 14px;
+  font-size: 12px;
+  font-family: var(--mono);
+}
+.source-pages button {
+  min-width: 40px;
+  min-height: 34px;
+}

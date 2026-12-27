@@ -19,6 +19,19 @@ try {
  };
  const only=process.argv.slice(2);
  const requested=(name)=>!only.length||only.includes(name);
+ if(requested("sources")){
+   await click("Data");
+   await page.getByRole("heading",{name:"Monthly quality"}).waitFor();
+   await save("pickup-audit");
+   await click("All sources");
+   await page.getByLabel("Study area",{exact:true}).selectOption("Mobility");
+   await page.getByText(/21 matches/).waitFor();
+   await page.getByLabel("Checksum scope").selectOption("stream");
+   await page.getByText(/6 matches/).waitFor();
+   await page.getByLabel("Checksum scope").blur();
+   await page.locator(".insights").evaluate(el=>el.scrollTo(0,0));
+   await save("sources");
+ }
  if(requested("explorer")){
    await click("Map explorer");await click("Range");
    await page.getByLabel("Start · New York").fill("2024-03-10T00:00");

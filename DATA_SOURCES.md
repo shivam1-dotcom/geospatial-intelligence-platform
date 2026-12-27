@@ -124,3 +124,31 @@ On December 27, 2026 UTC, all five official [NYC Open Data](https://opendata.cit
 | [DOT ParkNYC Block Faces](https://data.cityofnewyork.us/d/e7yp-wx55) | Monthly inventory updated December 1, 2026. 11,185 multiline records, each with a distinct text pay-by-cell identifier. Borough, vehicle type and meter rate class are text. | Compare published block-face records at borough scale. Verify actual prices and regulations on site. |
 
 All three inventory sources are snapshots without a historical validity interval. They must stay out of 2024 mobility features. For other city context see the sensor and environmental sections above.
+
+## Searchable source register
+
+Open **Data → All sources** in the dashboard to search [232 receipts](data/sample/nyc/register.json) from eight study areas. Selecting a month under [Pickup audit](docs/screens/pickup-audit.png) looks up that exact input by SHA-256. Each [receipt](docs/screens/sources.png) has a provider, URL, period, resolution, schema version, verification status, UTC acquisition time, refresh cadence, terms, credit, size and digest. A record can be a table, control, data dictionary, tile, band, scene or monthly file. Counts refer to source assets, not independent datasets.
+
+| Checksum scope | Receipts | Bytes identified by the digest |
+|---|---:|---|
+| Stored source file | 92 | Local immutable copy of the acquired file |
+| Gzip | 92 | Archive of a decoded source response, compressed with fixed gzip time |
+| Raster window | 42 | Local GeoTIFF window. Follow the unsigned scene URL for the parent item |
+| Stream | 6 | Whole high-volume trip file hashed in order during a range scan. Raw bytes were discarded after processing |
+
+The sum of those byte counts is 4,584,072,406. This mixes retained and streamed objects. It is neither the checkout size nor the size of all original satellite scenes. A source's terms apply independently of the software. Read the linked license and provider conditions before reuse. Recorded field names can be a subset selected during acquisition. A schema check cannot establish that every real-world event was captured.
+
+```sh
+# After preparing the inputs in the same local lake as the study
+geomind data register --bundle data/sample/nyc --verify-only
+# Rebuild after an intentional change to the local source inventory
+geomind data register --bundle data/sample/nyc
+```
+
+A retained file must match its recorded digest, size and bronze receipt. Each scanned trip source must reconcile to the corresponding service release. All Yellow study inputs are checked against the snapshot by month, digest and raw count. The register links additional study inputs by inclusion in the source inventory. It does not imply every source entered the pickup model.
+
+- `GET /api/v1/datasets` returns the current pickup audit.
+- `GET /api/v1/datasets/registry?q=PULocationID&category=Mobility&scope=stream&offset=0&limit=6` searches matching fields, source names, SHA-256 values and provider metadata. Search tokens must all match. Pages are limited to 50 entries.
+- `GET /api/v1/datasets/registry.json?category=Mobility&scope=stream` returns all matching entries for download. The selection ID depends on the register and the ordered list of matching files. Paging does not affect that ID.
+
+The API validates the register on first use. Restart after intentionally replacing a release. Neither dashboard nor API requires a bronze folder. A separate [acquisition record](reports/service-preflight.json) documents the preliminary service checks.
