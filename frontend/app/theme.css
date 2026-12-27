@@ -2734,3 +2734,121 @@ button.domain-pin:not(:disabled):hover {
     min-height: 36px;
   }
 }
+
+.review-panel .study-field {
+  margin: 11px 0;
+  gap: 4px;
+}
+.review-panel .study-field select {
+  min-width: 0;
+}
+.review-controls .domain-tabs {
+  margin: 0;
+  flex: 1;
+}
+.review-controls {
+  gap: 10px;
+}
+.review-panel summary {
+  color: #9bccdb;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 0;
+}
+.review-panel .stat-strip {
+  margin: 12px 0 16px;
+  padding: 11px 0 7px;
+}
+.review-panel .stat-strip span:first-child strong {
+  color: #ff8c75;
+}
+.review-panel .stat-strip span:nth-child(2) strong {
+  color: #72b7ff;
+}
+.review-filter .site-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.review-filter input {
+  font: inherit;
+  color: var(--ink);
+  min-width: 0;
+  width: 100%;
+  background: #111e2d;
+  border: 1px solid #2c4057;
+  border-radius: 7px;
+  padding: 8px 5px;
+}
+.review-evidence > .row:first-child {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.review-evidence h3 {
+  font-size: 17px;
+  letter-spacing: -0.015em;
+  margin: 7px 0 5px;
+  line-height: 1.35;
+}
+.review-evidence .small-button {
+  flex-shrink: 0;
+}
+.review-level {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 11px;
+  font-size: 12px;
+  color: #a2b7ca;
+  font-variant-numeric: tabular-nums;
+}
+.review-level strong {
+  font-weight: 580;
+  color: var(--ink);
+  font-size: 21px;
+}
+.review-level small {
+  font-size: 12px;
+  color: #c2d8e4;
+  font-weight: 480;
+}
+.review-evidence .profile {
+  margin: 11px 0;
+}
+.review-signal {
+  font-size: 12px;
+  color: #a7bdcf;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+}
+.review-signal strong {
+  color: var(--ink);
+  font-weight: 570;
+}
+.review-signal meter {
+  width: 100%;
+  height: 8px;
+  margin: 6px 0 0;
+  accent-color: #58decc;
+}
+.review-signal meter::-webkit-meter-bar {
+  background: #22374a;
+  border: 0;
+}
+.review-signal meter::-webkit-meter-optimum-value {
+  background: var(--cyan);
+}
+.review-list small {
+  display: block;
+  font-size: 11px;
+  color: #92a8bc;
+  margin-top: 4px;
+}
+.review-list .small-button + .small-button {
+  margin-left: 5px;
+}
+.review-list .row:first-child > div {
+  display: flex;
+}
+.review-list .row {
+  gap: 8px;
+}

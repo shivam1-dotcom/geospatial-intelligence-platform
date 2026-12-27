@@ -18,6 +18,7 @@ Use [release gates](ROADMAP.md) for scope, [progress](PROGRESS.md) for the imple
 | Location and infrastructure | ACS land overlay, public PLUTO screening, eight adjustable profiles, exact one-to-three facility optimization and [sensitivity study](reports/site-study.json) |
 | Regional imagery | [Optical and thermal workflows](docs/IMAGERY.md), five model fits, four change methods, paired inspection and 30 image layers |
 | Urban environment | [Air and precipitation experiments](models/environment/README.md), terrain screen, green-space buffers, thermal contrasts and [spatial regression](docs/ENVIRONMENT.md). Five [interactive studies](docs/screens/environment.png) verified on desktop and mobile |
+| Anomaly review | [Nine detectors, four July rules and three sensor archives](docs/ANOMALIES.md) with delayed overview, [map](docs/screens/anomalies.png), queue and evidence export |
 | Independent extensions | In progress following the first end-to-end workflow |
 
 The mobility demo is local and historical. Fleet outcomes are simulations. No live or cloud deployment is implied by these checks.

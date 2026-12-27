@@ -64,5 +64,11 @@ try {
    await page.locator(".domain-key").getByText("Park area").waitFor();
    await save("parks");
  }
+ if(requested("anomalies")){
+   await click("Anomalies");
+   await page.getByTestId("review-evidence").waitFor();
+   await page.locator(".region-field").waitFor();
+   await save("anomalies");
+ }
  await page.close();
 } finally {await browser.close();}

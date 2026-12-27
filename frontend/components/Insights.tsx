@@ -30,9 +30,12 @@ import {
   type Zone,
 } from "@/lib/data";
 import { Chart } from "./Chart";
+import { OverviewSignals } from "./OverviewSignals";
+import type { Selection } from "@/lib/anomalies";
 import type { Plan } from "@/lib/fleet";
 
 export type AnalysisProps = {
+  inspect?: (value: Selection) => void;
   requestedModel?: string;
   plan?: Plan;
   pending?: boolean;
@@ -487,6 +490,15 @@ export function Insights(props: AnalysisProps) {
           </dl>
           <p>Full-period profile. Spatial significance is adjusted for multiple comparisons.</p>
         </section>
+      )}
+      {view === "Overview" && props.inspect && (
+        <OverviewSignals
+          study={study}
+          frame={frame}
+          zones={zones}
+          go={go}
+          inspect={props.inspect}
+        />
       )}
       {(single || view === "Mobility") && (
         <FlowList zones={all} choose={choose} origin={single?.zone_id} />

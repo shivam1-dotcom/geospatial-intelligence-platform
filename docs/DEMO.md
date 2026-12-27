@@ -25,3 +25,10 @@ Open Simulator, clear the geographic selection via Overview if necessary, then c
 ## Minute 6 • Leave an audit trail
 
 Open Reports and download JSON, HTML and the selected zone CSV. Recreate the brief with `uv run geomind report --request PATH_TO_JSON --output runs/replica.html`. Confirm the identifier matches. Compare the individual outcome to the [paired study](../EXPERIMENTS.md). The operational question is whether the simulated gain warrants a guarded field trial. No realized savings, available drivers or unmet historical requests were measured.
+
+## Review unusual intervals
+
+1. Open **Overview** on the default June issue. Scroll to **Recent pickup reviews**. The reporting delay matches the forecast setup. Choose a candidate to inspect the same time on the map.
+2. Open **Anomalies** from another page for the full June queue. The first ranked record is Times Sq/Theatre District, June 14 at 19:00 ET. Compare the 156 observed pickups with the 52.45 winter expectation. Toggle **Period totals** and **At reading**. The first counts reviews and the second shows their direction in that quarter.
+3. Open **Evidence and uncertainty**, compare rules on a fixed reading, then use the chart arrows and Enter to select another interval. Change to **Link travel time** and choose **Data gaps**. No severity is assigned to missing readings.
+4. Export the evidence JSON and compare with the [API examples and study](ANOMALIES.md). The export includes the displayed page, totals over all matching pages, same-time peers and the selected reading's history.

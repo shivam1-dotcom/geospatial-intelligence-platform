@@ -23,6 +23,7 @@ import {
   RefreshCcw,
   Route,
   TrafficCone,
+  ScanSearch,
   MapPinned,
   Satellite,
   Leaf,
@@ -56,6 +57,8 @@ import { TrafficPanel } from "@/components/TrafficPanel";
 import { SitePanel } from "@/components/SitePanel";
 import { SatellitePanel } from "@/components/SatellitePanel";
 import { EnvironmentPanel } from "@/components/EnvironmentPanel";
+import { AnomalyPanel } from "@/components/AnomalyPanel";
+import type { Selection as Reading } from "@/lib/anomalies";
 import { saveObject, type Overlay } from "@/lib/overlay";
 import { defaults, flowLines, type Controls, type Plan } from "@/lib/fleet";
 
@@ -71,13 +74,21 @@ const pages: [View, typeof LayoutDashboard][] = [
   ["Locations", MapPinned],
   ["Satellite", Satellite],
   ["Environment", Leaf],
+  ["Anomalies", ScanSearch],
   ["Models", FlaskConical],
   ["Reports", FileText],
   ["Data", Database],
   ["Settings", Settings2],
 ];
 const layerList: Metric[] = ["actual", "arrivals", "balance", "hotspots"];
-const studyViews: View[] = ["Routes", "Traffic", "Locations", "Satellite", "Environment"];
+const studyViews: View[] = [
+  "Routes",
+  "Traffic",
+  "Locations",
+  "Satellite",
+  "Environment",
+  "Anomalies",
+];
 
 export default function App() {
   const [study, setStudy] = useState<Snapshot | null>(null);
@@ -156,6 +167,7 @@ function Workspace({ study }: { study: Snapshot }) {
   const [metric, setMetric] = useState<Metric>("actual");
   const [view, setView] = useState<View>("Overview");
   const [overlay, setOverlay] = useState<Overlay>();
+  const [reading, setReading] = useState<Reading | null>(null);
   const specialized = studyViews.includes(view);
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
@@ -251,6 +263,7 @@ function Workspace({ study }: { study: Snapshot }) {
     return () => window.removeEventListener("keydown", hotkey);
   }, [index, seek]);
   const go = (v: View) => {
+    setReading(null);
     if (v !== view) setOverlay(undefined);
     if (studyViews.includes(v)) {
       setPlaying(false);
@@ -561,6 +574,8 @@ function Workspace({ study }: { study: Snapshot }) {
               <SatellitePanel show={setOverlay} focus={setFocus} />
             ) : view === "Environment" ? (
               <EnvironmentPanel show={setOverlay} focus={setFocus} />
+            ) : view === "Anomalies" ? (
+              <AnomalyPanel show={setOverlay} focus={setFocus} geo={study.geo} initial={reading} />
             ) : view === "Routes" ? (
               <RoutePanel show={setOverlay} focus={setFocus} zones={zones} />
             ) : view === "Fleet" || view === "Simulator" ? (
@@ -607,6 +622,10 @@ function Workspace({ study }: { study: Snapshot }) {
               />
             ) : (
               <Insights
+                inspect={(value) => {
+                  go("Anomalies");
+                  setReading(value);
+                }}
                 {...{
                   study,
                   frame,

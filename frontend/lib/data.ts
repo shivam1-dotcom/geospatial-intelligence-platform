@@ -33,6 +33,7 @@ export type View =
   | "Locations"
   | "Satellite"
   | "Environment"
+  | "Anomalies"
   | "Models"
   | "Reports"
   | "Data"

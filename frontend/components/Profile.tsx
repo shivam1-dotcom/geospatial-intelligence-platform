@@ -10,17 +10,19 @@ export function Profile({
   unit,
   aria,
   seek,
+  selected,
 }: {
   series: Series[];
   labels: string[];
   unit: string;
   aria: string;
   seek?: (i: number) => void;
+  selected?: number;
 }) {
   const [hover, inspect] = useState<number | null>(null);
   const n = labels.length;
   if (!n) return null;
-  const at = Math.max(0, Math.min(hover ?? n - 1, n - 1));
+  const at = Math.max(0, Math.min(hover ?? selected ?? n - 1, n - 1));
   const all = series.flatMap((s) => s.values.map((v) => v ?? 0));
   const max = Math.max(1, ...all),
     min = Math.min(0, ...all);

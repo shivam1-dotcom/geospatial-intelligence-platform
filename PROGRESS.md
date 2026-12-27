@@ -224,3 +224,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Added a viewer-safe [historical review API](docs/ANOMALIES.md#read-the-offline-archives). Reconciled per-location and daily review counts against each method and measured the same-time peer values against the original June observations.
 
 - Bound the overview's prior-hour review list to the same availability lag used in forecasting. Checked exact inclusion at the start and end of the replay, the default selection and the June 14 evening example. Normalized rounded negative zeros for exact browser export equivalence. All 16 API tests passed.
+
+- Shipped the [Anomaly explorer](docs/screens/anomalies.png). Choose among five historical archives, inspect one time or a full date range, compare detection rules on the same observation and export the queue, peer map and evidence. The overview now links earlier reviews and reports the selected forecast, validation error and monthly coverage.
