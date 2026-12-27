@@ -158,3 +158,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Selected 40 named intersections from 44,755 eligible junctions and published 88 turn-aware access surfaces. The first build exited under host memory pressure. A second caught an early cleanup error and the corrected run completed in 17.67 seconds. [All 24 independent route comparisons](reports/access-check.json) matched within 0.00003 s and three grid and graph tests passed.
 
 - Completed the first eight profiles, AHP consistency checks, TOPSIS and weighted scores, 512 perturbations and exact location-allocation under user costs and budget. Three API and ten decision tests passed. Found a limitation in the all-purpose warehouse candidate universe and initiated a December 2023 PLUTO land-use check.
+
+- Inspected and pinned PLUTO 23v3.1. The updated warehouse screen admits 28 of 40 junctions and uses observed industrial storage or loft space. Refreshed the [sensitivity study](reports/site-study.json) and independently checked 24 road paths. Both scoring methods now share five warehouse leaders with different orderings. No parcel, demand or profit inference.

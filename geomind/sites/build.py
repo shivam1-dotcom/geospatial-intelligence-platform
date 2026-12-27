@@ -20,6 +20,7 @@ from geomind.config import Settings
 from geomind.geospatial.population import ADDITIVE, MEDIANS
 from geomind.geospatial.zones import zone_path
 from geomind.ingestion.census import ATTRIBUTION, RIGHTS
+from geomind.ingestion.pluto import context as land_use_context
 from geomind.io import checksum, fingerprint, read_json, staged, verify_bundle, write_json
 from geomind.sites.places import observations
 from geomind.sites.support import (
@@ -173,6 +174,10 @@ def run(cfg: Settings, streets: Path, nyc: Path, census: Path, dest: Path) -> di
     xy = project(np.array([row[3:5] for row in poi]))
     nearby = features(land, centres, junctions, candidates, poi, xy)
     measure("profiles")
+    context, pluto = land_use_context(cfg.home, centres, RADIUS)
+    for row, local in zip(candidates, context, strict=True):
+        row["land_use"] = local
+    measure("land_use")
     named_intersections = len(junctions)
     del land, zones, junctions
     points = units[["x", "y"]].to_numpy()
@@ -234,6 +239,7 @@ def run(cfg: Settings, streets: Path, nyc: Path, census: Path, dest: Path) -> di
         "candidates": len(candidates),
         "per_borough": PER_BOROUGH,
         "radius_m": RADIUS,
+        "pluto": pluto,
         "peer_counts": peer_counts,
         "named_intersections": named_intersections,
         "max_centre_offset_m": max(c["centre_distance_m"] for c in candidates),

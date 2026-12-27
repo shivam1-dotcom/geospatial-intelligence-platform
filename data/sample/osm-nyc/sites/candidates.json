@@ -13,6 +13,15 @@
       "workers": 2443.0
     },
     "id": 2327276555,
+    "land_use": {
+      "commercial_sqft": 6311163,
+      "factory_sqft": 99900,
+      "industrial_lots": 14,
+      "lots": 1622,
+      "retail_sqft": 1338753,
+      "storage_lots": 8,
+      "storage_sqft": 329044
+    },
     "local_land_km2": 2.0102604485701026,
     "local_population": 81804.0833253059,
     "name": "East 170th Street & Wythe Place",
@@ -63,6 +72,15 @@
       "workers": 2399.0
     },
     "id": 42760441,
+    "land_use": {
+      "commercial_sqft": 7710114,
+      "factory_sqft": 405193,
+      "industrial_lots": 41,
+      "lots": 2057,
+      "retail_sqft": 1750122,
+      "storage_lots": 23,
+      "storage_sqft": 190953
+    },
     "local_land_km2": 2.010260448570092,
     "local_population": 51048.05113894026,
     "name": "Jackson Avenue & Westchester Avenue",
@@ -111,6 +129,15 @@
       "workers": 2372.0
     },
     "id": 42770589,
+    "land_use": {
+      "commercial_sqft": 8769766,
+      "factory_sqft": 115173,
+      "industrial_lots": 31,
+      "lots": 2240,
+      "retail_sqft": 2801323,
+      "storage_lots": 17,
+      "storage_sqft": 276414
+    },
     "local_land_km2": 2.010260448570082,
     "local_population": 73982.59149354634,
     "name": "East 183rd Street & Tiebout Avenue",
@@ -162,6 +189,15 @@
       "workers": 1523.0
     },
     "id": 42743242,
+    "land_use": {
+      "commercial_sqft": 2939092,
+      "factory_sqft": 5100,
+      "industrial_lots": 7,
+      "lots": 1062,
+      "retail_sqft": 655531,
+      "storage_lots": 5,
+      "storage_sqft": 37535
+    },
     "local_land_km2": 1.686776516421829,
     "local_population": 24297.441197083364,
     "name": "Sedgwick Avenue & West 238th Street",
@@ -210,6 +246,15 @@
       "workers": 1237.0
     },
     "id": 42781346,
+    "land_use": {
+      "commercial_sqft": 2045633,
+      "factory_sqft": 0,
+      "industrial_lots": 1,
+      "lots": 2819,
+      "retail_sqft": 705848,
+      "storage_lots": 1,
+      "storage_sqft": 2500
+    },
     "local_land_km2": 2.010260448570104,
     "local_population": 42765.32212465818,
     "name": "Gleason Avenue & Taylor Avenue",
@@ -256,6 +301,15 @@
       "workers": 1634.0
     },
     "id": 42745653,
+    "land_use": {
+      "commercial_sqft": 1526260,
+      "factory_sqft": 0,
+      "industrial_lots": 0,
+      "lots": 3187,
+      "retail_sqft": 190630,
+      "storage_lots": 0,
+      "storage_sqft": 0
+    },
     "local_land_km2": 2.010260448570089,
     "local_population": 21445.934632135955,
     "name": "Hering Avenue & Waring Avenue",
@@ -299,6 +353,15 @@
       "workers": 1411.0
     },
     "id": 42765234,
+    "land_use": {
+      "commercial_sqft": 1831404,
+      "factory_sqft": 0,
+      "industrial_lots": 0,
+      "lots": 3812,
+      "retail_sqft": 215896,
+      "storage_lots": 0,
+      "storage_sqft": 0
+    },
     "local_land_km2": 2.0102604485700923,
     "local_population": 31052.57020376609,
     "name": "East 228th Street & Laconia Avenue",
@@ -340,6 +403,15 @@
       "workers": 1929.0
     },
     "id": 42719752,
+    "land_use": {
+      "commercial_sqft": 1257947,
+      "factory_sqft": 4870,
+      "industrial_lots": 1,
+      "lots": 3206,
+      "retail_sqft": 346312,
+      "storage_lots": 0,
+      "storage_sqft": 0
+    },
     "local_land_km2": 1.801227762868812,
     "local_population": 14323.650215893756,
     "name": "Lafayette Avenue & Throgs Neck Expressway",
@@ -386,6 +458,15 @@
       "workers": 1752.0
     },
     "id": 42524828,
+    "land_use": {
+      "commercial_sqft": 4655341,
+      "factory_sqft": 294487,
+      "industrial_lots": 66,
+      "lots": 4363,
+      "retail_sqft": 1302921,
+      "storage_lots": 17,
+      "storage_sqft": 84075
+    },
     "local_land_km2": 2.0102604485700946,
     "local_population": 35580.86849820641,
     "name": "10th Avenue & 65th Street",
@@ -433,6 +514,15 @@
       "workers": 2012.0
     },
     "id": 1372888616,
+    "land_use": {
+      "commercial_sqft": 10340246,
+      "factory_sqft": 899907,
+      "industrial_lots": 112,
+      "lots": 4045,
+      "retail_sqft": 2715386,
+      "storage_lots": 25,
+      "storage_sqft": 467510
+    },
     "local_land_km2": 1.9938711561067546,
     "local_population": 39181.19743150286,
     "name": "4th Avenue & Baltic Street",
@@ -486,6 +576,15 @@
       "workers": 878.0
     },
     "id": 42516942,
+    "land_use": {
+      "commercial_sqft": 2286588,
+      "factory_sqft": 167079,
+      "industrial_lots": 26,
+      "lots": 4476,
+      "retail_sqft": 803942,
+      "storage_lots": 0,
+      "storage_sqft": 0
+    },
     "local_land_km2": 2.010260448570103,
     "local_population": 29742.525122377854,
     "name": "Avenue V & East 3rd Street",
@@ -538,6 +637,15 @@
       "workers": 4145.0
     },
     "id": 42465104,
+    "land_use": {
+      "commercial_sqft": 2785004,
+      "factory_sqft": 17412,
+      "industrial_lots": 4,
+      "lots": 2989,
+      "retail_sqft": 1267966,
+      "storage_lots": 1,
+      "storage_sqft": 15060
+    },
     "local_land_km2": 2.0102604485700906,
     "local_population": 52418.13904974638,
     "name": "Dorchester Road & East 19th Street",
@@ -586,6 +694,15 @@
       "workers": 2360.0
     },
     "id": 42523539,
+    "land_use": {
+      "commercial_sqft": 6624942,
+      "factory_sqft": 298984,
+      "industrial_lots": 67,
+      "lots": 3215,
+      "retail_sqft": 1853207,
+      "storage_lots": 21,
+      "storage_sqft": 112292
+    },
     "local_land_km2": 2.010260448570107,
     "local_population": 55843.865817846054,
     "name": "Lorimer Street & Montrose Avenue",
@@ -637,6 +754,15 @@
       "workers": 2293.0
     },
     "id": 42533011,
+    "land_use": {
+      "commercial_sqft": 4225963,
+      "factory_sqft": 157500,
+      "industrial_lots": 20,
+      "lots": 3342,
+      "retail_sqft": 822155,
+      "storage_lots": 7,
+      "storage_sqft": 220025
+    },
     "local_land_km2": 2.0102604485701034,
     "local_population": 46074.21654202676,
     "name": "Bergen Street & Rochester Avenue",
@@ -686,6 +812,15 @@
       "workers": 1420.0
     },
     "id": 42508200,
+    "land_use": {
+      "commercial_sqft": 1913549,
+      "factory_sqft": 47400,
+      "industrial_lots": 7,
+      "lots": 3658,
+      "retail_sqft": 440957,
+      "storage_lots": 4,
+      "storage_sqft": 98228
+    },
     "local_land_km2": 1.939847663279539,
     "local_population": 26407.633943851997,
     "name": "East 76th Street & Flatlands Avenue",
@@ -728,6 +863,15 @@
       "workers": 1401.0
     },
     "id": 42513084,
+    "land_use": {
+      "commercial_sqft": 1881139,
+      "factory_sqft": 71024,
+      "industrial_lots": 26,
+      "lots": 5324,
+      "retail_sqft": 413101,
+      "storage_lots": 9,
+      "storage_sqft": 37345
+    },
     "local_land_km2": 2.0102604485701145,
     "local_population": 38745.827776618586,
     "name": "Blake Avenue & Cleveland Street",
@@ -773,6 +917,15 @@
       "workers": 3680.0
     },
     "id": 42437580,
+    "land_use": {
+      "commercial_sqft": 30332437,
+      "factory_sqft": 39295,
+      "industrial_lots": 14,
+      "lots": 2587,
+      "retail_sqft": 7661418,
+      "storage_lots": 6,
+      "storage_sqft": 41847
+    },
     "local_land_km2": 2.0102604485701097,
     "local_population": 58291.515819567605,
     "name": "Bowery & Hester Street",
@@ -825,6 +978,15 @@
       "workers": 2430.0
     },
     "id": 42445867,
+    "land_use": {
+      "commercial_sqft": 59860536,
+      "factory_sqft": 21082,
+      "industrial_lots": 2,
+      "lots": 2160,
+      "retail_sqft": 10442410,
+      "storage_lots": 0,
+      "storage_sqft": 0
+    },
     "local_land_km2": 2.010260448570091,
     "local_population": 64500.88367445995,
     "name": "East 23rd Street & Madison Avenue",
@@ -875,6 +1037,15 @@
       "workers": 3389.0
     },
     "id": 42445039,
+    "land_use": {
+      "commercial_sqft": 43714996,
+      "factory_sqft": 2937,
+      "industrial_lots": 6,
+      "lots": 995,
+      "retail_sqft": 5543352,
+      "storage_lots": 5,
+      "storage_sqft": 146747
+    },
     "local_land_km2": 2.010260448570098,
     "local_population": 61078.76538477437,
     "name": "9th Avenue & West 58th Street",
@@ -928,6 +1099,15 @@
       "workers": 4789.0
     },
     "id": 42442534,
+    "land_use": {
+      "commercial_sqft": 6666515,
+      "factory_sqft": 0,
+      "industrial_lots": 0,
+      "lots": 1478,
+      "retail_sqft": 1683606,
+      "storage_lots": 0,
+      "storage_sqft": 0
+    },
     "local_land_km2": 1.9330744334305945,
     "local_population": 80872.71842286397,
     "name": "Amsterdam Avenue & West 96th Street",
@@ -979,6 +1159,15 @@
       "workers": 6253.0
     },
     "id": 42443020,
+    "land_use": {
+      "commercial_sqft": 20898404,
+      "factory_sqft": 4681,
+      "industrial_lots": 2,
+      "lots": 2590,
+      "retail_sqft": 3337162,
+      "storage_lots": 0,
+      "storage_sqft": 0
+    },
     "local_land_km2": 1.9699763336782283,
     "local_population": 97974.32733769243,
     "name": "2nd Avenue & East 76th Street",
@@ -1031,6 +1220,15 @@
       "workers": 3925.0
     },
     "id": 42434259,
+    "land_use": {
+      "commercial_sqft": 6137880,
+      "factory_sqft": 0,
+      "industrial_lots": 1,
+      "lots": 2278,
+      "retail_sqft": 1307916,
+      "storage_lots": 1,
+      "storage_sqft": 43621
+    },
     "local_land_km2": 2.00762883068698,
     "local_population": 73132.36863357823,
     "name": "Convent Avenue & West 145th Street",
@@ -1081,6 +1279,15 @@
       "workers": 2889.0
     },
     "id": 42435388,
+    "land_use": {
+      "commercial_sqft": 8958092,
+      "factory_sqft": 84708,
+      "industrial_lots": 24,
+      "lots": 2077,
+      "retail_sqft": 1811767,
+      "storage_lots": 6,
+      "storage_sqft": 53400
+    },
     "local_land_km2": 1.9696967697700225,
     "local_population": 65697.09792971982,
     "name": "East 115th Street & Madison Avenue",
@@ -1130,6 +1337,15 @@
       "workers": 3944.0
     },
     "id": 42443492,
+    "land_use": {
+      "commercial_sqft": 4266267,
+      "factory_sqft": 0,
+      "industrial_lots": 1,
+      "lots": 702,
+      "retail_sqft": 759804,
+      "storage_lots": 1,
+      "storage_sqft": 35500
+    },
     "local_land_km2": 1.863008931136341,
     "local_population": 59898.31717814901,
     "name": "Fairview Avenue & Wadsworth Terrace",
@@ -1178,6 +1394,15 @@
       "workers": 1993.0
     },
     "id": 42824169,
+    "land_use": {
+      "commercial_sqft": 7285827,
+      "factory_sqft": 511415,
+      "industrial_lots": 86,
+      "lots": 3097,
+      "retail_sqft": 2102455,
+      "storage_lots": 35,
+      "storage_sqft": 476495
+    },
     "local_land_km2": 2.0102604485700897,
     "local_population": 27821.267390553796,
     "name": "34th Avenue & 42nd Street",
@@ -1227,6 +1452,15 @@
       "workers": 2424.0
     },
     "id": 42821744,
+    "land_use": {
+      "commercial_sqft": 3934783,
+      "factory_sqft": 353281,
+      "industrial_lots": 26,
+      "lots": 3206,
+      "retail_sqft": 983748,
+      "storage_lots": 14,
+      "storage_sqft": 433152
+    },
     "local_land_km2": 2.010260448570101,
     "local_population": 21189.125074175736,
     "name": "Palmetto Street & Traffic Avenue",
@@ -1276,6 +1510,15 @@
       "workers": 1244.0
     },
     "id": 42846259,
+    "land_use": {
+      "commercial_sqft": 3632337,
+      "factory_sqft": 296776,
+      "industrial_lots": 33,
+      "lots": 4493,
+      "retail_sqft": 821391,
+      "storage_lots": 13,
+      "storage_sqft": 54552
+    },
     "local_land_km2": 2.01026044857008,
     "local_population": 61028.97924364073,
     "name": "94th Street & Corona Avenue",
@@ -1326,6 +1569,15 @@
       "workers": 862.0
     },
     "id": 42890657,
+    "land_use": {
+      "commercial_sqft": 2651056,
+      "factory_sqft": 621926,
+      "industrial_lots": 70,
+      "lots": 3997,
+      "retail_sqft": 529176,
+      "storage_lots": 36,
+      "storage_sqft": 477165
+    },
     "local_land_km2": 2.010260448570093,
     "local_population": 28101.290820927126,
     "name": "120th Street & 94th Avenue",
@@ -1374,6 +1626,15 @@
       "workers": 729.0
     },
     "id": 42891694,
+    "land_use": {
+      "commercial_sqft": 2654144,
+      "factory_sqft": 22649,
+      "industrial_lots": 5,
+      "lots": 3152,
+      "retail_sqft": 955536,
+      "storage_lots": 0,
+      "storage_sqft": 0
+    },
     "local_land_km2": 2.010260448570121,
     "local_population": 30163.087348200905,
     "name": "Barclay Avenue & Murray Street",
@@ -1420,6 +1681,15 @@
       "workers": 1522.0
     },
     "id": 42821201,
+    "land_use": {
+      "commercial_sqft": 1214178,
+      "factory_sqft": 89540,
+      "industrial_lots": 5,
+      "lots": 1031,
+      "retail_sqft": 100472,
+      "storage_lots": 1,
+      "storage_sqft": 5000
+    },
     "local_land_km2": 1.6279594439297853,
     "local_population": 14364.918985282171,
     "name": "Arverne Boulevard & Beach 57th Street",
@@ -1463,6 +1733,15 @@
       "workers": 1248.0
     },
     "id": 42890404,
+    "land_use": {
+      "commercial_sqft": 2060069,
+      "factory_sqft": 141880,
+      "industrial_lots": 25,
+      "lots": 3262,
+      "retail_sqft": 362456,
+      "storage_lots": 14,
+      "storage_sqft": 193873
+    },
     "local_land_km2": 2.0102604485700994,
     "local_population": 14414.00647781566,
     "name": "120th Avenue & 180th Street",
@@ -1509,6 +1788,15 @@
       "workers": 2261.0
     },
     "id": 42914777,
+    "land_use": {
+      "commercial_sqft": 955514,
+      "factory_sqft": 0,
+      "industrial_lots": 0,
+      "lots": 1074,
+      "retail_sqft": 107864,
+      "storage_lots": 0,
+      "storage_sqft": 0
+    },
     "local_land_km2": 2.0102604485700932,
     "local_population": 8266.884677456097,
     "name": "226th Street & Kingsbury Avenue",
@@ -1553,6 +1841,15 @@
       "workers": 2417.0
     },
     "id": 42996121,
+    "land_use": {
+      "commercial_sqft": 512703,
+      "factory_sqft": 7500,
+      "industrial_lots": 3,
+      "lots": 1490,
+      "retail_sqft": 286364,
+      "storage_lots": 1,
+      "storage_sqft": 1511
+    },
     "local_land_km2": 1.9976113768467807,
     "local_population": 4595.44092909953,
     "name": "Minerva Avenue & Page Avenue",
@@ -1599,6 +1896,15 @@
       "workers": 1881.0
     },
     "id": 42979345,
+    "land_use": {
+      "commercial_sqft": 255674,
+      "factory_sqft": 0,
+      "industrial_lots": 0,
+      "lots": 2794,
+      "retail_sqft": 226349,
+      "storage_lots": 0,
+      "storage_sqft": 0
+    },
     "local_land_km2": 2.0102604485700892,
     "local_population": 8779.061500703547,
     "name": "Huguenot Avenue & Vineland Avenue",
@@ -1636,6 +1942,15 @@
       "workers": 3220.0
     },
     "id": 42976511,
+    "land_use": {
+      "commercial_sqft": 726297,
+      "factory_sqft": 0,
+      "industrial_lots": 3,
+      "lots": 3350,
+      "retail_sqft": 255619,
+      "storage_lots": 3,
+      "storage_sqft": 88307
+    },
     "local_land_km2": 2.0083003227527296,
     "local_population": 12224.491286554105,
     "name": "Abingdon Avenue & Katan Avenue",
@@ -1684,6 +1999,15 @@
       "workers": 2048.0
     },
     "id": 42967459,
+    "land_use": {
+      "commercial_sqft": 1204437,
+      "factory_sqft": 0,
+      "industrial_lots": 0,
+      "lots": 654,
+      "retail_sqft": 1892,
+      "storage_lots": 0,
+      "storage_sqft": 0
+    },
     "local_land_km2": 2.0090845490701086,
     "local_population": 4322.355591016634,
     "name": "D Street & Loop Road",
@@ -1722,6 +2046,15 @@
       "workers": 1708.0
     },
     "id": 42981040,
+    "land_use": {
+      "commercial_sqft": 1527822,
+      "factory_sqft": 129786,
+      "industrial_lots": 7,
+      "lots": 2531,
+      "retail_sqft": 638474,
+      "storage_lots": 3,
+      "storage_sqft": 5757
+    },
     "local_land_km2": 2.010260448570092,
     "local_population": 13299.374582541921,
     "name": "Renfrew Place & Richmond Avenue",
@@ -1765,6 +2098,15 @@
       "workers": 1654.0
     },
     "id": 42988499,
+    "land_use": {
+      "commercial_sqft": 2772972,
+      "factory_sqft": 0,
+      "industrial_lots": 2,
+      "lots": 2373,
+      "retail_sqft": 1124792,
+      "storage_lots": 2,
+      "storage_sqft": 2346
+    },
     "local_land_km2": 2.010260448570097,
     "local_population": 8583.335006357416,
     "name": "Hylan Boulevard & Jacques Avenue",
@@ -1814,6 +2156,15 @@
       "workers": 1692.0
     },
     "id": 42965903,
+    "land_use": {
+      "commercial_sqft": 927951,
+      "factory_sqft": 1800,
+      "industrial_lots": 1,
+      "lots": 1776,
+      "retail_sqft": 86720,
+      "storage_lots": 0,
+      "storage_sqft": 0
+    },
     "local_land_km2": 2.00877890626919,
     "local_population": 8847.003327825001,
     "name": "Castleton Avenue & Havenwood Road",
@@ -1854,6 +2205,15 @@
       "workers": 2136.0
     },
     "id": 43000697,
+    "land_use": {
+      "commercial_sqft": 608444,
+      "factory_sqft": 3300,
+      "industrial_lots": 2,
+      "lots": 2491,
+      "retail_sqft": 155119,
+      "storage_lots": 1,
+      "storage_sqft": 5750
+    },
     "local_land_km2": 1.9679519220200374,
     "local_population": 12434.388474221969,
     "name": "Hillcrest Court & Lakeview Terrace",

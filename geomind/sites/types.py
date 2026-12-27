@@ -19,6 +19,17 @@ COMMERCIAL = ("shop", "office", "grocery", "commercial", "restaurant", "cafe")
 RADIUS = 800
 
 
+def criteria_for(business: str) -> dict[str, tuple[str, str, int]]:
+    if business == "warehouse":
+        return {
+            ("storage" if k == "pickups" else k): (
+                ("Industrial storage / loft", "ft² within 800 m", 1) if k == "pickups" else spec
+            )
+            for k, spec in CRITERIA.items()
+        }
+    return CRITERIA.copy()
+
+
 @dataclass(frozen=True)
 class Profile:
     label: str
@@ -53,9 +64,9 @@ PROFILES = {
         "Warehouse",
         ("warehouse",),
         ("commercial", "logistics", "post", "fuel"),
-        (1, 4, 7, 2, 1, 8, 1, 8, 4, 9),
+        (1, 4, 7, 2, 1, 8, 9, 8, 4, 9),
         False,
-        "Warehouse labels indicate mapped buildings or land use. Freight access, industrial zoning, land supply and operators are unverified.",
+        "Only sites near an industrial lot with reported storage or loft area qualify. Freight access, zoning, land availability and operators are unverified.",
     ),
     "hub": Profile(
         "Delivery hub",

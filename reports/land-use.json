@@ -1,0 +1,44 @@
+{
+  "acquired_at": "2026-12-27T09:06:24.841237+00:00",
+  "attribution": "NYC Department of City Planning, PLUTO 23v3.1, December 2023",
+  "bytes": 70311537,
+  "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+  "name": "nyc_pluto_23v3_1_arc_csv.zip",
+  "period": "December 2023",
+  "provider": "New York City Department of City Planning",
+  "quality": "schema_verified",
+  "refresh": "quarterly series",
+  "schema": {
+    "bytes_original": 387249911,
+    "columns": 92,
+    "crs": "EPSG:4326",
+    "dictionary": "PLUTODD23v3_1.pdf",
+    "member": "pluto_23v3_1.csv",
+    "retained_fields": [
+      "borough",
+      "landuse",
+      "strgearea",
+      "factryarea",
+      "retailarea",
+      "comarea",
+      "version",
+      "latitude",
+      "longitude"
+    ]
+  },
+  "schema_version": "pluto-23v3.1",
+  "seconds": 0.753,
+  "sha256": "df285a7f7b3945a12fe17d18bbc4efa33e40f59bf2456e3312c04be1d5619574",
+  "spatial_resolution": "tax lot, approximate WGS84 point",
+  "summary": {
+    "bad_location": 1049,
+    "derived_sha256": "8400a482428e2f8264e77d45799cedacd35d7a35eba81ba026af13c5d539ddf1",
+    "industrial": 9479,
+    "industrial_with_storage": 3266,
+    "land_use_missing": 2658,
+    "rows": 858598,
+    "valid_points": 857549
+  },
+  "temporal_resolution": "historical snapshot",
+  "url": "https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/pluto/nyc_pluto_23v3_1_arc_csv.zip"
+}

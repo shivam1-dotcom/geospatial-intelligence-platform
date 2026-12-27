@@ -33,3 +33,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Tested directed service surfaces against all-pairs Dijkstra on the restricted street fixture and verified population conservation at three grid spacings. Checked 24 additional sampled real paths using independent bidirectional search. [Results](reports/access-check.json).
 
 - The ten ranking and location-allocation cases verify mixed-direction scores, equal candidates, contradictory preferences, brute-force optimality for both objectives at p=1/2/3, disjoint incremental reach and hard constraints. Three API checks cover full tract GeoJSON with gzip and identity encodings, site layer agreement, CLI identifiers and absent archives.
+
+- All 30 site, access, Census and PLUTO tests passed together. The eight land-use cases check input exclusions, provenance, positive industrial floor area, radius counting, unknowns and category consistency across ranking, map and optimization.

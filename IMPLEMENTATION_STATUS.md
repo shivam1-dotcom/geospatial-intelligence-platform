@@ -14,6 +14,8 @@ Use [release gates](ROADMAP.md) for scope, [progress](PROGRESS.md) for the imple
 | Graph prediction | Published the 263-node graph fit and [model card](models/nyc/stgcn/README.md). [14 citywide fits](reports/neural-full.json) and [12 development fits](reports/neural-dev.json) compared on aligned timestamps |
 | Controlled tabular and seasonal studies | [25 full fits](reports/tabular-full.json), spatial transfer, calibration, quantiles and [extended horizons](EXPERIMENTS.md) |
 | Street routing and dispatch | Offline directed network, facility search, driving catchments and tours. [Guide](docs/ROUTING.md) and [measurements](reports/street-study.json) |
+| Traffic intelligence | Historical speed archive, June test, shock analysis and [sparse road matching](docs/ROUTING.md) |
+| Location and infrastructure | ACS land overlay, public PLUTO screening, eight adjustable profiles, exact one-to-three facility optimization and [sensitivity study](reports/site-study.json) |
 | Independent extensions | In progress following the first end-to-end workflow |
 
 The mobility demo is local and historical. Fleet outcomes are simulations. No live or cloud deployment is implied by these checks.

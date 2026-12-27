@@ -12,7 +12,7 @@ from geomind.io import fingerprint, read_json, verify_bundle
 from geomind.sites.contracts import Allocation, Screen
 from geomind.sites.location import solve
 from geomind.sites.rank import Decision, ahp, analyze, weights
-from geomind.sites.types import CRITERIA, PROFILES
+from geomind.sites.types import PROFILES, criteria_for
 
 
 def compressed(path: Path):
@@ -20,8 +20,8 @@ def compressed(path: Path):
         return orjson.loads(f.read())
 
 
-def criterion_info(rent: bool = False) -> dict:
-    fields = CRITERIA.copy()
+def criterion_info(rent: bool = False, business: str = "restaurant") -> dict:
+    fields = criteria_for(business)
     if rent:
         fields["rent"] = ("Assumed monthly rent", "USD/month", -1)
     return {
@@ -49,7 +49,7 @@ def preferences(request: Screen) -> tuple[np.ndarray, float | None]:
     default = np.array(PROFILES[request.business].weights, dtype=float)
     if not request.weights and not request.monthly_costs:
         return ahp(default[:, None] / default[None, :])
-    raw = dict(zip(CRITERIA, default, strict=True))
+    raw = dict(zip(criteria_for(request.business), default, strict=True))
     if request.monthly_costs:
         raw["rent"] = 5.0
     return weights(np.array(list((raw | request.weights).values()))), None
@@ -60,6 +60,8 @@ class Sites:
         self.root = root
         self.census = census
         self.meta = verify_bundle(root, ("nearby.json.gz", "access.npz", "candidates.json"))
+        if "pluto" not in self.meta:
+            raise ValueError("Refresh site archive with geomind spatial build-sites")
         self.demographics = verify_bundle(
             census, ("land.geojson.gz", "weights.parquet", "zones.json")
         )
@@ -104,7 +106,9 @@ class Sites:
                     "label": p.label,
                     "peers": p.peers,
                     "complements": p.complements,
-                    "weights": dict(zip(CRITERIA, p.weights, strict=True)),
+                    "weights": dict(zip(criteria_for(code), p.weights, strict=True)),
+                    "criteria": criterion_info(business=code),
+                    "eligible": self.eligibility(Screen.model_validate({"business": code})),
                     "inbound": p.inbound,
                     "qualification": p.qualification,
                 }
@@ -124,6 +128,7 @@ class Sites:
             key
             for key, j in self.ids.items()
             if (not req.include or key in req.include)
+            and (req.business != "warehouse" or self.candidates[j]["land_use"]["storage_lots"] > 0)
             and key not in req.exclude
             and (not req.areas or self.candidates[j]["area"] in req.areas)
         ]
@@ -144,7 +149,7 @@ class Sites:
         ids = self.eligibility(request)
         profile = PROFILES[request.business]
         w, cr = preferences(request)
-        fields = criterion_info(bool(request.monthly_costs))
+        fields = criterion_info(bool(request.monthly_costs), request.business)
         existing = self.existing[request.business]
         times = self.matrix(request.business)
         baseline = accessible(existing, self.volume, request.minutes)
@@ -167,6 +172,9 @@ class Sites:
                 "gap": float(self.volume[change].sum()),
                 "travel": catch["mean_minutes"],
             }
+            if request.business == "warehouse":
+                raw.pop("pickups")
+                raw["storage"] = c["land_use"]["storage_sqft"]
             if request.monthly_costs:
                 raw["rent"] = request.monthly_costs[key]
             rows.append(
@@ -219,7 +227,10 @@ class Sites:
             "notice": self.meta["notice"],
             "attribution": self.meta["attribution"],
             "license": self.meta["license"],
-            "sources": [self.meta[k] for k in ("acs", "pickups", "as_of")],
+            "sources": [
+                *[self.meta[k] for k in ("acs", "pickups", "as_of")],
+                self.meta["pluto"]["attribution"],
+            ],
         }
 
     def allocate(self, request: Allocation) -> dict:
@@ -311,6 +322,10 @@ class Sites:
             or not 3 <= minutes <= 45
         ):
             raise ValueError("Choose one to three distinct eligible junctions and a valid cutoff")
+        if business == "warehouse" and any(
+            self.candidates[self.ids[k]]["land_use"]["storage_lots"] <= 0 for k in ids
+        ):
+            raise ValueError("No nearby industrial storage evidence for the requested site")
         times = self.matrix(business)
         existing = self.existing[business]
         selected = times[[self.ids[k] for k in ids]].min(axis=0)

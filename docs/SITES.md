@@ -8,6 +8,7 @@ Use the full NYC demo, its zone layer and the [street build](ROUTING.md). Instal
 
 ```bash
 geomind data census
+geomind data land-use
 geomind spatial build-zones
 geomind spatial population
 geomind spatial place-types
@@ -26,6 +27,8 @@ python -m scripts.check_access
 5. For customer-facing services, run directed multi-source Dijkstra on the transpose of the turn-aware edge-state graph. All incoming road states at each facility are sinks. Read the resulting costs at virtual departure states. Warehouses and delivery hubs use forward distances from service to resident. The same algorithm measures minimum cost to the relevant existing service set. Nearby inventory includes observed features even if a point fails the network snap. Missing or duplicate map tags, private access, class speeds, rivers and the study boundary can change results.
 
 ## Scope of business labels
+
+For warehouses, require at least one mapped industrial or manufacturing lot with positive reported storage or loft area within 800 m. Use that total floor area in place of the pickup criterion. The [PLUTO release](../reports/land-use.json) removes 12 of the shared 40 junctions from the warehouse search. Lot locations are approximate. Zero and absent observations can hide eligible space, and a positive value can reflect a fully occupied or unsuitable building. Check zoning, freight access and lease terms independently. The tract housing rent and margin of error provide residential context only. They never substitute for a commercial lease estimate.
 
 The underlying © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) extract includes nodes and vertices averaged over eligible ways. OSM IDs distinguish objects even when a venue appears twice. Cafés have their own tag. Restaurants include fast food and food courts. General retail includes shops and grocery features. Warehouse buildings and industrial warehouse tags suggest land use. Logistics offices, postal locations and parcel lockers approximate delivery infrastructure. EV plugs, opening hours, catchment capacity and clinical services are unverified. Do not use the hospital screen for emergency decisions.
 

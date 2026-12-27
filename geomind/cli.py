@@ -124,6 +124,19 @@ def osm_command(local: Path | None = None, refresh: bool = False) -> None:
     emit(download(Settings(), local, refresh))
 
 
+@data_app.command("land-use")
+def land_use_command(
+    local: Path | None = None, refresh: bool = False, output: Path = Path("reports/land-use.json")
+) -> None:
+    """Read the December 2023 PLUTO release and retain non-owner land-use attributes."""
+    from geomind.ingestion.pluto import download
+    from geomind.io import write_json
+
+    record = download(Settings(), local, refresh)
+    write_json(output, record)
+    emit(record["summary"])
+
+
 @data_app.command("census")
 def census_data_command(
     refresh: bool = False,

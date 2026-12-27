@@ -5,7 +5,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from geomind.geospatial.population import BOROUGHS
-from geomind.sites.types import CRITERIA, PROFILES
+from geomind.sites.types import PROFILES, criteria_for
 
 Site = Annotated[int, Field(gt=0)]
 Money = Annotated[float, Field(ge=0, le=1.0e9)]
@@ -37,7 +37,7 @@ class Screen(BaseModel):
                 raise ValueError("Specify each area or site once")
         if set(self.include) & set(self.exclude):
             raise ValueError("Conflicting locations")
-        allowed = set(CRITERIA)
+        allowed = set(criteria_for(self.business))
         if self.monthly_costs:
             allowed.add("rent")
         if set(self.weights) - allowed:
