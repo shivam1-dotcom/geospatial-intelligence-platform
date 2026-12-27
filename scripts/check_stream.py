@@ -237,7 +237,10 @@ def main() -> None:
         local=replay_local(root / "local.sqlite", name, events, meta),
         broker=args.runtime,
         kafka=replay_broker(root / "kafka.sqlite", name, events, meta) if args.kafka else None,
-        code={f.name: checksum(f) for f in Path("geomind/streaming").glob("*.py")}
+        code={
+            name: checksum(Path("geomind/streaming") / name)
+            for name in ("__init__.py", "events.py", "kafka.py", "pickups.py", "store.py")
+        }
         | {"check_stream.py": checksum(Path(__file__))},
     )
     write_json(args.output, data)

@@ -113,3 +113,16 @@ The [revised interpretation rules](https://github.com/shivam1-dotcom/geospatial-
 | [Local Qwen](reports/copilot-followup-local.json) | 63/64 | 59/59 | 25/25 | 0/16 | 1,656 / 2,851 ms |
 
 All three declined the unavailable final graph prediction. Each returned 63 answers with matching expected citations and 136 in-tolerance fields. Each declined or clarified the other 24 requests. In one case an unknown place elicited clarification instead of an explicit out-of-scope label. The revised runs executed 46 statements each. The number changed because refusal happens before SQL, and a previously misinterpreted spatial request now runs.
+
+## Historical stream ingestion
+
+Replayed 18 June 2024 from midnight to midnight in New York. Both runs and both transports matched 121,633 silver pickups on every one of 25,248 gold quarter-zone cells, including 18,262 zeros. The integer grid digest is `9268c89ac06a4a9e` for study `f9a0cfd4c17ed85c`. Both Kafka passes had 57,709 messages in partition 0 and 63,924 in partition 1.
+
+| Sequential pass | Common source scan | Local publish and sink | Local events/s | Kafka publish and sink | Kafka events/s |
+|---|---:|---:|---:|---:|---:|
+| [First](reports/stream-trial1.json) | 6.91 s | 48.25 s | 2,521 | 39.11 s | 3,110 |
+| [Repeat](reports/stream-ingestion.json) | 4.57 s | 33.64 s | 3,616 | 40.98 s | 2,968 |
+
+Each pass used a new topic, group and state file. Source verification and sorted materialization are timed separately. The timed interval includes producer setup, publication, consumer startup, group assignment for Kafka, SQLite persistence and checkpointing. The two transports ran sequentially on the same shared i5-12450H laptop, Windows, Python 3.13.4, one worker and batches of at most 500. The single Apache Kafka 4.3.0 KRaft broker used Java 24.0.2 with a 384 MiB heap and two partitions. Local processing ran first in each pass. Ordering changed between passes in throughput rank. Two observations do not establish a performance advantage. The repeat narrows code hashes to the modules used by the audit, excluding an unrelated shuttle module present during the first run.
+
+Faults were exercised separately. Both broker runs recovered 128 locally committed but unacknowledged events, accepted 121,505 remaining records exactly once, ignored eight deliberately republished duplicates, and stopped on a missing local checkpoint. The local run rejected one conflicting key, one malformed observation and one late record after a forced rollback. See [protocol, scope and commands](docs/STREAMING.md).
