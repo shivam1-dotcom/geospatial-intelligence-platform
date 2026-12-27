@@ -99,3 +99,12 @@ Inspected the June 9, 2024 [NY1 coverage of the parade on Fifth Avenue](https://
 ### Subsequent-month anomaly check
 
 The existing TLC downloader verified another official [Yellow Taxi file for July 2024](https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-07.parquet) on December 27, 2026. Same publisher and [terms](https://www.nyc.gov/home/terms-of-use.page) as above. Observed 3,076,903 rows, 52,299,432 bytes, LocationID int32 fields and naive microsecond meter timestamps. A separate receipt and audit accompany the follow-up. The original six-month benchmark and dashboard dates do not change.
+
+## Parallel TLC archives
+
+Examined January through June 2024 Parquet footers from the [TLC trip catalog](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) on December 27, 2026. All 12 files responded to unauthenticated HTTPS byte-range requests. [Inspection record](reports/service-preflight.json) includes lengths, ETags, partial digests, Arrow types, row counts and group counts. These are monthly archives of trips recorded in taxi zones. Native timestamps use New York wall time.
+
+- [Green Taxi catalog](https://data.cityofnewyork.us/d/52n8-nrhw) and [LPEP fields](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_green.pdf). Six files have 20 fields and 339,807 rows. Pickup and drop-off use `lpep_` prefixes, timestamp microseconds, int32 zone IDs and double trip distance and fare.
+- [High Volume FHV catalog](https://data.cityofnewyork.us/d/bqxa-629f) and [HVFHS fields](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_hvfhs.pdf). Six files have 24 fields and 120,864,668 rows. `pickup_datetime` and `dropoff_datetime` use timestamp microseconds. Zone IDs are int32. `trip_miles` and `base_passenger_fare` are double. The request and on-scene fields have different meanings from pickup.
+
+Both catalog metadata responses credit the NYC Taxi and Limousine Commission and omit an explicit license. Follow [NYC terms](https://www.nyc.gov/home/terms-of-use.page) and [Open Data policies](https://cityofnewyork.github.io/opendatatsm/publicpolicies.html). The project keeps raw trip records out of version control and publishes attributed aggregate observations. The annual Green metadata includes out-of-year vendor timestamps, so a filename alone cannot establish temporal validity. These supplementary archives are for retrospective comparison and do not alter Yellow Taxi training or fleet experiments.

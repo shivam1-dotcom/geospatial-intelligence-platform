@@ -1,0 +1,164 @@
+{
+  "accessed": "2026-12-27",
+  "assets": [
+    {
+      "bytes": 1362284,
+      "etag": "\"33f3af0093a4bea95512fbd0df7f1b84\"",
+      "groups": 1,
+      "name": "green_tripdata_2024-01.parquet",
+      "rows": 56551,
+      "sha256_tail": "9e19aaf5546f3e86f41f0d1cb9e49f0d011e501c393887768713e969592f9ac3",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2024-01.parquet"
+    },
+    {
+      "bytes": 1283805,
+      "etag": "\"8d7c4dbf6c7d21d51eb8c5a519043a74\"",
+      "groups": 1,
+      "name": "green_tripdata_2024-02.parquet",
+      "rows": 53577,
+      "sha256_tail": "4c877a0157692317401bf1255abe3afd275ec30a755646f3e5234f92a5500171",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2024-02.parquet"
+    },
+    {
+      "bytes": 1372372,
+      "etag": "\"ca2cd5d797989415d61cb41c59c2dbb6\"",
+      "groups": 1,
+      "name": "green_tripdata_2024-03.parquet",
+      "rows": 57457,
+      "sha256_tail": "b58f69054a584cbd1bce036866d36c7eb1b5a83fe806ab9dc9c545a90c8ecb50",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2024-03.parquet"
+    },
+    {
+      "bytes": 1346502,
+      "etag": "\"fd98200f9869cb792cbad0b6b7b563e1\"",
+      "groups": 1,
+      "name": "green_tripdata_2024-04.parquet",
+      "rows": 56471,
+      "sha256_tail": "8c5b36b801a023b9fa7c473b2bd538aa469daa2ae085809592d14d7f4b7578eb",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2024-04.parquet"
+    },
+    {
+      "bytes": 1453912,
+      "etag": "\"5597f5c7e54ea90d83a2149e88744856\"",
+      "groups": 1,
+      "name": "green_tripdata_2024-05.parquet",
+      "rows": 61003,
+      "sha256_tail": "c0e65b252c753f928f9a30967c67fc41644a44228e88e99f03685dad0c335978",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2024-05.parquet"
+    },
+    {
+      "bytes": 1326194,
+      "etag": "\"5fe1705e6390af2105b9437566f59ec0\"",
+      "groups": 1,
+      "name": "green_tripdata_2024-06.parquet",
+      "rows": 54748,
+      "sha256_tail": "d542dad09066a655b3a1eaf810ff173084a5a93e3d7a8acb3061fb5382fe2901",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2024-06.parquet"
+    },
+    {
+      "bytes": 472757547,
+      "etag": "\"6fbcb7266198225efbdf85925032c0db-28\"",
+      "groups": 19,
+      "name": "fhvhv_tripdata_2024-01.parquet",
+      "rows": 19663930,
+      "sha256_tail": "4cfe9569d3a160f816a824a7f888e1201100f5d53c2d7769217768d7347d26a4",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-01.parquet"
+    },
+    {
+      "bytes": 462475428,
+      "etag": "\"e55a4112377004059be5102baa4eecb7-27\"",
+      "groups": 19,
+      "name": "fhvhv_tripdata_2024-02.parquet",
+      "rows": 19359148,
+      "sha256_tail": "4cc9d3127a571a4d43217f73c916ad67c03a65cbf6129eb34cfaa6f964ee68ce",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-02.parquet"
+    },
+    {
+      "bytes": 507940560,
+      "etag": "\"fafe7a2cea32d82b462e38708a7ba8ad-30\"",
+      "groups": 21,
+      "name": "fhvhv_tripdata_2024-03.parquet",
+      "rows": 21280788,
+      "sha256_tail": "397af6535bd2ad1c715c0a8699f322c9b0266ef213920d93c85919d111a00516",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-03.parquet"
+    },
+    {
+      "bytes": 476115643,
+      "etag": "\"3075f550e829d26dc1b66e5610d17cc3-28\"",
+      "groups": 19,
+      "name": "fhvhv_tripdata_2024-04.parquet",
+      "rows": 19733038,
+      "sha256_tail": "26014e918ebbd4b602a255c65f56b7d9a75c02eba0f55120d874cbd841fe8173",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-04.parquet"
+    },
+    {
+      "bytes": 498575918,
+      "etag": "\"699d35ba8357d7a1f19090aed680a401-30\"",
+      "groups": 20,
+      "name": "fhvhv_tripdata_2024-05.parquet",
+      "rows": 20704538,
+      "sha256_tail": "dfef6771f992b3a3422904c2b4a5fabbf7a5c7c94aedf920747827735740fd1f",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-05.parquet"
+    },
+    {
+      "bytes": 484417715,
+      "etag": "\"e0f5c43a5d0726db1a2d0e1206e9f1dc-29\"",
+      "groups": 20,
+      "name": "fhvhv_tripdata_2024-06.parquet",
+      "rows": 20123226,
+      "sha256_tail": "e9a0415074ee686c3220fdfcaa33196c67b6bff56319ea31c4a4480bf2e2e24c",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-06.parquet"
+    }
+  ],
+  "method": "HTTPS, trailing 262144 bytes per file, HTTP 206. Tail digests apply to these ranges only.",
+  "schemas": {
+    "fhvhv": {
+      "DOLocationID": "int32",
+      "PULocationID": "int32",
+      "access_a_ride_flag": "large_string",
+      "airport_fee": "double",
+      "base_passenger_fare": "double",
+      "bcf": "double",
+      "congestion_surcharge": "double",
+      "dispatching_base_num": "large_string",
+      "driver_pay": "double",
+      "dropoff_datetime": "timestamp[us]",
+      "hvfhs_license_num": "large_string",
+      "on_scene_datetime": "timestamp[us]",
+      "originating_base_num": "large_string",
+      "pickup_datetime": "timestamp[us]",
+      "request_datetime": "timestamp[us]",
+      "sales_tax": "double",
+      "shared_match_flag": "large_string",
+      "shared_request_flag": "large_string",
+      "tips": "double",
+      "tolls": "double",
+      "trip_miles": "double",
+      "trip_time": "int64",
+      "wav_match_flag": "large_string",
+      "wav_request_flag": "large_string"
+    },
+    "green": {
+      "DOLocationID": "int32",
+      "PULocationID": "int32",
+      "RatecodeID": "int64",
+      "VendorID": "int32",
+      "congestion_surcharge": "double",
+      "ehail_fee": "double",
+      "extra": "double",
+      "fare_amount": "double",
+      "improvement_surcharge": "double",
+      "lpep_dropoff_datetime": "timestamp[us]",
+      "lpep_pickup_datetime": "timestamp[us]",
+      "mta_tax": "double",
+      "passenger_count": "int64",
+      "payment_type": "int64",
+      "store_and_fwd_flag": "large_string",
+      "tip_amount": "double",
+      "tolls_amount": "double",
+      "total_amount": "double",
+      "trip_distance": "double",
+      "trip_type": "int64"
+    }
+  }
+}
