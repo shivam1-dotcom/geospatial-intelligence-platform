@@ -34,3 +34,11 @@ The [receipt](../reports/place-scales.json) records versions, source and code ha
 python -m scripts.place_scales --repeats 5
 pytest -q tests/test_explorer.py
 ```
+
+## Mapped place intensity
+
+`GET /api/v1/map/intensity?category=hospital&sigma_m=500` returns the matching feature count, source, geographic bounds, raster metadata, color stops and a base64 PNG. It accepts the same zone, category and name filters as the place grid. Choose 250, 500 or 1,000 metres as the Gaussian standard deviation. H3 resolution has no effect and is rejected here.
+
+The [density calculation](../geomind/geospatial/intensity.py) bins element coordinates on a 100 m grid in WGS84 UTM zone 18N, EPSG 32618. Each element contributes one unit. A normalized [Gaussian filter](https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.gaussian_filter.html) with four standard deviations of support operates on the padded grid. Dividing by cell area yields estimated mapped elements per square kilometre. The integral across the full padded grid equals the input count. This is an approximation with 100 m binning. Data outside the extract are unknown, so interpret edges cautiously. Smoothing may extend over water, across selected zone borders or outside the visible frame. Filters apply before smoothing.
+
+The 512 by 512 Web Mercator preview uses bilinear interpolation of this density. The color gradient uses the square root of density divided by the square root of the displayed maximum, with explicit rate labels. Compare values using the legend in each view. The PNG embeds source and licensing notes. The raster represents the intensity of mapped elements, which may differ from service availability or rates per resident.

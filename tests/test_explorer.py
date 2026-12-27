@@ -184,3 +184,33 @@ def test_openapi_and_keys(http):
     for path in ("window", "places", "places/{cell}"):
         assert URL + path in endpoints
         assert http.get(URL + path, headers={"Authorization": "Bearer invalid"}).status_code == 401
+
+
+def test_density_uses_native_elements(http):
+    import base64
+    import io
+
+    from PIL import Image
+
+    peaks = []
+    for s in (250, 500, 1000):
+        layer = fetch(http, "intensity", category="hospital", sigma_m=s)
+        assert layer["matched"] == layer["volume"] == 104
+        assert layer["metric_epsg"] == 32618
+        assert layer["display_epsg"] == 3857
+        png = Image.open(io.BytesIO(base64.b64decode(layer["png"], validate=True)))
+        assert png.size == (512, 512)
+        assert "OpenStreetMap" in png.info["Source"]
+        assert "Open Database License" in png.info["Source"]
+        peaks.append(layer["peak_per_km2"])
+    assert peaks[0] > peaks[1] > peaks[2] > 0
+    all_places = fetch(http, "intensity")
+    assert all_places["matched"] == all_places["volume"] == 69665
+    params = {"category": "shop", "ids": [230, 12]}
+    assert (
+        fetch(http, "intensity", **params)["matched"] == fetch(http, "places", **params)["matched"]
+    )
+    empty = fetch(http, "intensity", q="xyznotaplace6543221")
+    assert empty["png"] is None and empty["peak_per_km2"] == 0
+    for filters in ({"sigma_m": 35}, {"resolution": 8}, {"ids": [999]}):
+        assert http.get(URL + "intensity", params=filters).status_code == 422

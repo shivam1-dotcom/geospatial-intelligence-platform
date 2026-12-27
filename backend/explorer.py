@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from threading import Lock
-from typing import Annotated
+from typing import Annotated, Any
 
 import numpy as np
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -77,9 +77,16 @@ def summarize(data: Snapshot, filters: Window) -> Totals:
     )
 
 
-class PlacesQuery(Selection):
+class PlaceFilter(Selection):
     category: str | None = Field(None, min_length=1, max_length=36)
     q: str | None = Field(None, min_length=1, max_length=80)
+
+
+class HeatQuery(PlaceFilter):
+    sigma_m: int = Field(500, description="Gaussian standard deviation in metres. 250, 500 or 1000")
+
+
+class PlacesQuery(PlaceFilter):
     resolution: int = Field(8, ge=MIN_RESOLUTION, le=MAX_RESOLUTION)
 
 
@@ -105,6 +112,29 @@ class Cell(BaseModel):
     count: int
     point: tuple[float, float]
     ring: list[tuple[float, float]]
+
+
+class Stop(BaseModel):
+    value: float
+    color: str
+
+
+class Intensity(BaseModel):
+    dataset: str
+    geography: str
+    source: Source
+    filters: HeatQuery
+    matched: int
+    unassigned: int
+    bounds: tuple[float, float, float, float]
+    metric_epsg: int
+    display_epsg: int
+    cell_m: int
+    image_pixels: int
+    peak_per_km2: float
+    levels: list[Stop]
+    volume: float
+    png: str | None = Field(description="Base64 RGBA PNG. Null for an empty layer.")
 
 
 class Grid(BaseModel):
@@ -137,6 +167,7 @@ class Details(BaseModel):
 def routes(data: Snapshot, root: Path) -> APIRouter:
     api = APIRouter(tags=["Geography"], prefix="/map")
     lock = Lock()
+    raster_lock = Lock()
     layer: Places | None = None
 
     def load() -> Places:
@@ -170,6 +201,31 @@ def routes(data: Snapshot, root: Path) -> APIRouter:
                 "matched": len(rows),
                 "unassigned": int(np.count_nonzero(index.zones[rows] == 0)),
                 "cells": index.grid(filters.resolution, rows),
+            }
+        )
+
+    @api.get("/intensity")
+    def intensity(
+        filters: Annotated[HeatQuery, Query()], index: Annotated[Places, Depends(load)]
+    ) -> Intensity:
+        """Historical OSM element density. Gaussian kernel evaluated on a padded 100 m grid."""
+        from geomind.geospatial.intensity import render
+
+        data.keys(filters.ids)
+        rows = index.rows(filters.ids, filters.category, filters.q)
+        src: dict[str, Any] = index.source
+        credit = " · ".join([src["attribution"], src["license"], src["as_of"]])
+        with raster_lock:
+            image = render(index.xy[rows], tuple(src["bounds"]), filters.sigma_m, credit)
+        return Intensity.model_validate(
+            {
+                "dataset": data.meta["dataset"],
+                "geography": "full" if data.precise else "display",
+                "source": src,
+                "filters": filters,
+                "matched": len(rows),
+                "unassigned": int(np.count_nonzero(index.zones[rows] == 0)),
+                **image,
             }
         )
 
