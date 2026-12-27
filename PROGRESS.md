@@ -208,3 +208,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 ## Phase 15b · Anomaly detection
 
 - Defined [historical comparison and perturbation tests](EXPERIMENTS.md#anomaly-review-protocol) before scoring. Verified two external dates. The event comparisons use preselected time bands and taxi zones. The sources contain no labels of operational incidents.
+
+- Implemented calendar-aware weekly comparisons, spatial residuals, Page CUSUM, trailing sequence construction and conservative dual calibration. Six component tests passed, including the March clock jump, Sunday-to-Monday wrapping, tie handling, future independence and full recomputation of isolated perturbations.
