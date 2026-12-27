@@ -95,3 +95,9 @@ The production static build passed TypeScript validation. Chrome exercised selec
 ### Analytical benchmark
 
 The first 88-case run revealed two inaccurate SQL equality flags for augmented comparison rows. Added a raw-row copy and mutation test. The corrected frozen evaluations passed 47/47 statement checks in each of three environments. See [accuracy and failure details](BENCHMARKS.md#geomind-copilot). All 26 dedicated warehouse integration checks passed against PostgreSQL 17.12 and PostGIS 3.7 using separate loader and restricted reader credentials. The benchmark separately covers calendar counts, candidate selection, actual and perturbed metadata, and sparse route costs.
+
+### Historical replay
+
+- `pytest -q tests/test_stream*.py` with `GEOMIND_TEST_KAFKA=1` passed 24 tests with an isolated real broker, including recovery after an interrupted offset commit. The combined API/stream command `pytest -q tests/test_api.py tests/test_replay_api.py tests/test_stream*.py` passed 32 locally with one optional broker skip after shutdown.
+- Two [full-day parity trials](BENCHMARKS.md#historical-stream-ingestion) reconstructed all 25,248 zone-quarters and tested both transports. A separate 360x mixed publication acknowledged 1,214 events.
+- Production build and two Chrome tests in `frontend/e2e/replay.spec.ts` passed. Covered actual frame advancement over WebSockets, pause, speed choices, a model and horizon change, downloaded JSON with release cutoff, June totals, street coverage, historical GPS labelling and a 390 px viewport spanning the March clock change. The initial locator for a wrapped select timed out and was replaced with its accessible combobox role.

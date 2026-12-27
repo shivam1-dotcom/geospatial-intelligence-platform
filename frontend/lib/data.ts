@@ -29,6 +29,7 @@ export type View =
   | "Copilot"
   | "Fleet"
   | "Simulator"
+  | "Replay"
   | "Routes"
   | "Traffic"
   | "Locations"

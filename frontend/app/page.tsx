@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   CarFront,
   PlayCircle,
+  TimerReset,
   ChartNoAxesCombined,
   ChevronDown,
   ChevronsLeft,
@@ -55,6 +56,7 @@ import { ForecastPanel } from "@/components/ForecastPanel";
 import { FleetPanel } from "@/components/FleetPanel";
 import { RoutePanel } from "@/components/RoutePanel";
 import { TrafficPanel } from "@/components/TrafficPanel";
+import { ReplayPanel } from "@/components/ReplayPanel";
 import { SitePanel } from "@/components/SitePanel";
 import { SatellitePanel } from "@/components/SatellitePanel";
 import { EnvironmentPanel } from "@/components/EnvironmentPanel";
@@ -74,6 +76,7 @@ const pages: [View, typeof LayoutDashboard][] = [
   ["Traffic", TrafficCone],
   ["Fleet", CarFront],
   ["Simulator", PlayCircle],
+  ["Replay", TimerReset],
   ["Routes", Route],
   ["Locations", MapPinned],
   ["Satellite", Satellite],
@@ -86,6 +89,7 @@ const pages: [View, typeof LayoutDashboard][] = [
 ];
 const layerList: Metric[] = ["actual", "arrivals", "balance", "hotspots"];
 const studyViews: View[] = [
+  "Replay",
   "Copilot",
   "Routes",
   "Traffic",
@@ -261,16 +265,16 @@ function Workspace({ study }: { study: Snapshot }) {
         setWide(false);
         search.current?.blur();
       }
-      if (e.target !== document.body) return;
+      if (e.target !== document.body || specialized) return;
       if (e.key === "ArrowRight") seek(index + 1);
       if (e.key === "ArrowLeft") seek(index - 1);
     }
     window.addEventListener("keydown", hotkey);
     return () => window.removeEventListener("keydown", hotkey);
-  }, [index, seek]);
+  }, [index, seek, specialized]);
   const go = (v: View) => {
     setReading(null);
-    if (v !== view) setOverlay(undefined);
+    if (v !== view) setOverlay(v === "Replay" ? { heading: "Historical replay" } : undefined);
     if (studyViews.includes(v)) {
       setPlaying(false);
       if (v !== "Copilot") setSelection([]);
@@ -572,7 +576,15 @@ function Workspace({ study }: { study: Snapshot }) {
         >
           {frame &&
             trend &&
-            (view === "Traffic" ? (
+            (view === "Replay" ? (
+              <ReplayPanel
+                show={setOverlay}
+                focus={setFocus}
+                geo={study.geo}
+                selected={selection[0]}
+                select={setSelection}
+              />
+            ) : view === "Traffic" ? (
               <TrafficPanel show={setOverlay} focus={setFocus} />
             ) : view === "Copilot" ? (
               <CopilotPanel

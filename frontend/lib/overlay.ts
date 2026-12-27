@@ -46,6 +46,7 @@ export type RasterLayer = {
 };
 export type Overlay = {
   heading: string;
+  motion?: import("./replay").Motion;
   hint?: string;
   legend?: [string, string][];
   pins?: Pin[];

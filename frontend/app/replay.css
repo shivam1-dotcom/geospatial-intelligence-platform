@@ -1,0 +1,233 @@
+.rp-marker {
+  position: absolute;
+  pointer-events: none;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  will-change: transform;
+}
+.rp-marker svg {
+  position: absolute;
+  left: -23px;
+  top: -23px;
+  max-width: none;
+  filter: drop-shadow(0 1px 5px #0c111d);
+}
+.rp-panel fieldset {
+  margin: 0;
+  border: 0;
+  min-width: 0;
+  padding: 0;
+}
+.rp-panel .rp-state {
+  font: 500 10px var(--mono);
+  color: #b3c7dc;
+  border: 1px solid var(--line);
+  padding: 4px 7px;
+  border-radius: 5px;
+}
+.rp-panel .rp-state.running {
+  color: var(--cyan);
+  border-color: #235356;
+}
+.rp-when {
+  margin: 16px 0 8px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.rp-when h2 {
+  font: 500 32px/1 var(--mono);
+  letter-spacing: -0.045em;
+}
+.rp-when h2 small,
+.rp-when span,
+.rp-evidence small {
+  font: 500 11px var(--mono);
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.rp-when strong {
+  font-size: 13px;
+  font-weight: 560;
+  margin-bottom: 9px;
+}
+.rp-track {
+  height: 3px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #263950;
+}
+.rp-track div {
+  height: 100%;
+  background: var(--cyan);
+  transform-origin: left;
+}
+.rp-controls,
+.rp-speed,
+.rp-simulation label,
+.rp-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rp-controls {
+  margin: 15px 0 4px;
+}
+.rp-controls .play {
+  width: 34px;
+  height: 34px;
+}
+.rp-controls .small-button {
+  background: transparent;
+  width: 23px;
+  height: 32px;
+}
+.rp-speed {
+  border-radius: 7px;
+  background: #0b131f;
+  gap: 1px;
+  padding: 3px;
+  margin-left: auto;
+}
+.rp-speed button {
+  padding: 6px;
+  font: 500 11.5px var(--mono);
+  color: #92a5bb;
+  border-radius: 5px;
+}
+.rp-speed button[aria-pressed="true"] {
+  background: #1d3545;
+  color: var(--cyan);
+}
+.rp-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(90px, 1fr);
+  gap: 10px;
+}
+.rp-panel .study-field {
+  margin: 12px 0 0;
+}
+.rp-panel .study-field select,
+.rp-panel .study-field input {
+  box-sizing: border-box;
+  height: 36px;
+  min-width: 0;
+  width: 100%;
+  font-size: 12.5px;
+  padding: 0 9px;
+  border-radius: 7px;
+  background-color: #141f2e;
+  color: #e7eff8;
+  border: 1px solid #304156;
+}
+.rp-simulation {
+  margin-top: 15px;
+  font-size: 12px;
+}
+.rp-simulation input {
+  accent-color: var(--amber);
+  height: 15px;
+  width: 15px;
+}
+.rp-status {
+  font-size: 12px;
+  color: var(--amber);
+  margin-block: 12px;
+  justify-content: space-between;
+}
+.rp-evidence {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin: 15px 0 11px;
+  gap: 10px;
+}
+.rp-evidence div {
+  display: grid;
+  gap: 3px;
+  border-left: 2px solid var(--cyan);
+  padding-left: 11px;
+}
+.rp-evidence div + div {
+  border-color: #b09bff;
+}
+.rp-evidence strong {
+  font: 500 24px/1.15 var(--mono);
+  letter-spacing: -0.03em;
+}
+.rp-evidence span,
+.rp-ranking button,
+.rp-flag,
+.rp-panel details {
+  font-size: 12px;
+}
+.rp-ranking {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.rp-ranking button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21% 42px;
+  width: 100%;
+  gap: 8px;
+  padding: 2px 0;
+  text-align: left;
+}
+.rp-ranking button span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rp-ranking button i,
+.rp-ranking button b {
+  height: 5px;
+  display: block;
+  background: var(--line);
+  border-radius: 5px;
+}
+.rp-ranking button b {
+  background: var(--cyan);
+}
+.rp-ranking strong {
+  text-align: right;
+  font: 500 11px var(--mono);
+}
+.rp-panel details {
+  margin-top: 12px;
+  color: var(--muted);
+}
+.rp-panel details .row {
+  margin-top: 8px;
+  font-size: 11px;
+}
+.rp-panel summary {
+  cursor: pointer;
+  color: var(--cyan);
+}
+.rp-panel .rp-warn summary,
+.rp-flag {
+  color: var(--amber);
+}
+.rp-flag {
+  display: flex;
+  text-align: left;
+  justify-content: start;
+  margin-block: 8px;
+  white-space: normal;
+}
+.rp-panel p svg {
+  display: inline-block;
+}
+@media (max-width: 395px) {
+  .rp-controls {
+    gap: 3px;
+  }
+  .rp-speed button {
+    padding-inline: 5px;
+  }
+  .rp-panel .section {
+    padding-inline: 15px;
+  }
+}

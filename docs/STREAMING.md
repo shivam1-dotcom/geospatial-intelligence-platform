@@ -81,3 +81,9 @@ Connect to `/api/v1/replay/ws` using the same host and the [FastAPI WebSocket pr
 The first response, each command acknowledgement and each new quarter include the full `frame`, monotonically increasing per-connection `serial`, speed, play state, horizon, requested model and `elapsed_s` since issue. A null model restores the validation winner. Speed changes and pauses preserve partial quarters. To reconnect, send the last index, elapsed seconds and controls with a fresh token. Each connection has its own clock. A slow or suspended client can skip frames, so use the CLI transport for complete durable delivery. Both use the same release builder.
 
 The socket rejects query parameters and cross-origin browser requests outside the local dev origin. It accepts 4 KiB commands, up to 120 per minute or the lower configured request limit. Connections are bounded per worker at six per host and 32 in total. Paused sessions time out after 30 minutes. Set reverse proxy timeouts above the expected idle interval and forward the upgrade and original host. The HTTP throughput counters and separate replay connection and frame counters are exposed at `/metrics`.
+
+### Try it in the dashboard
+
+Open **Replay**. The first evening with overlapping feeds is selected when the DOT archive is installed. Choose June 18, 2024 at 00:30 ET, then advance one quarter. The first two pickup totals are 587 and 435. Select a zone on the map or a ranked row for its individual bounds. The amber path shows the simulated shuttle. Reduced-motion users see its position at each update. Choose **Export** for a JSON copy of the release and study identifiers. A connection failure freezes playback, disables export, and attempts to restore the last frame paused. Press Play to continue.
+
+![The June replay with time controls, issue and release times, simulated route and taxi zone counts](screens/replay.png)

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/data";
 import { RegionField } from "./RegionField";
 import { MapRaster } from "./MapRaster";
+import { ShuttleMarker } from "./ShuttleMarker";
 
 type Label = { a: Point; b: Point; text: string };
 
@@ -175,6 +176,7 @@ export function MapOverlay({ layer, map }: { layer: Overlay; map: Engine }) {
           );
         })}
       </svg>
+      {layer.motion && <ShuttleMarker motion={layer.motion} map={map} />}
       {layer.pins?.map((pin, i) => {
         const [left, top] = map.project(pin.point);
         const style = { left, top, background: pin.color };

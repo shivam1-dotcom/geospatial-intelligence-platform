@@ -70,6 +70,14 @@ try {
    await page.locator(".region-field").waitFor();
    await save("anomalies");
  }
+ if(requested("replay")){
+   await click("Replay");
+   await page.getByTestId("replay-issue").waitFor();
+   await page.getByLabel("Replay date").fill("2024-06-18");
+   await page.getByText("Jun 18, 2024",{exact:true}).first().waitFor();
+   await page.locator(".rp-marker").waitFor({state:"attached"});
+   await save("replay");
+ }
  if(requested("copilot")){
    await click("Copilot");
    const ask=page.getByLabel("Ask GeoMind");
