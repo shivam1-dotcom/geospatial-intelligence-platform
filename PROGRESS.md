@@ -299,3 +299,7 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Connected the local catalog to the read-only forecast routes. A diagnostic run confirmed all three API scenarios with the locked tracking environment and a separate test reconciled zone aggregates to citywide losses. Added the weekly spatial breakdown for a fresh monitoring run.
 
 - Completed Phase 18 with the [registry](docs/screens/registry.png) and [monitoring map](docs/screens/monitoring.png). Both Chrome tests passed again after adjusting the map to follow the selected zone. The full-data rerun matched every earlier metric and added five spatial slices with 263 zones each.
+
+## Phase 19 · Services, deployment and hardware
+
+- Locked the service dependencies separately. Checked the Linux packages against signed upstream repository indexes before extracting the local Redis and Docker binaries in the dedicated runtime. Redis 8.12.2 ran with authentication on loopback and a disposable in-memory database. All seven queue and local storage checks passed with SQLite and Redis. The Docker client, daemon binary, Compose v5.8.1 and Buildx v0.39.1 reported their versions. Container startup still requires separate validation.
