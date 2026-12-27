@@ -61,6 +61,10 @@ copilot = [
 streaming = [
     "confluent-kafka>=2.12,<3",
 ]
+mlops = [
+    "evidently==0.7.23",
+    "mlflow==3.19.0",
+]
 
 [project.scripts]
 geomind = "geomind.cli:app"

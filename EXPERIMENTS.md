@@ -263,3 +263,7 @@ Question 30 requests an STGCN estimate at the last June quarter. This model arch
 ## Streaming acceptance plan
 
 Check the first hour from an interior June date with all transportation and context archives using the same study ID. Reconstruct the zone counts independently from the silver pickup timestamps and compare them with the gold panel. Reinsert duplicate deliveries, out-of-order timestamps inside and outside the allowed delay, a changed record identity and malformed data. Force a restart and a failure before checkpoint commit. Compare local and Kafka outcomes when the broker is available. Record actual rates separately for per-trip and aggregated events. Check the spring day, final issue, forecast embargo, simulated GPS path support, pause/resume, seeks, bad commands, authorization and reconnects in API or browser tests.
+
+## Model operations
+
+The [rollout protocol](benchmarks/lifecycle/PROTOCOL.md) freezes a two-model, 60-minute validation and rollback exercise. It reserves separate dates in late May to check interval readiness. This is a retrospective exercise after publication of the held-out results. June cannot influence the activation decision.
