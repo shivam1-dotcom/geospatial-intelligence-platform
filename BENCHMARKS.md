@@ -137,3 +137,17 @@ Faults were exercised separately. Both broker runs recovered 128 locally committ
 ## Model release parity
 
 Two tracked LightGBM fits, 80 and 120 rounds, met the [readiness gates](models/operations/README.md). Both used 400,000 training examples on the same two-thread Windows host. The 120-round release had lower May selection MAE and remained active after the rollback rehearsal. All 756,651 batch rows matched the original forecast and both interval endpoints. In 97 equally spaced online calls spanning the holdout, each with 263 zones and one CPU thread, P50 was 5.62 ms and P95 was 8.90 ms. The features and native model were loaded before these measurements. These timings exclude HTTP, initialization and client drawing. [Measurements](reports/rollout-parity.json) and [run metadata](models/operations/catalog.json).
+
+### Monitoring conditional error
+
+[Reproducible monitoring results](models/operations/monitoring.json) use the restored generation on 756,651 June zone windows. Positive bias means overprediction. The last column compares signed errors with May 1-16 after standardizing predicted-demand bands. The 95% intervals use 2,000 independent circular two-day block resamples per period and reference. Exploratory signals require both exclusion of zero and a shift larger than 0.3265 pickups in magnitude.
+
+| June dates | MAE | Coverage | Airports | Zones below 88% | Adjusted change in bias [95% interval] |
+|---|---:|---:|---:|---:|---|
+| 1-7 | 3.882 | 88.27% | 78.27% | 133 | −1.235 [−2.160, −0.433] |
+| 8-14 | 3.210 | 91.09% | 81.45% | 67 | +0.996 [+0.607, +1.428] |
+| 15-21 | 3.278 | 90.65% | 81.70% | 65 | +0.941 [+0.465, +1.430] |
+| 22-28 | 3.400 | 90.05% | 76.79% | 82 | +0.241 [−0.446, +0.922] |
+| 29-30 | 3.523 | 88.95% | 76.54% | 121 | +1.342, insufficient dates |
+
+None of the nine sampled column distances reached 0.10. Yet three full weeks met the conditional error review rule, with a reversal of sign. Citywide thresholds alone missed local problems. In June 1-7, LaGuardia covered 66.96% of 672 forecasts. High zero frequency can make aggregate coverage look satisfactory. The windows are short, the intervals are exploratory and no causal explanation is implied. See [model operations](docs/OPERATIONS.md).

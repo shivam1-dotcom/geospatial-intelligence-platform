@@ -51,3 +51,32 @@ Pass the current generation to every activation. Re-read status after a conflict
 2. Before each change, retrieve the exact MLflow version, verify the native and package digests and replay validation. Failed gates block both promotion and rollback. A rollback can restore only a previously active model. Normal changes also require non-increasing validation MAE.
 3. Append one local transaction if the expected generation still matches. The service pins the resulting generation per request. Alias updates happen after the commit. If that step fails, compare the history with the last alias receipt and run `geomind ops reconcile` on the same home. A retry refreshes aliases without another deployment.
 4. Archive the catalog, native packages, tracking database and artifacts together. Quiesce writers before copying SQLite state. Test the restored copy with a fresh read of status, artifact verification and an offline batch. Keep write permissions restricted to trusted operators. This single-host journal assumes local filesystem transaction semantics.
+
+## Monitor delayed outcomes
+
+```bash
+geomind ops monitor --home runs/rehearsal
+geomind ops export runs/published --home runs/rehearsal
+```
+
+This writes raw [Evidently data drift](https://docs.evidentlyai.com/metrics/preset_data_drift) snapshots, links a separate monitoring run to the original training run in MLflow and exports the metrics for the active generation. Changing the deployment makes previous metrics unavailable until monitoring completes again. Do not treat a missing report as a pass. Run the check after outcomes mature. Historical results in this repository cover the complete June test window.
+
+The [published monitor](../models/operations/monitoring.json) reports all complete issue-zone rows for errors, intervals, dates, airport slices and zone maps. It includes a final two-day slice with fewer complete hours. Early May is the predictor reference. Reference coverage using the final interval table is descriptive because the widths were fitted later. Check the separately withheld late-May window for interval readiness. Each weekly comparison uses up to 32,768 uniformly sampled rows on both sides for column drift. The implementation verifies Evidently's normalized Wasserstein distances with SciPy and rejects nonfinite input.
+
+- Review a weekly MAE over 1.20 times the May reference or coverage below 88%. Check individual airports even if both pooled indicators are within limits.
+- Review any of the eight dynamic features or predictions at normalized distance 0.10 or higher. These univariate checks can miss joint changes. They exclude fixed geography and deterministic calendar variables.
+- Compare mean signed forecast error within predicted-demand bands. Standardize to the May mix on common support. The [protocol](../benchmarks/lifecycle/PROTOCOL.md) specifies minimum support, block resampling and signal thresholds. Conditional error changes are diagnostic proxies for possible concept drift. The evidence cannot distinguish a behavioral change from a measurement defect or an omitted feature.
+- Inspect reporting completeness, holiday mix, zone assignment and daily residuals. Hold the release during investigation. To evaluate retraining, freeze a new period with its own validation, readiness and test dates, then repeat the explicit operator workflow. A monitoring alert never authorizes promotion. There is no claim of automatic drift correction.
+
+## Local serving
+
+The API uses `models/operations` by default. Set `GEOMIND_DEPLOYMENT_DIR` to a compatible exported directory or local deployment journal before starting the service. The primary snapshot must match the model's zone order, dataset, feature version and temporal contract. Read-only users can inspect native versions. No HTTP endpoint accepts model files or edits the catalog.
+
+| Request | Result |
+|---|---|
+| `GET /api/v1/models/registry` | Version cards, MLflow receipts, changes and alias status |
+| `GET /api/v1/models/monitoring` | Metrics for the active generation, or 404 pending evaluation |
+| `GET /api/v1/forecast/online?index=14588&zone_ids=132` | One historical issue, model identity, point estimates and per-zone bounds |
+| `POST /api/v1/forecast/batch` | Send `{"issues":[14588,14589],"zone_ids":[132,138]}` for a bounded series |
+
+Supply a previously activated 64-character `release` in either request to replay a former version. A request accepts distinct issues and zone keys only. The batch endpoint limits calls to 32 issue times. Both routes read observations strictly before the reported exclusive cutoff. The historical feature panel is loaded locally. This is online scoring of a historical state, without any live taxi feed.

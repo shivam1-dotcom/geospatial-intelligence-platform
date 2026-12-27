@@ -267,3 +267,5 @@ Check the first hour from an interior June date with all transportation and cont
 ## Model operations
 
 The [rollout protocol](benchmarks/lifecycle/PROTOCOL.md) freezes a two-model, 60-minute validation and rollback exercise. It reserves separate dates in late May to check interval readiness. This is a retrospective exercise after publication of the held-out results. June cannot influence the activation decision.
+
+Both [registered candidates](models/operations/README.md) passed the frozen tests. Version 2 had lower May MAE, and the four changes reproduced both the intended history and the MLflow aliases. Its complete batch replay reproduced the archived June predictions and both interval endpoints. [Post-selection diagnostics](BENCHMARKS.md#monitoring-conditional-error) flagged three shifts after standardizing the demand mix despite low marginal drift. Review local calibration before use at airports.

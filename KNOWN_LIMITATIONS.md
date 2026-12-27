@@ -17,3 +17,9 @@ The imagery study covers a regional square crossing administrative boundaries. T
 ### Copilot
 
 The analyst supports specific English intents, a bounded set of places and time windows, and archived studies. A valid SQL result may still answer a misunderstood question. Check the interpreted scope, period and measures. The [first evaluation](BENCHMARKS.md#geomind-copilot) includes a serious example involving refused trips. Corrections passed the reused prompts. Unseen user language still needs monitoring. Chat history is per tab. Canceled server computation can still finish. The local language model is optional and has low raw proposal accuracy. It never decides access or supplies numerical evidence. The configurable external provider was tested with transport doubles only.
+
+### Operational scope
+
+The [release rehearsal](docs/OPERATIONS.md) runs on one host. The tracker and deployment journal have separate commit boundaries. Check the mirrored generation and retry alias updates after an interruption. Operator attribution assumes restricted access to the deployment folder. Catalog digests do not authenticate a malicious replacement of every file. Use a trusted build, read-only distribution and external signing controls for deployment across trust boundaries.
+
+Conditional error monitoring covers short weekly windows on one held-out month. A 95% interval here is exploratory and does not adjust for repeated checks. The last two dates have no conditional interval. Coverage of nominal 90% bounds fell to 66.96% at LaGuardia in June 1-7. Forecasts do not identify the cause, and alerting alone cannot establish retraining value.

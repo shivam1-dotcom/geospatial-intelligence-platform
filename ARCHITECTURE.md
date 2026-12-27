@@ -171,3 +171,9 @@ Keep the historical dashboard independent of a broker. A connection-local WebSoc
 ### Publication boundary
 
 An [on-demand Airflow DAG](pipelines/airflow/README.md) wraps an optional isolated build and two independent verification tasks. It checks source identities before and after the read, reconstructs calendar-aware counts and recomputes errors and coverage directly from archived arrays. Small run summaries travel through the Airflow metadata store. The atomic local receipt ties dataset, file-set digest, validator and numerical checks together. Operational approval remains separate from these integrity checks.
+
+### Model deployment and drift
+
+[MLflow](docs/OPERATIONS.md) owns experiment runs, native Booster copies, version metadata and aliases. The serving authority is a local transaction journal with an expected generation per change. A package is keyed by a full SHA-256 over its card, which also hashes the native weights. At promotion and rollback the operator tool verifies the registered copy, dataset, feature signature and source versions, then recalculates both pre-test evaluation windows. Aliases can be reconciled independently after a network interruption.
+
+FastAPI uses a pinned version per request. A portable catalog export omits private storage, credentials and database state. Single-issue and batch routes share one feature contract and delay. A separate post-selection monitoring run processes matured labels and reports Evidently distances, standardized residual shifts, performance slices and zone metrics. An alert never retrains or activates a model directly.
