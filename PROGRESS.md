@@ -329,3 +329,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - [GCP infrastructure](infra/gcp/README.md) includes protected storage, BigQuery GIS, optional Cloud SQL, IAM-restricted Cloud Run, Pub/Sub, GKE, Cloud Monitoring and a manual training job specification. Six mock-provider plans passed. No live cloud calls were required to validate plans.
 
 - The tracking container imported both historical releases on startup. A repeat fetched each model and card, verified both pairs and created zero duplicates. The server's REST search rejected an omitted page size. The live retry with an explicit limit returned both expected validation scores and source revisions.
+
+- A local 120-round [candidate run](reports/candidate-local.json) reproduced the active model and its card byte for byte with no deployment. The [BigQuery import bundle](reports/bigquery-bundle.json) reconciled 47,866 local zone-days and 263 polygons to 20,254,960 pickups. Nine training and export tests passed. No data was uploaded.

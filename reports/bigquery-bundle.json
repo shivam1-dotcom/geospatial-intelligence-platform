@@ -1,0 +1,20 @@
+{
+  "crs": "OGC:CRS84",
+  "dataset": "f9a0cfd4c17ed85c",
+  "end_exclusive": "2024-07-01",
+  "files": {
+    "zone_days.ndjson": "a6d29c2b570ad344a6f8cf9c5fdab5093101302c4f86c321e7cdcec360ea12bd",
+    "zone_shapes.ndjson": "3b25164964746f2d16b148badcdfedfc102e37993315241674465dc80c0f9147"
+  },
+  "format": "NEWLINE_DELIMITED_JSON",
+  "id": "be9fea2ee23fa683",
+  "missing": 0,
+  "pickups": 20254960,
+  "rows": {
+    "zone_days": 47866,
+    "zone_shapes": 263
+  },
+  "snapshot_sha256": "4c548c53e7b2644150a8ea55c53fd03ea7ba3175f35781cf21af532f92f2f629",
+  "start": "2024-01-01",
+  "timezone": "America/New_York"
+}

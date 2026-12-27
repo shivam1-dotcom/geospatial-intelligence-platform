@@ -37,3 +37,26 @@ terraform -chdir=infra/gcp test
 7. A switch back to `false` after provisioning **can propose deletion**. Inspect the reviewed diff and resolve protected resources individually. Archives and storage retention outlive many compute resources. Monitor project costs until decommissioning is verified.
 
 See [BigQuery geography](https://docs.cloud.google.com/bigquery/docs/geospatial-data), [GKE node identities](https://docs.cloud.google.com/kubernetes-engine/security/configure-node-service-accounts) and [training jobs](https://docs.cloud.google.com/sdk/gcloud/reference/ai/custom-jobs/create).
+
+## Local artifacts for an authorized rollout
+
+Run from a clean checkout. No command in this section submits a job, contacts Google Cloud or publishes an image. The build uses the same two local images as Compose. Resolve base images and dependencies before disconnecting.
+
+```bash
+docker compose build api frontend
+docker build -f infra/gcp/Dockerfile --build-arg REVISION="$(git rev-parse HEAD)" \
+  -t geomind-cloud:local infra/gcp
+python -m infra.gcp.candidate --local runs/cloud-candidates
+python -m scripts.export_cloud runs/bigquery/release
+python -m scripts.export_cloud runs/bigquery/release --verify
+```
+
+The [training entry point](candidate.py) fits a 60-minute candidate from the embedded snapshot, validates it against the predeclared May checks and reads back the saved files. Each attempt chooses a fresh directory. Accept only directories with a readable `complete.json` and matching file digests. The [Windows rehearsal](../../reports/candidate-local.json) reproduced the currently registered 120-round model and its card. The training program cannot promote a model. Collect the whole candidate under change control and review performance before a separate registry decision.
+
+For an authorized [Vertex AI CustomJob](https://docs.cloud.google.com/sdk/gcloud/reference/ai/custom-jobs/create), review the rendered `terraform -chdir=infra/gcp output -json custom_job` specification. It supplies a separate service account, one CPU worker, an image digest and a 30-minute timeout. Assign the submitter only the necessary job and service-account permissions. The image expects the [Cloud Storage mount](https://cloud.google.com/vertex-ai/docs/training/cloud-storage-file-system) at `/gcs/<model-bucket>`. It fails if the mount or revision is missing. Verify compatible regional storage access and file creation semantics, then compare the downloaded artifacts with the local rehearsal. An incomplete run may leave objects to review. No deployment grant is given to the job.
+
+The [exporter](../../scripts/export_cloud.py) writes one [newline-delimited JSON](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-json) file for each table. The [local manifest](../../reports/bigquery-bundle.json) identifies the release, dates, coordinate convention, checksums and totals. Preserve it beside the two files. The destination must be new. A partial export without a valid manifest is unusable.
+
+1. After checking permissions, upload the verified files to a release-specific prefix of the regional lake. Use a separate loader identity. The web and training identities do not need access to taxi imports.
+2. Load `zone_days.ndjson` and `zone_shapes.ndjson` into **empty staging tables** with the corresponding [schemas](analytics.tf). Disable schema autodetection, rejected rows and unknown columns. Confirm row counts and uniqueness on `(dataset_id, zone_id, local_day)` and `(dataset_id, zone_id)`. Check expected, observed and recorded sums against the manifest. Use [ST_GEOGFROMGEOJSON](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/geography_functions#st_geogfromgeojson) and check anchor containment for each shape. Investigate invalid polygons before publication. Spherical areas may differ from projected local areas.
+3. In a reviewed GoogleSQL transaction, insert both staged partitions into their release tables only if the release is absent. Keep one loader per release. Never append a second copy. Select the provisioned default dataset and bind the three named parameters in [zone_report.sql](zone_report.sql) from the manifest. `first` is inclusive. `end_exclusive` is the next local date. Use a dry run and cost limit before executing queries. Reconcile all totals before allowing downstream reads. Cloud queries, jobs and managed identity grants require separate live checks.

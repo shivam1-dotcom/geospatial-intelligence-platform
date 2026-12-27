@@ -1,0 +1,39 @@
+{
+  "command": "python -m infra.gcp.candidate --local runs/cloud-candidates",
+  "context": "Local training and read-back. No cloud service was used.",
+  "execution": {
+    "completed_utc": "2026-12-27T16:25:49.340174+00:00",
+    "elapsed_seconds": 15.240708,
+    "fit_seconds": 7.932746,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "logical_cpus": 12,
+      "os": "Windows",
+      "python": "3.13.4",
+      "ram_bytes": 8241954816
+    },
+    "id": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a",
+    "revision": "54926ff5de5d0567fc3680965976082492e8eab7",
+    "snapshot_sha256": "4c548c53e7b2644150a8ea55c53fd03ea7ba3175f35781cf21af532f92f2f629",
+    "validation": {
+      "coverage": true,
+      "mae": true,
+      "rmse": true,
+      "width": true
+    }
+  },
+  "matches_registered": {
+    "card.json": true,
+    "model.txt": true
+  },
+  "receipt": {
+    "deployed": false,
+    "files": {
+      "card.json": "2b9c8c4e11dd8fe1184833d43b7d4b51153a9530bfb67822670a44a10e99024c",
+      "execution.json": "5c8f531ea458df2bbcde706e45de262bb601f352a4be5968aebe06719db8c84d",
+      "model.txt": "af1f3896d4aaccbbbe340cc5ab6d9752af98807aa0469e42c9c59f9c0006bd03"
+    },
+    "job": "69f023089b934e64a33c88e51629a2a8",
+    "release": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a"
+  }
+}
