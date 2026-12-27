@@ -6,7 +6,7 @@ from typing import Protocol, cast
 
 from geomind.copilot import language as lang
 from geomind.copilot.contracts import Area, Business, Chat, Context, Decline, Horizon, Intent
-from geomind.copilot.geography import Gazetteer, words
+from geomind.copilot.geography import POINT, Gazetteer, words
 from geomind.copilot.periods import MONTHS, Parsed, interval_index, parse
 
 OBSERVED = (Intent.COMPARE, Intent.STATS, Intent.MAP, Intent.REPORT)
@@ -172,6 +172,50 @@ def domain(text: str, intent: Intent, area: Area, prior: Context | None) -> None
         )
 
 
+def modifier(remaining: str, intent: Intent, period: Parsed, business: Business | None) -> None:
+    """Allow a limited set of elliptical modifiers, never a new unknown subject."""
+    tokens = set(
+        """and what about how now instead same only just repeat then if for from in by use using
+        switch try make it that do one there this those these them their the its please again
+        on to with at through between as of until a an my selected selection area map time
+        georef zone zones borough boroughs top first other place city neighbourhood neighborhood
+        count totals combined total day days daily weekend weekends weekday weekdays local q1 q2
+        pm am noon midnight et edt earlier later all each across next""".split()
+    ) | set(MONTHS)
+    if intent in (*ISSUE, *PLACE):
+        tokens.update("min minute minutes m mins hr hrs hours hour half ahead".split())
+        tokens.update(k for n in lang.NUMBERS for k in n.split())
+    if intent in ISSUE:
+        for pattern in lang.MODELS.values():
+            remaining = re.sub(r"\b(?:" + pattern + r")\b", " ", remaining)
+    if intent in PLACE and business:
+        remaining = re.sub(r"\b(?:" + lang.BUSINESS[business] + r")\b", " ", remaining)
+    if intent == Intent.FLEET:
+        remaining = re.sub(r"\b" + lang.COUNT + r"\b", " ", remaining)
+        tokens.update("more additional extra entire whole available idle".split())
+    if intent == Intent.ROUTE:
+        tokens.update(
+            "avoiding avoid without no motorways motorway freeway freeways fastest shortest".split()
+        )
+    if intent == Intent.SPATIAL:
+        tokens.update("within km mi miles m metres meters kilometres kilometers".split())
+    if intent == Intent.REVIEWS:
+        tokens.update("increases decreases declines spikes dips both directions".split())
+    out = [
+        s
+        for s in remaining.split()
+        if s not in tokens and not re.fullmatch(r"\d+(?:st|nd|rd|th|am|pm|min|km|m)?", s)
+    ]
+    bare_n = re.fullmatch(
+        r"(?:(?:what about|how about|make it|and|now|try|only|just) )?\d+", remaining
+    )
+    if out or (bare_n and intent != Intent.FLEET and not period.first):
+        raise Decline(
+            "I could not confirm the follow-up. Name a supported measure, date or area.",
+            clarify=True,
+        )
+
+
 def plan(chat: Chat, geo: Gazetteer, data: Timeline, proposal: Intent | None = None) -> Context:
     message = lang.normalize(chat.message)
     lang.guard(message)
@@ -207,6 +251,7 @@ def plan(chat: Chat, geo: Gazetteer, data: Timeline, proposal: Intent | None = N
         raise Decline(
             "I could not identify a supported analytical question. Try “Show pickups in Queens in May” or ask for examples."
         )
+    lang.validate_quantities(POINT.sub("georef", message), intent)
     continuation = bool(
         old
         and (
@@ -258,6 +303,8 @@ def plan(chat: Chat, geo: Gazetteer, data: Timeline, proposal: Intent | None = N
         period = Parsed()
     else:
         period = parse(re.sub(lang.VEHICLE, "", message) if intent == Intent.FLEET else message)
+    if old and intent == last and lang.classify(text, business, None) is None:
+        modifier(found.remaining, intent, period, business)
     if period.clock and intent not in ISSUE:
         raise Decline(
             "Use a date for pickup totals or a quarter-hour issue for a forecast.", clarify=True
@@ -340,19 +387,37 @@ def plan(chat: Chat, geo: Gazetteer, data: Timeline, proposal: Intent | None = N
         and not re.search(r"\b(?:total|entire|whole)\b", text)
     ):
         extra = extra or prior.additional
+    same = prior if prior and prior.intent == intent else None
+    part = ("weekday" if wd else "weekend") if wd != we else None
+    if same and group == "weekparts" and not (wd or we):
+        part = same.part
     return Context.model_validate(
         dict(
             direction="up"
             if re.search(r"\b(?:spikes?|surges?|increases?|upward)\b", text)
             else "down"
             if re.search(r"\b(?:declines?|decreases?|downward|dips?)\b", text)
+            else same.direction
+            if same and intent == Intent.REVIEWS and "both" not in text
             else "both",
             route_metric="distance"
             if re.search(r"\b(?:shortest|minimum distance|road distance)\b", text)
+            else same.route_metric
+            if same
+            and intent == Intent.ROUTE
+            and not re.search(r"\b(?:fastest|minimum time)\b", text)
             else "time",
             avoid_motorways=bool(
                 re.search(
                     r"\b(?:avoid|avoiding|no|without) (?:the )?(?:motorways?|freeways?)\b", text
+                )
+                or (
+                    same
+                    and intent == Intent.ROUTE
+                    and same.avoid_motorways
+                    and not re.search(
+                        r"\b(?:allow|use|include) (?:the )?(?:motorways?|freeways?)\b", text
+                    )
                 )
             ),
             intent=intent,
@@ -370,8 +435,14 @@ def plan(chat: Chat, geo: Gazetteer, data: Timeline, proposal: Intent | None = N
             additional=extra and intent == Intent.FLEET,
             breakdown=group,
             spatial="contains" if contains else "nearby",
-            part=("weekday" if wd else "weekend") if wd != we else None,
-            cold="cold" in text.split(),
+            part=part,
+            cold="cold" in text.split()
+            or bool(
+                same
+                and intent == Intent.HOTSPOTS
+                and same.cold
+                and not re.search(r"\bhot ?spots?\b", text)
+            ),
             spike=intent == Intent.EXPLAIN
             and bool(re.search(r"\b(?:spikes?|surges?|jump|increase)\b", text)),
             regional=intent == Intent.IMAGERY

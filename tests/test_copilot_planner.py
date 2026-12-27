@@ -262,3 +262,63 @@ def test_refuse_unsupported_direction_or_place(ask, text):
 def test_bare_comparison_with_date(ask):
     plan = ask("Compare Brooklyn and Queens for February 2024")
     assert plan.breakdown == "boroughs" and plan.last == date(2024, 2, 29)
+
+
+@pytest.mark.parametrize(
+    "phrase",
+    [
+        "What about Rochester?",
+        "And alien encounters?",
+        "Only bagel sales?",
+        "Use an undocumented statistic",
+        "And on Wednesdays?",
+        "And ice cream in Queens?",
+        "And revenues by area?",
+        "What about 25?",
+    ],
+)
+def test_follow_up_must_be_a_supported_modifier(ask, phrase):
+    previous = ask("Count taxi pickups in February in Brooklyn")
+    with pytest.raises(Decline):
+        ask(phrase, previous=previous)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Deploy -10 cars",
+        "Send 2.5 taxis",
+        "Send 10 or 30 vehicles",
+        "Deploy 3.75 additional cars",
+        "Allocate 20 vehicles or 30 vehicles",
+        "Send 1,00 cars",
+        "Find sites within -3 minutes for a cafe",
+        "What are forecast pickups in 1.5 hours?",
+        "Find the closest zones within -2 km of Times Square",
+        "Top -3 zones by trips",
+    ],
+)
+def test_reject_malformed_or_ambiguous_quantities(ask, text):
+    with pytest.raises(Decline):
+        ask(text)
+
+
+def test_short_followups_retain_filters_until_explicitly_changed(ask):
+    prior = ask("Count weekend pickups in Times Square in April")
+    changed = ask("And for March?", previous=prior)
+    assert changed.part == "weekend" and changed.first == date(2024, 3, 1)
+    assert ask("And weekdays?", previous=changed).part == "weekday"
+    assert ask("And the combined total?", previous=changed).part is None
+    decline = ask("Show demand dips in June")
+    assert ask("What about July?", previous=decline).direction == "down"
+    cold = ask("Find cold spots in Queens")
+    assert ask("And Manhattan?", previous=cold).cold
+    route = ask("Shortest driving route from Times Square to JFK avoiding freeways")
+    again = ask("How about JFK to LGA?", previous=route)
+    assert (
+        again.area.ids == (132, 138) and again.route_metric == "distance" and again.avoid_motorways
+    )
+    forecast = ask("Forecast pickups in 15 minutes in Times Square")
+    assert ask("And on June 3rd at noon?", previous=forecast).horizon == 15
+    assert ask("Now use LightGBM", previous=forecast).model == "lightgbm"
+    assert ask("And May 1 to May 5", previous=prior).last == date(2024, 5, 5)

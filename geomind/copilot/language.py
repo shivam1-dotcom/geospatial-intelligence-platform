@@ -265,3 +265,32 @@ def classify(text: str, business: Business | None, previous: Intent | None) -> I
     if previous and (has(FOLLOW) or has(r"\b(?:there|that|same|those|instead|more|again)\b")):
         return cast(Intent, previous)
     return None
+
+
+def validate_quantities(message: str, intent: Intent) -> None:
+    """Validate raw punctuation before tokenization can turn -12 or 2.5 into an integer."""
+    integer_units = (
+        r"(?:(?:additional|extra|more|available|idle|new|spare)\s+)?"
+        + COUNT
+        + r"|m(?:in(?:ute)?s?)?|hours?|hrs?|zones?|sites?|locations?"
+    )
+    unit = rf"(?:{integer_units}|km|kilomet(?:er|re)s?|met(?:er|re)s?|miles?|mi)"
+    if (
+        re.search(rf"(?<![\w.])-\s*\d+(?:\.\d+)?[\s-]*{unit}\b", message)
+        or re.search(
+            r"\b(?:top|first|nearest|find|show|recommend|fleet of|allocate|dispatch)\s+(?:the )?-\s*\d",
+            message,
+        )
+        or re.search(rf"\b\d+[.,]\d+[\s-]*(?:{integer_units})\b", message)
+        or re.search(r"\b(?:top|first|fleet of)\s+\d+[.,]\d+\b", message)
+    ):
+        raise Decline(
+            "Use a positive count or duration in whole units and a positive radius.", clarify=True
+        )
+    if intent == Intent.FLEET:
+        if (
+            len(re.findall(VEHICLE, message)) > 1
+            or re.search(r"\b" + NUMBER + r"\s*(?:and|or|to|/|-)\s*" + VEHICLE, message)
+            or re.search(r"(?:^|\s)-\s*\d|\b\d+\.\d+\b", message)
+        ):
+            raise Decline("Choose one whole fleet size for this calculation.", clarify=True)
