@@ -1,0 +1,90 @@
+{
+  "candidate": {
+    "deployed": false,
+    "files": {
+      "card.json": "2b9c8c4e11dd8fe1184833d43b7d4b51153a9530bfb67822670a44a10e99024c",
+      "execution.json": "870717176e5a1f1b3e5c285e31171507ee8de2d71a290b71f1542b40db49ce64",
+      "model.txt": "af1f3896d4aaccbbbe340cc5ab6d9752af98807aa0469e42c9c59f9c0006bd03"
+    },
+    "job": "8f028e6b1d76493f80360a5793166dac",
+    "release": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a"
+  },
+  "combined": {
+    "active": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a",
+    "anonymous_context": 401,
+    "checked_utc": "2026-12-27T19:16:39.625161+00:00",
+    "civic": "5a89b523d3c3e66c",
+    "dashboard": true,
+    "dataset": "f9a0cfd4c17ed85c",
+    "deployed": false,
+    "forecast": [
+      151.8437957763672,
+      142.14694213867188
+    ],
+    "index": 14588,
+    "jobs": "disabled",
+    "local_only": true,
+    "online_batch_agreement": true,
+    "operator_metrics": 200,
+    "revision": "5d2db72d439b386f4e6033fd6ebabbe2ad96c528",
+    "services": "767579a94dd8a17d",
+    "viewer_metrics": 403,
+    "zones": [
+      132,
+      230
+    ]
+  },
+  "compose": {
+    "acceleration": "2432b74d49c955eb136cf556a297ea4587533c9e9c5cbf0c0a60224f61a2113c",
+    "api_paths": 80,
+    "authenticated": false,
+    "checked_utc": "2026-12-27T19:23:09.979856+00:00",
+    "dataset": "f9a0cfd4c17ed85c",
+    "job": {
+      "attempts": 1,
+      "duplicate_reused": true,
+      "encodings": [
+        "identity",
+        "gzip"
+      ],
+      "generation": 4,
+      "initial_status": "succeeded",
+      "release": "c109973a964e0768bb69d58f2cc9738987f89e01c461b00d9e3a589787e5825a",
+      "sha256": "c1486695780fe3f9f4935a549e291d972ab728d9d07b9aee547c037411c646e1",
+      "verified_frames": 4,
+      "zones": [
+        132,
+        230
+      ]
+    },
+    "replay": [
+      14588,
+      14589
+    ],
+    "revalidated": 304,
+    "services": [
+      "redis",
+      "s3",
+      "external"
+    ],
+    "sql_engine": "postgis",
+    "tracking": {
+      "experiments_returned": 2,
+      "verified_imports": 2
+    },
+    "xgboost": {
+      "max_prediction_error": 0.0,
+      "max_sum_error": 8.349306881427765e-07
+    },
+    "zone_230_march_pickups": 122966
+  },
+  "deployed": false,
+  "environment": "Local Docker Engine in WSL, existing named volumes. Retried startup after a loop device read error.",
+  "image": "sha256:bfb9bf26bdc81626681946cf0b5711ab6e4096316cfd349b6587222e866501f5",
+  "network_disabled_for": [
+    "combined",
+    "candidate"
+  ],
+  "published": false,
+  "source_revision": "5d2db72d439b386f4e6033fd6ebabbe2ad96c528"
+}

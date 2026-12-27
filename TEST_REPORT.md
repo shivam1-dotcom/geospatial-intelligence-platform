@@ -207,3 +207,7 @@ The [test matrix](reports/test-matrix.json) for `5d2db72` identifies 810 unique 
 Two separate aggregator tests passed after this run. They check conflicting outcomes, duplicate identifiers, repeat and supplementary cases, invalid inputs and changed statement sets. This evidence excludes browser tests, the CUDA trials, infrastructure and external orchestrators.
 
 The [first hosted run](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/runs/52156963369) passed 790 Python tests with 13 skipped and seven real-data tests deselected on Ubuntu, with 94.73% backend line coverage. It failed the browser gate after 48 of 49 passed. Its screenshot showed a rate-limited job list. Browser clients now share a dedicated 2,000-request test budget, and the UI retains accepted receipts during throttled reads. Production defaults are unchanged.
+
+### Local staging
+
+The [staging receipt](reports/staging.json) includes successful isolated serving and 120-round candidate training, with the same release ID, and a following 80-path Compose probe using existing volumes. The first Compose API start exited 135 after a WSL loop device read error. The affected services started on retry. The probe checked two imported MLflow runs, four cached forecast frames through Redis and object storage, the PostGIS reader and WebSocket replay. The earlier fresh submission is covered separately. No registry publication or cloud run was attempted.

@@ -1,0 +1,85 @@
+name: Stage a release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the validated combined image to GHCR using its source commit tag
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/verify.yml
+
+  stage:
+    name: Test Compose and the stateless image
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    permissions:
+      contents: read
+      packages: write
+    env:
+      COMPOSE_PROJECT_NAME: geomindstaging
+      COMPOSE_PARALLEL_LIMIT: "1"
+      GEOMIND_HTTP_PORT: "18487"
+      GEOMIND_MLFLOW_PORT: "18501"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build pinned services and check the effective configuration
+        run: |
+          mkdir -p runs/staging
+          python3 -m scripts.check_compose
+          docker compose build api tracking frontend
+          docker build --build-arg REVISION="$GITHUB_SHA" -t geomind-cloud:local infra/gcp
+      - name: Check the combined dashboard in an offline container
+        run: |
+          docker run --rm --network=none --read-only --cap-drop=ALL --security-opt no-new-privileges \
+            --tmpfs /tmp:rw,nosuid,size=512m,mode=1777 -i geomind-cloud:local \
+            python - "$GITHUB_SHA" < infra/gcp/smoke.py > runs/staging/combined.json
+          docker run --rm --network=none --read-only --cap-drop=ALL --security-opt no-new-privileges \
+            --tmpfs /tmp:rw,nosuid,size=512m,mode=1777 geomind-cloud:local \
+            python -m infra.gcp.candidate --local /tmp/candidate > runs/staging/candidate.json
+      - name: Verify the full local service path
+        run: |
+          docker compose up -d --no-build --wait --wait-timeout 600
+          docker run --rm --network host --read-only --cap-drop=ALL --security-opt no-new-privileges \
+            --tmpfs /tmp:rw,nosuid,size=128m,mode=1777 -i geomind-api:local \
+            python - --url "http://127.0.0.1:$GEOMIND_HTTP_PORT" \
+            --mlflow "http://127.0.0.1:$GEOMIND_MLFLOW_PORT" \
+            < scripts/check_stack.py > runs/staging/compose.json
+      - name: Stop staging
+        if: always()
+        run: docker compose stop
+      - name: Publish the tested image only on explicit dispatch
+        if: inputs.publish
+        env:
+          PACKAGE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          target="ghcr.io/${GITHUB_REPOSITORY,,}/geomind:${GITHUB_SHA}"
+          echo "$PACKAGE_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          docker image tag geomind-cloud:local "$target"
+          docker image push "$target"
+          docker image inspect "$target" --format '{{json .RepoDigests}}' > runs/staging/digests.json
+      - name: Retain deployment evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: geomind-staging-${{ github.sha }}
+          path: runs/staging/*.json
+          retention-days: 5
+          if-no-files-found: warn

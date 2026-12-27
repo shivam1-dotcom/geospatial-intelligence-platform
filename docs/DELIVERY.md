@@ -81,3 +81,31 @@ python -m scripts.test_evidence runs/verification \
 ```
 
 The aggregator matches test class and name, including each parameterization. A failure always wins, an unexecuted test stays visible, and a later successful execution can satisfy a skip. It rejects different statement sets and unions actual executed lines. Keep the same code revision for every job. Matching line numbers alone cannot prove identical content.
+
+## Stage a container release
+
+The [release workflow](../.github/workflows/release.yml) is a manual action from `main`. Keep the publish checkbox clear for verification alone. It calls the same verification gate, builds the images, checks the combined dashboard without external networking, then starts the service stack and exercises the gateway. A failed check prevents publication. Neither setting creates Google Cloud infrastructure.
+
+1. In GitHub Actions choose **Stage a release**, select `main` and run the workflow. The staging job needs a Linux Docker host. Repository settings must permit the pinned actions.
+2. Inspect the `geomind-staging-<commit>` artifact. The combined probe requires a non-root process, a read-only root filesystem, authentication, a closed queue and an exact source revision. It tests forecast agreement and source reconciliation. The separate training invocation creates a validated candidate and reads back the model, card and execution record in a temporary filesystem.
+3. The Compose probe checks the local gateway, restricted database, worker delivery, MLflow imports and replay. Its job can reuse a verified result if the queue contains an identical submission. The staging runner shuts down the stack even when a probe fails.
+4. Only a deliberate **Publish** selection pushes the combined image to `ghcr.io/<owner>/<repo>/geomind:<full-commit>`. The job needs package write permission. Retain the resulting registry digest for deployment and rollback. Do not use an unverified floating tag. See [GitHub Container registry authentication and permissions](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry).
+5. Use the [GCP deployment guide](../infra/gcp/README.md) for a separate infrastructure review. Publishing alone creates no endpoint. Supply runtime credentials from a secret manager.
+
+### Offline image probe
+
+Build the image from a clean Linux checkout after building `api` and `frontend`. Pulls and package downloads require network access during the build. Neither probe below requires a cloud account.
+
+```sh
+rev=$(git rev-parse HEAD)
+docker compose build api tracking frontend
+docker build --build-arg REVISION="$rev" -t geomind-cloud:local infra/gcp
+probe_image() {
+  docker run --rm --network=none --read-only --cap-drop=ALL --security-opt no-new-privileges \
+    --tmpfs /tmp:rw,nosuid,size=512m,mode=1777 -i geomind-cloud:local python "$@"
+}
+probe_image - "$rev" < infra/gcp/smoke.py
+probe_image -m infra.gcp.candidate --local /tmp/candidate
+```
+
+[Recorded local evidence](../reports/staging.json) includes a retried service start in WSL. The combined image and Compose app were built from `5d2db72`. The test harness was sent over standard input. No registry write, hosted staging or cloud deployment is inferred from that run.
