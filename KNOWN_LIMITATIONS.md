@@ -9,3 +9,5 @@ The imagery study covers a regional square crossing administrative boundaries. T
 - The [cover models](models/satellite) agree reasonably well with related annual maps on homogeneous classes. The change detectors miss most reference transitions. Predicted and reference net built area move in opposite directions on identical support. Treat the review clusters as hypotheses only.
 
 - Prior-day environmental records assume source availability. Test PM2.5 MAE did not improve on persistence and only 64% of wet days were inside the station-only precipitation intervals. [Results and assumptions](docs/ENVIRONMENT.md#one-published-day-ahead).
+
+- [Terrain screening](docs/ENVIRONMENT.md#topography-and-recorded-flooding) performed poorly in the non-tidal FloodNet cohort. Dates of deployment cannot verify uptime. Elevation tiles use different acquisition periods. No output predicts storms, water depth, casualties or safety.

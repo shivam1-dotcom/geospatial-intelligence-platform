@@ -61,3 +61,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Forecast archive · 39 environmental tests passed including UTC accumulation boundaries, rejected units and locations, strict missing-hour propagation and invariance of fitted parameters and predictions to changing the entire 2025 outcome panel. Ruff and mypy passed after making the alternate clock argument list explicit.
 
 - Parks · Four tests verified fragmented rings and interior holes, overlapping records, nested reweighting and a 144-tract comparison against direct geometry intersections. Confirmed that the published map includes Central Park, Prospect Park, Van Cortlandt Park and Flushing Meadows-Corona Park.
+
+- Terrain · Four tests passed for missing-cell arithmetic, conservation, ties, high/low score direction, shoreline distances, GeoTIFF metadata and AUC. Recomputed 512 direct source interpolations. Maximum storage and lookup error was below 0.000004 m. [Receipt](reports/terrain-check.json).

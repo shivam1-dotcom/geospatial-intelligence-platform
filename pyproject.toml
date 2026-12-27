@@ -50,6 +50,7 @@ streets = [
     "osmnx>=2.0.2,<3",
 ]
 raster = [
+    "affine>=3,<4",
     "rasterio>=1.4.4,<1.6",
 ]
 

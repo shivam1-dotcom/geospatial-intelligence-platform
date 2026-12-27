@@ -151,6 +151,14 @@ def environment_parks(
     emit(result["results"])
 
 
+@environment_app.command("terrain")
+def environment_terrain(output: Path = Path("reports/terrain.json")) -> None:
+    """Build a topographic screen, then check agreement with street sensor reports."""
+    from geomind.environment.water import build
+
+    emit(build(Settings().home, output))
+
+
 @satellite_app.command("download")
 def satellite_data(
     refresh: bool = False,

@@ -58,3 +58,5 @@ The [regional raster build](reports/satellite-qa.json) took 27.72 s on the study
 - Archived precipitation · 5.58 seconds in a cached [follow-up run](reports/precip-outlook.json) including source reading, two clock definitions, 1,460 test forecasts per definition and exact replay. Excludes original downloads.
 
 - Historical park study · Four selective PBF passes, six full-city overlays and two residential denominator assumptions in [53.92 seconds](reports/parks.json).
+
+- [Terrain screen](reports/terrain.json) · 10.53 seconds for a 30 m land grid, three boundary variants, tract histograms, 257 point checks and comparison among 78 full-year deployments. Includes local file validation.

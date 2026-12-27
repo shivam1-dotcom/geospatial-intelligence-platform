@@ -194,3 +194,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Fitted an [independent 2025 precipitation benchmark](reports/precip-outlook.json). The learned median improved on both source forecasts, their average and the dry baseline. Wet-day coverage still fell short. Model reloading, a one-hour timing sensitivity check and 39 environmental tests passed.
 
 - Resolved 1,946 park ways and 108 multipolygons. Verified nested area overlays and compared two residential masks and a 400 m integration approximation. [500 m green-space study](reports/parks.json).
+
+- Projected two USGS terrain grids over 864,138 land cells. Tested 512 direct source reads and shifted the boundary both ways. Checked [the terrain screen](reports/terrain.json) against the 78 continuously deployed locations by dates. Weak inland ranking, strong dependence on tidal site mix and no justification for an operational warning.

@@ -1,0 +1,179 @@
+{
+  "archive": "3fcb875e55ebd707",
+  "census": "bf0ef4ebd2fe44df",
+  "comparison": {
+    "by_site_type": {
+      "all": {
+        "equal": {
+          "auc_any_record": 0.6590277552604675,
+          "events": 580,
+          "n": 78,
+          "spearman": 0.2867692347692021,
+          "with_recorded_event": 30
+        },
+        "low": {
+          "auc_any_record": 0.7684027552604675,
+          "events": 580,
+          "n": 78,
+          "spearman": 0.531011867668927,
+          "with_recorded_event": 30
+        },
+        "terrain_index": {
+          "auc_any_record": 0.6784722208976746,
+          "events": 580,
+          "n": 78,
+          "spearman": 0.33347276808939424,
+          "with_recorded_event": 30
+        }
+      },
+      "non_tidal": {
+        "equal": {
+          "auc_any_record": 0.5386363863945007,
+          "events": 23,
+          "n": 51,
+          "spearman": 0.05907913981463239,
+          "with_recorded_event": 11
+        },
+        "low": {
+          "auc_any_record": 0.5647727251052856,
+          "events": 23,
+          "n": 51,
+          "spearman": 0.09946804740467176,
+          "with_recorded_event": 11
+        },
+        "terrain_index": {
+          "auc_any_record": 0.5363636612892151,
+          "events": 23,
+          "n": 51,
+          "spearman": 0.05882693430848668,
+          "with_recorded_event": 11
+        }
+      },
+      "tidal": {
+        "equal": {
+          "auc_any_record": 0.6710526347160339,
+          "events": 557,
+          "n": 27,
+          "spearman": 0.1732833854073966,
+          "with_recorded_event": 19
+        },
+        "low": {
+          "auc_any_record": 0.8026315569877625,
+          "events": 557,
+          "n": 27,
+          "spearman": 0.4904538676262922,
+          "with_recorded_event": 19
+        },
+        "terrain_index": {
+          "auc_any_record": 0.6776315569877625,
+          "events": 557,
+          "n": 27,
+          "spearman": 0.2097966701896694,
+          "with_recorded_event": 19
+        }
+      }
+    },
+    "cutoff_m": 60,
+    "full_year": 78,
+    "offset_p50_p95_max": [
+      12.07255178921449,
+      18.142002557161486,
+      20.90267581556848
+    ],
+    "scope": "One record means a recorded FloodNet event starting in 2024 GMT. Missing reports or sensor downtime can resemble a zero count. The sample is targeted, not representative.",
+    "unmatched_all": 0,
+    "unmatched_cohort": 0
+  },
+  "elevation": {
+    "boundary_sensitivity": {
+      "-73.999": {
+        "changed_sides_at_75_people": 5772.368360962418,
+        "maximum_tract_score_difference": 2.9086221708868507,
+        "record_comparison": {
+          "auc_any_record": 0.6791666746139526,
+          "events": 580,
+          "n": 78,
+          "spearman": 0.33501943415725577,
+          "with_recorded_event": 30
+        }
+      },
+      "-74.001": {
+        "changed_sides_at_75_people": 5739.80408655046,
+        "maximum_tract_score_difference": 2.1966088794526613,
+        "record_comparison": {
+          "auc_any_record": 0.6784722208976746,
+          "events": 580,
+          "n": 78,
+          "spearman": 0.33347276808939424,
+          "with_recorded_event": 30
+        }
+      }
+    },
+    "land_min_median_max_m": [
+      -10.45599365234375,
+      10.903037548065186,
+      124.98656463623047
+    ],
+    "seam_absolute_median_p95_max_m": [
+      0.5020897388458252,
+      2.4392049312591553,
+      18.55107879638672
+    ],
+    "seam_land": 5530,
+    "sources": {
+      "USGS_1_n41w074_20230227.tif": "3087ef73062562d4247300c76ad4e606c7712a8ba400fcc2409d1e5b173e6c0d",
+      "USGS_1_n41w074_20230227.xml": "195859fc8389e08d57f4fef64fb0f3c9c04f7e995fcc8a3637d1a9c888c79b13",
+      "USGS_1_n41w075_20221115.tif": "967c52742c8c6813cef8aeefdcc1196aef41850fe084ab0760a9a86cf8579900",
+      "USGS_1_n41w075_20221115.xml": "a0cabf167742d6f88ee01f075380107bcc66377b571d0b73cb9412ee09c9bf32"
+    }
+  },
+  "files": {
+    "sensors.json": "5881e954b189f773f63645c33aba5a84d341a6322343df6e3d2d106c75592387",
+    "terrain.npz": "f0b86b85554be4b58c2b4a036febdd600eacb338dd8c71f7db848f34fec6d586",
+    "terrain.tif": "e6503a41939ab28f37445e42d6ac64b54ead031f26e2dcf9c255c7b1f38f58bd"
+  },
+  "grid": {
+    "cells": 864138,
+    "empty_population": 0.0,
+    "empty_tracts": 0,
+    "land_km2": 777.7242,
+    "p01_p50_p99_area_ratio": [
+      0.976376659468376,
+      1.000018133005812,
+      1.0273927963946545
+    ],
+    "relative_area_error": 1.0174170361310075e-05,
+    "tracts": 2324
+  },
+  "notice": "Exploratory terrain ranking. The screen omits rainfall, tides, drainage capacity, street features and flow. Never use it as a probability, depth estimate, or warning.",
+  "screened_by_cutoff": {
+    "0": 8622467.0,
+    "10": 8320752.560356374,
+    "100": 0.0,
+    "15": 7989592.871482309,
+    "20": 7612814.75862937,
+    "25": 7203565.971231354,
+    "30": 6758008.870727677,
+    "35": 6282083.973026607,
+    "40": 5763805.755026413,
+    "45": 5074330.874315701,
+    "5": 8542072.359798646,
+    "50": 4199893.251633862,
+    "55": 3325874.536985045,
+    "60": 2490155.245575627,
+    "65": 1706723.3235824516,
+    "70": 1037902.9096723512,
+    "75": 542670.5614323589,
+    "80": 217894.5312610884,
+    "85": 69692.3032624333,
+    "90": 17009.14726510814,
+    "95": 3404.192968374648
+  },
+  "seconds": 10.528705100001389,
+  "support": 8622467.0,
+  "weights": [
+    0.4,
+    0.4,
+    0.2
+  ]
+}

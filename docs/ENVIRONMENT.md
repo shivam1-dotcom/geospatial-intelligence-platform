@@ -84,3 +84,28 @@ The 90% interval covered 88.0% overall and 78.8% of wet days. Real delivery time
 After [preparing the site study](SITES.md), run `geomind environment parks` with the streets extra. This reads the January 2024 OpenStreetMap extract, resolves rings including interior exclusions, and selects park ways and multipolygons without a restrictive access tag. Unmarked access does not establish public entry. The point-only features are excluded from the polygon analysis. Compute straight-line buffers in EPSG:32618, union overlaps and intersect each with the tract land geometry.
 
 The [results](../reports/parks.json) compare several residential support assumptions. At 500 m, spreading ACS residents uniformly over land yields 90.39% within reach of park area. Removing parks from the residential denominator gives 90.34% (about 7.79 million). A check on 14,493 tract land fragments gave 7.81 million using distance to polygon area and 7.21 million with the earlier point-based park inventory. The geometric representation and feature inclusion rules both differ. The metric ignores fences, routes, entrances, hours and access rights. The [derived database](../data/sample/osm-nyc/parks) is distributed under ODbL.
+
+## Topography and recorded flooding
+
+```sh
+geomind environment terrain
+python -m scripts.check_terrain
+```
+
+The first command requires the prepared 2022 tract land layer, municipal sensor tables and historical 3DEP inputs. For each 30 m cell centre, transform from EPSG:32618 to NAD83. Use bilinear interpolation on the native source cells and a fixed join at longitude 74° W. The GeoTIFF in `data/gold/environment/terrain.tif` contains elevation in metres, local depression in metres, slope percent and the terrain index. The mask excludes Census water.
+
+The [protocol](../EXPERIMENTS.md#terrain-screening-protocol) ranks low elevation, local depression and gentle slopes within NYC land. Combine the three 0–100 ranks with fixed weights 40%, 40% and 20%. The score measures relative terrain characteristics. A score of 75 has no probabilistic interpretation. The model omits rain intensity, pipes, tides, obstructions, pumping, water routing and local drainage. Never use it for emergency decisions.
+
+### What did the independent sensors show?
+
+Compare sensor scores with 2024 recorded episodes at sites present for the entire year according to deployment metadata. AUC here measures ranking of sites with a report versus sites without one, scoring ties at one half. Sensor outages, site selection, street topography and obstructions can all distort the apparent agreement. Credit [FloodNet (New York University and The City University of New York)](../DATA_SOURCES.md#regional-environmental-observations).
+
+| Cohort | Sites | With a report | Episodes | Screen AUC | Elevation alone AUC |
+|---|---:|---:|---:|---:|---:|
+| All | 78 | 30 | 580 | 0.678 | 0.768 |
+| Tidal | 27 | 19 | 557 | 0.678 | 0.803 |
+| Non-tidal | 51 | 11 | 23 | 0.536 | 0.565 |
+
+**Decision** · Keep the [screen](../reports/terrain.json) exploratory. Most episodes came from tidal sites. Inland agreement was weak even when using a simpler low-elevation rank. The test cannot establish citywide predictive accuracy.
+
+The source editions differ in 5,530 overlapping land cells, with absolute discrepancies of 0.50 m at the median and 2.44 m at the 95th percentile. Moving the join by ±0.001° changed the tract mean by up to 2.91 points. The map exposes the largest change from either variant. The independent [bilinear check](../reports/terrain-check.json) verifies the computation against each selected source. It cannot establish the accuracy of the underlying heights.

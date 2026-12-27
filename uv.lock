@@ -600,6 +600,7 @@ deep = [
     { name = "torch-geometric" },
 ]
 raster = [
+    { name = "affine" },
     { name = "rasterio" },
 ]
 research = [
@@ -629,6 +630,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "affine", marker = "extra == 'raster'", specifier = ">=3,<4" },
     { name = "alembic", marker = "extra == 'warehouse'", specifier = ">=1.15,<2" },
     { name = "catboost", marker = "extra == 'research'", specifier = ">=1.2.8,<1.4" },
     { name = "duckdb", specifier = ">=1.4.3,<1.6" },
