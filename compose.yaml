@@ -198,6 +198,8 @@ services:
   tracking:
     image: geomind-tracking:local
     pull_policy: never
+    # Allow the MLflow CLI to reap its server process before Docker forces shutdown.
+    stop_grace_period: 1m
     environment:
       GEOMIND_IMPORT_HISTORY: "${GEOMIND_IMPORT_HISTORY:-true}"
       MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"

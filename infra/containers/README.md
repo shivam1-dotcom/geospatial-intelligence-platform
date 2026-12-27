@@ -51,6 +51,8 @@ The [tracking start hook](https://docs.docker.com/compose/how-tos/lifecycle/) wa
 
 Setting `GEOMIND_IMPORT_HISTORY=false` disables the import. The importer has no authority to register or promote versions. For real training against this server, point `GEOMIND_MLFLOW_URI` at its loopback URL and use the [model operations workflow](../../docs/OPERATIONS.md) with a fresh journal directory. The UI and artifacts are trusted local services. Never load arbitrary models from an untrusted tracking server.
 
+The tracking service and worker each have a one-minute shutdown window. Allow `docker compose stop` to complete before copying volumes. The MLflow parent may remain active after the HTTP server logs a clean exit. Use `docker compose ps -a` to check the final status.
+
 ## Back up and rehearse recovery
 
 For the Compose project, pause warehouse loads and migrations. From the checkout use Python 3.12+ with the Docker CLI on PATH. Select a **new** directory on a protected volume. Examples use an ignored local directory. Use the same Compose project and configuration for each step, including `COMPOSE_FILE` if using an overlay.
