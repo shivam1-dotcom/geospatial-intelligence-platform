@@ -240,3 +240,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Added [verified local contributions](MODEL_CARD.md#local-forecast-explanations) for the Poisson GLM, LightGBM and XGBoost. Regenerated all 6,813,804 native estimates from the release. Every value matched at stored precision and 9,216 sampled explanations passed the additivity check. The endpoint accepts the selected zone, model, issue and horizon.
 
 - Integrated the local explanation with **Forecast**. Select one zone, request the decomposition and expand or download the full signed list. Four forecast and mobility browser scenarios passed, including a switch between explanation methods.
+
+- Added typed chat state, local date parsing and place resolution against the actual zone metadata. All ten brief examples reached their intended analytical intent in development tests. Covered misleading origin-to-destination requests, ambiguous names, date boundaries, fleet increments and unsupported quantities. Offline parser and SQL suite passed 101 tests. The separate warehouse integration was deselected by environment.
