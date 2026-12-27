@@ -406,3 +406,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Rendered the [build, service, decision sequence and service isolation diagrams](ARCHITECTURE.md) in local Chrome. Replaced the single wide chain with four smaller diagrams and cross-referenced the actual schema and release checks.
 
 - Documented 84 HTTP operations in the OpenAPI schema, including minimum access and working NYC requests. Checked all 84 through FastAPI with the documented roles. The three dynamic job URLs used an isolated submission, cancellation, retry, worker execution and real result. The first test caught three missing descriptions. All seven targeted checks passed after correction, with the optional trace exporter skipped in the base environment.
+
+- Shipped the [offline API reference](docs/API.md) with same-origin assets, editable OpenAPI inputs, permission labels, response previews, original downloads and an in-memory key. Both API contract tests and three browser checks passed. The phone view fit at 390 px and all off-origin requests were blocked during testing. Ran the documented Python example against the local service.

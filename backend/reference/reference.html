@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>API reference · GeoMind AI</title>
+    <link rel="icon" href="/docs/mark.svg" />
+    <link rel="stylesheet" href="/docs/reference.css" />
+    <script src="/docs/reference.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="Open GeoMind dashboard"
+        ><img src="/docs/mark.svg" alt="" width="32" height="32" />GeoMind
+        <b>AI</b></a
+      >
+      <span class="product">API reference</span>
+      <nav>
+        <a href="/openapi.json" class="spec">OpenAPI JSON ↗</a
+        ><button type="button" id="access">Access key</button>
+      </nav>
+    </header>
+    <div class="workspace">
+      <aside id="operations" aria-label="API operations">
+        <div class="find">
+          <label for="search">Find an operation <span id="count"></span></label>
+          <input
+            id="search"
+            type="search"
+            autocomplete="off"
+            placeholder="Search paths, methods or topics"
+          />
+          <div class="filters" role="group" aria-label="HTTP method">
+            <button data-filter="ALL" aria-pressed="true">All</button
+            ><button data-filter="GET" aria-pressed="false">GET</button
+            ><button data-filter="POST" aria-pressed="false">POST</button>
+          </div>
+        </div>
+        <div id="paths" aria-live="polite"></div>
+      </aside>
+      <main>
+        <button id="browse" aria-expanded="false" aria-controls="operations">
+          Browse operations
+        </button>
+        <p id="loading" role="status">Reading the API contract…</p>
+        <article hidden>
+          <div class="crumb">
+            <span id="group"></span><span id="role"></span>
+          </div>
+          <h1 tabindex="-1"></h1>
+          <p id="summary"></p>
+          <div class="urlbar">
+            <span id="method" class="tag"></span><code id="path"></code
+            ><button type="button" id="copy">Copy URL</button>
+          </div>
+          <div class="columns">
+            <section class="request">
+              <div class="title">
+                <h2>Request</h2>
+                <button id="reset">Reset example</button>
+              </div>
+              <p id="example-note">
+                Examples use the bundled NYC release. Change values for other
+                studies.
+              </p>
+              <form id="request" autocomplete="off">
+                <div id="params"></div>
+                <div id="json" hidden>
+                  <label for="body">JSON body</label
+                  ><textarea id="body" spellcheck="false" rows="11"></textarea>
+                </div>
+                <label id="acknowledge" hidden
+                  ><input id="ack" type="checkbox" /> Allow this request to
+                  change the queue</label
+                >
+                <p id="form-error" role="alert" hidden></p>
+                <button type="submit" class="primary">Send request</button>
+              </form>
+              <details id="definition">
+                <summary>Request and response schemas</summary>
+                <div id="schema"></div>
+              </details>
+            </section>
+            <section class="output" aria-label="Response">
+              <div class="title">
+                <h2>Response</h2>
+                <a id="save" hidden>Download</a>
+              </div>
+              <div class="terminal">
+                <div class="statusbar">
+                  <span id="status" role="status">Ready</span
+                  ><span id="stats"></span>
+                </div>
+                <div id="blank">
+                  <span class="braces" aria-hidden="true">{ }</span
+                  ><strong>Try this operation</strong>
+                  <p>
+                    Send a request to see the response from this GeoMind server.
+                  </p>
+                </div>
+                <pre tabindex="0" id="output" hidden></pre>
+                <img id="preview" alt="Returned map layer" hidden />
+                <div id="meta" hidden></div>
+              </div>
+              <details id="command">
+                <summary>Command line</summary>
+                <p id="auth-hint">
+                  For protected calls, set GEOMIND_KEY in your shell. Your
+                  access key is excluded from this example.
+                </p>
+                <pre tabindex="0" id="curl"></pre>
+              </details>
+            </section>
+          </div>
+          <footer>
+            <span id="version"></span>
+            <a href="/openapi.json">Download specification</a>
+            <a href="/">Dashboard</a>
+          </footer>
+        </article>
+      </main>
+    </div>
+    <dialog id="credentials" aria-labelledby="auth-title">
+      <form method="dialog" id="auth-form">
+        <h2 id="auth-title">Access key</h2>
+        <p id="auth-copy"></p>
+        <label for="key">Bearer key</label>
+        <input id="key" type="password" autocomplete="off" spellcheck="false" />
+        <p>
+          Kept in memory on this page. Reload or clear it to end this session.
+        </p>
+        <div class="actions">
+          <button type="button" id="forget">Clear</button
+          ><button type="button" id="dismiss">Cancel</button
+          ><button class="primary" type="submit">Use key</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

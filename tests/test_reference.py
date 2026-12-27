@@ -88,3 +88,23 @@ def test_all_reference_requests(reference: TestClient) -> None:
     assert reference.post(job_url + "/retry", headers=operator).json()["status"] == "queued"
     assert reference.app.state.jobs.once()
     assert reference.get(job_url + "/result", headers=operator).is_success
+
+
+def test_static_docs_without_a_dashboard(reference: TestClient) -> None:
+    page = reference.get("/docs")
+    assert page.is_success
+    assert "https://" not in page.text
+    assert "script-src 'self'" in page.headers["content-security-policy"]
+    assert "connect-src 'self'" in page.headers["content-security-policy"]
+    assert reference.get("/redoc", follow_redirects=False).headers["location"] == "/docs"
+    for asset, media in (
+        ("reference.css", "text/css"),
+        ("reference.js", "text/javascript"),
+        ("mark.svg", "image/svg+xml"),
+    ):
+        url = "/docs/" + asset
+        response = reference.get(url)
+        assert url in page.text
+        assert response.is_success and response.headers["content-type"].startswith(media)
+    assert reference.get("/docs/guide.py").status_code == 404
+    assert all(path.startswith(PREFIX) for path in reference.get("/openapi.json").json()["paths"])

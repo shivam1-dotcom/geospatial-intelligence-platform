@@ -179,7 +179,7 @@ GUIDE = {
     "fleet/allocate": "Use vehicles for the available fleet. The current inventory is optional and must sum to that fleet. Empty movement costs and shortages are modeled quantities.",
     "simulation/run": "Generate a seeded request stream from historical observations, then compare policies with matching random draws. Service outcomes are simulated.",
     "simulation/compare": "Change a stress parameter such as volume_multiplier. Movement and driver supply are scenario assumptions.",
-    "reports/generate": "Specify an index and optionally a scenario. Save the returned inputs and identifiers to reproduce the brief.",
+    "reports/generate": "Specify an index. Including a fleet scenario requires operator access. Save the returned inputs and identifiers to reproduce the brief.",
     "jobs": "Read job IDs, state and attempts. A result becomes available after successful completion.",
     "jobs/{key}": "Use an ID returned by submitting or listing jobs. An expired lease may result in another attempt.",
     "jobs/{key}/result": "A completed result has a content digest. Keep its job ID and the original request to reproduce the analysis.",

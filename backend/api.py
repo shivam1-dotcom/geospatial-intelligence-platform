@@ -18,6 +18,7 @@ from shapely.strtree import STRtree
 
 from backend.cache import FrameCache, Key
 from backend.core import API_PREFIX, Access, install
+from backend.reference.server import register as register_reference
 from backend.snapshot import Snapshot
 from geomind.geospatial.operations import distance_m
 
@@ -60,6 +61,8 @@ def create_app(
 
     app = FastAPI(
         lifespan=lifespan,
+        docs_url=None,
+        redoc_url=None,
         title="GeoMind AI",
         description="New York historical mobility. Recorded trips, forecasts and simulated scenarios.",
         version="1.0.0",
@@ -72,6 +75,7 @@ def create_app(
         allow_headers=["Authorization", "Content-Type"],
     )
     install(app, access)
+    register_reference(app)
     data = Snapshot(bundle or Path(os.getenv("GEOMIND_BUNDLE", str(ROOT / "data/sample/nyc"))))
     app.state.data = data
 
