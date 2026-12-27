@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   ArrowUpRight,
   CarFront,
@@ -55,6 +56,8 @@ import { Timing } from "@/components/Timeline";
 import { ForecastPanel } from "@/components/ForecastPanel";
 import { OperationsPanel } from "@/components/OperationsPanel";
 import { modelTabs, type Lab } from "@/lib/lifecycle";
+import { useStudy } from "@/lib/study";
+import { receiptPath, type Hardware } from "@/lib/hardware";
 import { FleetPanel } from "@/components/FleetPanel";
 import { ExpansionPanel } from "@/components/ExpansionPanel";
 import { RoutePanel } from "@/components/RoutePanel";
@@ -70,6 +73,14 @@ import type { Selection as Reading } from "@/lib/anomalies";
 import { saveObject, type Overlay } from "@/lib/overlay";
 import { defaults, flowLines, type Controls, type Plan } from "@/lib/fleet";
 
+const HardwareView = dynamic(() => import("@/components/HardwareView"), {
+  loading: () => (
+    <div className="boot">
+      <i className="spinner" /> Loading study…
+    </div>
+  ),
+});
+const HardwarePanel = dynamic(() => import("@/components/HardwarePanel"));
 const pages: [View, typeof LayoutDashboard][] = [
   ["Overview", LayoutDashboard],
   ["Map explorer", MapIcon],
@@ -183,6 +194,10 @@ function Workspace({ study }: { study: Snapshot }) {
   const [overlay, setOverlay] = useState<Overlay>();
   const [reading, setReading] = useState<Reading | null>(null);
   const [modelTab, setModelTab] = useState<Lab>("Benchmarks");
+  const hardware = view === "Models" && modelTab === "Hardware";
+  const [selectedRun, selectRun] = useState("");
+  const evidence = useStudy<Hardware>(hardware ? receiptPath : null);
+  const runProps = { ...evidence, selected: selectedRun, select: selectRun };
   const [scenario, changeScenario] = useState<(typeof simulations)[number]>("Fleet shocks");
   const specialized =
     studyViews.includes(view) ||
@@ -310,6 +325,7 @@ function Workspace({ study }: { study: Snapshot }) {
     }
   };
   const select = (z: number[]) => {
+    if (hardware) go("Map explorer");
     setSelection(z);
     if (z.length) {
       if (
@@ -337,6 +353,13 @@ function Workspace({ study }: { study: Snapshot }) {
     setIndex((n) => Math.min(n, meta.bins - h / 15));
   };
   const save = () => {
+    if (hardware && evidence.data) {
+      download(receiptPath + "/receipt", "GeoMind-hardware.json", undefined, {
+        sha256: evidence.data.audit.receipt,
+        bytes: evidence.data.bytes,
+      }).catch((e) => setFailure(e.message));
+      return;
+    }
     if (specialized) {
       if (overlay?.exportData) saveObject(overlay.exportData, "GeoMind-" + view);
       return;
@@ -473,7 +496,9 @@ function Workspace({ study }: { study: Snapshot }) {
             className="primary export"
             aria-label={specialized ? "Export analysis" : "Export zone data"}
             onClick={save}
-            disabled={specialized ? !overlay?.exportData : !frame || pending}
+            disabled={
+              hardware ? !evidence.data : specialized ? !overlay?.exportData : !frame || pending
+            }
           >
             <Download size={16} />
             <span>Export</span>
@@ -522,8 +547,10 @@ function Workspace({ study }: { study: Snapshot }) {
           <span>Source catalog</span>
         </a>
       </aside>
-      <section className="viewport">
-        {frame && trend ? (
+      <section className={hardware ? "viewport hw-visible" : "viewport"}>
+        {hardware ? (
+          <HardwareView {...runProps} />
+        ) : frame && trend ? (
           <>
             <GeoMap
               study={study}
@@ -611,7 +638,11 @@ function Workspace({ study }: { study: Snapshot }) {
           )}
           {view === "Models" && (
             <div className="op-nav">
-              <div role="group" aria-label="Model laboratory" className="domain-tabs">
+              <div
+                role="group"
+                aria-label="Model laboratory"
+                className="domain-tabs laboratory-tabs"
+              >
                 {modelTabs.map((tab) => (
                   <button
                     key={tab}
@@ -619,6 +650,11 @@ function Workspace({ study }: { study: Snapshot }) {
                     onClick={() => {
                       if (tab === modelTab) return;
                       setModelTab(tab);
+                      if (tab === "Hardware" && window.matchMedia("(max-width:880px)").matches) {
+                        requestAnimationFrame(() =>
+                          document.querySelector(".viewport")?.scrollIntoView({ block: "start" }),
+                        );
+                      }
                       setPlaying(false);
                       setOverlay(
                         tab === "Benchmarks"
@@ -705,7 +741,9 @@ function Workspace({ study }: { study: Snapshot }) {
                 }}
                 open={go}
               />
-            ) : view === "Models" && modelTab !== "Benchmarks" ? (
+            ) : view === "Models" && modelTab === "Hardware" ? (
+              <HardwarePanel {...runProps} />
+            ) : view === "Models" && (modelTab === "Registry" || modelTab === "Monitoring") ? (
               <OperationsPanel
                 tab={modelTab}
                 show={setOverlay}

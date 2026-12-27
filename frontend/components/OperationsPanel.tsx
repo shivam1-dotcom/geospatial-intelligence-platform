@@ -53,7 +53,10 @@ function Status({ error, retry }: { error?: string; retry: () => void }) {
     </p>
   );
 }
-export function OperationsPanel({ tab, ...props }: Props & { tab: Exclude<Lab, "Benchmarks"> }) {
+export function OperationsPanel({
+  tab,
+  ...props
+}: Props & { tab: Exclude<Lab, "Benchmarks" | "Hardware"> }) {
   const { study, selected, focus } = props;
   useEffect(() => {
     const z = study.geo.features.find((f) => f.properties.zone_id === selected)?.properties;

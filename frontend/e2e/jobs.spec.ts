@@ -76,6 +76,6 @@ test("withhold a download if the received bytes do not match the job", async ({ 
     route.fulfill({ status: 200, json: { incomplete: true } }),
   );
   await row.getByRole("button", { name: "Download Report result" }).click();
-  await expect(page.getByText(/did not match its job receipt/)).toBeVisible();
+  await expect(page.getByText(/did not match its receipt/)).toBeVisible();
   expect(saved).toBe(false);
 });

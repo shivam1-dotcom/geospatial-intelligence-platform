@@ -219,12 +219,12 @@ export async function download(
   const blob = await (await request(path, body)).blob();
   if (integrity) {
     if (!globalThis.crypto?.subtle) {
-      throw new Error("Open GeoMind on localhost or HTTPS to verify job downloads.");
+      throw new Error("Open GeoMind on localhost or HTTPS to verify downloads.");
     }
     const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", await blob.arrayBuffer()));
     const digest = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
     if (blob.size !== integrity.bytes || digest !== integrity.sha256) {
-      throw new Error("The file did not match its job receipt. Refresh this job and try again.");
+      throw new Error("The file did not match its receipt. Refresh this view and try again.");
     }
   }
   const link = document.createElement("a");

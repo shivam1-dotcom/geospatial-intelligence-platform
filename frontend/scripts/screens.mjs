@@ -38,6 +38,12 @@ try {
    await page.locator(".insights").evaluate(el=>el.scrollTo(0,0));
    await save("jobs");
  }
+ if(requested("hardware")){
+   await click("Models");await click("Hardware");
+   await page.locator(".hw-plot .scatterlayer .trace").first().waitFor({timeout:45000});
+   await save("hardware");
+   await click("Benchmarks");
+ }
  if(requested("monitoring")){
    await click("Models");await click("Monitoring");
    await page.getByTestId("operational-kpis").waitFor();

@@ -4,7 +4,7 @@ import { type Geometry, fmt } from "./data";
 import type { Overlay } from "./overlay";
 import { pct } from "./study";
 
-export const modelTabs = ["Benchmarks", "Registry", "Monitoring"] as const;
+export const modelTabs = ["Benchmarks", "Registry", "Monitoring", "Hardware"] as const;
 export type Lab = (typeof modelTabs)[number];
 type Score = {
   n: number;

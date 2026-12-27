@@ -4,6 +4,7 @@
 @import "./operations.css";
 @import "./jobs.css";
 @import "./expansion.css";
+@import "./hardware.css";
 :root {
   --bg: #090f1a;
   --surface: #101925;

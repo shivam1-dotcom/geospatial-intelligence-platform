@@ -343,3 +343,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Ran the [six-workload CUDA study](BENCHMARKS.md#accelerator-study) using a GTX 1650 in the separate runtime. All 210 warm measurements were captured. The strict run failed the registered 8,192-row XGBoost consistency check. The audit regenerated every input, verified 42 outputs and repeated all 30 comparisons, keeping the exclusion. Nineteen CPU tests passed.
 
 - Added two authenticated hardware study reads. The API recomputes eligibility and ratios from the recorded timings and checks the full audit before serving a download. All 33 focused checks passed including rejection of altered, missing and incomplete evidence.
+
+- Added the Model Lab [Hardware view](docs/screens/hardware.png) with CPU-only and CPU–CUDA timing comparisons, selectable input sizes and warm trials, first calls, phase timings, memory, tuning and quality gates. Chrome verified the underlying JSON digest and the exclusion. A phone retry test initially selected the framework's empty route announcement. Scoping it to the panel fixed the assertion and both checks passed.
