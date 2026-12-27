@@ -1,3 +1,4 @@
+import { accessKey } from "./preferences";
 import type { FeatureCollection, Polygon, MultiPolygon } from "geojson";
 
 export type Zone = {
@@ -184,7 +185,7 @@ export class ServiceError extends Error {
   }
 }
 export async function request(path: string, body?: unknown, signal?: AbortSignal) {
-  const token = sessionStorage.getItem("geomind-token");
+  const token = accessKey();
   const response = await fetch(baseURL + "/api/v1/" + path, {
     method: body ? "POST" : "GET",
     body: body ? JSON.stringify(body) : undefined,

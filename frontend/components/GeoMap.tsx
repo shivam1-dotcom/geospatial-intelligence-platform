@@ -37,6 +37,7 @@ import {
   type Zone,
 } from "@/lib/data";
 import { createCanvas, createGL, HOME, names, type Engine, type Point } from "@/lib/map";
+import type { MapStyle } from "@/lib/preferences";
 import type { Overlay } from "@/lib/overlay";
 import { MapOverlay } from "./MapOverlay";
 import { RegionField } from "./RegionField";
@@ -52,6 +53,11 @@ const tools = {
 type Tool = keyof typeof tools;
 const empty: Line[] = [];
 type Props = {
+  style: MapStyle;
+  adjustMap: (patch: Partial<MapStyle>) => void;
+  saved: Focus[];
+  bookmarks: (items: Focus[]) => void;
+  bookmarkError: string;
   study: Snapshot;
   values: Counts;
   metric: Metric;
@@ -77,6 +83,11 @@ function find(study: Snapshot, p: Point) {
   return study.geo.features.find((f) => booleanIntersects(f, point(p)))?.properties;
 }
 export default function GeoMap({
+  style,
+  adjustMap,
+  saved,
+  bookmarks,
+  bookmarkError,
   study,
   values: nums,
   metric,
@@ -95,10 +106,7 @@ export default function GeoMap({
   const [ready, setReady] = useState<"gl" | "canvas" | null>(null);
   const [, bump] = useState(0);
   const [menu, setMenu] = useState<"layers" | "tools" | "favorites" | null>(null);
-  const [opacity, setOpacity] = useState(0.87);
-  const [streets, setStreets] = useState(true);
-  const [light, setLight] = useState(false);
-  const [text, setText] = useState(true);
+  const { opacity, streets, text, light } = style;
   const [extrude, setExtrude] = useState(false);
   const [glRequested, setGlRequested] = useState(false);
   const useGL = glRequested || !!overlay?.raised;
@@ -113,7 +121,6 @@ export default function GeoMap({
   const [trace, setTrace] = useState<Point[]>([]);
   const [drawn, setDrawn] = useState<Tool>("select");
   const [measurement, setMeasurement] = useState("");
-  const [saved, setSaved] = useState<Focus[]>([]);
   const [hover, setHover] = useState<{ x: number; y: number; zone: Zone } | null>(null);
   const down = useRef<Point>([0, 0]);
   const frame = useRef(0);
@@ -173,9 +180,6 @@ export default function GeoMap({
       }
     };
     init();
-    try {
-      setSaved(JSON.parse(localStorage.getItem("geomind-places") || "[]"));
-    } catch {}
     return () => {
       active = false;
       cancelAnimationFrame(frame.current);
@@ -267,10 +271,6 @@ export default function GeoMap({
           : [...selected, z.zone_id]
         : [z.zone_id],
     );
-  }
-  function bookmarks(items: Focus[]) {
-    setSaved(items);
-    localStorage.setItem("geomind-places", JSON.stringify(items));
   }
   const screen = (coords: Point) => {
     const [x, y] = map?.project(coords) ?? [-500, -500];
@@ -491,19 +491,28 @@ export default function GeoMap({
                   max={1}
                   step={0.01}
                   value={opacity}
-                  onChange={(e) => setOpacity(Number(e.target.value))}
+                  onChange={(e) => adjustMap({ opacity: Number(e.target.value) })}
                 />
               </label>
               <label>
                 Roads{" "}
-                <input type="checkbox" checked={streets} onChange={() => setStreets(!streets)} />
+                <input
+                  type="checkbox"
+                  checked={streets}
+                  onChange={() => adjustMap({ streets: !streets })}
+                />
               </label>
               <label>
-                Labels <input type="checkbox" checked={text} onChange={() => setText(!text)} />
+                Labels{" "}
+                <input type="checkbox" checked={text} onChange={() => adjustMap({ text: !text })} />
               </label>
               <label>
                 Light basemap{" "}
-                <input type="checkbox" checked={light} onChange={() => setLight(!light)} />
+                <input
+                  type="checkbox"
+                  checked={light}
+                  onChange={() => adjustMap({ light: !light })}
+                />
               </label>
               {!glFailed && (
                 <label>
@@ -541,6 +550,8 @@ export default function GeoMap({
           {menu === "favorites" && (
             <>
               <small>Saved positions</small>
+              {bookmarkError && <p role="alert">{bookmarkError}</p>}
+              {!saved.length && <p>No saved positions yet.</p>}
               {saved.map((p, i) => (
                 <div className="row" key={i}>
                   <button

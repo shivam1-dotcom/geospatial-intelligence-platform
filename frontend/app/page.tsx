@@ -51,6 +51,14 @@ import {
 import type { FeatureCollection } from "geojson";
 import { HOME } from "@/lib/map";
 import GeoMap from "@/components/GeoMap";
+import {
+  readBookmarks,
+  readDefaults,
+  saveBookmarks,
+  signIn,
+  type MapStyle,
+} from "@/lib/preferences";
+import { SettingsPanel } from "@/components/SettingsPanel";
 import { Insights } from "@/components/Insights";
 import { Timing } from "@/components/Timeline";
 import { ForecastPanel } from "@/components/ForecastPanel";
@@ -165,7 +173,10 @@ export default function App() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (token) sessionStorage.setItem("geomind-token", token);
+            if (token) {
+              signIn(token);
+              setToken("");
+            }
             setAttempt((n) => n + 1);
           }}
         >
@@ -197,7 +208,21 @@ export default function App() {
 function Workspace({ study }: { study: Snapshot }) {
   const { meta } = study;
   const [index, setIndex] = useState(meta.default_index);
-  const [horizon, setHorizon] = useState(60);
+  const [defaultsAtStart] = useState(readDefaults);
+  const [horizon, setHorizon] = useState(defaultsAtStart.horizon);
+  const [style, setStyle] = useState(defaultsAtStart.map);
+  const [saved, setSaved] = useState(readBookmarks);
+  const [bookmarkError, bookmarkWarning] = useState("");
+  const adjustMap = (patch: Partial<MapStyle>) => setStyle((old) => ({ ...old, ...patch }));
+  function bookmarks(items: Focus[]) {
+    try {
+      saveBookmarks(items);
+      setSaved(items);
+      bookmarkWarning("");
+    } catch {
+      bookmarkWarning("Could not update saved positions. Check browser storage access.");
+    }
+  }
   const [model, setModel] = useState("");
   const [controls, setControls] = useState<Controls>(defaults);
   const [published, setPublished] = useState<Plan>();
@@ -230,7 +255,7 @@ function Workspace({ study }: { study: Snapshot }) {
   const [wide, setWide] = useState(false);
   const [focus, setFocus] = useState<Focus | null>(null);
   const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState(360);
+  const [speed, setSpeed] = useState(defaultsAtStart.speed);
   const [failure, setFailure] = useState("");
   const [retry, setRetry] = useState(0);
   const [pending, setPending] = useState(false);
@@ -575,6 +600,7 @@ function Workspace({ study }: { study: Snapshot }) {
         ) : frame && trend ? (
           <>
             <GeoMap
+              {...{ style, adjustMap, saved, bookmarks, bookmarkError }}
               study={study}
               values={nums}
               metric={activeMetric}
@@ -858,6 +884,20 @@ function Workspace({ study }: { study: Snapshot }) {
                   setModel,
                   metric: activeMetric,
                   setMetric,
+                }}
+              />
+            ) : view === "Settings" ? (
+              <SettingsPanel
+                {...{
+                  style,
+                  adjustMap,
+                  horizon,
+                  changeHorizon,
+                  speed,
+                  setSpeed,
+                  saved,
+                  bookmarkError,
+                  bookmarks,
                 }}
               />
             ) : (

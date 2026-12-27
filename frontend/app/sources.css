@@ -243,3 +243,59 @@
   min-width: 40px;
   min-height: 34px;
 }
+
+.workspace-settings h3 {
+  margin: 18px 0 10px;
+}
+.workspace-settings h3:first-child {
+  margin-top: 0;
+}
+.workspace-row,
+.workspace-opacity {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.workspace-row button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--cyan);
+  font-size: 12px;
+}
+.workspace-row input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.workspace-opacity {
+  flex-wrap: wrap;
+  border: 0;
+  margin-bottom: 8px;
+}
+.workspace-opacity output {
+  color: var(--cyan);
+  font: 12px var(--mono);
+}
+.workspace-opacity input {
+  width: 100%;
+  margin: 4px 0;
+}
+.workspace-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.workspace-settings .workspace-buttons button {
+  padding: 8px 6px;
+  font-size: 12px;
+  white-space: normal;
+  margin: 0;
+}
+.workspace-settings .saved-notice {
+  color: var(--cyan);
+}

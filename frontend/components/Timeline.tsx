@@ -1,3 +1,4 @@
+import { SPEEDS } from "@/lib/preferences";
 import { CalendarDays, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useRef } from "react";
 import { clock, dateLabel, type Frame, type Trend, type Context } from "@/lib/data";
@@ -101,7 +102,7 @@ export function Timing({
           value={speed}
           onChange={(e) => setSpeed(Number(e.target.value))}
         >
-          {[1, 10, 60, 360, 900].map((n) => (
+          {SPEEDS.map((n) => (
             <option value={n} key={n}>
               {n}×
             </option>

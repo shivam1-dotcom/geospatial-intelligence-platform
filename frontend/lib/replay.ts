@@ -1,3 +1,4 @@
+import { accessKey } from "./preferences";
 import type { LineString } from "geojson";
 import { booleanIntersects } from "@turf/boolean-intersects";
 import { point } from "@turf/helpers";
@@ -178,7 +179,7 @@ export function usePlayback(c: Catalog) {
       link.onopen = () => {
         if (closed) return;
         const resume = last.current ? restore(last.current) : opening(c);
-        link.send(JSON.stringify({ ...resume, token: sessionStorage.getItem("geomind-token") }));
+        link.send(JSON.stringify({ ...resume, token: accessKey() }));
       };
       link.onmessage = (e) => {
         if (closed) return;

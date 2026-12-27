@@ -56,6 +56,23 @@ try {
    await top();await save("people");
    await click("Zones");await click("Reset map");
  }
+ if(requested("preferences")){
+   await click("Settings");
+   await page.getByRole("heading",{name:"Settings"}).waitFor();
+   await page.getByLabel("Light map",{exact:true}).check();
+   await page.getByLabel("Light map",{exact:true}).blur();
+   await page.locator(".insights").evaluate(el=>el.scrollTo(0,0));
+   await save("settings");
+   await page.getByLabel("Light map",{exact:true}).uncheck();
+ }
+ if(requested("scale")){
+   await click("Map explorer");await click("Civic");
+   await click("Compare spatial resolutions");
+   await page.locator(".scale-interval").waitFor();
+   await page.locator(".scale-study").evaluate(el=>el.scrollIntoView({block:"start"}));
+   await save("location-scale");
+   await click("Zones");
+ }
  if(requested("civic")){
    await click("Map explorer");await click("Civic");
    const top=()=>page.locator(".insights").evaluate(el=>el.scrollTo(0,0));

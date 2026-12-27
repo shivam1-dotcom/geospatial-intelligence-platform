@@ -51,3 +51,9 @@ The 512 by 512 Web Mercator preview uses bilinear interpolation of this density.
 - **[People](screens/people.png)** uses whole ACS tracts within the chosen borough. The taxi outline is a locator only. Switch between population density, median household income, median rent and public transit share. The 2,324 displayed land tracts exclude three water-only geometries. Sampling margins in the export refer to the source variables.
 
 For place counts and range rates, upper colors start at empirical quantile thresholds. Read the legend for each selection. The area, time and category filters change the reference population.
+
+## Workspace settings and privacy
+
+[Settings](screens/settings.png) changes the forecast window, playback speed, map style, roads, place names and zone opacity immediately. Choose **Save defaults** to persist them in this browser. **Reset defaults** restores the original appearance and timing and removes the stored preference. Specialized layers have their own controls.
+
+The bookmark icon saves the position and zoom on this device. Remove one from the bookmark menu or clear the list in Settings with confirmation. Signing out clears the session credential and reloads the study while preserving settings and bookmarks. On a shared device, clear positions separately. A local open demo has no credential to sign out. When storage is blocked, map controls still work and the app reports that it could not save settings.

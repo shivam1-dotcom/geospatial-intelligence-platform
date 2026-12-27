@@ -6,9 +6,7 @@ import {
   ChevronRight,
   ClipboardList,
   Download,
-  ExternalLink,
   MapPin,
-  SlidersHorizontal,
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -369,38 +367,6 @@ export function Insights(props: AnalysisProps) {
             </p>
           </>
         )}
-      </section>
-    );
-  if (view === "Settings")
-    return (
-      <section className="section">
-        <div className="eyebrow">
-          <SlidersHorizontal size={14} /> WORKSPACE
-        </div>
-        <h2>Settings</h2>
-        <p>Default time window for the current session</p>
-        <Horizon value={horizon} change={changeHorizon} />
-        <dl>
-          <dt>Time zone</dt>
-          <dd>America/New_York</dd>
-          <dt>Replay granularity</dt>
-          <dd>15 min</dd>
-          <dt>Map coordinates</dt>
-          <dd>WGS84</dd>
-        </dl>
-        <button
-          className="secondary full"
-          onClick={() => {
-            localStorage.removeItem("geomind-places");
-            sessionStorage.removeItem("geomind-token");
-            location.reload();
-          }}
-        >
-          Clear bookmarks and sign out
-        </button>
-        <a className="text-link" href="/docs" target="_blank">
-          API documentation <ExternalLink size={14} />
-        </a>
       </section>
     );
   return (
