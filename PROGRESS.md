@@ -341,3 +341,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - The [simulator](docs/screens/expansion.png) now includes all three facility types, tract-level before and after maps and a road closure test that recomputes both routes from matching endpoints. A rapid type change on a phone exposed a busy solver. A short debounce and bounded server-directed retries prevent obsolete results from replacing the new selection. Eleven browser interactions passed on the second run.
 
 - Ran the [six-workload CUDA study](BENCHMARKS.md#accelerator-study) using a GTX 1650 in the separate runtime. All 210 warm measurements were captured. The strict run failed the registered 8,192-row XGBoost consistency check. The audit regenerated every input, verified 42 outputs and repeated all 30 comparisons, keeping the exclusion. Nineteen CPU tests passed.
+
+- Added two authenticated hardware study reads. The API recomputes eligibility and ratios from the recorded timings and checks the full audit before serving a download. All 33 focused checks passed including rejection of altered, missing and incomplete evidence.

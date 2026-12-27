@@ -49,3 +49,5 @@ python -m scripts.check_acceleration
 ```
 
 Run the second command in the same locked environment that generated the arrays. The repository holds digests and measurements. The intermediate arrays stay with the operator.
+
+The application exposes the verified historical study at `GET /api/v1/experiments/acceleration`. The view includes all five warm samples for each engine and size and uses null for a disqualified ratio. Append `/receipt` for the original JSON. Compare its SHA-256 with `audit.receipt` in the view. The API repeats the table audit and checks the separately recorded raw array counts. Only the offline command with `--work` rereads the arrays.

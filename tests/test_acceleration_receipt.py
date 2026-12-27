@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from geomind.io import read_json
-from scripts.check_acceleration import audit, verify_pairs, verify_table
+from pipelines.accelerator_audit import audit, verify_pairs, verify_table
 
 SOURCE = Path("reports/acceleration.json")
 
@@ -41,7 +41,10 @@ def test_damaged_measurements_rejected(change):
         verify_table(data)
 
 
-@pytest.mark.parametrize("change", ["inputs", "gate", "missing", "score", "ratio", "suppression"])
+@pytest.mark.parametrize(
+    "change",
+    ["inputs", "gate", "missing", "score", "ratio", "suppression", "winner", "margin", "error"],
+)
 def test_no_shortcuts_to_a_speed_claim(change):
     data = read_json(SOURCE)
     measurements = verify_table(data)
@@ -54,6 +57,12 @@ def test_no_shortcuts_to_a_speed_claim(change):
         data["comparisons"].remove(pair)
     elif change == "score":
         pair["consistency"]["mae_trial"] += 1
+    elif change == "winner":
+        data["comparisons"][0]["faster"] = "sloth"
+    elif change == "margin":
+        pair["consistency"]["mae_margin"] = 50
+    elif change == "error":
+        pair["consistency"]["mae_change"] = 900
     elif change == "ratio":
         data["comparisons"][0]["median_ratio"] *= 2
     else:

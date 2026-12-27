@@ -303,6 +303,7 @@ def create_app(
     from backend.environment import routes as environment_routes
     from backend.explain import Explainer
     from backend.explain import routes as explanation_routes
+    from backend.hardware import routes as hardware_routes
     from backend.jobs.api import routes as job_routes
     from backend.jobs.service import JobSettings, Runner
     from backend.lifecycle import routes as lifecycle_routes
@@ -316,6 +317,7 @@ def create_app(
     from geomind.streaming.archive import Archive
 
     api.include_router(planning_routes(data))
+    api.include_router(hardware_routes(ROOT / "reports"))
     explainer = Explainer(data)
     copilot = Copilot.configured(data, explainer)
     app.state.copilot = copilot
