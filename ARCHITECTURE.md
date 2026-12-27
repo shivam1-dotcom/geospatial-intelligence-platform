@@ -181,3 +181,7 @@ FastAPI uses a pinned version per request. A portable catalog export omits priva
 ### Analytical jobs
 
 The [job service](docs/JOBS.md) validates a discriminated union of forecast, report and simulation requests. The API hashes the normalized request, source bundle and forecast release where applicable. Workers revalidate inputs and check bundle identity. A SQLite transaction or Redis script changes a job only if the caller holds its current revision. Execution is at least once after lease recovery. Only a current worker can publish the pointer to a result. The API checks the length and SHA-256 on every download from local disk or a private S3-compatible bucket.
+
+### Replay response cache
+
+The application validates the complete frame before serializing it into a process-local cache. Each immutable data snapshot gets its own cache of up to 256 entries and 4 MiB of response bodies. The key identifies the issue, horizon and requested model. Authorization and rate limiting precede conditional GET handling. Statistics, demand and uncertainty can share the same bytes. The forecast endpoints still require a prediction. The response includes an ETag and `X-GeoMind-Cache`. Promotions, native inference, user queries and jobs are outside this cache.

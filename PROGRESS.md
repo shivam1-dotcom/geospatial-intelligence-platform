@@ -307,3 +307,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Added [analytical jobs](docs/JOBS.md), recovery on API restart, a separate worker and digest-verified downloads. Verified a local Redis worker against five dispatch policies and a SeaweedFS 4.59 S3 round trip against 96 issues in three synchronous batches. Docker 29.10.2 also ran an isolated Alpine test and created a private bridge in the dedicated runtime.
 
 - Added a compact PostGIS path for offline deployments. The first fresh-database test caught a shortened manifest identifier in a full SHA-256 field. After correction, checks passed on both an empty database and the existing warehouse. Each exposed 47,866 NYC zone-days and 20,254,960 pickups once.
+
+- Added bounded historical frame caching and conditional requests. Eighteen checks passed with two service-dependent skips. Coverage includes concurrent eviction, isolation of releases, model changes, viewer access, invalid queries and unavailable forecasts. The benchmark now counts observed cache hits.

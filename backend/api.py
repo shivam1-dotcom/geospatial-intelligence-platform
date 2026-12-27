@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from shapely.geometry import Point, box
 from shapely.strtree import STRtree
 
+from backend.cache import FrameCache, Key
 from backend.core import Access, install
 from backend.snapshot import Snapshot
 from geomind.geospatial.operations import distance_m
@@ -72,6 +73,13 @@ def create_app(
     install(app, access)
     data = Snapshot(bundle or Path(os.getenv("GEOMIND_BUNDLE", str(ROOT / "data/sample/nyc"))))
     app.state.data = data
+
+    def serialize_frame(key: Key) -> tuple[bytes, bool]:
+        value = Frame.model_validate(data.frame(*key))
+        return value.model_dump_json().encode(), value.model is not None
+
+    cache = FrameCache(serialize_frame)
+    app.state.frames = cache
     spatial = STRtree(data.geometries)
     api = APIRouter(prefix="/api/v1")
 
@@ -192,8 +200,13 @@ def create_app(
         return {"contains": inside, "nearest_anchors": nearest[:limit]}
 
     @api.get("/mobility/statistics", response_model=Frame, tags=["Replay"])
-    def frame(index: int = Query(ge=0), horizon: int = Query(60), model: str | None = None) -> dict:
-        return data.frame(index, horizon, model)
+    def frame(
+        request: Request,
+        index: int = Query(ge=0),
+        horizon: int = Query(60),
+        model: str | None = Query(None, max_length=40),
+    ) -> Response:
+        return cache.response(request, (index, horizon, model))
 
     @api.get("/mobility/trend", tags=["Replay"])
     def trend(
@@ -211,13 +224,13 @@ def create_app(
 
     @api.get("/forecast/demand", response_model=Frame, tags=["Forecast"])
     @api.get("/forecast/uncertainty", response_model=Frame, tags=["Forecast"])
-    def forecast(index: int = Query(ge=0), horizon: int = 60, model: str | None = None) -> dict:
-        result = data.frame(index, horizon, model)
-        if result["model"] is None:
-            raise HTTPException(
-                404, "No held-out forecast for this issue. Use the published test period."
-            )
-        return result
+    def forecast(
+        request: Request,
+        index: int = Query(ge=0),
+        horizon: int = 60,
+        model: str | None = Query(None, max_length=40),
+    ) -> Response:
+        return cache.response(request, (index, horizon, model), require_forecast=True)
 
     @api.get("/mobility/flows", tags=["Mobility"])
     def flows(origin: int | None = None, limit: int = Query(50, ge=1, le=500)) -> list[dict]:

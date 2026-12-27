@@ -43,16 +43,20 @@ def measure(url: str, samples: int, workers: int) -> dict:
 
             def query(
                 _: int, method: str = method, path: str = path, body: dict | None = body
-            ) -> tuple[float, bytes]:
+            ) -> tuple[float, bytes, str | None]:
                 start = time.perf_counter_ns()
                 response = client.request(method, path, json=body).raise_for_status()
-                return (time.perf_counter_ns() - start) / 1e6, response.content
+                return (
+                    (time.perf_counter_ns() - start) / 1e6,
+                    response.content,
+                    response.headers.get("X-GeoMind-Cache"),
+                )
 
             values = []
             with ThreadPoolExecutor(max_workers=workers) as pool:
                 warm = list(pool.map(query, range(3 * workers)))
                 outputs = list(pool.map(query, range(samples)))
-            for duration, data in outputs:
+            for duration, data, _ in outputs:
                 if data != warm[0][1]:
                     raise ValueError("The benchmark received inconsistent content")
                 values.append(round(duration, 3))
@@ -63,6 +67,7 @@ def measure(url: str, samples: int, workers: int) -> dict:
                 "median_ms": round(float(np.median(values)), 3),
                 "p95_ms": round(float(np.percentile(values, 95, method="inverted_cdf")), 3),
                 "response_bytes": len(outputs[0][1]),
+                "cache": {k: sum(header == k for _, _, header in outputs) for k in ("HIT", "MISS")},
             }
     return {
         "measured": datetime.now(UTC).isoformat(),
