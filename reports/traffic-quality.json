@@ -1,0 +1,1853 @@
+{
+  "adjacent_pairs": 137,
+  "excluded": {
+    "extreme": 8474,
+    "identical_duplicates": 0,
+    "zero_negative_nonfinite": 446426
+  },
+  "files": {
+    "links.json": "9ffb3aef36d516bc0a0113f72a62c9b2b89ac5c9e6d16b6ed8be28995d372df0",
+    "panel.npz": "2e078fc5b0276a00fbb1eabc0e42257b9456145c768769eddc7c24cb6b54ffb4",
+    "recorders.parquet": "e6b5acddd8d4a9bf2fb1250ab18f99d23186635e86e850f6b7ba028ecff1a0f9"
+  },
+  "geometry": {
+    "escape_variants": 60,
+    "excluded": {
+      "Insufficient coordinate agreement": 4,
+      "Truncated polyline": 2
+    },
+    "links": 123,
+    "repaired_and_valid": 58,
+    "valid_lines": 117
+  },
+  "id": "8fc2c85927dd8995",
+  "isolates": 1,
+  "license": "NYC Open Data public use terms https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+  "model_measurements": 1297718,
+  "model_observed_windows": 437998,
+  "model_windows": 445056,
+  "modeled_links": 76,
+  "partitions": [
+    {
+      "date": "2024-05-01",
+      "exclusions": {
+        "extreme": 152,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8541
+      },
+      "retained": 26731,
+      "rows": 35424,
+      "status_counts": {
+        "-101": 10022,
+        "0": 25402
+      }
+    },
+    {
+      "date": "2024-05-02",
+      "exclusions": {
+        "extreme": 134,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8227
+      },
+      "retained": 27063,
+      "rows": 35424,
+      "status_counts": {
+        "-101": 9607,
+        "0": 25817
+      }
+    },
+    {
+      "date": "2024-05-03",
+      "exclusions": {
+        "extreme": 135,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8185
+      },
+      "retained": 27104,
+      "rows": 35424,
+      "status_counts": {
+        "-101": 9536,
+        "0": 25888
+      }
+    },
+    {
+      "date": "2024-05-04",
+      "exclusions": {
+        "extreme": 76,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8001
+      },
+      "retained": 27224,
+      "rows": 35301,
+      "status_counts": {
+        "-101": 9322,
+        "0": 25979
+      }
+    },
+    {
+      "date": "2024-05-05",
+      "exclusions": {
+        "extreme": 129,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8126
+      },
+      "retained": 27169,
+      "rows": 35424,
+      "status_counts": {
+        "-101": 9557,
+        "0": 25867
+      }
+    },
+    {
+      "date": "2024-05-06",
+      "exclusions": {
+        "extreme": 89,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8472
+      },
+      "retained": 26863,
+      "rows": 35424,
+      "status_counts": {
+        "-101": 9855,
+        "0": 25569
+      }
+    },
+    {
+      "date": "2024-05-07",
+      "exclusions": {
+        "extreme": 113,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8596
+      },
+      "retained": 26709,
+      "rows": 35418,
+      "status_counts": {
+        "-101": 10156,
+        "0": 25262
+      }
+    },
+    {
+      "date": "2024-05-08",
+      "exclusions": {
+        "extreme": 182,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8705
+      },
+      "retained": 26131,
+      "rows": 35018,
+      "status_counts": {
+        "-101": 10430,
+        "0": 24588
+      }
+    },
+    {
+      "date": "2024-05-09",
+      "exclusions": {
+        "extreme": 120,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8489
+      },
+      "retained": 26239,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 10173,
+        "0": 24675
+      }
+    },
+    {
+      "date": "2024-05-10",
+      "exclusions": {
+        "extreme": 155,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8340
+      },
+      "retained": 26353,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 9831,
+        "0": 25017
+      }
+    },
+    {
+      "date": "2024-05-11",
+      "exclusions": {
+        "extreme": 131,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8477
+      },
+      "retained": 26240,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 10148,
+        "0": 24700
+      }
+    },
+    {
+      "date": "2024-05-12",
+      "exclusions": {
+        "extreme": 108,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8416
+      },
+      "retained": 26324,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 10096,
+        "0": 24752
+      }
+    },
+    {
+      "date": "2024-05-13",
+      "exclusions": {
+        "extreme": 127,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8171
+      },
+      "retained": 26550,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 9703,
+        "0": 25145
+      }
+    },
+    {
+      "date": "2024-05-14",
+      "exclusions": {
+        "extreme": 140,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8280
+      },
+      "retained": 26428,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 9838,
+        "0": 25010
+      }
+    },
+    {
+      "date": "2024-05-15",
+      "exclusions": {
+        "extreme": 284,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8500
+      },
+      "retained": 26064,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 10032,
+        "0": 24816
+      }
+    },
+    {
+      "date": "2024-05-16",
+      "exclusions": {
+        "extreme": 131,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8149
+      },
+      "retained": 26568,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 9478,
+        "0": 25370
+      }
+    },
+    {
+      "date": "2024-05-17",
+      "exclusions": {
+        "extreme": 159,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8126
+      },
+      "retained": 26562,
+      "rows": 34847,
+      "status_counts": {
+        "-101": 9514,
+        "0": 25333
+      }
+    },
+    {
+      "date": "2024-05-18",
+      "exclusions": {
+        "extreme": 118,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 7703
+      },
+      "retained": 27027,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 9197,
+        "0": 25651
+      }
+    },
+    {
+      "date": "2024-05-19",
+      "exclusions": {
+        "extreme": 109,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 7974
+      },
+      "retained": 26622,
+      "rows": 34705,
+      "status_counts": {
+        "-101": 9678,
+        "0": 25027
+      }
+    },
+    {
+      "date": "2024-05-20",
+      "exclusions": {
+        "extreme": 133,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8253
+      },
+      "retained": 26458,
+      "rows": 34844,
+      "status_counts": {
+        "-101": 9642,
+        "0": 25202
+      }
+    },
+    {
+      "date": "2024-05-21",
+      "exclusions": {
+        "extreme": 247,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8479
+      },
+      "retained": 26122,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 10161,
+        "0": 24687
+      }
+    },
+    {
+      "date": "2024-05-22",
+      "exclusions": {
+        "extreme": 166,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8577
+      },
+      "retained": 25583,
+      "rows": 34326,
+      "status_counts": {
+        "-101": 10150,
+        "0": 24176
+      }
+    },
+    {
+      "date": "2024-05-23",
+      "exclusions": {
+        "extreme": 179,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8179
+      },
+      "retained": 26343,
+      "rows": 34701,
+      "status_counts": {
+        "-101": 9415,
+        "0": 25286
+      }
+    },
+    {
+      "date": "2024-05-24",
+      "exclusions": {
+        "extreme": 173,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 7853
+      },
+      "retained": 26459,
+      "rows": 34485,
+      "status_counts": {
+        "-101": 9020,
+        "0": 25465
+      }
+    },
+    {
+      "date": "2024-05-25",
+      "exclusions": {
+        "extreme": 107,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8201
+      },
+      "retained": 26540,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 9451,
+        "0": 25397
+      }
+    },
+    {
+      "date": "2024-05-26",
+      "exclusions": {
+        "extreme": 103,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 8179
+      },
+      "retained": 26441,
+      "rows": 34723,
+      "status_counts": {
+        "-101": 9637,
+        "0": 25086
+      }
+    },
+    {
+      "date": "2024-05-27",
+      "exclusions": {
+        "extreme": 89,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 7977
+      },
+      "retained": 26540,
+      "rows": 34606,
+      "status_counts": {
+        "-101": 9682,
+        "0": 24924
+      }
+    },
+    {
+      "date": "2024-05-28",
+      "exclusions": {
+        "extreme": 113,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 7318
+      },
+      "retained": 27296,
+      "rows": 34727,
+      "status_counts": {
+        "-101": 8744,
+        "0": 25983
+      }
+    },
+    {
+      "date": "2024-05-29",
+      "exclusions": {
+        "extreme": 102,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6613
+      },
+      "retained": 28133,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 8033,
+        "0": 26815
+      }
+    },
+    {
+      "date": "2024-05-30",
+      "exclusions": {
+        "extreme": 95,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6516
+      },
+      "retained": 28077,
+      "rows": 34688,
+      "status_counts": {
+        "-101": 7684,
+        "0": 27004
+      }
+    },
+    {
+      "date": "2024-05-31",
+      "exclusions": {
+        "extreme": 99,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6508
+      },
+      "retained": 28116,
+      "rows": 34723,
+      "status_counts": {
+        "-101": 7681,
+        "0": 27042
+      }
+    },
+    {
+      "date": "2024-06-01",
+      "exclusions": {
+        "extreme": 111,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6603
+      },
+      "retained": 28013,
+      "rows": 34727,
+      "status_counts": {
+        "-101": 8282,
+        "0": 26445
+      }
+    },
+    {
+      "date": "2024-06-02",
+      "exclusions": {
+        "extreme": 102,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6185
+      },
+      "retained": 28541,
+      "rows": 34828,
+      "status_counts": {
+        "-101": 7742,
+        "0": 27086
+      }
+    },
+    {
+      "date": "2024-06-03",
+      "exclusions": {
+        "extreme": 82,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 5994
+      },
+      "retained": 28150,
+      "rows": 34226,
+      "status_counts": {
+        "-101": 7152,
+        "0": 27074
+      }
+    },
+    {
+      "date": "2024-06-04",
+      "exclusions": {
+        "extreme": 210,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6838
+      },
+      "retained": 27800,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 8239,
+        "0": 26609
+      }
+    },
+    {
+      "date": "2024-06-05",
+      "exclusions": {
+        "extreme": 157,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6745
+      },
+      "retained": 27462,
+      "rows": 34364,
+      "status_counts": {
+        "-101": 8194,
+        "0": 26170
+      }
+    },
+    {
+      "date": "2024-06-06",
+      "exclusions": {
+        "extreme": 204,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6888
+      },
+      "retained": 27756,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 8215,
+        "0": 26633
+      }
+    },
+    {
+      "date": "2024-06-07",
+      "exclusions": {
+        "extreme": 180,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6473
+      },
+      "retained": 27953,
+      "rows": 34606,
+      "status_counts": {
+        "-101": 7530,
+        "0": 27076
+      }
+    },
+    {
+      "date": "2024-06-08",
+      "exclusions": {
+        "extreme": 159,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6199
+      },
+      "retained": 28485,
+      "rows": 34843,
+      "status_counts": {
+        "-101": 7655,
+        "0": 27188
+      }
+    },
+    {
+      "date": "2024-06-09",
+      "exclusions": {
+        "extreme": 136,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6198
+      },
+      "retained": 28272,
+      "rows": 34606,
+      "status_counts": {
+        "-101": 7781,
+        "0": 26825
+      }
+    },
+    {
+      "date": "2024-06-10",
+      "exclusions": {
+        "extreme": 125,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6343
+      },
+      "retained": 28379,
+      "rows": 34847,
+      "status_counts": {
+        "-101": 7743,
+        "0": 27104
+      }
+    },
+    {
+      "date": "2024-06-11",
+      "exclusions": {
+        "extreme": 167,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6519
+      },
+      "retained": 28041,
+      "rows": 34727,
+      "status_counts": {
+        "-101": 8006,
+        "0": 26721
+      }
+    },
+    {
+      "date": "2024-06-12",
+      "exclusions": {
+        "extreme": 145,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6402
+      },
+      "retained": 27696,
+      "rows": 34243,
+      "status_counts": {
+        "-101": 7644,
+        "0": 26599
+      }
+    },
+    {
+      "date": "2024-06-13",
+      "exclusions": {
+        "extreme": 188,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6605
+      },
+      "retained": 28055,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 7856,
+        "0": 26992
+      }
+    },
+    {
+      "date": "2024-06-14",
+      "exclusions": {
+        "extreme": 130,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6596
+      },
+      "retained": 28122,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 7762,
+        "0": 27086
+      }
+    },
+    {
+      "date": "2024-06-15",
+      "exclusions": {
+        "extreme": 207,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6420
+      },
+      "retained": 28221,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 8004,
+        "0": 26844
+      }
+    },
+    {
+      "date": "2024-06-16",
+      "exclusions": {
+        "extreme": 90,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6618
+      },
+      "retained": 28140,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 7957,
+        "0": 26891
+      }
+    },
+    {
+      "date": "2024-06-17",
+      "exclusions": {
+        "extreme": 72,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6461
+      },
+      "retained": 28194,
+      "rows": 34727,
+      "status_counts": {
+        "-101": 7647,
+        "0": 27080
+      }
+    },
+    {
+      "date": "2024-06-18",
+      "exclusions": {
+        "extreme": 92,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6905
+      },
+      "retained": 27851,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 8332,
+        "0": 26516
+      }
+    },
+    {
+      "date": "2024-06-19",
+      "exclusions": {
+        "extreme": 127,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6643
+      },
+      "retained": 27910,
+      "rows": 34680,
+      "status_counts": {
+        "-101": 8163,
+        "0": 26517
+      }
+    },
+    {
+      "date": "2024-06-20",
+      "exclusions": {
+        "extreme": 251,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6733
+      },
+      "retained": 27743,
+      "rows": 34727,
+      "status_counts": {
+        "-101": 8323,
+        "0": 26404
+      }
+    },
+    {
+      "date": "2024-06-21",
+      "exclusions": {
+        "extreme": 150,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6611
+      },
+      "retained": 28087,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 7930,
+        "0": 26918
+      }
+    },
+    {
+      "date": "2024-06-22",
+      "exclusions": {
+        "extreme": 66,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6358
+      },
+      "retained": 28303,
+      "rows": 34727,
+      "status_counts": {
+        "-101": 7958,
+        "0": 26769
+      }
+    },
+    {
+      "date": "2024-06-23",
+      "exclusions": {
+        "extreme": 79,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6566
+      },
+      "retained": 28203,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 8144,
+        "0": 26704
+      }
+    },
+    {
+      "date": "2024-06-24",
+      "exclusions": {
+        "extreme": 106,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6596
+      },
+      "retained": 27898,
+      "rows": 34600,
+      "status_counts": {
+        "-101": 7962,
+        "0": 26638
+      }
+    },
+    {
+      "date": "2024-06-25",
+      "exclusions": {
+        "extreme": 119,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6623
+      },
+      "retained": 28106,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 8092,
+        "0": 26756
+      }
+    },
+    {
+      "date": "2024-06-26",
+      "exclusions": {
+        "extreme": 279,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6631
+      },
+      "retained": 27922,
+      "rows": 34832,
+      "status_counts": {
+        "-101": 8193,
+        "0": 26639
+      }
+    },
+    {
+      "date": "2024-06-27",
+      "exclusions": {
+        "extreme": 165,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6540
+      },
+      "retained": 27896,
+      "rows": 34601,
+      "status_counts": {
+        "-101": 7730,
+        "0": 26871
+      }
+    },
+    {
+      "date": "2024-06-28",
+      "exclusions": {
+        "extreme": 186,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6552
+      },
+      "retained": 27281,
+      "rows": 34019,
+      "status_counts": {
+        "-101": 7986,
+        "0": 26033
+      }
+    },
+    {
+      "date": "2024-06-29",
+      "exclusions": {
+        "extreme": 122,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6677
+      },
+      "retained": 28049,
+      "rows": 34848,
+      "status_counts": {
+        "-101": 8290,
+        "0": 26558
+      }
+    },
+    {
+      "date": "2024-06-30",
+      "exclusions": {
+        "extreme": 69,
+        "identical_duplicates": 0,
+        "zero_negative_nonfinite": 6773
+      },
+      "retained": 28005,
+      "rows": 34847,
+      "status_counts": {
+        "-101": 8315,
+        "0": 26532
+      }
+    }
+  ],
+  "provider": "City of New York Department of Transportation",
+  "quality": [
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.76353,
+      "implied_metres": 2449.42,
+      "link_id": 4329472,
+      "train_coverage": 0.78931
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": 0.79537,
+      "implied_metres": 2451.31,
+      "link_id": 4329473,
+      "train_coverage": 0.53999
+    },
+    {
+      "decision": "inconsistent_distance",
+      "geometry_to_implied": 6.33274,
+      "implied_metres": 644.32,
+      "link_id": 4329499,
+      "train_coverage": 0.97177
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.88054,
+      "implied_metres": 2220.33,
+      "link_id": 4329507,
+      "train_coverage": 0.96909
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": 0.79514,
+      "implied_metres": 2456.31,
+      "link_id": 4329508,
+      "train_coverage": 0.36559
+    },
+    {
+      "decision": "missing_or_invalid_geometry",
+      "geometry_to_implied": null,
+      "implied_metres": 4874.7,
+      "link_id": 4362244,
+      "train_coverage": 0.93078
+    },
+    {
+      "decision": "inconsistent_distance",
+      "geometry_to_implied": 2.6549,
+      "implied_metres": 1749.37,
+      "link_id": 4362249,
+      "train_coverage": 0.99194
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.73522,
+      "implied_metres": 7362.59,
+      "link_id": 4362250,
+      "train_coverage": 0.86089
+    },
+    {
+      "decision": "inconsistent_distance",
+      "geometry_to_implied": 0.48812,
+      "implied_metres": 4274.74,
+      "link_id": 4362251,
+      "train_coverage": 0.9953
+    },
+    {
+      "decision": "inconsistent_distance",
+      "geometry_to_implied": 1.37802,
+      "implied_metres": 1191.5,
+      "link_id": 4362314,
+      "train_coverage": 0.99933
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.05524,
+      "implied_metres": 2221.97,
+      "link_id": 4362342,
+      "train_coverage": 0.99664
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.08596,
+      "implied_metres": 1054.0,
+      "link_id": 4456450,
+      "train_coverage": 0.99899
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.08444,
+      "implied_metres": 1068.85,
+      "link_id": 4456452,
+      "train_coverage": 0.9916
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.22538,
+      "implied_metres": 3617.73,
+      "link_id": 4456476,
+      "train_coverage": 0.99933
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.26259,
+      "implied_metres": 3103.79,
+      "link_id": 4456477,
+      "train_coverage": 0.99899
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.26114,
+      "implied_metres": 3103.79,
+      "link_id": 4456478,
+      "train_coverage": 0.99933
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.89399,
+      "implied_metres": 1245.65,
+      "link_id": 4456479,
+      "train_coverage": 0.94825
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.25204,
+      "implied_metres": 3339.35,
+      "link_id": 4456481,
+      "train_coverage": 0.99933
+    },
+    {
+      "decision": "inconsistent_distance",
+      "geometry_to_implied": 1.45313,
+      "implied_metres": 974.86,
+      "link_id": 4456483,
+      "train_coverage": 0.91667
+    },
+    {
+      "decision": "missing_or_invalid_geometry",
+      "geometry_to_implied": null,
+      "implied_metres": 2518.78,
+      "link_id": 4456494,
+      "train_coverage": 0.9002
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.97077,
+      "implied_metres": 1934.96,
+      "link_id": 4456496,
+      "train_coverage": 0.99731
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.96918,
+      "implied_metres": 1935.87,
+      "link_id": 4456497,
+      "train_coverage": 0.99731
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.90866,
+      "implied_metres": 1265.92,
+      "link_id": 4456498,
+      "train_coverage": 0.99429
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.21784,
+      "implied_metres": 2859.25,
+      "link_id": 4456500,
+      "train_coverage": 0.99933
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.9699,
+      "implied_metres": 3159.38,
+      "link_id": 4456501,
+      "train_coverage": 0.89751
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.99862,
+      "implied_metres": 3162.16,
+      "link_id": 4456502,
+      "train_coverage": 0.93179
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.91358,
+      "implied_metres": 2932.76,
+      "link_id": 4456505,
+      "train_coverage": 0.96539
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.90893,
+      "implied_metres": 2927.84,
+      "link_id": 4456506,
+      "train_coverage": 0.9953
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.78758,
+      "implied_metres": 2441.01,
+      "link_id": 4456510,
+      "train_coverage": 0.97648
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.73284,
+      "implied_metres": 2443.77,
+      "link_id": 4456511,
+      "train_coverage": 0.98353
+    },
+    {
+      "decision": "missing_or_invalid_geometry",
+      "geometry_to_implied": null,
+      "implied_metres": 3624.38,
+      "link_id": 4575278,
+      "train_coverage": 0.00034
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.03647,
+      "implied_metres": 2468.86,
+      "link_id": 4616192,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.00735,
+      "implied_metres": 2947.44,
+      "link_id": 4616193,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.04985,
+      "implied_metres": 708.29,
+      "link_id": 4616194,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.97007,
+      "implied_metres": 1747.71,
+      "link_id": 4616195,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4616196,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.99487,
+      "implied_metres": 1187.49,
+      "link_id": 4616197,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.03953,
+      "implied_metres": 2707.47,
+      "link_id": 4616198,
+      "train_coverage": 0.99966
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.01773,
+      "implied_metres": 3107.21,
+      "link_id": 4616199,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": 1.14181,
+      "implied_metres": 1266.33,
+      "link_id": 4616200,
+      "train_coverage": 0.10921
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": 1.00872,
+      "implied_metres": 3509.5,
+      "link_id": 4616201,
+      "train_coverage": 0.10921
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": 0.99307,
+      "implied_metres": 2303.78,
+      "link_id": 4616202,
+      "train_coverage": 0.10921
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4616203,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.98438,
+      "implied_metres": 2628.14,
+      "link_id": 4616206,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.18684,
+      "implied_metres": 628.23,
+      "link_id": 4616208,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.97609,
+      "implied_metres": 1747.17,
+      "link_id": 4616209,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.98007,
+      "implied_metres": 2385.34,
+      "link_id": 4616210,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.929,
+      "implied_metres": 1266.2,
+      "link_id": 4616211,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": 0.99875,
+      "implied_metres": 1427.98,
+      "link_id": 4616212,
+      "train_coverage": 0.10921
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": 1.02168,
+      "implied_metres": 3509.71,
+      "link_id": 4616213,
+      "train_coverage": 0.10921
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": 1.03425,
+      "implied_metres": 2224.42,
+      "link_id": 4616214,
+      "train_coverage": 0.10921
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4616215,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4616216,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4616217,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.10758,
+      "implied_metres": 1908.84,
+      "link_id": 4616220,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.0754,
+      "implied_metres": 1766.32,
+      "link_id": 4616223,
+      "train_coverage": 0.99899
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.28556,
+      "implied_metres": 3103.79,
+      "link_id": 4616225,
+      "train_coverage": 0.99899
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.09403,
+      "implied_metres": 1910.74,
+      "link_id": 4616226,
+      "train_coverage": 0.99866
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.01308,
+      "implied_metres": 3635.66,
+      "link_id": 4616228,
+      "train_coverage": 0.94657
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.0398,
+      "implied_metres": 1817.84,
+      "link_id": 4616229,
+      "train_coverage": 0.98656
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": 0.98742,
+      "implied_metres": 3177.16,
+      "link_id": 4616232,
+      "train_coverage": 0.24899
+    },
+    {
+      "decision": "missing_or_invalid_geometry",
+      "geometry_to_implied": null,
+      "implied_metres": 3187.1,
+      "link_id": 4616235,
+      "train_coverage": 0.24899
+    },
+    {
+      "decision": "inconsistent_distance",
+      "geometry_to_implied": 0.47865,
+      "implied_metres": 2464.87,
+      "link_id": 4616239,
+      "train_coverage": 0.99966
+    },
+    {
+      "decision": "inconsistent_distance",
+      "geometry_to_implied": 1.70378,
+      "implied_metres": 2385.34,
+      "link_id": 4616241,
+      "train_coverage": 0.99866
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.00432,
+      "implied_metres": 2069.96,
+      "link_id": 4616246,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.8328,
+      "implied_metres": 3334.43,
+      "link_id": 4616247,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.88708,
+      "implied_metres": 1987.08,
+      "link_id": 4616250,
+      "train_coverage": 0.99563
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.34691,
+      "implied_metres": 2464.23,
+      "link_id": 4616252,
+      "train_coverage": 0.99899
+    },
+    {
+      "decision": "missing_or_invalid_geometry",
+      "geometry_to_implied": null,
+      "implied_metres": 1124.43,
+      "link_id": 4616253,
+      "train_coverage": 0.99966
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4616255,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.01542,
+      "implied_metres": 6674.59,
+      "link_id": 4616257,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.82152,
+      "implied_metres": 3963.99,
+      "link_id": 4616259,
+      "train_coverage": 0.99933
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.05219,
+      "implied_metres": 1977.39,
+      "link_id": 4616260,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.83602,
+      "implied_metres": 3332.68,
+      "link_id": 4616261,
+      "train_coverage": 0.99966
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4616266,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.25233,
+      "implied_metres": 1119.67,
+      "link_id": 4616267,
+      "train_coverage": 0.98017
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.99666,
+      "implied_metres": 6817.99,
+      "link_id": 4616271,
+      "train_coverage": 0.98353
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.09784,
+      "implied_metres": 3049.81,
+      "link_id": 4616272,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.00884,
+      "implied_metres": 4790.18,
+      "link_id": 4616276,
+      "train_coverage": 0.9711
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": 7.88019,
+      "implied_metres": 519.9,
+      "link_id": 4616282,
+      "train_coverage": 0.56922
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.77768,
+      "implied_metres": 3703.44,
+      "link_id": 4616297,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.8175,
+      "implied_metres": 3966.01,
+      "link_id": 4616298,
+      "train_coverage": 0.99832
+    },
+    {
+      "decision": "inconsistent_distance",
+      "geometry_to_implied": 1.69913,
+      "implied_metres": 2385.34,
+      "link_id": 4616299,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "inconsistent_distance",
+      "geometry_to_implied": 0.49152,
+      "implied_metres": 2374.86,
+      "link_id": 4616300,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.91169,
+      "implied_metres": 1266.33,
+      "link_id": 4616305,
+      "train_coverage": 0.92944
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.02414,
+      "implied_metres": 1901.11,
+      "link_id": 4616309,
+      "train_coverage": 0.99563
+    },
+    {
+      "decision": "missing_or_invalid_geometry",
+      "geometry_to_implied": null,
+      "implied_metres": 1901.85,
+      "link_id": 4616310,
+      "train_coverage": 0.99664
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.1926,
+      "implied_metres": 2859.97,
+      "link_id": 4616312,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "missing_or_invalid_geometry",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4616318,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.06263,
+      "implied_metres": 5164.06,
+      "link_id": 4616320,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4616323,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4616324,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4616325,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.99403,
+      "implied_metres": 4532.45,
+      "link_id": 4616328,
+      "train_coverage": 0.97816
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.05392,
+      "implied_metres": 3039.4,
+      "link_id": 4616329,
+      "train_coverage": 0.98454
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.00918,
+      "implied_metres": 3049.81,
+      "link_id": 4616332,
+      "train_coverage": 0.94052
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.98973,
+      "implied_metres": 4548.72,
+      "link_id": 4616333,
+      "train_coverage": 0.95329
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4616337,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4616338,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "missing_or_invalid_geometry",
+      "geometry_to_implied": null,
+      "implied_metres": 3181.78,
+      "link_id": 4616339,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "inconsistent_distance",
+      "geometry_to_implied": 0.6812,
+      "implied_metres": 4149.87,
+      "link_id": 4616340,
+      "train_coverage": 0.79234
+    },
+    {
+      "decision": "inconsistent_distance",
+      "geometry_to_implied": 0.27231,
+      "implied_metres": 1170.74,
+      "link_id": 4616341,
+      "train_coverage": 0.99597
+    },
+    {
+      "decision": "inconsistent_distance",
+      "geometry_to_implied": 0.28096,
+      "implied_metres": 1146.44,
+      "link_id": 4616342,
+      "train_coverage": 0.96942
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4616346,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.9215,
+      "implied_metres": 4894.82,
+      "link_id": 4616350,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.26631,
+      "implied_metres": 4892.78,
+      "link_id": 4616351,
+      "train_coverage": 1.0
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.01469,
+      "implied_metres": 3379.34,
+      "link_id": 4616352,
+      "train_coverage": 0.98152
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.9429,
+      "implied_metres": 3478.95,
+      "link_id": 4616353,
+      "train_coverage": 0.98253
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.01138,
+      "implied_metres": 4099.75,
+      "link_id": 4616354,
+      "train_coverage": 0.97581
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.01192,
+      "implied_metres": 4099.75,
+      "link_id": 4616355,
+      "train_coverage": 0.95632
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.21695,
+      "implied_metres": 1673.77,
+      "link_id": 4616356,
+      "train_coverage": 0.9795
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.01285,
+      "implied_metres": 5310.08,
+      "link_id": 4616357,
+      "train_coverage": 0.95733
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.06495,
+      "implied_metres": 2216.45,
+      "link_id": 4616364,
+      "train_coverage": 0.99966
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.92524,
+      "implied_metres": 2980.42,
+      "link_id": 4620298,
+      "train_coverage": 0.958
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.74727,
+      "implied_metres": 3697.06,
+      "link_id": 4620310,
+      "train_coverage": 0.99664
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.81106,
+      "implied_metres": 1929.19,
+      "link_id": 4620314,
+      "train_coverage": 0.99798
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": 0.76475,
+      "implied_metres": 3629.83,
+      "link_id": 4620315,
+      "train_coverage": 0.4664
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.9491,
+      "implied_metres": 1978.5,
+      "link_id": 4620330,
+      "train_coverage": 0.99899
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 0.95603,
+      "implied_metres": 1899.63,
+      "link_id": 4620331,
+      "train_coverage": 0.99731
+    },
+    {
+      "decision": "accepted",
+      "geometry_to_implied": 1.01978,
+      "implied_metres": 1899.63,
+      "link_id": 4620332,
+      "train_coverage": 0.99899
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4620343,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4763649,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4763652,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4763655,
+      "train_coverage": 0.0
+    },
+    {
+      "decision": "sparse",
+      "geometry_to_implied": null,
+      "implied_metres": null,
+      "link_id": 4763657,
+      "train_coverage": 0.0
+    }
+  ],
+  "reports": 2123513,
+  "retained": 1668613,
+  "sources": [
+    "18e3827282d3b5afb3b27929cbc02050909e1e3f009b6daf5089368921d8fd16",
+    "40cc828314328a6904c23a7560c758021350afa573ca9e56220761d048270b55",
+    "c388220890e86a3364ea3763fbe87a85c3885fd4c186f5a0200e8eed90eaee35",
+    "f8e346b09e524c18b4df018fcab58be97c8cdb66fe52ac5a5120303b809485e2",
+    "ea82f1e9d13406444b62fa884a4aa325d04ec503538412037cb70f6965b460ed",
+    "b38f87456c797e032ed68d0b1ee396f05dab798ff33fe1e36a36bc7357667159",
+    "d46591dae7a6a004b88f1973ec098632cd924d9acc98a9a2462d176c750e70c2",
+    "3634a68277c0769237525711893bc461c33d7bf58c9e31adf2f4d10b81a7b5ef",
+    "1e939ae80d937b8ffd1c516e86d454e2ffc5b032e29e3ea0fa05bd38a3cdaad1",
+    "fe5967d98a9d099a8869daf617093d6fe9a9b9dbf826f5baa54bf51e0b18d240",
+    "52bf812906263b8a9872af43801f8831ebb31052277c423bc53cd8da729be48b",
+    "a1ecdba88ff42d8849a1f07eb46e64f7a4f13ac1a63016951dab288f886da250",
+    "7529b58b05028d2251d76fd1703d0b3d7a399c2eea1be352231c5c1322cce9bc",
+    "91de219f2ec45a8e76243f643a52c3e1333bcc84c85b9c874a0497d790eef9d9",
+    "76181e6433c033c9a3a836e3be28e2746339ee9f6f80ef710ce5e37941312e71",
+    "f57e80659dd931d82863c246436be0209c097205f50bfdf06c2f4e0c847483c2",
+    "ce38e439add16662c1afd526829355d7f5db31fee86590f2c27393d7f026bb07",
+    "a44c81040b31dc3b98c686f34ae25bf782db82a3440933b9f62a802b6763c8d9",
+    "be6a6cde45ba4cf02db591e37021b8eec0e09b3ccdc254c22362dcd8c49aec58",
+    "39939e6b3dd8090c0e13b47f9f58e3e1cfa3897241a9016555002a6df048f3ee",
+    "e9a0e703de52319c9ae107481180a716e3b190f10fb541f756716a34395c81e6",
+    "9b45aa1fec8d1cfc3c28e5ab99bcc1ae9f3e8571adea7a50478aebf5fc35e904",
+    "d61df5c724d938cec6d1d94c996760016dd0fbcce0d463e715f52498398ca8b7",
+    "1953bfdd32b784b29d226aa7b98240f3a2a2d4563e80103f43a9455486c98e43",
+    "07b73a90c270c7bde84b6044f8a276cc0803fde942d4ce852306c2ddebb00473",
+    "79d61e826e539ea5684d6d5d338c3a2cf0496a2150a5a3da14be21671feb74f6",
+    "8984e16342cecae218210dacf6e9ef7e85e49fe18c8a84c0bb273d090758e39d",
+    "b0bb809240d9deb345fa4cb347bd87ae8011c769a0c766cb3999c834b6aabc14",
+    "43036dc16b58b5516ffab6c9bbbed178b5933473136973f3ac1d825acce95e54",
+    "073cc6bed2619e3df07d384269814bdeaedaca9b6a71c36f20f4fd0a792b33df",
+    "3e20ea306fd7280c0bcafc50199a7a4a76c3c01da382f014a652d02c850752cc",
+    "4a95c6b1d637621ff3eb85c1063135ccd9973caba37baa01d3b45607fb0c15ba",
+    "a9de97b643742bdfa568bc4695ef21553cfee784b276a4a0ff1d428ece4b24ae",
+    "0c53f9ec128c1a36ca929dd2f00f04a6079a4cc2962bbb31080853b3b8c7685a",
+    "1d465b5a2a082838abcfa26762f4898f26c1a5d85adaf1b2df3332f1821cb6fe",
+    "b8069999c351f0e3cb59bc38735fdc4338cd59aa0c67d719ccbce7fd43e70c3f",
+    "bed04357b9a5360b6918290c43d3a18981ad4a9d6af99ba91277d74dcb26b333",
+    "12177758f225ce0989277e97639c31f334809717a00609effcd97e5ecc092a71",
+    "aa0b2538f837c09694ddc0a6b5b98c4a49a20e561ef554028003863f3d9e0e79",
+    "66151a1219202454a1a95cc891a81ddd2f97cac9d4c1f59641fb9ab6a83c17ff",
+    "898f97e3ee4a32a41ca96051235c039842a1d5b1b3128eac7261d1b8ce9f559a",
+    "713fa899bfe4cd28f4d622fdb6237c49225c84d720bbe77a6a93abd616b031a0",
+    "3182795b63cac80597ca9916d7f9fe43885d507670f143f0326d1fce1b22cb3c",
+    "35730dd4aa56580f320d9bdb6c7128313727508a2425f675a466d208605b9349",
+    "8e721a9f1183da62dde8eeed302be0248218e7778c72a8706972eed496d1c8c4",
+    "047dbc8c0eb22ec3d829649ebf5e8da1ef674d640c9d7685355ab1ac177d716b",
+    "e4e9497aa2cf2e0c593b58cec63f6891171027e2edc345b466fe79c341f8eff2",
+    "26cf0f49c5f489a562b0330a1b86a9fa849e122a1418d8b4952d7a2c9d34c28e",
+    "8aacaa30e03b3919ed77ac475e034ab2ba3fbb971bf6294845a20a242883c367",
+    "c12c2690c202d8086c2628793a715adac07d4cb99984fc59e28df29ad9a875f2",
+    "fc40afd7d934a7fd1820beaa5ecf2f1c6f3fa4ca463abf076d9793dfea7191b9",
+    "9ae63b8ee8d66c09ac6a90850a789f9274662ce3ef38b88d83a5b2ad432ca2b8",
+    "2a162cb783fee16af805fec9dda8ee891dd613588b2687446e8e6e823045f55c",
+    "85a218d0d7c40ae96e145605d968508605c1cb0ac7eb9ff6b9d2f01678150075",
+    "6a2806072aa9cb904fd6ced07ee939bad33b5019005b1b14ae1308a5d9e78ffd",
+    "e79ee6184f469cfe9a26bb20c41f9d06bff56e53286d9647df1cedddf28b1282",
+    "32f06cad8be26d7065163f7759992d21f00fc349421d13a162a5b21320d11f87",
+    "33c47a094844d309e69d830f271bfe51caefbedee3ddbb5f102f82004fcd4b6b",
+    "fd8289a2ee23ca8409eaa27f118f5da47a3cfeb86b9539769c3e035a540667f2",
+    "40c41e0f5559d012584a6317f589eaa7cccb19579474ada1e47c8cda0fcfedba",
+    "a95d50287d0c2bb747371e4213cdf213e02a8e7773c1f6ab7f576f15726e3ee3",
+    "6e317213aa7c2446bb99c6cdb94c057eea5ad8ccee30a4c07e2947e0b6300856",
+    "0b5a651453ce796085914346051ca69f72bef46ef20f39545f54753703ad8472",
+    "72adb5b003c2bbcdb857f9252db08dffd71862af1384939907357530f13bf507",
+    "e7d56d9cca0320306ad1bbf6a2e333969be1c52bb795eca3483d24b1b06e10ae",
+    "0d50c78f4fb5e88136dfde3f657d69da86523ce8650bf773c4f19f960d6db736",
+    "5a31a29bee355fa758a2cf84aa8177db89d3d77a1bee0ddd2d061ea28dff3d32",
+    "9e82ef0fc64a1bba45a58fb3e0d4d780134b877ceca65caa1eea3e7c44ad2189"
+  ],
+  "start": "2024-05-01T00:00:00-04:00",
+  "study": "May\u2013June 2024 link speeds, January\u2013June recorder counts",
+  "test_from": 4320,
+  "train_until": 2976,
+  "volume": {
+    "crs": "WKT assumed EPSG:2263 US survey feet, transformed to EPSG:4326 and range checked",
+    "duplicates": 0,
+    "excluded": {
+      "timestamp": 16
+    },
+    "first": "2024-01-06T00:00:00-05:00",
+    "last": "2024-06-24T23:45:00-04:00",
+    "retained": 69267,
+    "rows": 69283,
+    "sample": "Request-specific 15-minute recorder counts. Unsampled intervals are missing.",
+    "segments": 75
+  }
+}

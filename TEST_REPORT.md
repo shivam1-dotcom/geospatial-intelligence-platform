@@ -19,3 +19,5 @@ The road unit suite uses an explicit NetworkX graph whose vertices encode incomi
 The production export passed all seven Playwright cases with a single Chrome worker. The street cases exercised delay requests, matched network IDs in exported JSON, three nearby candidates, a catchment, feasible and infeasible tours and phone point selection with panel hide/show. Commands and data assumptions appear in [routing](docs/ROUTING.md).
 
 Eleven replay, scenario and report tests passed with the two research challengers. The suite checks archived counts and MAEs for all eight models at every horizon, valid issue tails, distinct run identity and the training revision of each XGBoost member. The separate booster publication step checked 2,271,268 outputs and the TreeSHAP sum on 6,144 sampled rows. [Verification manifest](data/sample/nyc/xgboost.json).
+
+- DOT quality checks cover polyline decoding, corroborated escape repair, coordinate mismatch, proximity weights, out-of-period perturbation, time bins, conflicting observations, duplicate handling, valid zeros and the spring clock gap. All five tests in `tests/test_dot.py` passed.

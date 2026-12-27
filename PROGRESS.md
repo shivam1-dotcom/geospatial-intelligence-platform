@@ -138,3 +138,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 
 - Inspected the official catalog, field dictionaries, actual response headers, licensing and historical timestamp coverage. Verified a daily CSV fallback after a two-month grouped geometry request timed out. Reconciled 61 partitions to 2,123,513 provider-reported link observations and fetched 69,283 independent sampled volume counts. Added a frozen topology export and ran the cached workflow again.
 - Six open-data and ingestion tests passed, covering shape, type and column errors, truncated downloads, duplicate cache paths, content decoding and independent totals.
+
+- Decoded the frozen road topology. Reconciled two escape serializations against the plain coordinate lists. Kept 76 links on May-only eligibility and 69,267 separate recorder observations. Ran five cleaning and geometry tests, lint and type checks. [Full audit](reports/traffic-quality.json).

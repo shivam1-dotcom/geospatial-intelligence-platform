@@ -132,6 +132,17 @@ def traffic_command(refresh: bool = False) -> None:
     emit(download(Settings(), refresh))
 
 
+@data_app.command("process-traffic")
+def process_traffic_command(output: Path = Path("reports/traffic-quality.json")) -> None:
+    """Clean NYC DOT records, align sensor windows and audit observed coverage."""
+    from geomind.io import write_json
+    from geomind.traffic.prepare import process
+
+    result = process(Settings())
+    write_json(output, result)
+    emit({k: v for k, v in result.items() if k not in {"partitions", "quality", "sources"}})
+
+
 @data_app.command("weather")
 def weather_command(refresh: bool = False) -> None:
     """Acquire non-commercial historical IFS estimates from Open-Meteo for the NYC study."""
