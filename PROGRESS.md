@@ -50,3 +50,8 @@
 
 - Completed full run 4a655819fdc76909 in 136.391 seconds on CPU. All 18 combinations of six estimators and three horizons are included. Added an online booster command, immutable prediction arrays, model metrics, per-zone bounds, calibrated interval coverage and a test of online/offline agreement.
 - Seven replay and API checks passed. The [model card](MODEL_CARD.md) describes a significant airport coverage gap at 60 minutes and sparse-zone limitations.
+
+## Phase 9 • Constrained positioning
+
+- Implemented a separable pickup shortfall objective as integer network flow and a mixed-integer budget alternative. Rejected invalid requests and infeasible coverage, price and travel combinations.
+- Four optimizer tests passed including 30 seeded random cases, explicit cost, no movement and coverage checks. Every accepted matrix conserves the original car count at each origin.
