@@ -115,3 +115,11 @@ Eight lifecycle gate and ledger tests passed. They include changing every test-p
 - The combined API and model operations run passed 19 checks in the base environment, with two optional integration skips. The MLflow integration and Evidently distribution check passed separately in the isolated tracking runtime. An expanded seven-check run there included three API scenarios, the real distribution comparison, synthetic level and mix changes, short-period behavior and a geography reconciliation. All passed. Both full-data monitor runs agreed on all original data and metrics after adding geography. All 5 × 263 zone summaries reconciled to their pooled metrics.
 
 - Production TypeScript build and two `frontend/e2e/lifecycle.spec.ts` browser scenarios passed twice. They covered native scoring for two registry versions, time stepping, exports, activation history, mobile window selection, zone drill-down, bias and insufficient-date behavior. Screenshots confirmed that selecting JFK moves the map to the airport.
+
+### Analytical worker integration
+
+Ran `python -m pytest -q tests/test_jobs_api.py tests/test_job_queue.py` with the services extra, `GEOMIND_TEST_REDIS`, `GEOMIND_TEST_S3`, `GEOMIND_TEST_BUCKET` and local AWS credentials. **12 passed** in 59.54 seconds with Python 3.13.4, Redis 8.12.2 and SeaweedFS 4.59 over loopback. Without these services the Redis and bucket tests skip explicitly. Use an isolated disposable test namespace and bucket.
+
+- Simultaneous submissions and claims converged on one ID and one current lease for each queue implementation. Recovery, cancellation, timed retries, operator permission checks, restart, corruption and failure paths passed.
+- An initial comparison included elapsed solver time in the equality check. Wall-clock readings differed. The corrected test checks nonnegative timings separately and compares all remaining fields of the allocation, reference and five policies.
+- A second independent worker wrote a complete 96-issue, 263-zone forecast to object storage. Every frame matched the three 32-issue direct calls. The downloaded bytes matched the published digest and ETag, with no local artifact copy.

@@ -1,0 +1,30 @@
+# Background jobs
+
+The local demo uses a SQLite queue and starts a worker thread on demand. It resumes outstanding work when the API restarts. Files stay under `runs/jobs`. With keys configured, only operators can submit, list, control or download jobs. Operators share a queue and see each other's results. Use a separate deployment and storage boundary per trust group.
+
+Open the [local API documentation](http://127.0.0.1:8000/docs) and send an example body to `POST /api/v1/jobs`. Read `test_start` from `/api/v1/context` to choose the first issue of your snapshot. An example for the full NYC release follows.
+
+```json
+{"kind":"forecast","issues":[14588,14589,14590,14591],"zone_ids":[132,138]}
+```
+
+| Task | Body fields in addition to kind | Output |
+|---|---|---|
+| forecast | `issues` and optional `zone_ids` | Up to 96 distinct held-out issues at the version pinned when submitted, with each zone's bounds |
+| report | `analysis` as for `POST /reports/generate` | Hashed analysis and optional policy comparison |
+| simulation | `scenario` as for `POST /simulation/run` | One allocation and five matched dispatch policies, including measured solver timings |
+
+The 202 response includes the job ID and status URL in `Location`. Poll the URL, or list recent work with `GET /api/v1/jobs?offset=0&limit=10`. Append `/result` to the status URL to download completed analyses. The quoted ETag is the SHA-256 of the JSON bytes. Add a Bearer header if keys are configured. `GET /api/v1/pipelines` lists the current bundle, job types and storage modes.
+
+- POST to the status URL plus `/cancel` to stop publication while queued or running. A worker may finish the current computation. Publication requires its original revision and an unexpired lease.
+- POST to the status URL plus `/retry` after cancellation or failure. Identical submissions reuse the same record. Changing the data bundle, parameters or pinned forecast release produces a new ID.
+- Transient errors back off for 2 and 4 seconds. A worker can take over after a lease expires. After three attempts the task fails. Set `GEOMIND_LEASE_SECONDS` above the longest job, including upload time. The default is 180 seconds. Synchronize clocks across machines.
+- A missing or corrupt result produces 503. Restore by digest from backup. Retain queue metadata and referenced objects together. Stale workers can leave unreferenced objects. Schedule retention only after reconciling keys with active jobs and backups.
+
+## Independent workers
+
+Install the `services` extra in both environments. Set `GEOMIND_JOB_MODE=external` on the API, use identical code, snapshots and [release catalogs](OPERATIONS.md), then run `python -m backend.worker` in the worker process. `--once` attempts one claim. `--check` verifies a recent poll using a per-worker heartbeat file.
+
+For multiple hosts supply an authenticated `GEOMIND_REDIS_URL` and matching `GEOMIND_JOB_NAMESPACE`. Use a new namespace and drain pending jobs for incompatible code changes. Configure persistence and no eviction. The queue uses optimistic updates with one atomic Lua script per transition.
+
+Set `GEOMIND_S3_BUCKET` and optionally `GEOMIND_S3_ENDPOINT` for an existing private S3-compatible bucket. Provide credentials through the standard AWS provider chain. Limit access to the `jobs/` prefix. Workers need write permission and the API needs read permission. Use transport encryption outside the isolated local network. JSON results are capped at 16 MiB. Without a bucket the processes must share a local artifact directory. A SQLite queue also requires a local, transaction-safe filesystem.

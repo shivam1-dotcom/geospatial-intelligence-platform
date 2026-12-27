@@ -78,6 +78,7 @@ def install(app: FastAPI, access: Access) -> None:
                     }
                 )
                 or path == "/metrics"
+                or path.startswith("/api/v1/jobs")
             ):
                 return JSONResponse(
                     {"detail": "Operator access required", "request_id": trace}, 403

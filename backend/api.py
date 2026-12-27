@@ -3,6 +3,7 @@
 import csv
 import io
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -47,7 +48,16 @@ class SpatialFilter(BaseModel):
 def create_app(
     bundle: Path | None = None, access: Access | None = None, *, static: Path | None = None
 ) -> FastAPI:
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        app.state.jobs.resume()
+        try:
+            yield
+        finally:
+            app.state.jobs.stop()
+
     app = FastAPI(
+        lifespan=lifespan,
         title="GeoMind AI",
         description="New York historical mobility. Recorded trips, forecasts and simulated scenarios.",
         version="1.0.0",
@@ -279,6 +289,8 @@ def create_app(
     from backend.environment import routes as environment_routes
     from backend.explain import Explainer
     from backend.explain import routes as explanation_routes
+    from backend.jobs.api import routes as job_routes
+    from backend.jobs.service import JobSettings, Runner
     from backend.lifecycle import routes as lifecycle_routes
     from backend.planning import routes as planning_routes
     from backend.replay import routes as replay_routes
@@ -297,6 +309,8 @@ def create_app(
     api.include_router(explanation_routes(explainer))
     deployment = Path(os.getenv("GEOMIND_DEPLOYMENT_DIR", str(ROOT / "models/operations")))
     api.include_router(lifecycle_routes(deployment, explainer))
+    app.state.jobs = Runner(JobSettings(), explainer, deployment)
+    api.include_router(job_routes(app.state.jobs))
     api.include_router(report_routes(data))
     traffic = Path(os.getenv("GEOMIND_TRAFFIC", str(ROOT / "data/sample/traffic")))
     streets = Path(os.getenv("GEOMIND_STREETS", str(ROOT / "data/sample/osm-nyc")))

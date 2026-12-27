@@ -303,3 +303,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 ## Phase 19 · Services, deployment and hardware
 
 - Locked the service dependencies separately. Checked the Linux packages against signed upstream repository indexes before extracting the local Redis and Docker binaries in the dedicated runtime. Redis 8.12.2 ran with authentication on loopback and a disposable in-memory database. All seven queue and local storage checks passed with SQLite and Redis. The Docker client, daemon binary, Compose v5.8.1 and Buildx v0.39.1 reported their versions. Container startup still requires separate validation.
+
+- Added [analytical jobs](docs/JOBS.md), recovery on API restart, a separate worker and digest-verified downloads. Verified a local Redis worker against five dispatch policies and a SeaweedFS 4.59 S3 round trip against 96 issues in three synchronous batches. Docker 29.10.2 also ran an isolated Alpine test and created a private bridge in the dedicated runtime.
