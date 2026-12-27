@@ -57,3 +57,24 @@ Use lags of 1, 2, 3, 7 and 14 days, prior means, maxima and coverage over 3, 7 a
 | Pooled interval coverage | 84.98% | 90.98% |
 
 The selected monitor-only models have little decision value. The PM2.5 change relative to persistence is inconclusive. Precipitation MAE is 10.29 mm on wet days, when the interval covers only 63.91%. Wet-day Brier score was 0.1874 versus 0.1879 for a fixed training rate. Treat the estimates as a historical benchmark. Daily values assume a previous-day reporting schedule that these revised archives cannot establish.
+
+## Does forecast information improve the precipitation model?
+
+Run `geomind environment outlook` after the environmental download. The [separate experiment](../reports/precip-outlook.json) uses four gauges reporting 2400 throughout 2024–25. Teterboro lacks a consistent observation hour. The [Open-Meteo archive](../reports/outlook-sources.json) supplies hourly estimates at a nominal 48-hour lead. Sum the 24 preceding-hour amounts ending 06 UTC through 05 UTC the following day. This approximates a day in Eastern standard time. Repeating the **entire** study one hour earlier checks sensitivity. Missing any forecast hour removes that total.
+
+Train on March through September 2024 using 856 gauge-days. Use the logs of one plus the two precipitation totals, their absolute difference, average, maximum and minimum. Fit a LightGBM conditional median for amount and a logistic regression for probability of at least 1 mm. Only these forecast inputs enter the predictions. Prior observed precipitation appears solely in the persistence baseline.
+
+Calibrate on 368 gauge-days in October through December. Divide absolute residuals by one plus the square root of the two-model mean, expressed in mm. Take the finite-sample 90% residual order statistic separately at mean totals below 1, from 1 to below 10 and at least 10 mm. Their counts were 279, 64 and 25. The predeclared pooled fallback below 20 was unused. Restore scale at prediction time. Bound precipitation below by zero.
+
+| Mean absolute error in mm | 2025, all 1,460 cases | 386 wet cases |
+|---|---:|---:|
+| Yesterday | 4.167 | 9.342 |
+| Always dry | 2.500 | 9.325 |
+| ECMWF IFS | 2.433 | 6.598 |
+| NOAA GFS | 2.214 | 6.842 |
+| Equal average | 2.158 | 6.121 |
+| Learned median | **1.857** | **6.080** |
+
+Compared with the average, the 14-day paired calendar-block 95% interval for the MAE difference was [−0.617, −0.062] mm. A UTC−4 day gave 1.960 mm for the median and 2.188 mm for the average. The predicted wet-day probability reduced Brier error from 0.1947 to 0.0997 relative to a constant training frequency. In the 20–40% bin actual occurrence reached 52.1%. Check [reliability by bin](../reports/precip-outlook.json) before interpreting these probabilities.
+
+The 90% interval covered 88.0% overall and 78.8% of wet days. Real delivery timestamps remain unknown. This is a test of archived forecast information. Differences from the station-only experiment also reflect a different year and site set.

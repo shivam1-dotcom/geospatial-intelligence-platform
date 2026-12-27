@@ -190,3 +190,5 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - Held out monitor neighbourhoods and compared [six spatial estimators](docs/ENVIRONMENT.md#how-much-can-monitors-tell-us-between-stations). IDW power 1 chosen on 2023 is deployable as a historical estimate inside spatial support. Kept kriging experimental. Tested that altering target observations, proximal stations and future data cannot change the corresponding fitted predictions.
 
 - Trained next-day environmental regressors and wet-day classifiers. All saved predictions replayed exactly. Published the [weak results and calibration gaps](reports/environment-forecast.json). Inspected historical forecast vintages as a follow-up with an independent year.
+
+- Fitted an [independent 2025 precipitation benchmark](reports/precip-outlook.json). The learned median improved on both source forecasts, their average and the dry baseline. Wet-day coverage still fell short. Model reloading, a one-hour timing sensitivity check and 39 environmental tests passed.

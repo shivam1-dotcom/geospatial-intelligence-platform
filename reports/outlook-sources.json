@@ -1,0 +1,205 @@
+{
+  "id": "0be0568c50930f23",
+  "observations": {
+    "USW00014732": {
+      "rows": 731,
+      "sha256": "6803518518aaca44e3c379169f4e366a5cffcdae93a4888c628c554a7158e716"
+    },
+    "USW00014734": {
+      "rows": 731,
+      "sha256": "fcc2cefe84f944f2415ec12f60b1533bd6f53d70475fa3b04578fc8e3ce06516"
+    },
+    "USW00094728": {
+      "rows": 731,
+      "sha256": "336d5e3b4e5d50afce4378b5f3ffe66009c543d62cb0c1ebe41b819a298b8a2e"
+    },
+    "USW00094789": {
+      "rows": 731,
+      "sha256": "4ea4c60b29a7727a86e215f601b9941cf99a470716bfd61a3b519f475aab2ef9"
+    }
+  },
+  "sites": [
+    {
+      "elevation_m": 3.0,
+      "id": "USW00014732",
+      "name": "LAGUARDIA AP",
+      "point": [
+        -73.8803,
+        40.7794
+      ],
+      "state": "NY"
+    },
+    {
+      "elevation_m": 1.8,
+      "id": "USW00014734",
+      "name": "NEWARK LIBERTY INTL AP",
+      "point": [
+        -74.1692,
+        40.6828
+      ],
+      "state": "NJ"
+    },
+    {
+      "elevation_m": 42.7,
+      "id": "USW00094728",
+      "name": "NY CITY CNTRL PARK",
+      "point": [
+        -73.9692,
+        40.7789
+      ],
+      "state": "NY"
+    },
+    {
+      "elevation_m": 2.7,
+      "id": "USW00094789",
+      "name": "JFK INTL AP",
+      "point": [
+        -73.7639,
+        40.6392
+      ],
+      "state": "NY"
+    }
+  ],
+  "sources": [
+    {
+      "acquired_at": "2026-12-27T10:17:58.484377+00:00",
+      "attribution": "Weather forecasts by Open-Meteo and ECMWF IFS open data. Aggregated to daily totals.",
+      "bytes": 1687714,
+      "license": "CC BY 4.0 data, free API for noncommercial use https://open-meteo.com/en/terms",
+      "name": "ecmwf_ifs025-2024-01-01-2026-01-01-4.json",
+      "period": "2024-01-01 through 2026-01-01 UTC",
+      "provider": "Open-Meteo, ECMWF IFS open data",
+      "quality": "schema_verified",
+      "refresh": "Frozen study. Explicit refresh only",
+      "schema": {
+        "hours": 17568,
+        "locations": [
+          {
+            "distance_km": 10.620962818739777,
+            "first": "2024-02-04T22:00",
+            "last": "2026-01-01T23:00",
+            "point": [
+              -74.0,
+              40.75
+            ],
+            "station": "USW00014732",
+            "valid": 16730
+          },
+          {
+            "distance_km": 10.11427534585877,
+            "first": "2024-02-04T22:00",
+            "last": "2026-01-01T23:00",
+            "point": [
+              -74.25,
+              40.75
+            ],
+            "station": "USW00014734",
+            "valid": 16730
+          },
+          {
+            "distance_km": 4.130705150942386,
+            "first": "2024-02-04T22:00",
+            "last": "2026-01-01T23:00",
+            "point": [
+              -74.0,
+              40.75
+            ],
+            "station": "USW00094728",
+            "valid": 16730
+          },
+          {
+            "distance_km": 12.36008297573239,
+            "first": "2024-02-04T22:00",
+            "last": "2026-01-01T23:00",
+            "point": [
+              -73.75,
+              40.75
+            ],
+            "station": "USW00094789",
+            "valid": 16730
+          }
+        ],
+        "unit": "mm",
+        "utc_end": "2026-01-01T23:00",
+        "utc_start": "2024-01-01T00:00",
+        "variable": "precipitation_previous_day2"
+      },
+      "schema_version": "previous-day2-precip-mm-v1",
+      "seconds": 0.194,
+      "sha256": "5c937f051cb35369c949bae77a093900b9ae9b46b4a1492ecb81fc5e8e07e56f",
+      "spatial_resolution": "IFS 0.25 degrees",
+      "temporal_resolution": "Hourly previous-day-2 archive, nominal 48-hour lead",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.7794%2C40.6828%2C40.7789%2C40.6392&longitude=-73.8803%2C-74.1692%2C-73.9692%2C-73.7639&hourly=precipitation_previous_day2&start_date=2024-01-01&end_date=2026-01-01&models=ecmwf_ifs025&timezone=UTC&precipitation_unit=mm"
+    },
+    {
+      "acquired_at": "2026-12-27T10:17:58.786906+00:00",
+      "attribution": "Weather forecasts by Open-Meteo and NOAA GFS Global. Aggregated to daily totals.",
+      "bytes": 1687785,
+      "license": "CC BY 4.0 data, free API for noncommercial use https://open-meteo.com/en/terms",
+      "name": "gfs_global-2024-01-01-2026-01-01-4.json",
+      "period": "2024-01-01 through 2026-01-01 UTC",
+      "provider": "Open-Meteo, NOAA GFS Global",
+      "quality": "schema_verified",
+      "refresh": "Frozen study. Explicit refresh only",
+      "schema": {
+        "hours": 17568,
+        "locations": [
+          {
+            "distance_km": 6.8413411011818885,
+            "first": "2024-01-20T12:00",
+            "last": "2026-01-01T23:00",
+            "point": [
+              -73.828125,
+              40.826553
+            ],
+            "station": "USW00014732",
+            "valid": 17100
+          },
+          {
+            "distance_km": 3.083644617084564,
+            "first": "2024-01-20T12:00",
+            "last": "2026-01-01T23:00",
+            "point": [
+              -74.17969,
+              40.709396
+            ],
+            "station": "USW00014734",
+            "valid": 17100
+          },
+          {
+            "distance_km": 5.662863865756616,
+            "first": "2024-01-20T12:00",
+            "last": "2026-01-01T23:00",
+            "point": [
+              -73.94531,
+              40.826553
+            ],
+            "station": "USW00094728",
+            "valid": 17100
+          },
+          {
+            "distance_km": 8.989605263535962,
+            "first": "2024-01-20T12:00",
+            "last": "2026-01-01T23:00",
+            "point": [
+              -73.71094,
+              40.709396
+            ],
+            "station": "USW00094789",
+            "valid": 17100
+          }
+        ],
+        "unit": "mm",
+        "utc_end": "2026-01-01T23:00",
+        "utc_start": "2024-01-01T00:00",
+        "variable": "precipitation_previous_day2"
+      },
+      "schema_version": "previous-day2-precip-mm-v1",
+      "seconds": 0.129,
+      "sha256": "902520dfa987d00571b2fe39481bb2f050d5e0a318cc483ac0857a5bc53f9c00",
+      "spatial_resolution": "GFS Global near 0.1 degree",
+      "temporal_resolution": "Hourly previous-day-2 archive, nominal 48-hour lead",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.7794%2C40.6828%2C40.7789%2C40.6392&longitude=-73.8803%2C-74.1692%2C-73.9692%2C-73.7639&hourly=precipitation_previous_day2&start_date=2024-01-01&end_date=2026-01-01&models=gfs_global&timezone=UTC&precipitation_unit=mm"
+    }
+  ]
+}

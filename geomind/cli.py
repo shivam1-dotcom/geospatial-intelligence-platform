@@ -125,6 +125,19 @@ def environment_forecast(
     emit(run(Settings().home, model_dir, output))
 
 
+@environment_app.command("outlook")
+def environment_outlook(
+    model_dir: Path = Path("models/environment"),
+    output: Path = Path("reports/precip-outlook.json"),
+    mirror: Path | None = None,
+    refresh: bool = False,
+) -> None:
+    """Evaluate archived 48-hour precipitation forecasts against an independent year."""
+    from geomind.environment.outlook import run
+
+    emit(run(Settings().home, model_dir, output, mirror, refresh))
+
+
 @satellite_app.command("download")
 def satellite_data(
     refresh: bool = False,

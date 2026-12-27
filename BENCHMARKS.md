@@ -54,3 +54,5 @@ The [regional raster build](reports/satellite-qa.json) took 27.72 s on the study
 - [PM2.5 spatial comparison](reports/interpolation.json) · 13 folds, 999 permutations and 4,636 held-out 2024 site-days. Fitted and evaluated all six estimators in 2.27 s excluding Python startup. Selected IDW MAE 1.123 µg/m³ versus 1.200 for a regional average.
 
 - [Station-day experiment](reports/environment-forecast.json) · 1.80 seconds including both panels, fits, calibration, testing and model reload in the measured run. Data acquisition and interpreter startup are separate.
+
+- Archived precipitation · 5.58 seconds in a cached [follow-up run](reports/precip-outlook.json) including source reading, two clock definitions, 1,460 test forecasts per definition and exact replay. Excludes original downloads.

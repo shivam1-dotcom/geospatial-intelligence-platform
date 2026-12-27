@@ -57,3 +57,5 @@ Eleven replay, scenario and report tests passed with the two research challenger
 - Interpolation · 31 environmental tests passed. Checked constant reproduction, exact observations, independent conditional variance, collinearity, insufficient coverage, deterministic randomization, block resampling and a leakage test that replaces held-out and future readings.
 
 - Environmental forecasts · 36 tests passed. Replacing future observations left fitted parameters and calibration unchanged. Reloaded JSON coefficients and text-format boosters reproduced all issued test predictions and probabilities. Static checks passed for 111 source files.
+
+- Forecast archive · 39 environmental tests passed including UTC accumulation boundaries, rejected units and locations, strict missing-hour propagation and invariance of fitted parameters and predictions to changing the entire 2025 outcome panel. Ruff and mypy passed after making the alternate clock argument list explicit.
