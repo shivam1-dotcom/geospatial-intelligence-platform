@@ -57,7 +57,9 @@ def build(data: Snapshot, spec: Analysis) -> dict:
         "end": frame["end"],
         "model": model,
         "model_run": info["id"] if info else None,
-        "model_revision": info["revision"] if info else None,
+        "model_revision": info.get("revisions", {}).get(str(spec.horizon), info["revision"])
+        if info
+        else None,
         "holdout_metrics": data.forecasts.info["horizons"][str(spec.horizon)]["test"][model]
         if info and data.forecasts.info
         else None,

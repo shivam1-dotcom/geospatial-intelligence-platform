@@ -40,3 +40,5 @@ Run `geomind data download --profile full`, `geomind data process --profile full
 ## Additional model family
 
 The [joint graph forecaster](models/nyc/stgcn/README.md) is independently versioned. Its dashboard option leaves the original selection untouched. Its separate 60-minute June MAE was 3.356 with 89.98% marginal coverage. Direct short-horizon comparisons require the common issue support in [experiments](EXPERIMENTS.md).
+
+The later [XGBoost series](models/nyc/xgboost/README.md) ships native files, full-horizon replay and feature attribution checks. Next-hour June MAE was 3.222. The nominal 90% intervals covered 78.80% of airport windows. The research comparison leaves the initial reference decision unchanged. The [matched evaluation](EXPERIMENTS.md) restricts all strategies to the same 2,877 issue times for all three horizons.

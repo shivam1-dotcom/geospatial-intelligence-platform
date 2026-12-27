@@ -91,3 +91,32 @@ def test_graph_has_a_distinct_origin_and_no_partial_tail() -> None:
         assert brief["model_run"] == brief["citywide_fleet"]["run"] == c["id"]
         assert brief["model_revision"] == c["revision"]
         assert brief["holdout_metrics"] == c["horizons"]["60"]["test"]
+
+
+def test_verified_boosted_forecasts_extend_each_eligible_tail() -> None:
+    with TestClient(create_app(BUNDLE, Access())) as client:
+        data = client.app.state.data
+        boost = data.forecasts.challengers["xgboost"]
+        assert {boost["revision"]} == {
+            read_json(Path(f"models/nyc/xgboost/{h}/run.json"))["config"]["source"]
+            for h in (15, 30, 60)
+        }
+        for h in (15, 30, 60):
+            k = str(h)
+            audit = boost["contributions"][k]
+            assert audit["native_rows"] == boost["horizons"][k]["test"]["n"]
+            assert audit["max_native_delta"] < 1e-4 and audit["max_additive_delta"] < 2e-4
+            paired = boost["comparisons"][k]
+            assert paired["n"] == boost["comparisons"]["60"]["n"]
+            assert paired["mae"]["stgcn_graph"] - paired["mae"]["xgboost"] == pytest.approx(
+                paired["paired"]["stgcn_graph minus xgboost"]["delta_mae"]
+            )
+            final = boost["stop"] - h // 15
+            assert data.forecasts.resolve(final + 1, h, "xgboost") is None
+            request = {"index": final, "horizon": h, "model": "xgboost"}
+            result = client.post("/api/v1/reports/generate", json=request)
+            assert result.status_code == 200
+            record = result.json()
+            assert record["model_run"] == boost["id"]
+            assert record["model_revision"] == boost["revisions"][k]
+            assert record["summary"]["prediction"] > 0

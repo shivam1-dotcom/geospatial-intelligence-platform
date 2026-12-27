@@ -6,5 +6,6 @@
 *.woff2 binary
 *.npz binary
 *.safetensors binary
+*.ubj binary
 *.gz binary
 models/**/lightgbm.txt binary

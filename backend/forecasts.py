@@ -23,25 +23,29 @@ class Forecasts:
             for file, digest in self.info["files"].items():
                 if Path(file).name != file or checksum(home / file) != digest:
                     raise ValueError("Corrupt prediction artifact")
-            extra = home / "challenger.json"
-            if extra.is_file():
+            for name, file in (("stgcn", "challenger.json"), ("xgboost", "xgboost.json")):
+                extra = home / file
+                if not extra.is_file():
+                    continue
                 c = read_json(extra)
                 if (
                     c["dataset"] != meta["dataset"]
-                    or c["name"] != "stgcn"
-                    or c["file"] != "replay-stgcn.npz"
+                    or c["name"] != name
+                    or c["file"] != f"replay-{name}.npz"
                     or c["start"] != self.start
-                    or c["stop"] != meta["bins"] - 3
+                    or c["stop"] != meta["bins"] - (3 if name == "stgcn" else 0)
                     or checksum(home / c["file"]) != c["sha256"]
                 ):
-                    raise ValueError("Incompatible graph forecast archive")
+                    raise ValueError("Incompatible challenger forecast archive")
                 self.challengers[c["name"]] = c
-                self.info["challengers"] = {
-                    c["name"]: {key: value for key, value in c.items() if key != "horizons"}
+                self.info.setdefault("challengers", {})[name] = {
+                    key: value for key, value in c.items() if key != "horizons"
                 }
                 for h, book in self.info["horizons"].items():
                     for key in ("test", "validation", "calibration"):
                         book[key][c["name"]] = c["horizons"][h][key]
+                    if "segments" in c["horizons"][h]:
+                        book.setdefault("segments", {})[name] = c["horizons"][h]["segments"]
 
     def run(self, name: str | None) -> dict:
         """Metadata for the actual predictor. Baselines share a single reference run."""
@@ -56,8 +60,10 @@ class Forecasts:
         name = model or config["champion"]
         if name not in config["test"]:
             raise ValueError("Unknown model for this horizon")
-        if index < self.start or (
-            name in self.challengers and index >= self.challengers[name]["stop"]
+        if (
+            index < self.start
+            or index > self.start + self.shape[0] - horizon // 15
+            or (name in self.challengers and index >= self.challengers[name]["stop"])
         ):
             return None
         return name
@@ -69,7 +75,11 @@ class Forecasts:
                 values = np.full(self.shape, np.nan, dtype="f")
                 part = archive[str(horizon)]
                 if (
-                    part.shape != (c["stop"] - self.start, self.shape[1])
+                    part.shape
+                    != (
+                        min(c["stop"] - self.start, self.shape[0] + 1 - horizon // 15),
+                        self.shape[1],
+                    )
                     or not np.isfinite(part).all()
                     or (part < 0).any()
                 ):
