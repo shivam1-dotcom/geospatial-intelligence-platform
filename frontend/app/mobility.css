@@ -5,7 +5,7 @@
   color: #a0bed1;
   border-radius: 7px;
 }
-.mobility-study .mob-scope {
+.mob-scope {
   font-size: 13px;
   color: var(--muted);
   margin-top: 7px;
@@ -33,7 +33,7 @@
 .mobility-study .study-field {
   margin: 12px 0;
 }
-.mobility-study .mob-totals {
+.mob-totals {
   display: grid;
   grid-template-columns: 1fr 1fr;
   border-block: 1px solid var(--line);

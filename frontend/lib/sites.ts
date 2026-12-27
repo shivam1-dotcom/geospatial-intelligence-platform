@@ -137,12 +137,13 @@ export const maps = {
 export type LayerKey = keyof typeof maps;
 const shades = ["#354665", "#275e7c", "#1e8595", "#24b3ac", "#67ecce"];
 const fmtUSD = (n: number | null | undefined) => (n == null ? "—" : "$" + fmt(n));
-export function fieldScale(key: LayerKey, land: Land, layer: Layer) {
+export function fieldScale(key: LayerKey, land: Land, layer?: Layer) {
   const props = land.features.map((x) => x.properties);
   let values: Values, thresholds: number[], format: (v: number | null) => string;
   const fixed = (v: number | null) => fmt(v);
   switch (key) {
     case "seconds":
+      if (!layer) return null;
       values = layer.seconds.map((s) => (s == null ? null : s / 60));
       thresholds = [2, 5, 10, 15];
       format = (v) => fmt(v, 1) + " min";
@@ -170,6 +171,7 @@ export function fieldScale(key: LayerKey, land: Land, layer: Layer) {
     case "nearby":
       return null;
     default:
+      if (!layer) return null;
       values = layer[key];
       thresholds = [Number.MIN_VALUE, 0.25, 0.5, 0.9];
       format = pct;

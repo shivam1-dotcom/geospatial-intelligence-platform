@@ -72,6 +72,7 @@ import { CopilotPanel } from "@/components/CopilotPanel";
 import type { Turn } from "@/lib/copilot";
 import type { Selection as Reading } from "@/lib/anomalies";
 import { saveObject, type Overlay } from "@/lib/overlay";
+import { views as explorerTabs, type ExplorerTab } from "@/lib/explorer";
 import { defaults, flowLines, type Controls, type Plan } from "@/lib/fleet";
 
 const HardwareView = dynamic(() => import("@/components/HardwareView"), {
@@ -82,6 +83,13 @@ const HardwareView = dynamic(() => import("@/components/HardwareView"), {
   ),
 });
 const HardwarePanel = dynamic(() => import("@/components/HardwarePanel"));
+const ExplorerPanel = dynamic(() => import("@/components/ExplorerPanel"), {
+  loading: () => (
+    <section className="section">
+      <i className="spinner" /> Opening map layers…
+    </section>
+  ),
+});
 const MobilityPanel = dynamic(() => import("@/components/MobilityPanel"), {
   loading: () => (
     <section className="section">
@@ -203,6 +211,7 @@ function Workspace({ study }: { study: Snapshot }) {
   const [reading, setReading] = useState<Reading | null>(null);
   const [modelTab, setModelTab] = useState<Lab>("Benchmarks");
   const [mobility, changeMobility] = useState<MobilityTab>("Interval");
+  const [explorer, changeExplorer] = useState<ExplorerTab>("Zones");
   const hardware = view === "Models" && modelTab === "Hardware";
   const [selectedRun, selectRun] = useState("");
   const evidence = useStudy<Hardware>(hardware ? receiptPath : null);
@@ -210,6 +219,7 @@ function Workspace({ study }: { study: Snapshot }) {
   const [scenario, changeScenario] = useState<(typeof simulations)[number]>("Fleet shocks");
   const specialized =
     studyViews.includes(view) ||
+    (view === "Map explorer" && explorer !== "Zones") ||
     (view === "Mobility" && mobility !== "Interval") ||
     (view === "Models" && modelTab !== "Benchmarks") ||
     (view === "Simulator" && scenario !== "Fleet shocks");
@@ -309,6 +319,7 @@ function Workspace({ study }: { study: Snapshot }) {
   const go = (v: View) => {
     setReading(null);
     if (v !== "Models") setModelTab("Benchmarks");
+    if (v !== "Map explorer") changeExplorer("Zones");
     if (v !== "Mobility") changeMobility("Interval");
     if (v !== "Simulator") changeScenario("Fleet shocks");
     if (v !== view) setOverlay(v === "Replay" ? { heading: "Historical replay" } : undefined);
@@ -341,7 +352,7 @@ function Workspace({ study }: { study: Snapshot }) {
     if (z.length) {
       if (
         !specialized &&
-        !["Overview", "Mobility", "Forecast", "Fleet", "Simulator"].includes(view)
+        !["Overview", "Map explorer", "Mobility", "Forecast", "Fleet", "Simulator"].includes(view)
       )
         go("Overview");
       setExpanded(false);
@@ -623,6 +634,27 @@ function Workspace({ study }: { study: Snapshot }) {
           aria-label={specialized ? view + " insights" : "Zone insights"}
           aria-busy={pending}
         >
+          {view === "Map explorer" && (
+            <div className="op-nav">
+              <div className="domain-tabs explore-tabs" role="group" aria-label="Explorer layers">
+                {explorerTabs.map((name) => (
+                  <button
+                    key={name}
+                    aria-pressed={name === explorer}
+                    onClick={() => {
+                      if (name === explorer) return;
+                      setPlaying(false);
+                      changeExplorer(name);
+                      setOverlay(name === "Zones" ? undefined : { heading: "Loading map layer…" });
+                      document.querySelector(".insights")?.scrollTo(0, 0);
+                    }}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           {view === "Mobility" && (
             <div className="op-nav">
               <div className="domain-tabs" role="group" aria-label="Mobility analysis">
@@ -712,7 +744,18 @@ function Workspace({ study }: { study: Snapshot }) {
           )}
           {frame &&
             trend &&
-            (view === "Mobility" && mobility !== "Interval" ? (
+            (view === "Map explorer" && explorer !== "Zones" ? (
+              <ExplorerPanel
+                tab={explorer}
+                study={study}
+                selected={selection}
+                select={setSelection}
+                zones={zones}
+                index={index}
+                show={setOverlay}
+                focus={setFocus}
+              />
+            ) : view === "Mobility" && mobility !== "Interval" ? (
               <MobilityPanel
                 selected={selection}
                 select={setSelection}
@@ -819,6 +862,12 @@ function Workspace({ study }: { study: Snapshot }) {
               />
             ) : (
               <Insights
+                flows={() => {
+                  go("Mobility");
+                  setPlaying(false);
+                  changeMobility("Flows");
+                  setOverlay({ heading: "Reading trip counts…" });
+                }}
                 inspect={(value) => {
                   go("Anomalies");
                   setReading(value);

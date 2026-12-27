@@ -19,6 +19,30 @@ try {
  };
  const only=process.argv.slice(2);
  const requested=(name)=>!only.length||only.includes(name);
+ if(requested("explorer")){
+   await click("Map explorer");await click("Range");
+   await page.getByLabel("Start · New York").fill("2024-03-10T00:00");
+   await page.getByLabel("End · Exclusive").fill("2024-03-11T00:00");
+   await page.getByText(/92 intervals · 23 elapsed hours/).waitFor();
+   await page.getByLabel("End · Exclusive").blur();
+   const top=()=>page.locator(".insights").evaluate(el=>el.scrollTo(0,0));
+   await top();await save("range");
+   await click("Places");await page.getByTestId("place-totals").waitFor();
+   const zoom=async(n)=>{for(let i=0;i<n;i++)await click("Zoom in");};
+   await zoom(1);await top();await save("hexagons");
+   await click("Clusters");await page.locator(".place-clusters button").first().waitFor();
+   await save("clusters");
+   await click("Heatmap");await page.getByRole("img",{name:/Estimated mapped/}).waitFor();
+   await top();await save("place-heat");
+   await click("Cells");await page.locator(".place-ranking button").first().click();
+   await page.locator(".mapped-elements button").first().click();
+   await page.getByTestId("chosen-place").evaluate(el=>el.scrollIntoView({block:"center"}));
+   await save("cell");
+   await click("People");await page.getByTestId("census-totals").waitFor();
+   await page.getByLabel("Borough coverage").selectOption("Brooklyn");
+   await top();await save("people");
+   await click("Zones");await click("Reset map");
+ }
  if(requested("patterns")||requested("arcs")){
    await click("Mobility");await click("Patterns");
    await page.getByLabel("Day type").selectOption("weekend");

@@ -36,6 +36,7 @@ import type { Selection } from "@/lib/anomalies";
 import type { Plan } from "@/lib/fleet";
 
 export type AnalysisProps = {
+  flows?: () => void;
   inspect?: (value: Selection) => void;
   requestedModel?: string;
   plan?: Plan;
@@ -221,7 +222,42 @@ export function Insights(props: AnalysisProps) {
       <>
         <section className="section">
           <h2>Map explorer</h2>
-          <p>Choose a layer on the map, or select several zones with Shift + click.</p>
+          <p>
+            Choose a layer on the map or use Shift + click to select multiple zones. Range and
+            Places share this selection.
+          </p>
+          {selected.length > 0 && (
+            <div className="row mob-scope">
+              <span>
+                {selected.length === 1 ? single?.name : fmt(selected.length) + " selected zones"}
+              </span>
+              <button className="text-action" onClick={clear}>
+                Clear selection
+              </button>
+            </div>
+          )}
+          <details className="other-layers">
+            <summary>Explore other layers</summary>
+            <div className="journey-list">
+              {props.flows && (
+                <button onClick={props.flows}>
+                  Origin and destination arcs <ChevronRight size={14} />
+                </button>
+              )}
+              <button onClick={() => go("Routes")}>
+                Roads and travel time <ChevronRight size={14} />
+              </button>
+              <button onClick={() => go("Forecast")}>
+                Demand and uncertainty <ChevronRight size={14} />
+              </button>
+              <button onClick={() => go("Satellite")}>
+                Satellite imagery <ChevronRight size={14} />
+              </button>
+              <button onClick={() => go("Locations")}>
+                Site suitability and access <ChevronRight size={14} />
+              </button>
+            </div>
+          </details>
           <div className="input-grid">
             <select
               value={borough}
@@ -237,10 +273,12 @@ export function Insights(props: AnalysisProps) {
             </select>
             <input
               placeholder="Filter zone names"
+              aria-label="Filter zone names"
               value={q}
               onChange={(e) => setQ(e.target.value)}
             />
           </div>
+          {!list.length && <p role="status">No zones match that borough and name.</p>}
           <Rank
             zones={list}
             nums={nums}

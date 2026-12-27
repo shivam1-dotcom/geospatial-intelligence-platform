@@ -40,6 +40,7 @@ import { createCanvas, createGL, HOME, names, type Engine, type Point } from "@/
 import type { Overlay } from "@/lib/overlay";
 import { MapOverlay } from "./MapOverlay";
 import { RegionField } from "./RegionField";
+import { MapIntensity } from "./MapPlaces";
 
 const tools = {
   select: MousePointer2,
@@ -347,6 +348,7 @@ export default function GeoMap({
         </div>
       )}
       {overlay?.field && map && ready && <RegionField map={map} field={overlay.field} />}
+      {overlay?.intensity && map && ready && <MapIntensity map={map} layer={overlay.intensity} />}
       {ready &&
         text &&
         names.map(([lon, lat, name, type]) => {

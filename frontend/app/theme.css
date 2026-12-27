@@ -6,6 +6,7 @@
 @import "./expansion.css";
 @import "./hardware.css";
 @import "./mobility.css";
+@import "./explorer.css";
 :root {
   --bg: #090f1a;
   --surface: #101925;

@@ -55,6 +55,8 @@ export type Arc = {
 };
 export type Overlay = {
   heading: string;
+  clusters?: import("./explorer").Clusters;
+  intensity?: import("./explorer").Preview;
   arcs?: Arc[];
   raised?: boolean;
   motion?: import("./replay").Motion;
