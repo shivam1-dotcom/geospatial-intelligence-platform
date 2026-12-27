@@ -1,0 +1,36 @@
+# Exploring space and time
+
+GeoMind keeps the reporting unit of each source. The time range uses observed counts for entire taxi zones. Place layers use [OpenStreetMap elements](../data/sample/osm-nyc/README.md). The people layer uses [Census land polygons](../data/sample/census/README.md). Their dates differ. A map comparison is descriptive and cannot measure an effect on travel.
+
+## Time range
+
+`GET /api/v1/map/window?start=0&end=96&ids=132&ids=138` gives the first local day for JFK and LaGuardia. The 15-minute index starts at `/context` → `start_utc`. Start is included and end is excluded. The last possible end index equals `bins`. Count elapsed quarters in UTC and use the returned offset-bearing timestamps for display. March 10, 2024 has 92 observed quarters in New York.
+
+A pickup is attributed to its start zone and time. An arrival uses the usable drop-off zone and end time. The same vehicle can cross the time boundary. An incomplete zone series returns a null count, the number of missing intervals and a null total for that variable. A valid zero remains zero. Repeated `ids` parameters select zones, with duplicate or unknown IDs rejected.
+
+## Mapped places
+
+`GET /api/v1/map/places?category=hospital&resolution=8` returns occupied cells with WGS84 boundaries, counts and the mean coordinates of the contributing elements. Optional `q` performs case-insensitive, literal name matching. The source lists all 21 categories and counts before filtering. Repeat `ids` to restrict to taxi polygons. Omit them for the full extract. Select a returned cell using `GET /api/v1/map/places/{cell}` with the **same filters**, plus `offset` and `limit` for paging. The default is 20 and the maximum is 100. Element references identify OSM nodes or ways. Names can be missing.
+
+The [index](../geomind/geospatial/places.py) verifies the source digest and category counts before use. Each OSM node has an original coordinate. The extract represents each tagged way by the mean of its stored vertices, which can lie outside a concave footprint. Elements can represent the same real facility more than once. Mapped features do not establish business capacity, working hours or current operation. All place data remain subject to [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). January 1, 2024 is the snapshot date.
+
+The service joins element coordinates to the active snapshot's analytical polygons before grouping. It reports unassigned and multiply covered elements. The smallest covering zone ID breaks a boundary tie for additive counts. The full release has 66,481 assigned elements, 3,184 outside the taxi polygons and zero ties. A compact release with fewer polygons has different coverage. An older bundle missing analytical geometry is labeled `display`.
+
+## H3 comparison
+
+The [measurement script](../scripts/place_scales.py) directly indexes the same 69,665 coordinates at each resolution. [H3 hierarchy](https://h3geo.org/docs/library/containment/) uses approximate geographic containment. A roll-up from level 9 to level 8 would disagree with direct indexing on 4,966 elements. A roll-up from 8 to 7 would disagree on 4,615. The API caches each resolution separately.
+
+| H3 | Occupied cells | Mean distance to center | P95 distance | Changed zone labels | Median grid + JSON |
+|---|---:|---:|---:|---:|---:|
+| 7 | 247 | 854.84 m | 1,271.92 m | 41,854 | 6.647 ms |
+| 8 | 1,322 | 324.56 m | 479.76 m | 21,427 | 20.072 ms |
+| 9 | 5,966 | 122.27 m | 181.72 m | 9,898 | 76.028 ms |
+
+Distance is the WGS84 ellipsoidal distance from each source element coordinate to its [H3 cell center](https://h3geo.org/docs/api/indexing/). Changed labels compare the two zone joins including changes to or from unassigned. These are diagnostics for a hypothetical replacement of coordinates by centers. The actual service retains the source coordinates and memberships.
+
+The [receipt](../reports/place-scales.json) records versions, source and code hashes, one-time indexing, sizes and all five sequential samples for each level. Grid timing covers counting, coordinate means, ring generation, sorting and compact JSON encoding on a warm index. It excludes the initial source verification and point join, response model checks, transport and browser drawing. Reproduce from the repository root.
+
+```sh
+python -m scripts.place_scales --repeats 5
+pytest -q tests/test_explorer.py
+```

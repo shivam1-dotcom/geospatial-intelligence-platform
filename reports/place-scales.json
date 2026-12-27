@@ -1,0 +1,118 @@
+{
+  "code": {
+    "geomind/geospatial/places.py": "18c292219e0d4a011fe6e4477fd704c10e95099a935b01d78f74d102ea3a27fe",
+    "scripts/place_scales.py": "6818443a0dce571225c8e1cc0d04797c78ed7c773af0ed26e78720a576125937"
+  },
+  "dataset": "f9a0cfd4c17ed85c",
+  "h3": {
+    "c": "4.5.0",
+    "python": "4.5.1"
+  },
+  "index_and_spatial_join_ms": 396.97,
+  "observations": 69665,
+  "platform": "Windows-11-10.0.22631-SP0",
+  "polygons_sha256": "582b84e0d9b96b7423630e3531c162a44a459df55206e9df0accb973d9addd9a",
+  "python": "3.13.4",
+  "results": [
+    {
+      "center_mean_m": 854.84,
+      "center_p95_m": 1271.92,
+      "different_from_finer_parent": 4615,
+      "grid_and_json_median_ms": 6.647,
+      "grid_and_json_ms": [
+        7.841,
+        6.893,
+        6.647,
+        6.018,
+        6.545
+      ],
+      "grid_bytes": 62640,
+      "index_once_ms": 45.415,
+      "maximum_count": 3230,
+      "occupied": 247,
+      "resolution": 7,
+      "singleton_cells": 10,
+      "zone_label_changes_at_center": 41854
+    },
+    {
+      "center_mean_m": 324.56,
+      "center_p95_m": 479.76,
+      "different_from_finer_parent": 4966,
+      "grid_and_json_median_ms": 20.072,
+      "grid_and_json_ms": [
+        23.53,
+        17.825,
+        20.072,
+        17.88,
+        21.253
+      ],
+      "grid_bytes": 334548,
+      "index_once_ms": 50.089,
+      "maximum_count": 713,
+      "occupied": 1322,
+      "resolution": 8,
+      "singleton_cells": 92,
+      "zone_label_changes_at_center": 21427
+    },
+    {
+      "center_mean_m": 122.27,
+      "center_p95_m": 181.72,
+      "different_from_finer_parent": null,
+      "grid_and_json_median_ms": 76.028,
+      "grid_and_json_ms": [
+        76.028,
+        75.884,
+        71.528,
+        76.847,
+        131.61
+      ],
+      "grid_bytes": 1506624,
+      "index_once_ms": 61.462,
+      "maximum_count": 219,
+      "occupied": 5966,
+      "resolution": 9,
+      "singleton_cells": 1091,
+      "zone_label_changes_at_center": 9898
+    }
+  ],
+  "shapely": "2.2.0",
+  "source": {
+    "as_of": "2024-01-01T21:21:15Z",
+    "attribution": "\u00a9 OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+    "bounds": [
+      -74.266,
+      40.482,
+      -73.695,
+      40.925
+    ],
+    "categories": {
+      "bus": 11340,
+      "charging": 69,
+      "commercial": 563,
+      "ferry": 55,
+      "fire": 341,
+      "food": 12497,
+      "fuel": 668,
+      "grocery": 3043,
+      "health": 493,
+      "hospital": 104,
+      "library": 270,
+      "office": 2691,
+      "park": 2047,
+      "parking": 4410,
+      "pharmacy": 999,
+      "police": 128,
+      "post": 285,
+      "rail": 2553,
+      "school": 1945,
+      "shop": 16702,
+      "transit": 8462
+    },
+    "license": "Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+    "multiple_zones": 0,
+    "sha256": "a43647ae8235872711b8fb49a22317c7e3c5576d26c5b251ebeab88c57578fe1",
+    "unassigned": 3184,
+    "version": "ac3eb6d0ecf237dd"
+  },
+  "time": "2026-12-27T18:00:02.955142+00:00"
+}

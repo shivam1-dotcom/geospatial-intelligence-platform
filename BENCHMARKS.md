@@ -180,3 +180,7 @@ Small groups and the 256-frame rolling case favored the CPU. The large rolling c
 ### Switching from 3D links to a flat map
 
 On Windows 11 with headless Chrome using ANGLE on Intel UHD, a trace localized a 13.4 s main-thread pause to releasing the WebGL base map. Three instrumented returns to 2D with camera changes still took 267, 13,750 and 262 ms. After reusing the base renderer and releasing just the deck.gl control, four fresh browser trials took 352, 252, 279 and 366 ms. Timing starts at the Playwright uncheck call after selecting the first link and ends when the control is unchecked. This diagnostic sample does not estimate a population percentile. The browser process itself took 37.64 s to close in one of those four trials. The [browser tests](TEST_REPORT.md#journey-flows) check the surviving map and avoid tying the phone context to driver shutdown.
+
+### H3 resolution on mapped places
+
+The [three-level comparison](docs/EXPLORER.md#h3-comparison) used all 69,665 historical OSM elements on the same Windows 11 Intel Core i5-12450H host. Preparing the spatial index, assigning zones and verifying the source took 396.97 ms once. A full grid ranged from 62,640 bytes to 1,506,624 bytes in compact JSON. The [raw observations](reports/place-scales.json) include five sequential grid timings per level, plus coordinate-to-center displacement, cell occupancy, label changes and direct versus parent membership.
