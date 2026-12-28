@@ -5,11 +5,12 @@ import os
 import pytest
 from pydantic import SecretStr
 
+READER_DSN = os.getenv("GEOMIND_TEST_ANALYTICS_DSN") or os.getenv("GEOMIND_ANALYTICS_DSN")
+
 pytestmark = [
     pytest.mark.optional,
     pytest.mark.skipif(
-        os.environ.get("GEOMIND_VERIFY_WAREHOUSE") != "1"
-        or not os.environ.get("GEOMIND_ANALYTICS_DSN"),
+        os.environ.get("GEOMIND_VERIFY_WAREHOUSE") != "1" or not READER_DSN,
         reason="Isolated migrated warehouse and restricted analytics login required",
     ),
 ]
@@ -23,7 +24,7 @@ def test_login_defaults_grants_and_view_totals():
     from geomind.io import read_json
 
     meta = read_json(Path("data/sample/nyc/snapshot.json"))
-    with psycopg.connect(os.environ["GEOMIND_ANALYTICS_DSN"]) as db:
+    with psycopg.connect(READER_DSN) as db:
         row = db.execute("""
             SELECT current_user,current_setting('transaction_read_only'),
                    current_setting('statement_timeout'),
@@ -55,7 +56,7 @@ def test_trip_access_and_writes_denied_even_when_client_changes_default():
     import psycopg
     from psycopg.errors import InsufficientPrivilege, ReadOnlySqlTransaction
 
-    with psycopg.connect(os.environ["GEOMIND_ANALYTICS_DSN"]) as db:
+    with psycopg.connect(READER_DSN) as db:
         with pytest.raises(ReadOnlySqlTransaction):
             with db.transaction():
                 db.execute("UPDATE geo.dim_zone SET name=name WHERE false")

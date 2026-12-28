@@ -1,0 +1,12 @@
+# Use only with the unique, disposable Compose project in scripts.ci_services.
+# Let the engine allocate loopback ports. Kafka advertises its own host port.
+services:
+  warehouse:
+    ports: ["127.0.0.1::5432"]
+  broker:
+    ports: ["127.0.0.1::6379"]
+  storage:
+    ports: ["127.0.0.1::8333"]
+  kafka:
+    environment:
+      KAFKA_NUM_PARTITIONS: "1"

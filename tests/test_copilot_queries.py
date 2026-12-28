@@ -170,13 +170,16 @@ def test_never_fall_back_to_privileged_login_or_expose_a_connection_string(sourc
         assert "secretFixtureValue" not in str(error.value)
 
 
+READER_DSN = os.getenv("GEOMIND_TEST_ANALYTICS_DSN") or os.getenv("GEOMIND_ANALYTICS_DSN")
+
+
 @pytest.mark.optional
 @pytest.mark.skipif(
-    os.getenv("GEOMIND_VERIFY_WAREHOUSE") != "1" or not os.getenv("GEOMIND_ANALYTICS_DSN"),
+    os.getenv("GEOMIND_VERIFY_WAREHOUSE") != "1" or not READER_DSN,
     reason="Requires separately provisioned analytics views and reader",
 )
 def test_equivalent_postgis_and_offline_execution(source, catalog):
-    pg = Catalog(source, SecretStr(os.environ["GEOMIND_ANALYTICS_DSN"]))
+    pg = Catalog(source, SecretStr(READER_DSN))
     questions = [
         query(source, op, limit=300) for op in ("total", "zones", "boroughs", "days", "weekparts")
     ]
