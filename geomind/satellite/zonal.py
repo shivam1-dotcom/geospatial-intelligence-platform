@@ -80,7 +80,73 @@ def archive(path: Path, atlas: dict, dataset: str, geometry_hash: str) -> dict:
     return {"meta": meta, "rows": rows, "total": total}
 
 
+def _sources(home: Path) -> tuple[Path, Path, dict]:
+    from geomind.satellite.split import archive as silver_archive
+    from geomind.satellite.study import PREDICTIONS
+
+    silver, inputs = silver_archive(home)
+    gold = home / "gold" / "satellite"
+    model = verify_bundle(gold, PREDICTIONS)
+    if model["archive"] != inputs["id"]:
+        raise ValueError("Rebuild the image release on the active prediction grid")
+    return silver, gold, model
+
+
 def build(home: Path, mobility: Path, atlas: Path, dest: Path) -> dict:
+    return _aggregate_grids(*_sources(home), mobility, atlas, dest)
+
+
+def native_files() -> tuple[str, ...]:
+    from geomind.satellite.grid import OPT_YEARS
+
+    return tuple(
+        f"{layer}-{year}.tif"
+        for year in OPT_YEARS
+        for layer in ("classification", "reference", "optical")
+    )
+
+
+def export_native(home: Path, dest: Path) -> None:
+    """Project only the six native bands used for the area audit, without resampling."""
+    import shutil
+
+    import rasterio as rio
+
+    from geomind.satellite.grid import OPT_YEARS, grid, read
+
+    silver, gold, model = _sources(home)
+    dest.mkdir(parents=True, exist_ok=True)
+    for year in OPT_YEARS:
+        for root, layer in ((gold, "classification"), (silver, "reference")):
+            name = f"{layer}-{year}.tif"
+            shutil.copyfile(root / name, dest / name)
+        name = f"optical-{year}.tif"
+        with rio.open(silver / name) as ds:
+            index = ds.descriptions.index("ndvi")
+            with grid(dest / name, ["ndvi"], scale=ds.scales[index]) as dst:
+                dst.write(ds.read(index + 1), 1)
+            with rio.open(dest / name) as out:
+                if (
+                    ds.transform != out.transform
+                    or ds.crs != out.crs
+                    or not np.array_equal(read(ds, ["ndvi"]), read(out, ["ndvi"]), equal_nan=True)
+                ):
+                    raise ValueError("Native NDVI cells changed during projection")
+    payload = {"model": model, "files": {name: checksum(dest / name) for name in native_files()}}
+    write_json(dest / "manifest.json", {**payload, "id": fingerprint(payload)})
+
+
+def build_native(root: Path, mobility: Path, atlas: Path, dest: Path) -> dict:
+    """Repeat the same native-grid audit from a verified minimal band export."""
+    model = verify_bundle(root, native_files())["model"]
+    if model["id"] != fingerprint({k: v for k, v in model.items() if k != "id"}):
+        raise ValueError("Changed satellite study manifest")
+    return _aggregate_grids(root, root, model, mobility, atlas, dest)
+
+
+def _aggregate_grids(
+    silver: Path, gold: Path, model: dict, mobility: Path, atlas: Path, dest: Path
+) -> dict:
     import geopandas as gpd
     import rasterio as rio
     from rasterio.features import rasterize
@@ -88,14 +154,9 @@ def build(home: Path, mobility: Path, atlas: Path, dest: Path) -> dict:
     from geomind.satellite.atlas import Atlas
     from geomind.satellite.catalog import EPSG
     from geomind.satellite.grid import OPT_YEARS, H, read, transform
-    from geomind.satellite.split import archive as silver_archive
-    from geomind.satellite.study import PREDICTIONS
 
-    silver, inputs = silver_archive(home)
-    gold = home / "gold" / "satellite"
-    model = verify_bundle(gold, PREDICTIONS)
     maps = Atlas(atlas).meta
-    if model["archive"] != inputs["id"] or maps["study"] != model["id"]:
+    if maps["study"] != model["id"]:
         raise ValueError("Rebuild the image release on the active prediction grid")
     path = mobility / "analysis.parquet"
     snapshot = read_json(mobility / "snapshot.json")

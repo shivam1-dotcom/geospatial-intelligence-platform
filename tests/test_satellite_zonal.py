@@ -5,7 +5,7 @@ import pytest
 
 from geomind.io import read_json
 from geomind.satellite.atlas import Atlas
-from geomind.satellite.zonal import aggregate, archive, build, transitions
+from geomind.satellite.zonal import aggregate, archive, build, build_native, transitions
 
 SAMPLE = Path("data/sample")
 TABLE = SAMPLE / "imagery-zones"
@@ -49,25 +49,29 @@ def test_small_transition_tensor_and_bad_inputs(release):
         archive(TABLE, Atlas(SAMPLE / "imagery").meta, "0000000000000000", "wrong")
 
 
-@pytest.mark.skipif(
-    not Path("data/gold/satellite/manifest.json").exists(),
-    reason="Original TIFFs required for native spatial audit",
-)
-def test_regenerate_and_verify_one_polygon_by_inverse_cell_lookup(tmp_path, release):
+def test_regenerate_and_verify_one_polygon_by_inverse_cell_lookup(
+    tmp_path, release, verification_inputs
+):
+    if verification_inputs is None and not Path("data/gold/satellite/manifest.json").exists():
+        pytest.skip("Original TIFFs required for native spatial audit")
     rio = pytest.importorskip("rasterio")
     import geopandas as gpd
     import shapely
 
     from geomind.satellite.grid import read
 
-    root = Path("data")
-    result = build(root, SAMPLE / "nyc", SAMPLE / "imagery", tmp_path)
+    if verification_inputs is None:
+        root = Path("data/silver/satellite")
+        result = build(Path("data"), SAMPLE / "nyc", SAMPLE / "imagery", tmp_path)
+    else:
+        root = verification_inputs / "native"
+        result = build_native(root, SAMPLE / "nyc", SAMPLE / "imagery", tmp_path)
     assert result["id"] == release["meta"]["id"]
     zones = gpd.read_parquet(SAMPLE / "nyc" / "analysis.parquet").to_crs(32618)
     polygon = zones.loc[zones.zone_id == 230, "geometry"].iloc[0]
     moments = []
     for year in (2018, 2023):
-        with rio.open(root / "silver" / "satellite" / f"optical-{year}.tif") as ds:
+        with rio.open(root / f"optical-{year}.tif") as ds:
             values = read(ds, ["ndvi"])[0]
             x = ds.bounds.left + 20 * np.arange(ds.width) + 10
             y = ds.bounds.top - 20 * np.arange(ds.height) - 10
