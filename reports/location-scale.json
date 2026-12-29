@@ -19,12 +19,13 @@
   "choice": 9,
   "civic": "5a89b523d3c3e66c",
   "code_sha256": {
+    "geomind/arrays.py": "20ae5e0aeccc20aabab193f028d396f956ea2b5beffa79f1343c2573ff9722b1",
     "geomind/geospatial/civic.py": "8d588f9c57192afde15d07c36f19252a979e998c34dd059cf62a6fcbe6c5bf29",
-    "geomind/geospatial/civic_build.py": "9564d8e7a6932dd070a905aab09dc07f2468afa19dab1a02d879e3bc47cdb1ef",
+    "geomind/geospatial/civic_build.py": "af87edda52532d5e731f3ebcc8cdc21bab983dc149f7492ae13abd02a1c174b9",
     "geomind/geospatial/places.py": "18c292219e0d4a011fe6e4477fd704c10e95099a935b01d78f74d102ea3a27fe",
     "geomind/ingestion/civic.py": "60249cfb76cc7d9377da671d3dbb2813adf5cdc8c1e437ae563644c8a17e17f6",
     "geomind/research/locations.py": "8ab46a61dc7f345d9f460f3c8b9cf2967ba62a0317aeb922f5382f870b98bd54",
-    "scripts/location_scale.py": "f913030de94a66314eea23871448e9aa84c7322d3580a1679080d0ccad7b3fe2"
+    "scripts/location_scale.py": "76a70cc785adfb60e7ce961e4873fabfa59ea71cd38c9481e118712a7c1e8fb3"
   },
   "coverage": {
     "2024-01": {
@@ -64,7 +65,7 @@
     "c": "4.5.0",
     "python": "4.5.1"
   },
-  "id": "daad0c467bf33d94",
+  "id": "1c26a819edc0c857",
   "june": {
     "10": {
       "gain_over_uniform_nats": 0.22898125641273204,

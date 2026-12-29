@@ -125,6 +125,25 @@ def test_corrupt_aggregate_rejected(key, index):
         reconcile(key, values, entry["layers"][key], entry["source_receipt"]["assets"][key])
 
 
+def test_civic_archive_reproduces_published_bytes_on_every_os(tmp_path):
+    from zipfile import ZipFile
+
+    from geomind.arrays import write_npz
+
+    published = DEMO / "civic/counts.npz"
+    output = tmp_path / "counts.npz"
+    with np.load(published, allow_pickle=False) as data:
+        write_npz(output, {name: data[name] for name in data.files})
+    assert output.read_bytes() == published.read_bytes()
+    with ZipFile(output) as archive:
+        assert {member.create_system for member in archive.infolist()} == {0}
+
+    for key, value in (("../escape", np.zeros(1)), ("unsafe", np.array([object()]))):
+        with pytest.raises(ValueError):
+            write_npz(output, {key: value})
+        assert output.read_bytes() == published.read_bytes()
+
+
 @pytest.mark.real
 @pytest.mark.skipif(
     not (Path("data/civic") / RECEIPT).exists(), reason="Local NYC extracts required"

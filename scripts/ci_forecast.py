@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import shutil
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import numpy as np
 
+from geomind.arrays import write_npz
 from geomind.config import HORIZONS, Settings
 from geomind.io import checksum, read_json, write_json
 
@@ -27,13 +27,7 @@ def predictions(target: Path, bundle: Path, horizon: int, pickups: np.ndarray, s
             "truth": truth.astype("<f4"),
             **{name: replay[name][valid] for name in METHODS},
         }
-    with ZipFile(target, "x") as archive:
-        for name, values in arrays.items():
-            info = ZipInfo(name + ".npy")
-            info.create_system = 0
-            info.compress_type = ZIP_DEFLATED
-            with archive.open(info, "w", force_zip64=True) as stream:
-                np.lib.format.write_array(stream, values, allow_pickle=False)
+    write_npz(target, arrays)
 
 
 def restore_model(home: Path, bundle: Path) -> str:

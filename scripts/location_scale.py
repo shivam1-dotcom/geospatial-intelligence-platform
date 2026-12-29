@@ -22,6 +22,7 @@ from geomind.research.locations import SCALES, evaluate
 PROTOCOL = "423bbda7b05fce3a01609354e51e0b09739ec2d5"
 LEVEL = 10
 CODE = (
+    "geomind/arrays.py",
     "geomind/research/locations.py",
     "scripts/location_scale.py",
     "geomind/geospatial/civic_build.py",

@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import shapely
 
+from geomind.arrays import write_npz
 from geomind.geospatial.civic import (
     BOROUGHS,
     DEFAULT,
@@ -33,7 +34,7 @@ from geomind.ingestion.civic import (
     verified_inputs,
 )
 from geomind.ingestion.open_nyc import table
-from geomind.io import checksum, fingerprint, read_json, staged, write_json
+from geomind.io import checksum, fingerprint, read_json, write_json
 
 Row = dict[str, str]
 
@@ -230,15 +231,8 @@ def build(home: Path, bundle: Path) -> dict:
         reconcile(key, arrays[key], details, raw["assets"][key])
         layers[key] = details
     out = bundle / "civic"
-    with staged(out / FILE) as working:
-        np.savez_compressed(
-            working,
-            crashes=arrays["crashes"],
-            permits=arrays["permits"],
-            meters=arrays["meters"],
-            facilities=arrays["facilities"],
-            blockfaces=arrays["blockfaces"],
-        )
+    order = ("crashes", "permits", "meters", "facilities", "blockfaces")
+    write_npz(out / FILE, {key: arrays[key] for key in order})
     keys = identity(meta, raw, {FILE: checksum(out / FILE)}, layers)
     publication = {**keys, "release": fingerprint(keys), "source_receipt": raw}
     publication["id"] = fingerprint(publication)
