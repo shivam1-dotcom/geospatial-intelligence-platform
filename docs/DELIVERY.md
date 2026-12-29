@@ -1,17 +1,26 @@
 # Verification and release
 
-The [verification workflow](../.github/workflows/verify.yml) runs on pull requests, changes to main outside documentation and manual dispatch. Its Ubuntu job has read-only repository permissions and no deployment credentials. It starts from the tracked data and the committed dependency locks. No historical downloads or cloud account are needed.
+The [verification workflow](../.github/workflows/verify.yml) runs on pull requests, changes to main outside documentation and manual dispatch. Two Ubuntu jobs run independently with read-only repository permissions and no deployment credentials. A new push to main leaves earlier checks running. Pull request updates can cancel superseded builds. The dashboard job uses the packaged release. The Python job rebuilds the public study and starts isolated services.
 
 | Gate | Check | Where to look |
 |---|---|---|
 | Environment | Python 3.13, uv 0.14.0, Node 24, locked Python and npm packages | Install step and `uv pip check` |
 | Code | Ruff formatting and lint, mypy, Prettier, Compose model, GPU receipt arithmetic | Check step. The receipt check requires no GPU and cannot reproduce device timings |
-| Unit and packaged data | Python suite excluding the `real` marker, line coverage strictly above 80% for the entire backend package | JUnit XML and JSON coverage artifact |
+| Python and integrations | Every collected case, including `real` and `optional`, with backend line coverage strictly above 80% | `geomind-study-<sha>` contains Python JUnit, coverage JSON and the study receipt |
+| Study | Restore the [checked inputs](../tests/fixtures/verification/README.md), verify all 15 model artifacts and rebuild the January TLC study | `study.json` records file counts, the archive digest and January reconciliation |
 | Portable demonstration | Start without development dependencies, run the recorded sequence, rebuild the browser result and verify the six-file [offline review](DEMO.md#build-the-offline-review) | Base probe JSON and GeoMind-Demo.zip |
-| Browser | Production export and type check, Playwright Chromium, HTTP, WebSocket, SQL, digest and queued result checks | Browser JUnit, local probe JSON, any failed browser screenshots |
-| Separate evidence | Locally acquired source files, GPU training and external-service tests | [Test report](../TEST_REPORT.md), [benchmarks](../BENCHMARKS.md) |
+| Browser | Production export and type check, Playwright Chromium, HTTP, WebSocket, SQL, digest and queued result checks | `geomind-verification-<sha>` contains the browser JUnit, probe JSON, demo and failure screenshots |
+| Separate evidence | Re-hash every original file in the full archive and measure GPU training locally | [Test report](../TEST_REPORT.md), [benchmarks](../BENCHMARKS.md) |
 
 The [GitHub Actions security guide](https://docs.github.com/en/actions/reference/security/secure-use) describes pinning actions by full commit SHA. Before updating a pin, compare the maintained release tag with its commit and review changes to the action, permissions and runtime. Tests run on pull requests without a write token. Checkout credentials are not retained for later shell commands.
+
+### What a green run verifies
+
+The [pytest plugin](../scripts/ci_strict.py) fails the Python job on skipped modules, skipped cases and deselections. Both jobs also [check JUnit](../scripts/ci_report.py) for duplicate, missing, skipped and failed cases. The minimum suite sizes are the previous release's 902 Python cases and 62 browser checks. GitHub retains the reports for five days.
+
+The [service runner](../scripts/ci_services.py) creates a new Compose project with disposable credentials, storage and loopback ports for each run. It seeds the release and the development panel, provisions a restricted reader and verifies Redis and S3 access. The runner tears down its own containers and volumes even if a test fails. Kafka uses one partition for the ordered recovery test.
+
+The hosted register check reconstructs 232 entries from 226 file receipts and six service receipts. It independently re-hashes the 29 public files used by the hosted study. The complete archive is required for `python -m scripts.ci_inputs pack` or `python -m pytest tests/test_catalog.py::test_reproduce_entire_public_register` without `--verification-inputs`. Those paths read all 226 retained files. The satellite check uses the six native bands on the original grid. Running against the complete study also validates the other imagery before computing the same table.
 
 ## Reproduce the build locally
 
@@ -27,7 +36,7 @@ The [default environment receipt](../reports/base-smoke.json) comes from a separ
 
 ### Full verification
 
-Run the following in a clean Linux checkout with Docker Compose and the same tool versions. On Windows, activate the virtual environment using `.venv\Scripts\Activate.ps1`. Run from the project root except inside the two indicated subshells.
+Use a clean Linux checkout with Docker Compose and the pinned tool versions. Leave `.env` and any local studies in their original checkout. The restore step refuses to overwrite an existing data home. It downloads approximately 51 MB of hash-pinned public TLC files. To read them locally, use `python -m scripts.ci_inputs restore --local /path/to/full/data` instead.
 
 ```sh
 uv sync --locked --all-extras
@@ -41,9 +50,13 @@ python -m scripts.check_docs
 uv run --no-project --with-requirements scripts/briefs/requirements.txt python -m scripts.briefs --verify
 python -m scripts.check_acceleration
 mkdir -p runs/ci
-python -m pytest -q --tb=short -m "not real" --cov=backend --cov=geomind \
-  --junitxml=runs/ci/python.xml --cov-report=json:runs/ci/coverage.json
+python -m scripts.ci_inputs restore
+python -m scripts.ci_services python -m pytest -p scripts.ci_strict \
+  --verification-inputs=runs/verification -q --tb=short --durations=20 \
+  --junitxml=runs/ci/python.xml --cov=geomind --cov=backend \
+  --cov-report=term --cov-report=json:runs/ci/coverage.json
 coverage report --include="backend/*" --precision=2 --fail-under=80.01
+python -m scripts.ci_report runs/ci/python.xml --minimum 902
 (cd frontend && npm ci && npx --no-install prettier --check app components lib e2e \
   && npm run build && npm run typecheck && npx --no-install playwright install --with-deps chromium)
 GEOMIND_REQUESTS_MINUTE=2000 python -m geomind.cli serve --port 8317
@@ -57,13 +70,14 @@ In a second terminal with the same environment active, check the server and run 
 python -m scripts.check_stack --mode local --url http://127.0.0.1:8317 --report runs/ci/local.json
 (cd frontend && PLAYWRIGHT_JUNIT_OUTPUT_FILE=../runs/ci/browser.xml \
   npm test -- --reporter=list,junit --trace=off --timeout=120000)
+python -m scripts.ci_report runs/ci/browser.xml --minimum 62
 ```
 
 For a minimal laptop run see [the quick start](../README.md#run-the-demo). The complete verification path installs optional geospatial, deep learning and operations packages. Browser setup follows [Playwright's CI guidance](https://playwright.dev/docs/ci-intro). Browser traces can contain application data. The hosted workflow disables them and only includes failure screenshots from the bundled public studies.
 
 ## Separate local integrations
 
-Run each group from the same clean checkout. Keep connection credentials out of command history and results. For each job, write `JOB.xml` with `--junitxml` and `JOB.json` with `--cov=backend --cov=geomind --cov-report=json:...` in the same evidence folder. Configure a different `COVERAGE_FILE` for simultaneous jobs. Use a fresh temporary directory per process.
+Use a separate checkout containing the full original data for the following matrix. Keep connection credentials out of command history and results. For each job, write `JOB.xml` with `--junitxml` and `JOB.json` with `--cov=backend --cov=geomind --cov-report=json:...` in the same evidence folder. Configure a different `COVERAGE_FILE` for simultaneous jobs. Use a fresh temporary directory per process.
 
 1. The CPU baseline runs all collected tests, including the real-data checks that have locally prepared inputs. Prepare the development graph, satellite inputs and city source receipts before running the full research path.
 2. [PostGIS](../database/README.md) needs a disposable database, prepared profiles, migrations and the restricted reader. Include the analytics reader, Copilot SQL parity, release mart and warehouse tests.
