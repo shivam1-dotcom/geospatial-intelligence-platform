@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import geopandas as gpd
 import numpy as np
 import pandas as pd
@@ -76,3 +78,20 @@ def streets(tmp_path):
     )
     build(tmp_path, tmp_path)
     return Network(tmp_path)
+
+
+def pytest_addoption(parser):
+    parser.addoption(
+        "--verification-inputs",
+        type=Path,
+        metavar="DIR",
+        help="Use the verified portable study prepared by scripts.ci_inputs",
+    )
+
+
+@pytest.fixture(scope="session")
+def verification_inputs(pytestconfig) -> Path | None:
+    root = pytestconfig.getoption("--verification-inputs")
+    if root is not None and not (root / "receipts.json").is_file():
+        pytest.fail("Prepare verification inputs before running the portable study")
+    return root

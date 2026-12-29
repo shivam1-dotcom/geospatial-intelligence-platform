@@ -118,6 +118,11 @@ def test_minimal_cli_publish_then_reject_unverified_bytes(tmp_path, monkeypatch)
     assert made.exit_code == 0, made.exception
     assert json.loads(made.output)["count"] == 1
     assert cli.invoke(app, [*cmd, "--verify-only"]).exit_code == 0
+    records = catalog.verified_receipts(home)
+    assert records == [source]
+    assert catalog.from_receipts(records, snapshot, meta) == catalog.load(snapshot, meta)
+    with pytest.raises(ValueError, match="Duplicate source receipt"):
+        catalog.from_receipts(records * 2, snapshot, meta)
     saved = snapshot / "register.json"
     old = checksum(saved)
     write_json(item, {**source, "license": "changed"})
@@ -131,9 +136,27 @@ def test_minimal_cli_publish_then_reject_unverified_bytes(tmp_path, monkeypatch)
 
 
 @pytest.mark.real
-@pytest.mark.skipif(
-    not Path("data/manifests").is_dir(), reason="Needs complete local receipt archive"
-)
-def test_reproduce_entire_public_register():
-    result = catalog.publish(Path("data"), BUNDLE, verify_only=True)
-    assert result["count"] == 232
+def test_reproduce_entire_public_register(verification_inputs):
+    home = Path("data")
+    if verification_inputs is None:
+        if not (home / "manifests").is_dir():
+            pytest.skip("Needs complete local receipt archive")
+        result = catalog.publish(home, BUNDLE, verify_only=True)
+        assert result["count"] == 232
+        return
+
+    # Hosted verification rebuilds every index entry, including the six service
+    # streams, and re-hashes all 29 actual sources in this smaller checkout.
+    records = read_json(verification_inputs / "receipts.json")
+    index = {record["name"]: record for record in records}
+    assert len(records) == len(index) == 226
+    present = catalog.verified_receipts(home) + catalog.verified_receipts(
+        verification_inputs / "january"
+    )
+    assert len(present) == len({r["name"] for r in present}) == 29
+    for record in present:
+        assert record == index[record["name"]]
+    meta = read_json(BUNDLE / "snapshot.json")
+    rebuilt = catalog.from_receipts(records, BUNDLE, meta)
+    assert rebuilt == catalog.load(BUNDLE, meta)
+    assert rebuilt.summary()["count"] == 232

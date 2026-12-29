@@ -122,14 +122,16 @@ def test_aggregation_handles_valid_zeros_cutoffs_and_unusable_destinations(tmp_p
 
 
 @pytest.mark.real
-@pytest.mark.skipif(
-    not Path("data/silver/yellow/month=2024-01/trips.parquet").exists(),
-    reason="Local January partition required",
-)
-def test_real_subset_routes_outside_profile(tmp_path):
+def test_real_subset_routes_outside_profile(tmp_path, verification_inputs):
     from geomind.publish import publish_history
 
-    cfg = Settings(profile="dev")
+    home = verification_inputs / "january" if verification_inputs else Path("data")
+    if (
+        verification_inputs is None
+        and not (home / "silver/yellow/month=2024-01/trips.parquet").is_file()
+    ):
+        pytest.skip("Local January partition required")
+    cfg = Settings(home=home, profile="dev")
     info = publish_history(cfg, tmp_path)
     report = publish(cfg, tmp_path)
     assert report["unresolved"]["outside_study"] > 0

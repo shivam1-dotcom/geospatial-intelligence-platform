@@ -2,6 +2,7 @@
 
 import re
 from collections import Counter
+from collections.abc import Iterable
 from dataclasses import asdict, fields
 from pathlib import Path
 from typing import Annotated, Literal
@@ -292,9 +293,9 @@ def load(bundle: Path, meta: dict) -> Register:
     return result
 
 
-def collect(home: Path, bundle: Path, meta: dict) -> Register:
-    """Check all retained bytes and any published service receipts before indexing."""
-    index: dict[str, Asset] = {}
+def verified_receipts(home: Path) -> list[dict]:
+    """Read each receipt only after verifying its data and colocated copy."""
+    records = []
     for path in sorted((home / "manifests").glob("*.json")):
         record = read_json(path)
         source = Source(**{field.name: record[field.name] for field in fields(Source)})
@@ -303,7 +304,23 @@ def collect(home: Path, bundle: Path, meta: dict) -> Register:
         raw = resolve(home, source)
         if read_json(raw.with_name(raw.name + ".json")) != record:
             raise ValueError("Source receipt differs from its bronze copy")
-        index[source.name] = asset(record)
+        records.append(record)
+    return records
+
+
+def collect(home: Path, bundle: Path, meta: dict) -> Register:
+    """Check all retained bytes and any published service receipts before indexing."""
+    return from_receipts(verified_receipts(home), bundle, meta)
+
+
+def from_receipts(records: Iterable[dict], bundle: Path, meta: dict) -> Register:
+    """Reconstruct a register from receipt metadata. Use collect for a full byte audit."""
+    index: dict[str, Asset] = {}
+    for record in records:
+        entry = asset(record)
+        if entry.name in index:
+            raise ValueError("Duplicate source receipt")
+        index[entry.name] = entry
     if (bundle / "services/manifest.json").is_file():
         comparison = verify_bundle(bundle / "services", ("counts.npz",))
         if comparison["dataset"] != meta["dataset"]:
