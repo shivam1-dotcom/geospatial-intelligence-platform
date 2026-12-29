@@ -14,8 +14,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: checks-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+  group: checks-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   PYTHONUTF8: "1"
@@ -33,6 +33,49 @@ env:
   UV_HTTP_RETRIES: "5"
 
 jobs:
+  study:
+    name: Complete Python suite with public data and private services
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: false
+      - name: Install locked dependencies
+        run: |
+          mkdir -p runs/ci
+          uv sync --locked --all-extras
+          uv pip check
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+      - name: Restore verified inputs and independently rebuild the January study
+        run: python -m scripts.ci_inputs restore
+      - name: Exercise every Python test with PostGIS, Redis, S3 and Kafka
+        run: |
+          python -m scripts.ci_services python -m pytest -p scripts.ci_strict \
+            --verification-inputs=runs/verification -q --tb=short --durations=20 \
+            --junitxml=runs/ci/python.xml --cov=geomind --cov=backend \
+            --cov-report=term --cov-report=json:runs/ci/coverage.json
+          coverage report --include="backend/*" --precision=2 --fail-under=80.01
+          python -m scripts.ci_report runs/ci/python.xml --minimum 902
+      - name: Retain Python test and data receipts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: geomind-study-${{ github.sha }}
+          retention-days: 5
+          if-no-files-found: warn
+          path: |
+            runs/ci/python.xml
+            runs/ci/coverage.json
+            runs/ci/study.json
+
   verify:
     name: Offline data, models and production dashboard
     runs-on: ubuntu-24.04
@@ -71,12 +114,6 @@ jobs:
         run: |
           python -m scripts.check_docs
           uv run --no-project --with-requirements scripts/briefs/requirements.txt python -m scripts.briefs --verify
-      - name: Exercise the bundled release and unit fixtures
-        run: |
-          python -m pytest -q --tb=short --durations=20 -m "not real" \
-            --junitxml=runs/ci/python.xml --cov=geomind --cov=backend \
-            --cov-report=term --cov-report=json:runs/ci/coverage.json
-          coverage report --include="backend/*" --precision=2 --fail-under=80.01
       - name: Build the browser application
         working-directory: frontend
         run: |
@@ -112,8 +149,8 @@ jobs:
           curl -fsS --retry 25 --retry-delay 2 --retry-connrefused "$GEOMIND_URL/api/v1/health"
           python -m scripts.check_stack --mode local --url "$GEOMIND_URL" --report runs/ci/local.json
           node frontend/scripts/tour.mjs --check --out runs/ci/tour
-          cd frontend
-          npm test -- --reporter=list,junit --trace=off --timeout=120000
+          (cd frontend && npm test -- --reporter=list,junit --trace=off --timeout=120000)
+          python -m scripts.ci_report runs/ci/browser.xml --minimum 62
       - name: Retain test results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
