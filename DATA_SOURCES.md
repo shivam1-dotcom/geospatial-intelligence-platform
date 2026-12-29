@@ -151,4 +151,10 @@ A retained file must match its recorded digest, size and bronze receipt. Each sc
 - `GET /api/v1/datasets/registry?q=PULocationID&category=Mobility&scope=stream&offset=0&limit=6` searches matching fields, source names, SHA-256 values and provider metadata. Search tokens must all match. Pages are limited to 50 entries.
 - `GET /api/v1/datasets/registry.json?category=Mobility&scope=stream` returns all matching entries for download. The selection ID depends on the register and the ordered list of matching files. Paging does not affect that ID.
 
+### Inputs for automated verification
+
+The [verification fixture](tests/fixtures/verification/README.md) includes receipts, public query results, aggregate studies, graph relations and six derived raster bands. Its [member hashes](tests/fixtures/verification/index.json) pin the data used between runs. The workflow fetches only the January 2024 Yellow Taxi file, zone boundaries and zone lookup from TLC. Each download must match the size and digest of its original receipt before processing.
+
+The [packing tool](scripts/ci_study.py) checks the complete 226-file archive before producing the fixture. Hosted checks reconstruct all 232 register entries from those receipts and the six service scan receipts. They also re-hash the 26 public files from the fixture and the three TLC downloads.
+
 The API validates the register on first use. Restart after intentionally replacing a release. Neither dashboard nor API requires a bronze folder. A separate [acquisition record](reports/service-preflight.json) documents the preliminary service checks.

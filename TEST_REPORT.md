@@ -2,6 +2,21 @@
 
 ## Release checks
 
+### Hosted verification
+
+[Run #17](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/runs/52446831909) on `83c1af8` passed both Ubuntu jobs and all 29 steps. The [verified comparison](reports/hosted-verification.json) records the two artifact digests, measured coverage and every recovered test name. The [reproduction guide](docs/DELIVERY.md) describes the inputs and isolation.
+
+| Suite | Passed | Failed | Skipped | Deselected |
+|---|---:|---:|---:|---:|
+| Python | 917 | 0 | 0 | 0 |
+| Chromium | 62 | 0 | 0 | 0 |
+
+The Python job covered **95.56% of backend lines**. Both downloaded ZIPs matched GitHub's SHA-256 values. Comparing JUnit identities to the five checked local reports confirmed that every original Python case passed, including the 16 previously skipped and ten previously deselected cases. Every original browser case also passed. The checks covered the 429 response regression, Redis workers, S3 deliveries, Kafka recovery, PostGIS access policies and the native spatial audit.
+
+Hosted verification re-hashed the 29 selected public files and rebuilt all 232 register entries from file and service receipts. The local full-archive check independently read all 226 stored files. The CI study reproduced every model artifact, 263 zone boundaries and the January data quality totals. The hosted jobs use temporary services and make no deployment.
+
+### Local release matrix
+
 The [five-environment matrix](reports/test-matrix.json) at [4350412](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/commit/4350412112aa790579d32aa27abbce5e92f7839f) covers **902 distinct Python cases** on Windows with Python 3.13.4. All passed. No case was left unexecuted. The [collection procedure](docs/DELIVERY.md) matches JUnit class and case names, requires corresponding coverage statements and treats a failure in any job as a failure overall.
 
 | Local environment | Passed in job | Additional unique cases | Seconds |

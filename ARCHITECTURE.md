@@ -273,7 +273,11 @@ City extracts use explicit source fields, a separate server-side control count, 
 
 ### Release boundary
 
-[Verification](docs/DELIVERY.md) exercises the committed snapshot with locked dependencies on a clean Linux runner. A separate manual action calls verification and stages the Compose services. A second image copies the static export into the API, enforces authenticated access and has no queue writes. In isolation it also supports the candidate training entry point. Probes run with temporary credentials and no cloud connectivity. Optional publication tags this exact tested image by commit and records the registry digest. Infrastructure deployment remains separate.
+[Verification](docs/DELIVERY.md) uses two independent Linux runners. The browser job builds the dashboard and rehearses the packaged release with runtime dependencies alone. The Python job validates the [study fixture](tests/fixtures/verification/README.md) and rebuilds the January data in a separate directory. It reconstructs the full trained model from published replay arrays, observed counts and weights. Each restored artifact must match the training receipt.
+
+The [integration runner](scripts/ci_services.py) creates a unique Compose project for PostGIS, Redis, S3-compatible storage and Kafka. Only loopback ports are exposed. The owner account initializes both warehouse datasets. A separate restricted reader runs the analytics queries. Test credentials and volumes expire with the project. A failed data or service check leaves the dashboard job free to report its own result.
+
+A separate manual action calls verification and stages the Compose services. A second image copies the static export into the API, enforces authenticated access and has no queue writes. In isolation it also supports the candidate training entry point. Probes run with temporary credentials and no cloud connectivity. Optional publication tags this exact tested image by commit and records the registry digest. Infrastructure deployment remains separate.
 
 ### Warehouse release verification
 

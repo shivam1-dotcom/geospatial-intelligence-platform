@@ -184,6 +184,7 @@ The base installation skips tests requiring external services, raw inputs or opt
 
 | Evidence | Observed result |
 |---|---|
+| [Hosted workflow](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/runs/52446831909) · [test comparison](reports/hosted-verification.json) | 917 Python cases and 62 browser checks passed, zero skips, 95.56% backend line coverage |
 | [Five local Python environments](reports/test-matrix.json) | 902 unique cases passed, 95.59% backend line coverage |
 | [Chromium](TEST_REPORT.md) | 62 desktop and mobile browser flows |
 | [Local load test](reports/locust.json) | 2,600 validated requests at 1, 4 and 8 clients |

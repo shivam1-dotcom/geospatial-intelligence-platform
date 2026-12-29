@@ -437,3 +437,10 @@ All sixteen first-workflow checks now have local evidence. Added setup instructi
 - The first authenticated stop exposed slow Python teardown in the API. Extended the shutdown window there too. Both effective Compose models passed the audit, which detected six deliberately omitted settings. A second fresh authenticated job passed and every [final exit code](reports/compose-auth.json) was zero. The rehearsals remained local. No image was pushed to a registry.
 
 - Retested the extracted review in Chrome. Changed local file links to match observed file handling and preserve the selected strategy. Verified playback and seeking, five strategy choices, both scenario IDs and the two paper links.
+
+### 2026-12-29 · Hosted verification
+
+- [Run #14](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/runs/52178406232) passed 876 Python checks and 62 browser flows. The Python report listed 16 skips. Marker selection also omitted ten real-data checks.
+- Split the [workflow](.github/workflows/verify.yml) into independent browser and Python jobs. Pushes to main keep their own runs. The Python job provisions disposable PostGIS, Redis, S3-compatible storage and Kafka services, restores the [verified study](tests/fixtures/verification/README.md) and runs every marker. An incomplete test report now fails verification.
+- [Run #16](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/runs/52445821451) executed every case and caught a platform-dependent civic archive digest. Reproduced both release IDs by varying only the ZIP creator marker. Pinned that byte to the original encoding, added a byte-for-byte regression test and reran the location study. Only code hashes and the receipt ID changed.
+- [Run #17](https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/runs/52446831909) passed all 917 Python tests and 62 browser tests on `83c1af8`. The [case comparison](reports/hosted-verification.json) confirms zero skipped or missing baseline cases. A separate clean Windows checkout passed 103 targeted tests, including the civic rebuild and native imagery check.

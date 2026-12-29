@@ -1,0 +1,245 @@
+{
+  "baseline": 52178406232,
+  "baseline_artifact_sha256": "b154dcba793a6b2c11439718f9e7d97846b545bc7c4db7a716b8ed268e822f3a",
+  "baseline_commit": "53dcad3aa543049b23b687b2b17c00d9df19dfc2",
+  "baseline_matrix_sha256": "54924dbc88d12567c201e964f837e19385f60ad6e6a1a8634c78e9896b32ff01",
+  "baseline_url": "https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/runs/52178406232",
+  "checked": "29 December 2026",
+  "commit": "83c1af8ea4fbbbd0b09db6c922db237397b82468",
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 162243004565,
+      "name": "Offline data, models and production dashboard",
+      "passed_steps": 17,
+      "url": "https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/runs/52446831909/job/162243004565"
+    },
+    {
+      "conclusion": "success",
+      "id": 162243004895,
+      "name": "Complete Python suite with public data and private services",
+      "passed_steps": 12,
+      "url": "https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/runs/52446831909/job/162243004895"
+    }
+  ],
+  "number": 17,
+  "results": {
+    "dashboard": {
+      "artifact": {
+        "digest": "sha256:fb84c8225e3d3169e6eb73a408b47db4d9d02cf73f80334019927a69deae7ee0",
+        "id": 18113467640,
+        "kind": "dashboard",
+        "name": "geomind-verification-83c1af8ea4fbbbd0b09db6c922db237397b82468",
+        "size": 5141062
+      },
+      "counts": {
+        "passed": 62
+      },
+      "missing_baseline": [],
+      "new_cases": [],
+      "nonpasses": {},
+      "seconds": 153.736,
+      "unique": 62
+    },
+    "study": {
+      "artifact": {
+        "digest": "sha256:1f8710fc3ab1843b98dbca9526156944c467aff54ea1c037082829420735d8a8",
+        "id": 18114430980,
+        "kind": "study",
+        "name": "geomind-study-83c1af8ea4fbbbd0b09db6c922db237397b82468",
+        "size": 95456
+      },
+      "backend": {
+        "covered": 3360,
+        "percent": 95.56,
+        "statements": 3516
+      },
+      "counts": {
+        "passed": 917
+      },
+      "data": {
+        "archive_sha256": "7705a63ba6f9ec2565263ad0c4747c1236911740ec9908add490ec0c94056c0c",
+        "archived_file_receipts": 226,
+        "january": {
+          "accepted": 2952588,
+          "input": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+          "invalid_distance": 34,
+          "month": "2024-01",
+          "negative_fare": 37275,
+          "possible_duplicate_excess": 0,
+          "quarantine_sha256": "dbfb2bdb67df2b01d3c2180c697395c020c2c2cff9b7f7e2e3242b9c63d842c8",
+          "raw": 2964624,
+          "rejected": {
+            "outside_partition": 18,
+            "unmapped_pickup": 12018
+          },
+          "seconds": 3.464,
+          "sha256": "cf3e1863d927a24597a6a76b885918d937be07048a33737500b585749cf48b7b",
+          "unmapped_destination": 19506,
+          "unusable_end": 733,
+          "version": "yellow-silver-1"
+        },
+        "model_files": 15,
+        "model_run": "4a655819fdc76909",
+        "register_entries": 232,
+        "source_bytes_rehashed": 55818906,
+        "source_files_rehashed": 29
+      },
+      "missing_baseline": [],
+      "new_cases": [
+        "tests.test_ci_inputs::test_pin_tlc_before_atomic_publication[change]",
+        "tests.test_ci_inputs::test_pin_tlc_before_atomic_publication[oversized]",
+        "tests.test_ci_inputs::test_pin_tlc_before_atomic_publication[source]",
+        "tests.test_ci_inputs::test_pin_tlc_before_atomic_publication[x]",
+        "tests.test_ci_inputs::test_restore_refuses_existing_research",
+        "tests.test_ci_report::test_junit_cannot_silently_lose_cases",
+        "tests.test_ci_report::test_reject_unknown_or_oversized_archive_members",
+        "tests.test_ci_services::test_disposable_project_survives_failed_start",
+        "tests.test_ci_services::test_integration_command_propagates_failure_and_cleans_up",
+        "tests.test_ci_services::test_require_one_loopback_port",
+        "tests.test_ci_strict::test_strict_mode_reports_omissions[def test_example(): pass-selection0-]",
+        "tests.test_ci_strict::test_strict_mode_reports_omissions[def test_example(): pass-selection3-deselected test_case.py]",
+        "tests.test_ci_strict::test_strict_mode_reports_omissions[def test_example(): pytest.skip('dependency missing')-selection1-skipped test_case.py]",
+        "tests.test_ci_strict::test_strict_mode_reports_omissions[pytest.skip('missing', allow_module_level=True)-selection2-skipped module test_case.py]",
+        "tests.test_civic_build::test_civic_archive_reproduces_published_bytes_on_every_os"
+      ],
+      "nonpasses": {},
+      "recovered": [
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_analytics_reader::test_login_defaults_grants_and_view_totals"
+        },
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_analytics_reader::test_provisioning_refuses_to_replace_a_role"
+        },
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_analytics_reader::test_trip_access_and_writes_denied_even_when_client_changes_default"
+        },
+        {
+          "now": "passed",
+          "previous": "deselected",
+          "test": "tests.test_catalog::test_reproduce_entire_public_register"
+        },
+        {
+          "now": "passed",
+          "previous": "deselected",
+          "test": "tests.test_civic_build::test_rebuild_from_real_sources"
+        },
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_copilot_queries::test_equivalent_postgis_and_offline_execution"
+        },
+        {
+          "now": "passed",
+          "previous": "deselected",
+          "test": "tests.test_graph::test_saved_graph_and_nodes"
+        },
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_job_queue::test_idempotent_submit_claim_and_cancel[redis]"
+        },
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_job_queue::test_recency_and_distinct_requests[redis]"
+        },
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_job_queue::test_recovered_leases_and_attempt_limit[redis]"
+        },
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_jobs_api::test_independent_redis_worker"
+        },
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_jobs_api::test_redis_worker_s3_delivery"
+        },
+        {
+          "now": "passed",
+          "previous": "deselected",
+          "test": "tests.test_location_evidence::test_reproduce_location_scale_training_and_holdout"
+        },
+        {
+          "now": "passed",
+          "previous": "deselected",
+          "test": "tests.test_neural::test_train_tiny_study_and_restore"
+        },
+        {
+          "now": "passed",
+          "previous": "deselected",
+          "test": "tests.test_patterns::test_real_subset_routes_outside_profile"
+        },
+        {
+          "now": "passed",
+          "previous": "deselected",
+          "test": "tests.test_pipeline::test_train_reproduce_and_publish"
+        },
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_release_mart::test_snapshot_seed_is_idempotent_and_does_not_add_fake_quarters"
+        },
+        {
+          "now": "passed",
+          "previous": "deselected",
+          "test": "tests.test_replay::test_online_prediction_matches_snapshot"
+        },
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_satellite_zonal::test_regenerate_and_verify_one_polygon_by_inverse_cell_lookup"
+        },
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_schema_audit::test_read_only_audit_matches_receipt"
+        },
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_schema_audit::test_schema_comparison_catches_changes_without_ddl"
+        },
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_stream_sources::test_real_broker_recovery"
+        },
+        {
+          "now": "passed",
+          "previous": "deselected",
+          "test": "tests.test_terminal::test_local_fit_and_zone_subset"
+        },
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_warehouse::test_physical_data_dictionary"
+        },
+        {
+          "now": "passed",
+          "previous": "skipped",
+          "test": "tests.test_warehouse::test_warehouse"
+        },
+        {
+          "now": "passed",
+          "previous": "deselected",
+          "test": "tests.test_weather::test_actual_weather_contract"
+        }
+      ],
+      "seconds": 172.918,
+      "unique": 917
+    }
+  },
+  "run": 52446831909,
+  "url": "https://github.com/shivam1-dotcom/geospatial-intelligence-platform/actions/runs/52446831909"
+}

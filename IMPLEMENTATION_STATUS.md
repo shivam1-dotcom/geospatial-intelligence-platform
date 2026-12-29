@@ -23,7 +23,7 @@ All 16 core steps have an executed local path. The [demonstration](docs/DEMO.md)
 | 13 | Compare policies on shared requests | [360 matched scenarios](reports/fleet-study.json) |
 | 14 | Inspect results in the dashboard | [Simulator](docs/screens/simulator.png) and [browser checks](frontend/e2e/fleet.spec.ts) |
 | 15 | Reproduce exported analyses | [JSON and HTML checks](tests/test_reports.py), [portable replay](docs/demo/index.html) and [commands](docs/CLI.md) |
-| 16 | Execute automated tests | [902 distinct local cases](reports/test-matrix.json) and [browser evidence](TEST_REPORT.md) |
+| 16 | Execute automated tests | [917 Python and 62 browser passes on Ubuntu](reports/hosted-verification.json) and [902 distinct local cases](reports/test-matrix.json) |
 
 ## Deliverable index
 
